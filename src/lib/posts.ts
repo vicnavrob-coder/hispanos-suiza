@@ -3501,7 +3501,7 @@ Un cordial saludo,<br>
     categoria: "vida-diaria",
     fecha: "2026-11-19",
     tiempoLectura: 12,
-    imagen: "https://images.unsplash.com/photo-1565214975484-3c37e6be323f?w=1200&q=85&auto=format&fit=crop",
+    imagen: "https://images.unsplash.com/photo-1504805572947-34fad45aed93?w=1200&q=85&auto=format&fit=crop",
     destacado: true,
     palabrasClave: ["costo de vida suiza", "cuanto cuesta vivir en suiza", "presupuesto suiza", "gastos suiza", "cuanto se necesita para vivir en suiza", "precio vida suiza"],
     faq: [
