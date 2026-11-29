@@ -409,6 +409,177 @@ export function localBusinessSchema(opts?: {
   };
 }
 
+/** SoftwareApplication — calculadoras y apps web */
+export function softwareAppSchema(opts: {
+  name: string;
+  description: string;
+  path: string;
+  applicationCategory?: string;
+  aggregateRating?: { ratingValue: number; reviewCount: number };
+  screenshot?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: opts.name,
+    description: opts.description,
+    url: `${BASE_URL}${opts.path}`,
+    applicationCategory: opts.applicationCategory ?? "FinanceApplication",
+    operatingSystem: "Web Browser",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "CHF",
+    },
+    creator: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: BASE_URL,
+    },
+    inLanguage: "es",
+    ...(opts.aggregateRating ? {
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: opts.aggregateRating.ratingValue,
+        reviewCount: opts.aggregateRating.reviewCount,
+        bestRating: 5,
+        worstRating: 1,
+      }
+    } : {}),
+    ...(opts.screenshot ? { screenshot: opts.screenshot } : {}),
+  };
+}
+
+/** Review — testimonios y reseñas */
+export function reviewSchema(opts: {
+  itemReviewed: { name: string; url: string };
+  author: string;
+  reviewBody: string;
+  ratingValue: number;
+  datePublished?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Review",
+    itemReviewed: {
+      "@type": "WebSite",
+      name: opts.itemReviewed.name,
+      url: opts.itemReviewed.url,
+    },
+    author: {
+      "@type": "Person",
+      name: opts.author,
+    },
+    reviewBody: opts.reviewBody,
+    reviewRating: {
+      "@type": "Rating",
+      ratingValue: opts.ratingValue,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    datePublished: opts.datePublished ?? new Date().toISOString().split("T")[0],
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: BASE_URL,
+    },
+  };
+}
+
+/** Event — para página de eventos */
+export function eventSchema(opts: {
+  name: string;
+  description: string;
+  startDate: string;
+  endDate?: string;
+  location: string;
+  url: string;
+  image?: string;
+  organizer?: string;
+  eventAttendanceMode?: "offline" | "online" | "mixed";
+}) {
+  const attendanceMode = {
+    offline: "https://schema.org/OfflineEventAttendanceMode",
+    online: "https://schema.org/OnlineEventAttendanceMode",
+    mixed: "https://schema.org/MixedEventAttendanceMode",
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: opts.name,
+    description: opts.description,
+    startDate: opts.startDate,
+    ...(opts.endDate ? { endDate: opts.endDate } : {}),
+    location: {
+      "@type": "Place",
+      name: opts.location,
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: "CH",
+      },
+    },
+    url: opts.url,
+    image: opts.image ?? DEFAULT_OG_IMAGE,
+    organizer: {
+      "@type": "Organization",
+      name: opts.organizer ?? SITE_NAME,
+      url: BASE_URL,
+    },
+    eventAttendanceMode: attendanceMode[opts.eventAttendanceMode ?? "offline"],
+    eventStatus: "https://schema.org/EventScheduled",
+    inLanguage: "es",
+  };
+}
+
+/** JobPosting — ofertas de trabajo */
+export function jobPostingSchema(opts: {
+  title: string;
+  description: string;
+  company: string;
+  location: string;
+  salary?: { min: number; max: number; currency: string };
+  employmentType?: string;
+  datePosted: string;
+  validThrough?: string;
+  url: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: opts.title,
+    description: opts.description,
+    hiringOrganization: {
+      "@type": "Organization",
+      name: opts.company,
+    },
+    jobLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: opts.location,
+        addressCountry: "CH",
+      },
+    },
+    ...(opts.salary ? {
+      baseSalary: {
+        "@type": "MonetaryAmount",
+        currency: opts.salary.currency,
+        value: {
+          "@type": "QuantitativeValue",
+          minValue: opts.salary.min,
+          maxValue: opts.salary.max,
+          unitText: "YEAR",
+        },
+      },
+    } : {}),
+    employmentType: opts.employmentType ?? "FULL_TIME",
+    datePosted: opts.datePosted,
+    validThrough: opts.validThrough ?? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+    url: opts.url,
+  };
+}
+
 // ─────────────────────────────────────────────
 // Helper — renderiza múltiples schemas en un <script>
 // ─────────────────────────────────────────────

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { buildMetadata, BASE_URL, breadcrumbSchema, itemListSchema } from "@/lib/seo";
+import { buildMetadata, BASE_URL, breadcrumbSchema, itemListSchema, faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Herramientas gratuitas para vivir en Suiza — Calculadoras y comparadores",
@@ -106,6 +106,20 @@ export default function HerramientasPage() {
           description: h.descripcion,
         }))
     ),
+    faqSchema([
+      {
+        pregunta: "¿Las herramientas de HispanosEnSuiza son gratuitas?",
+        respuesta: "Sí, todas nuestras calculadoras y comparadores son 100% gratuitas. Incluyen: calculadora de salario neto, comparador de ciudades, calculadora de impuestos, comparador de seguros médicos, y más. El generador de CV tiene una primera generación gratis."
+      },
+      {
+        pregunta: "¿Cómo funciona la calculadora de salario neto suizo?",
+        respuesta: "Introduces tu salario bruto mensual o precio por hora, seleccionas el cantón de residencia, y la calculadora descuenta automáticamente: AVS (5.3%), seguro desempleo (1.1%), accidentes (~1%), BVG (~7%) e impuesto a la fuente según cantón. Te muestra el neto mensual, por hora y por día."
+      },
+      {
+        pregunta: "¿Los datos de las herramientas están actualizados para 2026?",
+        respuesta: "Sí, todas las herramientas usan datos actualizados de 2026: tasas impositivas por cantón, primas de seguros médicos, salarios medios por sector, y coste de vida por ciudad. Actualizamos la información trimestralmente."
+      },
+    ]),
   ];
 
   return (

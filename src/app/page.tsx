@@ -4,7 +4,7 @@ import Image from "next/image";
 import ArticleCard from "@/components/ArticleCard";
 import NewsletterForm from "@/components/NewsletterForm";
 import { posts, categorias, getDestacados } from "@/lib/posts";
-import { buildMetadata, organizationSchema, websiteSchema, localBusinessSchema } from "@/lib/seo";
+import { buildMetadata, organizationSchema, websiteSchema, localBusinessSchema, faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Emigrar a Suiza 2026: Guía Completa + Calculadoras Gratuitas",
@@ -66,11 +66,36 @@ export default function Home() {
   const destacados = getDestacados();
   const recientes  = posts.slice(0, 6);
 
+  // FAQs para rich snippets en Google
+  const faqs = [
+    {
+      pregunta: "¿Cuánto se gana en Suiza en 2026?",
+      respuesta: "El salario medio en Suiza es de 6.665 CHF/mes (unos 7.000€). Un ingeniero gana 100.000+ CHF/año, enfermero 75.000 CHF/año, camarero 50.000 CHF/año. Los salarios varían según cantón: Zúrich paga 10-15% más que la media."
+    },
+    {
+      pregunta: "¿Qué necesito para emigrar a Suiza desde España?",
+      respuesta: "Como ciudadano UE necesitas: 1) Contrato de trabajo o recursos propios, 2) Seguro médico obligatorio, 3) Registrarte en la comuna (Anmeldung) en 14 días, 4) Solicitar permiso B. No necesitas visado previo."
+    },
+    {
+      pregunta: "¿Cuánto cuesta vivir en Suiza al mes?",
+      respuesta: "El coste medio mensual es 3.500-5.000 CHF: alquiler 1.500-2.500 CHF, seguro médico 350-450 CHF, comida 400-600 CHF, transporte 70-150 CHF. Zúrich y Ginebra son 20-30% más caras que otras ciudades."
+    },
+    {
+      pregunta: "¿Es fácil encontrar trabajo en Suiza sin saber alemán?",
+      respuesta: "Sí, especialmente en: 1) Sector IT y tecnología, 2) Empresas internacionales, 3) Ginebra/Lausana (francés), 4) Hospitales y sanidad, 5) Hostelería turística. El inglés es suficiente en muchos casos, pero aprender alemán básico aumenta tus opciones."
+    },
+    {
+      pregunta: "¿Cuál es el mejor cantón para vivir en Suiza?",
+      respuesta: "Depende de tus prioridades: Zúrich para trabajo tech y finanzas (salarios altos), Ginebra para organizaciones internacionales (francófono), Zug para impuestos bajos, Basilea para pharma, Tesino para clima mediterráneo (italiano). Usa nuestro comparador de ciudades."
+    },
+  ];
+
   // Schemas JSON-LD para SEO
   const schemas = [
     organizationSchema(),
     websiteSchema(),
     localBusinessSchema(),
+    faqSchema(faqs),
   ];
 
   return (

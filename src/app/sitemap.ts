@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { posts } from '@/lib/posts';
+import { allPosts } from '@/lib/posts';
 
 const BASE_URL = 'https://hispanosensuiza.ch';
 
@@ -271,10 +271,44 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.3,
     },
+    // Newsletter y suscripción
+    {
+      url: `${BASE_URL}/newsletter`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    // Trabajar en Suiza (landing page SEO)
+    {
+      url: `${BASE_URL}/trabajar-en-suiza`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    // Afiliados y anunciantes
+    {
+      url: `${BASE_URL}/afiliados`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
+      url: `${BASE_URL}/anunciantes`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    // Seguros asesoría
+    {
+      url: `${BASE_URL}/seguros/asesoria`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
   ];
 
-  // Posts dinámicos del blog
-  const blogPosts: MetadataRoute.Sitemap = posts.map((post) => ({
+  // Posts dinámicos del blog (incluye posts manuales y automáticos)
+  const blogPosts: MetadataRoute.Sitemap = allPosts.map((post) => ({
     url: `${BASE_URL}/blog/${post.slug}`,
     lastModified: post.fecha ? new Date(post.fecha) : new Date(),
     changeFrequency: 'monthly' as const,
@@ -308,5 +342,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...blogPosts, ...ciudadesPosts, ...paisesPosts, ...categoriasPosts];
+  // Cantones suizos (SEO local)
+  const cantones = [
+    'zurich', 'ginebra', 'vaud', 'berna', 'argovia', 'san-galo', 'lucerna',
+    'tesino', 'valais', 'friburgo', 'basilea-ciudad', 'basilea-campo',
+    'solothurn', 'turgovia', 'graubunden', 'neuchatel', 'schwyz', 'zug'
+  ];
+  const cantonesPosts: MetadataRoute.Sitemap = cantones.map((canton) => ({
+    url: `${BASE_URL}/planes/${canton}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }));
+
+  return [...staticPages, ...blogPosts, ...ciudadesPosts, ...paisesPosts, ...categoriasPosts, ...cantonesPosts];
 }
