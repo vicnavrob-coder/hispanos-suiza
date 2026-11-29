@@ -89,7 +89,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["verano"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1458668383970-8ddd3927deed?w=1200&q=85&auto=format&fit=crop",
+        imagen: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=85&auto=format&fit=crop",
         comoLlegar: "Inicio en Zermatt (tren desde Visp/Brig). Final en Saas-Fee (autobús desde Visp).",
         consejos: [
           "Reserva refugios con meses de antelación; se llenan enseguida en julio y agosto.",
@@ -383,7 +383,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?w=1200&q=85&auto=format&fit=crop",
+        imagen: "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=1200&q=85&auto=format&fit=crop",
         comoLlegar: "Tren hasta Interlaken West (lago Thun) o Interlaken Ost (lago Brienz). Embarcaderos junto a las estaciones.",
         consejos: [
           "Con Swiss Travel Pass el barco está incluido sin coste adicional.",
@@ -870,7 +870,7 @@ const cantones: Canton[] = [
     nombre: "Ticino",
     region: "italiana",
     descripcion: "El cantón italiano de Suiza con lagos como Lugano, Maggiore y Como, palmeras y el sabor mediterráneo de la Confederación.",
-    imagen: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=1200&q=85&auto=format&fit=crop",
+    imagen: "https://images.unsplash.com/photo-1573108724029-4c46571d6490?w=1200&q=85&auto=format&fit=crop",
     coordenadas: { lat: 46.1984, lng: 8.9554 },
     actividades: [
       {
@@ -1012,7 +1012,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=1200&q=85&auto=format&fit=crop",
+        imagen: "https://images.unsplash.com/photo-1573108724029-4c46571d6490?w=1200&q=85&auto=format&fit=crop",
         comoLlegar: "Barco desde Lugano hasta Morcote (45 min) o autobús desde Lugano. La ruta en barco es mucho más bonita.",
         consejos: [
           "La escalinata barroca hacia la iglesia Santa Maria del Sasso vale el esfuerzo.",
@@ -1702,7 +1702,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?w=1200&q=85&auto=format&fit=crop",
+        imagen: "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=1200&q=85&auto=format&fit=crop",
         comoLlegar: "Embarcadero junto a la estación de tren de Lucerna. Múltiples rutas hacia Vitznau, Flüelen, Brunnen y Weggis.",
         consejos: [
           "Con Swiss Travel Pass todos los barcos están completamente incluidos.",
@@ -2020,7 +2020,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?w=1200&q=85&auto=format&fit=crop",
+        imagen: "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=1200&q=85&auto=format&fit=crop",
         comoLlegar: "Tren hasta Neuchâtel desde Berna (45 min) o Lausana (50 min). Embarcadero junto a la estación.",
         consejos: [
           "La ruta de los 3 Lagos conecta Neuchâtel, Biel y Murten en barco.",
@@ -2146,7 +2146,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1458668383970-8ddd3927deed?w=1200&q=85&auto=format&fit=crop",
+        imagen: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=85&auto=format&fit=crop",
         comoLlegar: "Tren hasta Andermatt desde Luzern (1h15) o Zúrich (2h). Final en Airolo con tren de regreso.",
         consejos: [
           "El tramo del paso en sí (día 2) cruza paisajes de alta montaña imponentes.",
@@ -2185,7 +2185,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1458668383970-8ddd3927deed?w=1200&q=85&auto=format&fit=crop",
+        imagen: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=85&auto=format&fit=crop",
         comoLlegar: "Bus desde Schwyz hasta Haggenegg. Schwyz en tren desde Arth-Goldau o Zúrich (1h).",
         consejos: [
           "El último tramo es por roca sólida con cadenas de seguridad.",

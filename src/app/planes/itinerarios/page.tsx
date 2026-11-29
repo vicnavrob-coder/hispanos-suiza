@@ -384,7 +384,7 @@ const itinerarios: Itinerario[] = [
     perfil: "Parejas, escapada romántica, primavera/verano",
     emoji: "🌴",
     color: "#2d6a4f",
-    imagen: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=1200&q=85&auto=format&fit=crop",
+    imagen: "https://images.unsplash.com/photo-1573108724029-4c46571d6490?w=1200&q=85&auto=format&fit=crop",
     descripcion: "El Ticino es el secreto mejor guardado de Suiza: idioma italiano, palmeras, lagos turquesa y pueblos medievales con encanto mediterráneo. A solo 2 horas de Zúrich.",
     highlights: ["Lago Lugano desde Monte Brè", "Valle Verzasca: el agua más turquesa del mundo", "Morcote: el pueblo más bonito de Suiza", "Lago Maggiore y las Isole di Brissago", "Risotto al tartufo en Lugano"],
     dias: [
