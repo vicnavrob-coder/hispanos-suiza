@@ -1331,7 +1331,7 @@ const postsManual: Post[] = [
     fecha: "2026-10-14",
     fechaModificada: "2026-10-14",
     tiempoLectura: 8,
-    imagen: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=1200&q=85&auto=format&fit=crop",
+    imagen: "https://images.unsplash.com/photo-1631815587646-b85a1bb027e1?w=1200&q=85&auto=format&fit=crop",
     destacado: false,
     palabrasClave: [
       "baja médica suiza", "incapacidad laboral suiza", "enfermedad trabajo suiza",
@@ -1772,7 +1772,7 @@ const postsManual: Post[] = [
     noIndex: true,
     canonicalSlug: "vivir-en-basilea-espanoles-hispanohablantes",
     tiempoLectura: 8,
-    imagen: "https://images.unsplash.com/photo-1584531735573-94af8e4b8a52?w=1200&q=85&auto=format&fit=crop",
+    imagen: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=1200&q=85&auto=format&fit=crop",
     destacado: false,
     palabrasClave: [
       "vivir en basilea", "basilea hispanohablantes", "trabajo basilea pharma", "alquiler basilea",
@@ -1866,7 +1866,7 @@ const postsManual: Post[] = [
     noIndex: true,
     canonicalSlug: "vivir-en-lausana-espanoles-hispanohablantes",
     tiempoLectura: 8,
-    imagen: "https://images.unsplash.com/photo-1601629665203-f9f2b8d07e06?w=1200&q=85&auto=format&fit=crop",
+    imagen: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=85&auto=format&fit=crop",
     destacado: false,
     palabrasClave: [
       "vivir en lausana", "lausana hispanohablantes", "trabajo lausana epfl", "alquiler lausana",
@@ -3022,7 +3022,7 @@ Un cordial saludo,<br>
     categoria: "trabajo",
     fecha: "2026-11-19",
     tiempoLectura: 10,
-    imagen: "https://images.unsplash.com/photo-1554224311-beee-770c-7eeb?w=1200&q=85&auto=format&fit=crop",
+    imagen: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=1200&q=85&auto=format&fit=crop",
     destacado: true,
     palabrasClave: ["cuanto se gana en suiza", "sueldos en suiza", "salarios suiza 2026", "cuanto gana un en suiza", "salario promedio suiza", "cuanto pagan en suiza"],
     faq: [

@@ -192,7 +192,7 @@ export const ciudades: Ciudad[] = [
     descripcion: "Ciudad universitaria y deportiva a orillas del lago Leman. Sede del COI (Comité Olímpico Internacional) y de la EPFL, una de las mejores universidades técnicas del mundo.",
     descripcionLarga: `Lausana es la gran alternativa francoparlante a Ginebra. Está a solo 60 km por autopista y a 40 minutos en tren, pero es significativamente más barata y tiene un ambiente más relajado y universitario.\n\nEs la capital olímpica del mundo: el COI (Comité Olímpico Internacional) y decenas de federaciones deportivas internacionales tienen su sede aquí. Si trabajas en el mundo del deporte, Lausana es tu ciudad.\n\nLa EPFL (École Polytechnique Fédérale de Lausanne) es una de las mejores universidades técnicas del mundo y genera un ecosistema startups y tech muy dinámico. El campus es impresionante y hay muchos hispanohablantes en la comunidad académica.`,
     // Lausana, Suiza - Lago Leman y los Alpes
-    imagen: "https://images.unsplash.com/photo-1594894047477-01e1ab52a81f?w=1200&q=85&auto=format&fit=crop",
+    imagen: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=85&auto=format&fit=crop",
     pros: [
       "Francesa pero 20-30% más barata que Ginebra",
       "Sede del COI y federaciones deportivas internacionales",

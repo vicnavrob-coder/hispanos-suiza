@@ -553,7 +553,7 @@ El cantón de Zug merece mención especial: es el cantón con los impuestos más
       },
     ],
     imagen:
-      "https://images.unsplash.com/photo-1612295025595-5c2b3b07b85e?w=1200&q=85&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1518638150340-f706e86654de?w=1200&q=85&auto=format&fit=crop",
     keywords: [
       "emigrar a suiza desde argentina",
       "argentinos en suiza",
