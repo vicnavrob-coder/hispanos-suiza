@@ -1185,18 +1185,19 @@ const SLUG_TO_SECTORS: Record<string, string[]> = {
  * Usamos términos amplios que capturen más ofertas del sector.
  * IMPORTANTE: múltiples sinónimos para maximizar resultados.
  */
+// IMPORTANTE: jobs.ch API acepta operador OR entre términos para ampliar búsqueda
 const SLUG_TERM_DE: Record<string, string> = {
-  "limpieza":     "Reinigung Hauswart Gebäudereinigung",
-  "hosteleria":   "Koch Küche Service Restaurant",
-  "electricidad": "Elektriker Elektro Elektroinstallateur",
-  "construccion": "Bau Maurer Bauarbeiter Baustelle",
-  "soldadura":    "Schweisser Metallbau Schlosser MIG MAG",
-  "mecanica":     "Mechaniker Auto KFZ Werkstatt",
-  "logistica":    "Chauffeur Lager Logistik Transport",
-  "sanidad":      "Pflege Gesundheit Spitex Krankenhaus",
-  "informatica":  "Software Developer IT Programmierer",
-  "fontaneria":   "Sanitär Heizung HLKS Installation",
-  "agricultura":  "Gärtner Landwirt Landwirtschaft",
+  "limpieza":     "Reinigung OR Hauswart OR Gebäudereinigung",
+  "hosteleria":   "Koch OR Küche OR Service OR Restaurant",
+  "electricidad": "Elektriker OR Elektro OR Elektroinstallateur",
+  "construccion": "Bau OR Maurer OR Bauarbeiter OR Baustelle",
+  "soldadura":    "Schweisser OR Metallbau OR Schlosser",
+  "mecanica":     "Mechaniker OR Auto OR KFZ OR Werkstatt",
+  "logistica":    "Chauffeur OR Lager OR Logistik OR Transport",
+  "sanidad":      "Pflege OR Gesundheit OR Spitex OR Krankenhaus",
+  "informatica":  "Software OR Developer OR IT OR Programmierer",
+  "fontaneria":   "Sanitär OR Heizung OR HLKS OR Installation",
+  "agricultura":  "Gärtner OR Landwirt OR Landwirtschaft",
 };
 
 /**
@@ -1204,34 +1205,34 @@ const SLUG_TERM_DE: Record<string, string> = {
  * Oficios específicos adicionales para ampliar cobertura.
  */
 const SLUG_TERM_DE_ALT: Record<string, string> = {
-  "limpieza":     "Facility Putzfrau Reinigungsmitarbeiter",
-  "hosteleria":   "Hotel Gastro Kellner Barkeeper",
-  "electricidad": "Montage-Elektriker Automatiker Telematiker",
-  "construccion": "Polier Zimmermann Gipser Dachdecker Maler",
-  "soldadura":    "Polymechaniker Anlagebauer CNC Dreher",
-  "mecanica":     "Carrossier Fahrzeug Servicetechniker",
-  "logistica":    "LKW Staplerfahrer Kommissionierer Kurier",
-  "sanidad":      "Krankenpfleger FaGe Betreuung Arzt",
-  "informatica":  "Entwickler DevOps Cloud Backend Frontend",
-  "fontaneria":   "Installateur Klima Spengler Lüftung",
-  "agricultura":  "Winzer Landschaftsgärtner Erntehelfer",
+  "limpieza":     "Facility OR Putzfrau OR Reinigungsmitarbeiter",
+  "hosteleria":   "Hotel OR Gastro OR Kellner OR Barkeeper",
+  "electricidad": "Montage-Elektriker OR Automatiker OR Telematiker",
+  "construccion": "Polier OR Zimmermann OR Gipser OR Dachdecker OR Maler",
+  "soldadura":    "Polymechaniker OR Anlagebauer OR CNC OR Dreher",
+  "mecanica":     "Carrossier OR Fahrzeug OR Servicetechniker",
+  "logistica":    "LKW OR Staplerfahrer OR Kommissionierer OR Kurier",
+  "sanidad":      "Krankenpfleger OR FaGe OR Betreuung OR Arzt",
+  "informatica":  "Entwickler OR DevOps OR Cloud OR Backend OR Frontend",
+  "fontaneria":   "Installateur OR Klima OR Spengler OR Lüftung",
+  "agricultura":  "Winzer OR Landschaftsgärtner OR Erntehelfer",
 };
 
 /**
  * Tercer conjunto de términos alemanes para búsquedas adicionales.
  */
 const SLUG_TERM_DE_ALT2: Record<string, string> = {
-  "limpieza":     "Unterhaltsreinigung Fensterreinigung",
-  "hosteleria":   "Sous-Chef Küchenhilfe Bäcker Konditor",
-  "electricidad": "Netzwerktechniker Servicemonteur",
-  "construccion": "Bodenleger Fassadenbauer Tiefbau",
-  "soldadura":    "WIG TIG Rohrschlosser Konstrukteur",
-  "mecanica":     "Landmaschinenmechaniker Nutzfahrzeug",
-  "logistica":    "Spedition Versand Lagerist",
-  "sanidad":      "Physiotherapeut Zahnarzt Altenpflege",
-  "informatica":  "Systemadministrator Data Engineer",
-  "fontaneria":   "Wärmepumpe Solar Kälteanlagen",
-  "agricultura":  "Tierpfleger Forstwirt Bauer",
+  "limpieza":     "Unterhaltsreinigung OR Fensterreinigung",
+  "hosteleria":   "Sous-Chef OR Küchenhilfe OR Bäcker OR Konditor",
+  "electricidad": "Netzwerktechniker OR Servicemonteur",
+  "construccion": "Bodenleger OR Fassadenbauer OR Tiefbau",
+  "soldadura":    "WIG OR TIG OR Rohrschlosser OR Konstrukteur",
+  "mecanica":     "Landmaschinenmechaniker OR Nutzfahrzeug",
+  "logistica":    "Spedition OR Versand OR Lagerist",
+  "sanidad":      "Physiotherapeut OR Zahnarzt OR Altenpflege",
+  "informatica":  "Systemadministrator OR Data OR Engineer",
+  "fontaneria":   "Wärmepumpe OR Solar OR Kälteanlagen",
+  "agricultura":  "Tierpfleger OR Forstwirt OR Bauer",
 };
 
 /**
