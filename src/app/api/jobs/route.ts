@@ -588,18 +588,108 @@ function parseJobsChHTML(html: string): JobItem[] {
   return [];
 }
 
+// ── jobs.ch — API pública v1 ─────────────────────────────────────────────────
+
+type JobsChApiJob = {
+  job_id?: string;
+  slug?: string;
+  title?: string;
+  company_name?: string;
+  place?: string;
+  preview?: string;
+  publication_date?: string;
+  employment_type_ids?: number[];
+  employment_grades?: Array<{ from?: number; to?: number }>;
+  language_skills?: Array<{ language_id?: number; spoken_level_id?: number }>;
+};
+
+type JobsChApiResponse = {
+  total_hits?: number;
+  documents?: JobsChApiJob[];
+};
+
 async function fetchJobsCh(term: string, city: string): Promise<JobItem[]> {
   const cityParam = city === "Toda Suiza" ? "" : (JOBS_CH_CITY[city] ?? city);
-  const url = cityParam
-    ? `https://www.jobs.ch/en/vacancies/?term=${encodeURIComponent(term)}&location=${encodeURIComponent(cityParam)}&sort=date`
-    : `https://www.jobs.ch/en/vacancies/?term=${encodeURIComponent(term)}&sort=date`;
+
+  // Usar la API pública de jobs.ch (máximo 20 resultados por página)
+  const params = new URLSearchParams({
+    query: term,
+    ...(cityParam ? { location: cityParam } : {}),
+    rows: "20",
+  });
+  const url = `https://www.jobs.ch/api/v1/public/search?${params}`;
+
   try {
-    const res = await fetch(url, { headers: HEADERS, next: { revalidate: 600 } });
+    const res = await fetch(url, {
+      headers: { ...HEADERS, Accept: "application/json" },
+      next: { revalidate: 600 },
+    });
     if (!res.ok) return [];
-    return parseJobsChHTML(await res.text()).slice(0, 30);
+
+    const data = (await res.json()) as JobsChApiResponse;
+    const documents = data.documents ?? [];
+
+    return documents.map((j): JobItem => {
+      const workload = j.employment_grades?.[0];
+      const workloadStr = workload?.from && workload?.to
+        ? `${workload.from}–${workload.to}%`
+        : workload?.to ? `${workload.to}%` : undefined;
+
+      // Mapear tipo de empleo
+      let contractType: string | undefined;
+      if (j.employment_type_ids?.includes(1)) contractType = "Jornada completa";
+      else if (j.employment_type_ids?.includes(2)) contractType = "Media jornada";
+      else if (j.employment_type_ids?.includes(3)) contractType = "Temporal";
+
+      return {
+        title:        j.title ?? "",
+        company:      j.company_name ?? "",
+        location:     j.place ?? "Suiza",
+        url:          `https://www.jobs.ch/en/vacancies/detail/${j.slug ?? j.job_id}`,
+        description:  (j.preview ?? "").slice(0, 280),
+        pubDate:      j.publication_date ?? "",
+        source:       "jobs.ch",
+        workload:     workloadStr,
+        contractType,
+      };
+    }).filter(j => j.title && j.url);
   } catch { return []; }
 }
 
+// Segunda página de jobs.ch para más resultados
+async function fetchJobsChPage2(term: string, city: string): Promise<JobItem[]> {
+  const cityParam = city === "Toda Suiza" ? "" : (JOBS_CH_CITY[city] ?? city);
+  const params = new URLSearchParams({
+    query: term,
+    ...(cityParam ? { location: cityParam } : {}),
+    rows: "20",
+    start: "20", // Segunda página
+  });
+  const url = `https://www.jobs.ch/api/v1/public/search?${params}`;
+
+  try {
+    const res = await fetch(url, {
+      headers: { ...HEADERS, Accept: "application/json" },
+      next: { revalidate: 600 },
+    });
+    if (!res.ok) return [];
+
+    const data = (await res.json()) as JobsChApiResponse;
+    const documents = data.documents ?? [];
+
+    return documents.map((j): JobItem => ({
+      title:       j.title ?? "",
+      company:     j.company_name ?? "",
+      location:    j.place ?? "Suiza",
+      url:         `https://www.jobs.ch/en/vacancies/detail/${j.slug ?? j.job_id}`,
+      description: (j.preview ?? "").slice(0, 280),
+      pubDate:     j.publication_date ?? "",
+      source:      "jobs.ch",
+    })).filter(j => j.title && j.url);
+  } catch { return []; }
+}
+
+// JobScout24 no tiene API pública, usar scraping HTML (menos fiable)
 async function fetchJobScout24(term: string, city: string): Promise<JobItem[]> {
   const cityParam = city === "Toda Suiza" ? "" : (CITY_SEARCH[city] ?? city);
   const url = cityParam
@@ -613,16 +703,36 @@ async function fetchJobScout24(term: string, city: string): Promise<JobItem[]> {
   } catch { return []; }
 }
 
+// ── Jobup — API pública v1 (misma estructura que jobs.ch) ────────────────────
+
 async function fetchJobup(term: string, city: string): Promise<JobItem[]> {
   const cityParam = city === "Toda Suiza" ? "" : (CITY_SEARCH[city] ?? city);
-  const url = cityParam
-    ? `https://www.jobup.ch/en/jobs/?term=${encodeURIComponent(term)}&location=${encodeURIComponent(cityParam)}`
-    : `https://www.jobup.ch/en/jobs/?term=${encodeURIComponent(term)}`;
+  const params = new URLSearchParams({
+    query: term,
+    ...(cityParam ? { location: cityParam } : {}),
+    rows: "20",
+  });
+  const url = `https://www.jobup.ch/api/v1/public/search?${params}`;
+
   try {
-    const res = await fetch(url, { headers: HEADERS, next: { revalidate: 600 } });
+    const res = await fetch(url, {
+      headers: { ...HEADERS, Accept: "application/json" },
+      next: { revalidate: 600 },
+    });
     if (!res.ok) return [];
-    const jobs = parseJobsChHTML(await res.text());
-    return jobs.map(j => ({ ...j, source: "Jobup" as const })).slice(0, 25);
+
+    const data = (await res.json()) as JobsChApiResponse;
+    const documents = data.documents ?? [];
+
+    return documents.map((j): JobItem => ({
+      title:       j.title ?? "",
+      company:     j.company_name ?? "",
+      location:    j.place ?? "Suiza",
+      url:         `https://www.jobup.ch/en/jobs/detail/${j.slug ?? j.job_id}`,
+      description: (j.preview ?? "").slice(0, 280),
+      pubDate:     j.publication_date ?? "",
+      source:      "Jobup",
+    })).filter(j => j.title && j.url);
   } catch { return []; }
 }
 
@@ -1282,19 +1392,21 @@ export async function GET(request: Request) {
   const termLinkedInAlt = sectorFilter ? (SLUG_TERM_EN_ALT[sectorFilter] ?? "") : "";
 
   // Lanzar TODAS las fuentes en paralelo para maximizar resultados
-  // 10 fuentes principales + búsquedas alternativas
+  // 12 fuentes principales + búsquedas alternativas
   const searches: Promise<JobItem[]>[] = [
-    // Fuentes principales (0-9)
-    fetchJobsCh(termJobsCh, city),         // 0
-    fetchLinkedIn(termLinkedIn, city),     // 1
-    fetchTempservice(termJobsCh, city),    // 2
-    fetchTempoX(term, city),               // 3
-    fetchJobScout24(termJobsCh, city),     // 4
-    fetchJobup(termLinkedIn, city),        // 5
-    fetchJobRoom(termJobsCh, city),        // 6
-    fetchAdzuna(termLinkedIn, city),       // 7
-    fetchIndeed(termJobsCh, city),         // 8 - NUEVO: Indeed alemán
-    fetchIndeed(termLinkedIn, city),       // 9 - NUEVO: Indeed inglés
+    // Fuentes principales (0-11)
+    fetchJobsCh(termJobsCh, city),         // 0 - jobs.ch página 1
+    fetchJobsChPage2(termJobsCh, city),    // 1 - jobs.ch página 2 (más resultados)
+    fetchLinkedIn(termLinkedIn, city),     // 2
+    fetchTempservice(termJobsCh, city),    // 3
+    fetchTempoX(term, city),               // 4
+    fetchJobScout24(termJobsCh, city),     // 5
+    fetchJobup(termJobsCh, city),          // 6 - Jobup con término alemán
+    fetchJobup(termLinkedIn, city),        // 7 - Jobup con término inglés
+    fetchJobRoom(termJobsCh, city),        // 8
+    fetchAdzuna(termLinkedIn, city),       // 9
+    fetchIndeed(termJobsCh, city),         // 10 - Indeed alemán
+    fetchIndeed(termLinkedIn, city),       // 11 - Indeed inglés
   ];
 
   // Búsquedas alternativas para ampliar cobertura (10+)
@@ -1324,21 +1436,25 @@ export async function GET(request: Request) {
 
   const results = await Promise.allSettled(searches);
 
-  // Extraer resultados de fuentes principales
-  const jobsCh      = results[0].status === "fulfilled" ? results[0].value : [];
-  const linkedin    = results[1].status === "fulfilled" ? results[1].value : [];
-  const tempservice = results[2].status === "fulfilled" ? results[2].value : [];
-  const tempoXRaw   = results[3].status === "fulfilled" ? results[3].value : [];
-  const jobScout24  = results[4].status === "fulfilled" ? results[4].value : [];
-  const jobup       = results[5].status === "fulfilled" ? results[5].value : [];
-  const jobRoom     = results[6].status === "fulfilled" ? results[6].value : [];
-  const adzuna      = results[7].status === "fulfilled" ? results[7].value : [];
-  const indeedDe    = results[8].status === "fulfilled" ? results[8].value : [];
-  const indeedEn    = results[9].status === "fulfilled" ? results[9].value : [];
+  // Extraer resultados de fuentes principales (0-11)
+  const jobsChP1    = results[0].status === "fulfilled" ? results[0].value : [];
+  const jobsChP2    = results[1].status === "fulfilled" ? results[1].value : [];
+  const jobsCh      = [...jobsChP1, ...jobsChP2]; // Combinar páginas 1 y 2
+  const linkedin    = results[2].status === "fulfilled" ? results[2].value : [];
+  const tempservice = results[3].status === "fulfilled" ? results[3].value : [];
+  const tempoXRaw   = results[4].status === "fulfilled" ? results[4].value : [];
+  const jobScout24  = results[5].status === "fulfilled" ? results[5].value : [];
+  const jobupDe     = results[6].status === "fulfilled" ? results[6].value : [];
+  const jobupEn     = results[7].status === "fulfilled" ? results[7].value : [];
+  const jobup       = [...jobupDe, ...jobupEn]; // Combinar búsquedas DE y EN
+  const jobRoom     = results[8].status === "fulfilled" ? results[8].value : [];
+  const adzuna      = results[9].status === "fulfilled" ? results[9].value : [];
+  const indeedDe    = results[10].status === "fulfilled" ? results[10].value : [];
+  const indeedEn    = results[11].status === "fulfilled" ? results[11].value : [];
 
-  // Extraer resultados alternativos (índices 10+)
+  // Extraer resultados alternativos (índices 12+)
   const altResults: JobItem[][] = [];
-  for (let i = 10; i < results.length; i++) {
+  for (let i = 12; i < results.length; i++) {
     if (results[i]?.status === "fulfilled") {
       altResults.push((results[i] as PromiseFulfilledResult<JobItem[]>).value);
     }
