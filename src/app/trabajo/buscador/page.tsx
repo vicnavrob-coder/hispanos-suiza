@@ -1,60 +1,178 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import {
-  JOB_CATEGORIES, CIUDADES_SUIZA,
-  PORTALES_EMPLEO_BUSQUEDA, AGENCIAS_ETT, PORTALES_PUBLICOS,
-  buildUrl, type JobCategory,
+  JOB_CATEGORIES, CIUDADES_SUIZA, CIUDAD_EMOJIS,
+  type JobCategory,
 } from "@/lib/buscador";
+
+// Tipo de trabajo desde la API
+type JobItem = {
+  title: string;
+  titleEs?: string;
+  sectorEs?: string;
+  company: string;
+  location: string;
+  url: string;
+  description: string;
+  descriptionFull?: string;
+  pubDate: string;
+  source: string;
+  contractType?: string;
+  workload?: string;
+  salary?: string;
+  languageRequired?: string;
+  isEtt?: boolean;
+  applyEmail?: string;
+  applyPhone?: string;
+  companyWebsite?: string;
+  requirements?: string[];
+  startDate?: string;
+};
+
+type ApiResponse = {
+  jobs: JobItem[];
+  total: number;
+  sources: Record<string, number>;
+};
 
 const fmt = (n: number) =>
   new Intl.NumberFormat("de-CH", { style: "currency", currency: "CHF", maximumFractionDigits: 0 }).format(n);
 
-type TipoContrato = "todos" | "fijo" | "temporal" | "freelance";
-type NivelExperiencia = "todos" | "junior" | "mid" | "senior";
-type Modalidad = "todos" | "presencial" | "remoto" | "hibrido";
+type TipoContrato = "todos" | "fijo" | "temporal";
+type Modalidad = "todos" | "ett" | "directo";
 
 export default function BuscadorTrabajoPage() {
+  // Estado del formulario
   const [categoria, setCategoria] = useState<JobCategory | null>(null);
   const [ciudad, setCiudad] = useState("Zürich");
-  const [buscado, setBuscado] = useState(false);
-  const [favoritos, setFavoritos] = useState<string[]>([]);
-  const [mostrarFiltrosAvanzados, setMostrarFiltrosAvanzados] = useState(false);
+  const [busquedaLibre, setBusquedaLibre] = useState("");
 
-  // Filtros avanzados
-  const [salarioMin, setSalarioMin] = useState<number | null>(null);
+  // Filtros
   const [tipoContrato, setTipoContrato] = useState<TipoContrato>("todos");
-  const [nivelExp, setNivelExp] = useState<NivelExperiencia>("todos");
   const [modalidad, setModalidad] = useState<Modalidad>("todos");
-  const [idiomaAleman, setIdiomaAleman] = useState(false);
-  const [idiomaIngles, setIdiomaIngles] = useState(false);
+  const [soloConContacto, setSoloConContacto] = useState(false);
+  const [soloConSalario, setSoloConSalario] = useState(false);
 
-  function buscar() {
-    if (!categoria) return;
-    setBuscado(true);
-  }
+  // Estado de resultados
+  const [jobs, setJobs] = useState<JobItem[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [sources, setSources] = useState<Record<string, number>>({});
+  const [totalResults, setTotalResults] = useState(0);
+  const [hasBuscado, setHasBuscado] = useState(false);
 
-  const termPrincipal = categoria?.terms[0] ?? "";
+  // Paginación
+  const [pagina, setPagina] = useState(1);
+  const JOBS_POR_PAGINA = 20;
 
-  // Opciones de salario mínimo basadas en la categoría
-  const salarioOpciones = categoria ? [
-    null,
-    Math.floor(categoria.salarioMin * 0.8 / 100) * 100,
-    categoria.salarioMin,
-    Math.floor((categoria.salarioMin + categoria.salarioMax) / 2 / 100) * 100,
-    categoria.salarioMax,
-  ] : [];
+  // Favoritos
+  const [favoritos, setFavoritos] = useState<Set<string>>(new Set());
+
+  // Job expandido para ver detalles
+  const [expandedJob, setExpandedJob] = useState<string | null>(null);
+
+  // Función de búsqueda
+  const buscar = useCallback(async () => {
+    const termino = busquedaLibre || (categoria?.terms[0] ?? "");
+    if (!termino) return;
+
+    setLoading(true);
+    setError(null);
+    setHasBuscado(true);
+    setPagina(1);
+
+    try {
+      const params = new URLSearchParams({
+        term: termino,
+        city: ciudad,
+        ...(categoria?.slug ? { sectorFilter: categoria.slug } : {}),
+      });
+
+      const res = await fetch(`/api/jobs?${params}`);
+      if (!res.ok) throw new Error("Error al buscar trabajos");
+
+      const data: ApiResponse = await res.json();
+      setJobs(data.jobs);
+      setTotalResults(data.total);
+      setSources(data.sources);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Error desconocido");
+      setJobs([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [busquedaLibre, categoria, ciudad]);
+
+  // Filtrar jobs localmente
+  const jobsFiltrados = jobs.filter(job => {
+    // Filtro por tipo de contrato
+    if (tipoContrato === "fijo" && job.contractType?.toLowerCase().includes("temporal")) return false;
+    if (tipoContrato === "temporal" && !job.contractType?.toLowerCase().includes("temporal")) return false;
+
+    // Filtro ETT vs directo
+    if (modalidad === "ett" && !job.isEtt) return false;
+    if (modalidad === "directo" && job.isEtt) return false;
+
+    // Filtro solo con contacto
+    if (soloConContacto && !job.applyEmail && !job.applyPhone) return false;
+
+    // Filtro solo con salario
+    if (soloConSalario && !job.salary) return false;
+
+    return true;
+  });
+
+  // Paginación
+  const totalPaginas = Math.ceil(jobsFiltrados.length / JOBS_POR_PAGINA);
+  const jobsPaginados = jobsFiltrados.slice(
+    (pagina - 1) * JOBS_POR_PAGINA,
+    pagina * JOBS_POR_PAGINA
+  );
 
   const toggleFavorito = (url: string) => {
-    setFavoritos(prev =>
-      prev.includes(url)
-        ? prev.filter(f => f !== url)
-        : [...prev, url]
-    );
+    setFavoritos(prev => {
+      const next = new Set(prev);
+      if (next.has(url)) next.delete(url);
+      else next.add(url);
+      return next;
+    });
+  };
+
+  // Formatear fecha
+  const formatDate = (dateStr: string) => {
+    if (!dateStr) return "";
+    try {
+      const date = new Date(dateStr);
+      const now = new Date();
+      const diffDays = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));
+      if (diffDays === 0) return "Hoy";
+      if (diffDays === 1) return "Ayer";
+      if (diffDays < 7) return `Hace ${diffDays} días`;
+      return date.toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+    } catch {
+      return dateStr;
+    }
+  };
+
+  // Color del badge de fuente
+  const sourceColor = (source: string) => {
+    const colors: Record<string, string> = {
+      "jobs.ch": "bg-blue-100 text-blue-800",
+      "LinkedIn": "bg-sky-100 text-sky-800",
+      "Indeed": "bg-purple-100 text-purple-800",
+      "Tempservice": "bg-orange-100 text-orange-800",
+      "tempoX": "bg-amber-100 text-amber-800",
+      "JobScout24": "bg-green-100 text-green-800",
+      "Jobup": "bg-teal-100 text-teal-800",
+      "job-room": "bg-red-100 text-red-800",
+      "Adzuna": "bg-indigo-100 text-indigo-800",
+    };
+    return colors[source] ?? "bg-gray-100 text-gray-800";
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-10">
+    <div className="max-w-6xl mx-auto px-4 py-8">
       {/* Breadcrumb */}
       <nav className="text-sm text-gray-400 mb-6 flex items-center gap-2">
         <Link href="/" className="hover:text-red-700">Inicio</Link>
@@ -64,60 +182,113 @@ export default function BuscadorTrabajoPage() {
         <span className="text-gray-600">Buscador</span>
       </nav>
 
+      {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">Buscador de trabajo en Suiza</h1>
-        <p className="text-gray-500 text-sm">
-          Selecciona tu sector y ciudad — te mostramos todos los portales, agencias ETT y empleo público con tu búsqueda ya aplicada + filtros avanzados.
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">
+          🔍 Buscador de Trabajo Real en Suiza
+        </h1>
+        <p className="text-gray-600">
+          Ofertas reales de <strong>10+ fuentes</strong> con contacto directo. No solo links,
+          aquí ves los trabajos disponibles ahora mismo.
         </p>
-        <div className="flex gap-5 mt-4 text-center">
-          {[{ n: "11", l: "sectores" }, { n: "20+", l: "portales" }, { n: "15+", l: "ETTs" }].map((s) => (
-            <div key={s.l}>
-              <div className="text-xl font-bold text-gray-900">{s.n}</div>
+
+        {/* Stats */}
+        <div className="flex gap-6 mt-4">
+          {[
+            { n: "10+", l: "fuentes" },
+            { n: "11", l: "sectores" },
+            { n: "50+", l: "ciudades" },
+            { n: "24/7", l: "actualizado" },
+          ].map((s) => (
+            <div key={s.l} className="text-center">
+              <div className="text-xl font-bold text-red-700">{s.n}</div>
               <div className="text-xs text-gray-500">{s.l}</div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* FORMULARIO */}
-      <div className="bg-white border border-gray-100 rounded-2xl p-6 mb-8 shadow-sm">
+      {/* FORMULARIO DE BÚSQUEDA */}
+      <div className="bg-white border border-gray-100 rounded-2xl p-6 mb-6 shadow-sm">
 
-        {/* Ciudad */}
-        <div className="mb-6">
+        {/* Búsqueda libre */}
+        <div className="mb-5">
           <label className="block text-sm font-semibold text-gray-700 mb-2">
-            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-600 text-white text-xs mr-1.5">1</span>
-            Ciudad o cantón
+            🔎 Búsqueda libre (opcional)
           </label>
-          <select
-            value={ciudad}
-            onChange={(e) => { setCiudad(e.target.value); setBuscado(false); }}
-            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:border-red-400 bg-white"
-          >
-            {CIUDADES_SUIZA.slice(0, 25).map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
-          </select>
+          <input
+            type="text"
+            value={busquedaLibre}
+            onChange={(e) => setBusquedaLibre(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && buscar()}
+            placeholder="Ej: cocinero, electricista, software developer..."
+            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-100"
+          />
+          <p className="text-xs text-gray-400 mt-1">
+            Escribe cualquier término o selecciona un sector abajo
+          </p>
         </div>
 
-        {/* Categorías como grid mejorado */}
-        <div className="mb-6">
-          <label className="block text-sm font-semibold text-gray-700 mb-3">
-            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-600 text-white text-xs mr-1.5">2</span>
-            Sector de trabajo
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+          {/* Ciudad */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              📍 Ciudad o cantón
+            </label>
+            <select
+              value={ciudad}
+              onChange={(e) => setCiudad(e.target.value)}
+              className="w-full border border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:border-red-400 bg-white"
+            >
+              {CIUDADES_SUIZA.map((c) => (
+                <option key={c} value={c}>
+                  {CIUDAD_EMOJIS[c] ?? "📍"} {c}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Sector */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              💼 Sector (opcional)
+            </label>
+            <select
+              value={categoria?.slug ?? ""}
+              onChange={(e) => {
+                const cat = JOB_CATEGORIES.find(c => c.slug === e.target.value);
+                setCategoria(cat ?? null);
+              }}
+              className="w-full border border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:border-red-400 bg-white"
+            >
+              <option value="">Todos los sectores</option>
+              {JOB_CATEGORIES.map((cat) => (
+                <option key={cat.slug} value={cat.slug}>
+                  {cat.icono} {cat.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {/* Categorías como grid visual (alternativa rápida) */}
+        <div className="mb-5">
+          <label className="block text-xs font-semibold text-gray-500 mb-2">
+            O selecciona un sector rápido:
           </label>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+          <div className="flex flex-wrap gap-2">
             {JOB_CATEGORIES.map((cat) => (
               <button
                 key={cat.slug}
-                onClick={() => { setCategoria(cat); setBuscado(false); }}
-                className={`flex flex-col items-center gap-2 px-3 py-3 rounded-xl border text-sm font-medium transition-all ${
+                onClick={() => setCategoria(cat)}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
                   categoria?.slug === cat.slug
-                    ? "border-red-600 bg-red-50 text-red-700 shadow-sm"
-                    : "border-gray-200 bg-white text-gray-700 hover:border-red-300 hover:text-red-700 hover:bg-red-50/30"
+                    ? "bg-red-600 text-white shadow-sm"
+                    : "bg-gray-100 text-gray-700 hover:bg-red-50 hover:text-red-700"
                 }`}
               >
-                <span className="text-2xl">{cat.icono}</span>
-                <span className="leading-tight text-center text-xs">{cat.label}</span>
+                <span>{cat.icono}</span>
+                <span>{cat.label}</span>
               </button>
             ))}
           </div>
@@ -126,421 +297,436 @@ export default function BuscadorTrabajoPage() {
         {/* Info del sector seleccionado */}
         {categoria && (
           <div className="bg-red-50 border border-red-100 rounded-xl p-4 mb-5">
-            <div className="flex items-start justify-between gap-4 mb-3">
-              <div className="flex items-start gap-3 flex-1">
-                <span className="text-2xl flex-shrink-0">{categoria.icono}</span>
-                <div className="flex-1">
-                  <h3 className="font-bold text-gray-800 mb-1">{categoria.label}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">{categoria.description}</p>
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <span className="text-2xl">{categoria.icono}</span>
+                <div>
+                  <h3 className="font-bold text-gray-800">{categoria.label}</h3>
+                  <p className="text-sm text-gray-600">{categoria.description}</p>
                 </div>
               </div>
               <div className="text-right flex-shrink-0">
-                <div className="text-xs text-gray-500 mb-1">Salario referencia</div>
-                <div className="font-bold text-green-700 text-sm whitespace-nowrap">
+                <div className="text-xs text-gray-500">Salario ref.</div>
+                <div className="font-bold text-green-700">
                   {fmt(categoria.salarioMin)} – {fmt(categoria.salarioMax)}
                 </div>
-                <div className="text-xs text-gray-400 mt-1">/mes bruto</div>
+                <div className="text-xs text-gray-400">/mes bruto</div>
               </div>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {categoria.terms.slice(0, 8).map((t) => (
-                <span key={t} className="text-xs bg-white border border-red-100 text-gray-600 px-2 py-0.5 rounded-full">{t}</span>
-              ))}
             </div>
           </div>
         )}
 
-        {/* Filtros avanzados (plegable) */}
-        <div className="mb-5">
-          <button
-            onClick={() => setMostrarFiltrosAvanzados(!mostrarFiltrosAvanzados)}
-            className="flex items-center gap-2 text-sm font-semibold text-red-700 hover:text-red-800 mb-3"
-          >
-            <span>{mostrarFiltrosAvanzados ? "▼" : "▶"}</span>
-            <span>Filtros avanzados</span>
-            <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full">Nuevo</span>
-          </button>
+        {/* Filtros avanzados */}
+        <div className="bg-gray-50 rounded-xl p-4 mb-5">
+          <div className="text-xs font-semibold text-gray-500 mb-3">⚙️ Filtros</div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
 
-          {mostrarFiltrosAvanzados && (
-            <div className="bg-gray-50 rounded-xl p-4 space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-                {/* Salario mínimo */}
-                {categoria && (
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-600 mb-2">💰 Salario mínimo</label>
-                    <div className="flex flex-wrap gap-2">
-                      {salarioOpciones.map((sal) => (
-                        <button
-                          key={sal ?? "todos"}
-                          onClick={() => { setSalarioMin(sal); setBuscado(false); }}
-                          className={`text-xs px-3 py-2 rounded-lg border font-medium transition-all ${
-                            salarioMin === sal
-                              ? "border-red-600 bg-red-600 text-white"
-                              : "border-gray-200 text-gray-600 bg-white hover:border-red-300"
-                          }`}
-                        >
-                          {sal ? `${fmt(sal)}+` : "Todos"}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Tipo de contrato */}
-                <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-2">📋 Tipo de contrato</label>
-                  <div className="flex flex-wrap gap-2">
-                    {(["todos", "fijo", "temporal", "freelance"] as TipoContrato[]).map((tipo) => (
-                      <button
-                        key={tipo}
-                        onClick={() => { setTipoContrato(tipo); setBuscado(false); }}
-                        className={`flex-1 min-w-[70px] text-xs px-3 py-2 rounded-lg border font-medium transition-all ${
-                          tipoContrato === tipo
-                            ? "border-red-600 bg-red-600 text-white"
-                            : "border-gray-200 text-gray-600 bg-white hover:border-red-300"
-                        }`}
-                      >
-                        {tipo === "todos" ? "Todos" : tipo === "fijo" ? "Fijo" : tipo === "temporal" ? "Temporal" : "Freelance"}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Nivel de experiencia */}
-                <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-2">📊 Experiencia</label>
-                  <div className="flex gap-2">
-                    {(["todos", "junior", "mid", "senior"] as NivelExperiencia[]).map((nivel) => (
-                      <button
-                        key={nivel}
-                        onClick={() => { setNivelExp(nivel); setBuscado(false); }}
-                        className={`flex-1 text-xs px-3 py-2 rounded-lg border font-medium transition-all ${
-                          nivelExp === nivel
-                            ? "border-red-600 bg-red-600 text-white"
-                            : "border-gray-200 text-gray-600 bg-white hover:border-red-300"
-                        }`}
-                      >
-                        {nivel === "todos" ? "Todos" : nivel === "junior" ? "Junior" : nivel === "mid" ? "Mid" : "Senior"}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Modalidad */}
-                <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-2">🏢 Modalidad</label>
-                  <div className="flex gap-2">
-                    {(["todos", "presencial", "remoto", "hibrido"] as Modalidad[]).map((mod) => (
-                      <button
-                        key={mod}
-                        onClick={() => { setModalidad(mod); setBuscado(false); }}
-                        className={`flex-1 text-xs px-3 py-2 rounded-lg border font-medium transition-all ${
-                          modalidad === mod
-                            ? "border-red-600 bg-red-600 text-white"
-                            : "border-gray-200 text-gray-600 bg-white hover:border-red-300"
-                        }`}
-                      >
-                        {mod === "todos" ? "Todos" : mod === "presencial" ? "Oficina" : mod === "remoto" ? "Remoto" : "Híbrido"}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Idiomas requeridos */}
-              <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-2">🗣️ Idiomas</label>
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => { setIdiomaAleman(!idiomaAleman); setBuscado(false); }}
-                    className={`flex-1 text-xs px-3 py-2 rounded-lg border font-medium transition-all ${
-                      idiomaAleman
-                        ? "border-red-600 bg-red-600 text-white"
-                        : "border-gray-200 text-gray-600 bg-white hover:border-red-300"
-                    }`}
-                  >
-                    🇩🇪 Alemán
-                  </button>
-                  <button
-                    onClick={() => { setIdiomaIngles(!idiomaIngles); setBuscado(false); }}
-                    className={`flex-1 text-xs px-3 py-2 rounded-lg border font-medium transition-all ${
-                      idiomaIngles
-                        ? "border-red-600 bg-red-600 text-white"
-                        : "border-gray-200 text-gray-600 bg-white hover:border-red-300"
-                    }`}
-                  >
-                    🇬🇧 Inglés
-                  </button>
-                </div>
-              </div>
-
-              {/* Resumen de filtros activos */}
-              {(salarioMin || tipoContrato !== "todos" || nivelExp !== "todos" || modalidad !== "todos" || idiomaAleman || idiomaIngles) && (
-                <div className="flex flex-wrap items-center gap-2 text-xs text-red-700 pt-2 border-t border-gray-200">
-                  <span className="font-semibold">Filtros activos:</span>
-                  {salarioMin && <span className="bg-red-100 px-2 py-1 rounded-full">Salario {fmt(salarioMin)}+</span>}
-                  {tipoContrato !== "todos" && <span className="bg-red-100 px-2 py-1 rounded-full">Contrato: {tipoContrato}</span>}
-                  {nivelExp !== "todos" && <span className="bg-red-100 px-2 py-1 rounded-full">{nivelExp}</span>}
-                  {modalidad !== "todos" && <span className="bg-red-100 px-2 py-1 rounded-full">{modalidad}</span>}
-                  {idiomaAleman && <span className="bg-red-100 px-2 py-1 rounded-full">🇩🇪 Alemán</span>}
-                  {idiomaIngles && <span className="bg-red-100 px-2 py-1 rounded-full">🇬🇧 Inglés</span>}
-                </div>
-              )}
+            {/* Tipo contrato */}
+            <div>
+              <label className="block text-xs text-gray-500 mb-1">Contrato</label>
+              <select
+                value={tipoContrato}
+                onChange={(e) => setTipoContrato(e.target.value as TipoContrato)}
+                className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white"
+              >
+                <option value="todos">Todos</option>
+                <option value="fijo">Indefinido</option>
+                <option value="temporal">Temporal</option>
+              </select>
             </div>
-          )}
+
+            {/* ETT vs directo */}
+            <div>
+              <label className="block text-xs text-gray-500 mb-1">Tipo</label>
+              <select
+                value={modalidad}
+                onChange={(e) => setModalidad(e.target.value as Modalidad)}
+                className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white"
+              >
+                <option value="todos">Todos</option>
+                <option value="directo">Empresa directa</option>
+                <option value="ett">ETT / Agencia</option>
+              </select>
+            </div>
+
+            {/* Con contacto */}
+            <div className="flex items-end">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={soloConContacto}
+                  onChange={(e) => setSoloConContacto(e.target.checked)}
+                  className="w-4 h-4 rounded border-gray-300 text-red-600 focus:ring-red-500"
+                />
+                <span className="text-sm text-gray-700">Con contacto directo</span>
+              </label>
+            </div>
+
+            {/* Con salario */}
+            <div className="flex items-end">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={soloConSalario}
+                  onChange={(e) => setSoloConSalario(e.target.checked)}
+                  className="w-4 h-4 rounded border-gray-300 text-red-600 focus:ring-red-500"
+                />
+                <span className="text-sm text-gray-700">Con salario visible</span>
+              </label>
+            </div>
+          </div>
         </div>
 
+        {/* Botón buscar */}
         <button
           onClick={buscar}
-          disabled={!categoria}
-          style={{ background: categoria ? "#C0392B" : undefined }}
-          className={`w-full font-bold py-3.5 rounded-xl text-base transition-all flex items-center justify-center gap-2 ${
-            categoria ? "text-white hover:opacity-90 shadow-md shadow-red-200" : "bg-gray-200 text-gray-400 cursor-not-allowed"
+          disabled={loading || (!busquedaLibre && !categoria)}
+          className={`w-full font-bold py-4 rounded-xl text-base transition-all flex items-center justify-center gap-2 ${
+            loading || (!busquedaLibre && !categoria)
+              ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+              : "bg-red-600 text-white hover:bg-red-700 shadow-lg shadow-red-200"
           }`}
         >
-          {categoria ? (
+          {loading ? (
             <>
-              <span>Buscar trabajo de {categoria.label} en {ciudad}</span>
-              <span className="text-lg">→</span>
+              <span className="animate-spin">⏳</span>
+              <span>Buscando en 10+ fuentes...</span>
             </>
           ) : (
-            "Selecciona un sector para buscar"
+            <>
+              <span>🔍</span>
+              <span>Buscar trabajos reales</span>
+            </>
           )}
         </button>
       </div>
 
-      {/* RESULTADOS */}
-      {buscado && categoria && (
-        <div className="space-y-8">
+      {/* ERROR */}
+      {error && (
+        <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6">
+          <p className="text-red-700">❌ {error}</p>
+        </div>
+      )}
 
-          {/* Barra resumen */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-3 border-b border-gray-100">
-            <div className="flex items-center gap-3">
-              <span className="text-2xl">{categoria.icono}</span>
-              <div>
-                <span className="font-bold text-gray-800">{categoria.label}</span>
-                <span className="text-gray-400 mx-2">·</span>
-                <span className="text-gray-600">{ciudad}</span>
-                {favoritos.length > 0 && (
-                  <>
-                    <span className="text-gray-400 mx-2">·</span>
-                    <span className="text-blue-700 font-semibold text-sm">❤️ {favoritos.length} favoritos</span>
-                  </>
-                )}
-              </div>
+      {/* RESULTADOS */}
+      {hasBuscado && !loading && (
+        <div className="space-y-6">
+
+          {/* Stats de resultados */}
+          <div className="bg-white border border-gray-100 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span className="text-2xl font-bold text-gray-800">{jobsFiltrados.length}</span>
+              <span className="text-gray-500 ml-2">ofertas encontradas</span>
+              {jobsFiltrados.length !== totalResults && (
+                <span className="text-gray-400 text-sm ml-2">
+                  ({totalResults} antes de filtrar)
+                </span>
+              )}
             </div>
-            <button
-              onClick={() => { setBuscado(false); setCategoria(null); }}
-              className="text-xs text-gray-400 hover:text-red-600 border border-gray-200 rounded-full px-3 py-1 flex-shrink-0"
-            >
-              Nueva búsqueda
-            </button>
+
+            {/* Fuentes */}
+            <div className="flex flex-wrap gap-2">
+              {Object.entries(sources)
+                .filter(([, count]) => count > 0)
+                .map(([source, count]) => (
+                  <span
+                    key={source}
+                    className="text-xs px-2 py-1 rounded-full bg-gray-100 text-gray-600"
+                  >
+                    {source}: {count}
+                  </span>
+                ))}
+            </div>
           </div>
 
-          {/* Info sobre filtros aplicados */}
-          {(salarioMin || tipoContrato !== "todos" || modalidad !== "todos") && (
-            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-              <div className="flex items-start gap-3">
-                <span className="text-xl">💡</span>
-                <div className="text-sm text-blue-800">
-                  <strong>Consejo:</strong> Los portales de abajo se abrirán con tu búsqueda de <strong>{categoria.label}</strong> en <strong>{ciudad}</strong>.
-                  Usa sus filtros internos para aplicar salario mínimo, tipo de contrato y modalidad de trabajo específicos.
+          {/* Lista de trabajos */}
+          {jobsFiltrados.length === 0 ? (
+            <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-8 text-center">
+              <p className="text-yellow-800 text-lg mb-2">
+                No se encontraron ofertas con estos filtros
+              </p>
+              <p className="text-yellow-700 text-sm">
+                Prueba a ampliar tu búsqueda o quitar algunos filtros
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {jobsPaginados.map((job, idx) => (
+                <div
+                  key={`${job.url}-${idx}`}
+                  className="bg-white border border-gray-100 rounded-xl p-4 hover:shadow-md hover:border-gray-200 transition-all"
+                >
+                  <div className="flex items-start gap-4">
+
+                    {/* Contenido principal */}
+                    <div className="flex-1 min-w-0">
+
+                      {/* Header: título + badges */}
+                      <div className="flex items-start justify-between gap-2 mb-2">
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-bold text-gray-800 text-lg leading-tight">
+                            {job.titleEs || job.title}
+                          </h3>
+                          {job.titleEs && job.title !== job.titleEs && (
+                            <p className="text-sm text-gray-400 truncate">{job.title}</p>
+                          )}
+                        </div>
+
+                        {/* Badges */}
+                        <div className="flex items-center gap-2 flex-shrink-0">
+                          <span className={`text-xs px-2 py-0.5 rounded-full ${sourceColor(job.source)}`}>
+                            {job.source}
+                          </span>
+                          {job.isEtt && (
+                            <span className="text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">
+                              ETT
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Empresa + ubicación */}
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-600 mb-2">
+                        <span className="font-medium">{job.company || "Empresa confidencial"}</span>
+                        <span className="flex items-center gap-1">
+                          <span>📍</span> {job.location}
+                        </span>
+                        {job.pubDate && (
+                          <span className="text-gray-400">{formatDate(job.pubDate)}</span>
+                        )}
+                      </div>
+
+                      {/* Info extra: salario, contrato, idiomas */}
+                      <div className="flex flex-wrap gap-2 mb-2">
+                        {job.salary && (
+                          <span className="text-xs px-2 py-1 rounded-lg bg-green-50 text-green-700 font-medium">
+                            💰 {job.salary}
+                          </span>
+                        )}
+                        {job.contractType && (
+                          <span className="text-xs px-2 py-1 rounded-lg bg-blue-50 text-blue-700">
+                            📋 {job.contractType}
+                          </span>
+                        )}
+                        {job.workload && (
+                          <span className="text-xs px-2 py-1 rounded-lg bg-purple-50 text-purple-700">
+                            ⏰ {job.workload}
+                          </span>
+                        )}
+                        {job.languageRequired && (
+                          <span className="text-xs px-2 py-1 rounded-lg bg-amber-50 text-amber-700">
+                            🗣️ {job.languageRequired}
+                          </span>
+                        )}
+                        {job.sectorEs && (
+                          <span className="text-xs px-2 py-1 rounded-lg bg-gray-100 text-gray-600">
+                            {job.sectorEs}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Descripción */}
+                      <p className="text-sm text-gray-600 line-clamp-2 mb-3">
+                        {job.description}
+                      </p>
+
+                      {/* CONTACTO DIRECTO - Lo más importante */}
+                      {(job.applyEmail || job.applyPhone || job.companyWebsite) && (
+                        <div className="bg-green-50 border border-green-100 rounded-lg p-3 mb-3">
+                          <div className="text-xs font-semibold text-green-800 mb-2">
+                            ✅ Contacto directo disponible:
+                          </div>
+                          <div className="flex flex-wrap gap-3">
+                            {job.applyEmail && (
+                              <a
+                                href={`mailto:${job.applyEmail}`}
+                                className="inline-flex items-center gap-1.5 text-sm text-green-700 hover:text-green-900 font-medium"
+                              >
+                                <span>📧</span>
+                                <span className="underline">{job.applyEmail}</span>
+                              </a>
+                            )}
+                            {job.applyPhone && (
+                              <a
+                                href={`tel:${job.applyPhone.replace(/\s/g, "")}`}
+                                className="inline-flex items-center gap-1.5 text-sm text-green-700 hover:text-green-900 font-medium"
+                              >
+                                <span>📞</span>
+                                <span className="underline">{job.applyPhone}</span>
+                              </a>
+                            )}
+                            {job.companyWebsite && (
+                              <a
+                                href={job.companyWebsite}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-sm text-green-700 hover:text-green-900 font-medium"
+                              >
+                                <span>🌐</span>
+                                <span className="underline">Web empresa</span>
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Requisitos (expandible) */}
+                      {job.requirements && job.requirements.length > 0 && (
+                        <div className="mb-3">
+                          <button
+                            onClick={() => setExpandedJob(expandedJob === job.url ? null : job.url)}
+                            className="text-xs text-gray-500 hover:text-red-600 flex items-center gap-1"
+                          >
+                            <span>{expandedJob === job.url ? "▼" : "▶"}</span>
+                            <span>Ver requisitos ({job.requirements.length})</span>
+                          </button>
+                          {expandedJob === job.url && (
+                            <ul className="mt-2 space-y-1 text-sm text-gray-600 pl-4">
+                              {job.requirements.map((req, i) => (
+                                <li key={i} className="flex items-start gap-2">
+                                  <span className="text-gray-400">•</span>
+                                  <span>{req}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Acciones */}
+                      <div className="flex items-center gap-3">
+                        <a
+                          href={job.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors"
+                        >
+                          <span>Ver oferta completa</span>
+                          <span>→</span>
+                        </a>
+                        <button
+                          onClick={() => toggleFavorito(job.url)}
+                          className={`p-2 rounded-lg border transition-all ${
+                            favoritos.has(job.url)
+                              ? "border-red-300 bg-red-50 text-red-600"
+                              : "border-gray-200 text-gray-400 hover:border-red-300 hover:text-red-500"
+                          }`}
+                        >
+                          {favoritos.has(job.url) ? "❤️" : "🤍"}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
           )}
 
-          {/* Portales principales */}
-          <section>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="w-1 h-6 rounded-full bg-red-600" />
-              <h2 className="text-lg font-bold text-gray-800">🔍 Portales de empleo</h2>
+          {/* Paginación */}
+          {totalPaginas > 1 && (
+            <div className="flex items-center justify-center gap-2 py-4">
+              <button
+                onClick={() => setPagina(p => Math.max(1, p - 1))}
+                disabled={pagina === 1}
+                className="px-4 py-2 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                ← Anterior
+              </button>
+              <span className="px-4 py-2 text-gray-600">
+                Página {pagina} de {totalPaginas}
+              </span>
+              <button
+                onClick={() => setPagina(p => Math.min(totalPaginas, p + 1))}
+                disabled={pagina === totalPaginas}
+                className="px-4 py-2 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Siguiente →
+              </button>
             </div>
-            <p className="text-gray-500 text-sm mb-4 ml-4">Haz clic para ver ofertas en cada portal con tu búsqueda ya aplicada.</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {PORTALES_EMPLEO_BUSQUEDA.map((p) => {
-                const url = buildUrl(p.url, termPrincipal, ciudad);
-                return (
-                  <div key={p.nombre} className="relative">
-                    <button
-                      onClick={() => toggleFavorito(url)}
-                      className={`absolute top-2 right-2 z-10 w-7 h-7 rounded-full flex items-center justify-center transition-all ${
-                        favoritos.includes(url)
-                          ? "bg-red-500 text-white shadow-md"
-                          : "bg-white/90 text-gray-400 hover:bg-white hover:text-red-500 border border-gray-200"
-                      }`}
-                    >
-                      {favoritos.includes(url) ? "❤️" : "🤍"}
-                    </button>
-                    <a
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-white border border-gray-100 rounded-xl p-4 hover:shadow-md hover:border-red-200 transition-all flex items-center gap-3 group"
-                    >
-                      <span className="text-2xl">{p.logo}</span>
-                      <div className="flex-1">
-                        <div className="font-semibold text-gray-800 group-hover:text-red-700">{p.nombre}</div>
-                        <div className="text-xs text-gray-400">
-                          {p.tipo === "oficial" ? "Portal oficial" : p.tipo === "empresas" ? "Directorio empresas" : "Portal general"}
-                        </div>
-                      </div>
-                      <span className="ml-auto text-gray-500 group-hover:text-red-400 text-lg">→</span>
-                    </a>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
+          )}
 
-          {/* Agencias ETT */}
-          <section>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="w-1 h-6 rounded-full bg-orange-500" />
-              <h2 className="text-lg font-bold text-gray-800">🏢 Agencias de trabajo temporal (ETT)</h2>
-            </div>
-            <p className="text-gray-500 text-sm mb-4 ml-4">
-              Las ETT contratan miles de trabajadores en Suiza. <strong>Regístrate en varias a la vez</strong> — consigues trabajo más rápido.
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-              {AGENCIAS_ETT.map((a) => {
-                const url = buildUrl(a.url, termPrincipal, ciudad);
-                return (
-                  <div key={a.nombre} className="relative">
-                    <button
-                      onClick={() => toggleFavorito(url)}
-                      className={`absolute top-1 right-1 z-10 w-6 h-6 rounded-full flex items-center justify-center transition-all text-xs ${
-                        favoritos.includes(url)
-                          ? "bg-red-500 text-white shadow-md"
-                          : "bg-white/90 text-gray-400 hover:bg-white hover:text-red-500 border border-gray-200"
-                      }`}
-                    >
-                      {favoritos.includes(url) ? "❤️" : "🤍"}
-                    </button>
-                    <a
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-white border border-gray-100 rounded-xl p-3 hover:shadow-sm hover:border-red-200 transition-all flex items-center gap-2 group"
-                    >
-                      <span className="text-lg">{a.logo}</span>
-                      <div className="flex-1 min-w-0">
-                        <span className="font-semibold text-gray-800 group-hover:text-red-700 text-sm block truncate">{a.nombre}</span>
-                      </div>
-                      <span className="text-gray-500 group-hover:text-red-400 text-sm flex-shrink-0">→</span>
-                    </a>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Empleo público */}
-          <section>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="w-1 h-6 rounded-full bg-blue-600" />
-              <h2 className="text-lg font-bold text-gray-800">🏛️ Empleo público — Estado y administración</h2>
-            </div>
-            <p className="text-gray-500 text-sm mb-4 ml-4">
-              El sector público suizo ofrece contratos estables, buen salario y excelentes condiciones laborales.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {PORTALES_PUBLICOS.map((p) => {
-                const url = buildUrl(p.url, termPrincipal, ciudad);
-                return (
-                  <div key={p.nombre} className="relative">
-                    <button
-                      onClick={() => toggleFavorito(url)}
-                      className={`absolute top-2 right-2 z-10 w-7 h-7 rounded-full flex items-center justify-center transition-all ${
-                        favoritos.includes(url)
-                          ? "bg-red-500 text-white shadow-md"
-                          : "bg-white/90 text-gray-400 hover:bg-white hover:text-red-500 border border-gray-200"
-                      }`}
-                    >
-                      {favoritos.includes(url) ? "❤️" : "🤍"}
-                    </button>
-                    <a
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-white border border-gray-100 rounded-xl p-4 hover:shadow-sm hover:border-blue-200 transition-all group"
-                    >
-                      <div className="font-semibold text-gray-800 group-hover:text-blue-700 mb-0.5">{p.nombre}</div>
-                      <div className="text-xs text-gray-400 mb-2">{p.desc}</div>
-                      <span className="text-sm text-blue-600 group-hover:underline inline-block">Ver ofertas →</span>
-                    </a>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Tips del sector */}
-          <section className="bg-amber-50 border border-amber-200 rounded-2xl p-6">
-            <h2 className="font-bold text-gray-800 mb-4 flex items-center gap-2">
+          {/* Tips */}
+          <div className="bg-blue-50 border border-blue-100 rounded-xl p-5">
+            <h3 className="font-bold text-blue-800 mb-3 flex items-center gap-2">
               <span>💡</span>
-              <span>Consejos para {categoria.label} en Suiza</span>
-            </h2>
-            <ul className="space-y-2.5 text-sm text-gray-700">
+              <span>Consejos para tu búsqueda</span>
+            </h3>
+            <ul className="space-y-2 text-sm text-blue-700">
               <li className="flex items-start gap-2">
-                <span className="text-green-600 font-bold flex-shrink-0">✓</span>
-                <span><strong>LinkedIn es imprescindible</strong> — muchos reclutadores suizos buscan activamente perfiles. Actualiza tu perfil en inglés y alemán.</span>
+                <span className="text-blue-500">✓</span>
+                <span><strong>Contacta directamente</strong> a las empresas con email o teléfono visible — es más rápido que a través de portales.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-green-600 font-bold flex-shrink-0">✓</span>
-                <span><strong>Regístrate en varias ETT a la vez</strong> — cada agencia tiene acuerdos con empresas distintas. Más registros = más oportunidades.</span>
+                <span className="text-blue-500">✓</span>
+                <span><strong>Regístrate en ETTs</strong> (Adecco, Randstad, Manpower) — contratan miles de trabajadores en Suiza cada mes.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-green-600 font-bold flex-shrink-0">✓</span>
-                <span><strong>CV en formato europeo</strong> — máximo 2 páginas, foto opcional, sin datos personales innecesarios (edad, estado civil).</span>
+                <span className="text-blue-500">✓</span>
+                <span><strong>Responde rápido</strong> — las buenas ofertas en Suiza se cierran en 1-2 semanas.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-green-600 font-bold flex-shrink-0">✓</span>
-                <span><strong>Respuesta rápida</strong> — los procesos suelen cerrarse en 2-4 semanas. Contesta siempre en menos de 24h.</span>
+                <span className="text-blue-500">✓</span>
+                <span><strong>CV en formato europeo</strong> — máximo 2 páginas, sin foto obligatoria, destaca tu experiencia relevante.</span>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="text-green-600 font-bold flex-shrink-0">✓</span>
-                <span><strong>Salario referencia en {categoria.label}:</strong> {fmt(categoria.salarioMin)} – {fmt(categoria.salarioMax)} CHF/mes bruto (según experiencia).</span>
-              </li>
-              {salarioMin && (
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-600 font-bold flex-shrink-0">💰</span>
-                  <span><strong>Filtro aplicado:</strong> Buscar ofertas con salario mínimo de {fmt(salarioMin)}/mes. Recuerda negociar según tu experiencia.</span>
-                </li>
-              )}
             </ul>
-          </section>
+          </div>
 
-          {/* CTA calculadora */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* CTAs */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Link
+              href="/herramientas/cv-suizo"
+              className="bg-white border border-gray-100 rounded-xl p-5 flex items-center gap-4 hover:shadow-md hover:border-green-200 transition-all group"
+            >
+              <div className="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center text-2xl">
+                📄
+              </div>
+              <div>
+                <div className="font-bold text-gray-800 group-hover:text-green-700">
+                  Genera tu CV suizo
+                </div>
+                <div className="text-sm text-gray-500">
+                  Formato profesional adaptado a Suiza
+                </div>
+              </div>
+            </Link>
             <Link
               href="/herramientas/salario-neto"
-              className="bg-white border border-gray-100 rounded-2xl p-5 flex items-center justify-between gap-4 hover:shadow-md hover:border-green-200 transition-all group"
+              className="bg-white border border-gray-100 rounded-xl p-5 flex items-center gap-4 hover:shadow-md hover:border-blue-200 transition-all group"
             >
-              <div className="flex items-center gap-3 flex-1">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center text-xl flex-shrink-0 bg-green-50">💰</div>
-                <div>
-                  <div className="font-bold text-gray-800 group-hover:text-green-700">¿Cuánto cobrarás en neto?</div>
-                  <div className="text-sm text-gray-500">Calcula tu salario real después de impuestos</div>
+              <div className="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-2xl">
+                💰
+              </div>
+              <div>
+                <div className="font-bold text-gray-800 group-hover:text-blue-700">
+                  Calcula tu salario neto
+                </div>
+                <div className="text-sm text-gray-500">
+                  Descubre cuánto cobrarás realmente
                 </div>
               </div>
-              <span className="text-gray-500 group-hover:text-green-500">→</span>
             </Link>
+          </div>
+        </div>
+      )}
 
-            <Link
-              href="/vivienda"
-              className="bg-white border border-gray-100 rounded-2xl p-5 flex items-center justify-between gap-4 hover:shadow-md hover:border-blue-200 transition-all group"
-            >
-              <div className="flex items-center gap-3 flex-1">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center text-xl flex-shrink-0 bg-blue-50">🏠</div>
-                <div>
-                  <div className="font-bold text-gray-800 group-hover:text-blue-700">Buscar vivienda</div>
-                  <div className="text-sm text-gray-500">Encuentra piso en {ciudad}</div>
-                </div>
-              </div>
-              <span className="text-gray-500 group-hover:text-blue-500">→</span>
-            </Link>
+      {/* Estado inicial (antes de buscar) */}
+      {!hasBuscado && !loading && (
+        <div className="bg-gray-50 rounded-2xl p-8 text-center">
+          <div className="text-6xl mb-4">🔍</div>
+          <h2 className="text-xl font-bold text-gray-800 mb-2">
+            Busca entre miles de ofertas reales
+          </h2>
+          <p className="text-gray-600 max-w-lg mx-auto mb-6">
+            Agregamos ofertas de <strong>jobs.ch</strong>, <strong>LinkedIn</strong>, <strong>Indeed</strong>,
+            <strong>JobScout24</strong>, <strong>Jobup</strong>, <strong>job-room</strong> y más.
+            Incluye contacto directo cuando está disponible.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            {["jobs.ch", "LinkedIn", "Indeed", "JobScout24", "Jobup", "job-room", "Adzuna", "Tempservice", "tempoX"].map(s => (
+              <span key={s} className="text-xs px-3 py-1 rounded-full bg-white border border-gray-200 text-gray-600">
+                {s}
+              </span>
+            ))}
           </div>
         </div>
       )}
