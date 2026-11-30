@@ -137,7 +137,7 @@ export default function ViviendaPage() {
               </p>
             </div>
             <div className="flex gap-5 text-center flex-shrink-0">
-              {[{ n: "5", l: "tipos" }, { n: "24+", l: "pisos reales" }, { n: "10+", l: "portales" }].map((s) => (
+              {[{ n: "5", l: "tipos" }, { n: "30+", l: "pisos reales" }, { n: "10+", l: "portales" }].map((s) => (
                 <div key={s.l}>
                   <div className="text-xl font-bold text-gray-900">{s.n}</div>
                   <div className="text-xs text-gray-500">{s.l}</div>
