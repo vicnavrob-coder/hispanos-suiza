@@ -90,7 +90,7 @@ export function organizationSchema() {
     url: BASE_URL,
     logo: {
       "@type": "ImageObject",
-      url: `${BASE_URL}/logo.png`,
+      url: `${BASE_URL}/logo.svg`,
       width: 200,
       height: 200,
     },
@@ -175,7 +175,7 @@ export function articleSchema(opts: {
       "@type": "Organization",
       name: SITE_NAME,
       url: BASE_URL,
-      logo: { "@type": "ImageObject", url: `${BASE_URL}/logo.png` },
+      logo: { "@type": "ImageObject", url: `${BASE_URL}/logo.svg` },
     },
     ...(opts.categoria ? { articleSection: opts.categoria } : {}),
     ...(opts.tiempoLectura ? { timeRequired: `PT${opts.tiempoLectura}M` } : {}),
@@ -361,7 +361,7 @@ export function localBusinessSchema(opts?: {
     url: BASE_URL,
     logo: {
       "@type": "ImageObject",
-      url: `${BASE_URL}/logo.png`,
+      url: `${BASE_URL}/logo.svg`,
       width: 200,
       height: 200,
     },

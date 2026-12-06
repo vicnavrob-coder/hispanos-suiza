@@ -144,7 +144,7 @@ export function generateOrganizationSchema() {
     "@type": "Organization",
     name: "HispanosEnSuiza",
     url: BASE_URL,
-    logo: `${BASE_URL}/logo.png`,
+    logo: `${BASE_URL}/logo.svg`,
     description:
       "Guías prácticas, herramientas y recursos para hispanohablantes que viven o quieren vivir en Suiza.",
     sameAs: [
@@ -198,7 +198,7 @@ export function generateArticleSchema({
       name: "HispanosEnSuiza",
       logo: {
         "@type": "ImageObject",
-        url: `${BASE_URL}/logo.png`,
+        url: `${BASE_URL}/logo.svg`,
       },
     },
     mainEntityOfPage: {
