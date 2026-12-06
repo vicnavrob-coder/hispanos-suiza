@@ -237,3 +237,213 @@ export function generateSocialImageUrl(historia: HistoriaComunidad): string {
   // O mejor aún, usar el endpoint dinámico /api/og-image
   return "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=630&fit=crop&q=80";
 }
+
+// ─────────────────────────────────────────────────────────────
+// PUBLICACIÓN DE ARTÍCULOS DEL BLOG EN REDES SOCIALES
+// ─────────────────────────────────────────────────────────────
+
+interface BlogArticle {
+  titulo: string;
+  slug: string;
+  descripcion: string;
+  categoria: string;
+  palabrasClave?: string[];
+}
+
+/**
+ * Genera el caption para un artículo del blog en redes sociales
+ * Siguiendo el estilo de POST_TEMPLATES de auto-social-media.ts
+ */
+export function generateBlogArticleCaption(articulo: BlogArticle): string {
+  const { titulo, descripcion, categoria, palabrasClave } = articulo;
+
+  // Hashtags base siempre presentes
+  const hashtags = ["#HispanosSuiza", "#VivirEnSuiza", "#EmigraraSwiss"];
+
+  // Hashtags según categoría
+  const categoryHashtags: Record<string, string[]> = {
+    "vida-diaria": ["#VidaEnSuiza", "#ExpatsEnSuiza"],
+    "trabajo": ["#TrabajarEnSuiza", "#EmpleoSuiza"],
+    "emigrar": ["#InmigracionSuiza", "#MudarseASuiza"],
+    "banca": ["#FinanzasSuiza", "#AhorroSuiza"],
+    "seguros": ["#SegurosSuiza", "#SaludSuiza"],
+  };
+
+  if (categoryHashtags[categoria]) {
+    hashtags.push(...categoryHashtags[categoria]);
+  }
+
+  // Agregar keywords como hashtags si existen
+  if (palabrasClave && palabrasClave.length > 0) {
+    const keywordHashtags = palabrasClave
+      .slice(0, 3)
+      .map(kw => "#" + kw.replace(/\s+/g, "").replace(/[^a-zA-ZáéíóúüñÁÉÍÓÚÜÑ0-9]/g, ""));
+    hashtags.push(...keywordHashtags);
+  }
+
+  const caption = `📝 NUEVO ARTÍCULO
+
+"${titulo}"
+
+${descripcion}
+
+👉 Lee el artículo completo en el link de nuestra bio
+
+${hashtags.slice(0, 10).join(" ")}
+
+---
+🇨🇭 HispanosEnSuiza.ch — La guía real para hispanohablantes en Suiza`;
+
+  return caption;
+}
+
+/**
+ * Publica un artículo del blog en Facebook
+ */
+export async function publishBlogArticleToFacebook(
+  articulo: BlogArticle
+): Promise<SocialPost | null> {
+  if (!FACEBOOK_ACCESS_TOKEN || !FACEBOOK_PAGE_ID) {
+    console.warn("[RRSS] ⚠️ Facebook credentials not configured for blog article");
+    return null;
+  }
+
+  try {
+    const caption = generateBlogArticleCaption(articulo);
+    const articleUrl = `${BASE_URL}/blog/${articulo.slug}`;
+
+    console.log(`[RRSS] 📘 Publicando artículo en Facebook: "${articulo.titulo}"`);
+
+    const response = await fetch(
+      `https://graph.facebook.com/v18.0/${FACEBOOK_PAGE_ID}/feed`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: caption,
+          link: articleUrl,
+          access_token: FACEBOOK_ACCESS_TOKEN,
+        }),
+      }
+    );
+
+    if (!response.ok) {
+      const error = await response.json();
+      console.error("[RRSS] ❌ Facebook article post failed:", error);
+      logger.social("Facebook", undefined, false, new Error(JSON.stringify(error)));
+      return null;
+    }
+
+    const { id: postId } = await response.json();
+    console.log(`[RRSS] ✅ Facebook artículo publicado - Post ID: ${postId}`);
+    logger.social("Facebook", postId, true);
+
+    return {
+      platform: "facebook",
+      postId,
+      url: `https://facebook.com/${postId}`,
+      publishedAt: new Date().toISOString(),
+    };
+  } catch (error) {
+    const err = error instanceof Error ? error : new Error(String(error));
+    console.error("[RRSS] ❌ Facebook article error:", err);
+    logger.social("Facebook", undefined, false, err);
+    return null;
+  }
+}
+
+/**
+ * Publica un artículo del blog en Instagram
+ */
+export async function publishBlogArticleToInstagram(
+  articulo: BlogArticle
+): Promise<SocialPost | null> {
+  if (!INSTAGRAM_ACCESS_TOKEN || !INSTAGRAM_BUSINESS_ACCOUNT_ID) {
+    console.warn("[RRSS] ⚠️ Instagram credentials not configured for blog article");
+    return null;
+  }
+
+  try {
+    const caption = generateBlogArticleCaption(articulo);
+    // Usar imagen genérica de Suiza para artículos del blog
+    const imageUrl = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=630&fit=crop&q=80";
+
+    console.log(`[RRSS] 📸 Publicando artículo en Instagram: "${articulo.titulo}"`);
+
+    // Paso 1: Crear container de media
+    const containerResponse = await fetch(
+      `https://graph.facebook.com/v18.0/${INSTAGRAM_BUSINESS_ACCOUNT_ID}/media`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          caption,
+          image_url: imageUrl,
+          access_token: INSTAGRAM_ACCESS_TOKEN,
+        }),
+      }
+    );
+
+    if (!containerResponse.ok) {
+      const error = await containerResponse.json();
+      console.error("[RRSS] ❌ Instagram article media container failed:", error);
+      logger.social("Instagram", undefined, false, new Error(JSON.stringify(error)));
+      return null;
+    }
+
+    const { id: creationId } = await containerResponse.json();
+
+    // Paso 2: Publicar el container
+    const publishResponse = await fetch(
+      `https://graph.facebook.com/v18.0/${INSTAGRAM_BUSINESS_ACCOUNT_ID}/media_publish`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          creation_id: creationId,
+          access_token: INSTAGRAM_ACCESS_TOKEN,
+        }),
+      }
+    );
+
+    if (!publishResponse.ok) {
+      const error = await publishResponse.json();
+      console.error("[RRSS] ❌ Instagram article publish failed:", error);
+      logger.social("Instagram", undefined, false, new Error(JSON.stringify(error)));
+      return null;
+    }
+
+    const { id: postId } = await publishResponse.json();
+    console.log(`[RRSS] ✅ Instagram artículo publicado - Post ID: ${postId}`);
+    logger.social("Instagram", postId, true);
+
+    return {
+      platform: "instagram",
+      postId,
+      url: `${BASE_URL}/blog/${articulo.slug}`,
+      publishedAt: new Date().toISOString(),
+    };
+  } catch (error) {
+    const err = error instanceof Error ? error : new Error(String(error));
+    console.error("[RRSS] ❌ Instagram article error:", err);
+    logger.social("Instagram", undefined, false, err);
+    return null;
+  }
+}
+
+/**
+ * Publica un artículo del blog en todas las redes sociales configuradas
+ */
+export async function publishBlogArticleToAllSocials(
+  articulo: BlogArticle
+): Promise<{ facebook?: SocialPost; instagram?: SocialPost }> {
+  const results = await Promise.allSettled([
+    publishBlogArticleToFacebook(articulo),
+    publishBlogArticleToInstagram(articulo),
+  ]);
+
+  return {
+    facebook: results[0].status === "fulfilled" ? results[0].value ?? undefined : undefined,
+    instagram: results[1].status === "fulfilled" ? results[1].value ?? undefined : undefined,
+  };
+}

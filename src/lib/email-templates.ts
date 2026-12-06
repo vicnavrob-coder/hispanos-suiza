@@ -329,6 +329,60 @@ export const EMAIL_TEMPLATES: Record<number, { subject: string; html: (nombre?: 
 };
 
 // ─────────────────────────────────────────────────────────────
+// EMAIL: NUEVO ARTÍCULO DEL BLOG
+// ─────────────────────────────────────────────────────────────
+
+interface BlogArticleEmail {
+  titulo: string;
+  slug: string;
+  descripcion: string;
+  categoria: string;
+}
+
+export function emailNuevoArticulo(nombre: string, articulo: BlogArticleEmail): string {
+  const articuloUrl = `${SITE}/blog/${articulo.slug}?utm_source=email&utm_medium=new_article&utm_campaign=blog_notification`;
+
+  const categoryColors: Record<string, { bg: string; border: string; text: string }> = {
+    "vida-diaria": { bg: "#fef3c7", border: "#f59e0b", text: "#92400e" },
+    "trabajo": { bg: "#dbeafe", border: "#0032A0", text: "#1e3a8a" },
+    "emigrar": { bg: "#fce7f3", border: "#9d174d", text: "#9d174d" },
+    "banca": { bg: "#d1fae5", border: "#059669", text: "#065f46" },
+    "seguros": { bg: "#e0e7ff", border: "#4f46e5", text: "#3730a3" },
+  };
+
+  const colors = categoryColors[articulo.categoria] || categoryColors["vida-diaria"];
+
+  return layout("¡Nuevo artículo en el blog!", [
+    p(`Hola${nombre ? ` ${nombre}` : ""},`),
+    p("Acabamos de publicar un <strong>nuevo artículo</strong> que creemos que te va a interesar:"),
+    `<table width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0 24px">
+      <tr><td style="padding:20px;background:${colors.bg};border-radius:12px;border-left:5px solid ${colors.border}">
+        <span style="display:inline-block;padding:4px 12px;background:${colors.border};color:white;font-size:11px;font-weight:600;border-radius:20px;margin-bottom:12px;text-transform:uppercase">${articulo.categoria.replace("-", " ")}</span>
+        <h2 style="margin:0 0 12px;font-size:18px;color:#1a1a2e">${articulo.titulo}</h2>
+        <p style="margin:0 0 16px;font-size:14px;color:#64748b;line-height:1.5">${articulo.descripcion}</p>
+        ${cta("Leer artículo completo →", articuloUrl)}
+      </td></tr>
+    </table>`,
+    p("Este artículo forma parte de nuestra serie de guías prácticas para hispanohablantes en Suiza. Escribimos contenido útil y actualizado basado en experiencias reales."),
+    `<table width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0">
+      <tr><td style="padding:14px;background:#f8fafc;border-radius:8px;text-align:center">
+        <span style="font-size:14px;color:#475569">¿Te gustó este artículo?</span><br>
+        <span style="font-size:13px;color:#64748b">Compártelo con alguien que esté pensando en mudarse a Suiza 🇨🇭</span>
+      </td></tr>
+    </table>`,
+    p("¡Hasta pronto!"),
+    p("<strong>Equipo HispanosEnSuiza</strong>"),
+  ].join(""));
+}
+
+export function generateBlogArticleSubject(titulo: string): string {
+  // Truncar título si es muy largo para el subject
+  const maxLen = 50;
+  const truncatedTitle = titulo.length > maxLen ? titulo.slice(0, maxLen - 3) + "..." : titulo;
+  return `📝 ${truncatedTitle} | HispanosEnSuiza`;
+}
+
+// ─────────────────────────────────────────────────────────────
 // WEEKLY NEWSLETTER TEMPLATE
 // ─────────────────────────────────────────────────────────────
 
