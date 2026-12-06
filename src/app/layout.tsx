@@ -14,6 +14,7 @@ import SessionProvider from "@/components/SessionProvider";
 import { BASE_URL, SITE_NAME, TWITTER_HANDLE, organizationSchema, websiteSchema } from "@/lib/seo";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", weight: ["400", "600", "700", "900"] });
@@ -148,6 +149,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </SessionProvider>
         {process.env.VERCEL === "1" && <VercelAnalytics />}
         {process.env.VERCEL === "1" && <SpeedInsights />}
+        <ServiceWorkerRegister />
       </body>
     </html>
   );
