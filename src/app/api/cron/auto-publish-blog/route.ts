@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import nodemailer from "nodemailer";
-import * as fs from "fs";
-import * as path from "path";
 import { getActiveSubscribers, canSendEmail, markEmailSent } from "@/lib/subscribers";
 import { emailNuevoArticulo, generateBlogArticleSubject } from "@/lib/email-templates";
 import { publishBlogArticleToAllSocials } from "@/lib/social-media";
@@ -14,6 +12,8 @@ const CRON_SECRET = process.env.CRON_SECRET ?? "";
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY ?? "";
 const GMAIL_USER = process.env.NEWSLETTER_GMAIL_USER ?? "";
 const GMAIL_PASS = process.env.NEWSLETTER_GMAIL_PASS ?? "";
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN ?? "";
+const GITHUB_REPO = "vicnavrob-coder/hispanos-suiza";
 
 interface TopicQueueItem {
   slug: string;
@@ -41,23 +41,68 @@ function getTransporter() {
 }
 
 /**
- * Lee la cola de temas pendientes
+ * Lee la cola de temas desde GitHub
  */
-function getTopicsQueue(): TopicQueueItem[] {
-  const queuePath = path.join(process.cwd(), "scripts", "topics-queue.json");
-  if (!fs.existsSync(queuePath)) {
+async function getTopicsQueue(): Promise<TopicQueueItem[]> {
+  const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/scripts/topics-queue.json`;
+
+  const response = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${GITHUB_TOKEN}`,
+      Accept: "application/vnd.github.v3+json",
+    },
+  });
+
+  if (!response.ok) {
+    console.error("[auto-publish] Failed to fetch topics queue from GitHub");
     return [];
   }
-  const content = fs.readFileSync(queuePath, "utf-8");
+
+  const data = await response.json();
+  const content = Buffer.from(data.content, "base64").toString("utf-8");
   return JSON.parse(content);
 }
 
 /**
- * Guarda la cola de temas actualizada
+ * Guarda la cola de temas actualizada en GitHub
  */
-function saveTopicsQueue(topics: TopicQueueItem[]) {
-  const queuePath = path.join(process.cwd(), "scripts", "topics-queue.json");
-  fs.writeFileSync(queuePath, JSON.stringify(topics, null, 2), "utf-8");
+async function saveTopicsQueue(topics: TopicQueueItem[]): Promise<boolean> {
+  // Primero obtener el SHA actual del archivo
+  const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/scripts/topics-queue.json`;
+
+  const getResponse = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${GITHUB_TOKEN}`,
+      Accept: "application/vnd.github.v3+json",
+    },
+  });
+
+  if (!getResponse.ok) {
+    console.error("[auto-publish] Failed to get topics queue SHA");
+    return false;
+  }
+
+  const fileData = await getResponse.json();
+  const sha = fileData.sha;
+
+  // Actualizar el archivo
+  const content = Buffer.from(JSON.stringify(topics, null, 2)).toString("base64");
+
+  const updateResponse = await fetch(url, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${GITHUB_TOKEN}`,
+      Accept: "application/vnd.github.v3+json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      message: `chore: mark topic as published (auto-publish-blog)`,
+      content,
+      sha,
+    }),
+  });
+
+  return updateResponse.ok;
 }
 
 /**
@@ -143,16 +188,9 @@ Responde SOLO con este JSON (sin markdown code blocks):
 }
 
 /**
- * Guarda el artículo en el sistema de archivos
+ * Guarda el artículo en GitHub
  */
-function saveArticle(topic: TopicQueueItem, article: GeneratedArticle) {
-  // Crear directorio del post si no existe
-  const postDir = path.join(process.cwd(), "src", "app", "blog", "(posts)", topic.slug);
-  if (!fs.existsSync(postDir)) {
-    fs.mkdirSync(postDir, { recursive: true });
-  }
-
-  // Crear archivo MDX
+async function saveArticleToGitHub(topic: TopicQueueItem, article: GeneratedArticle): Promise<boolean> {
   const mdxContent = `---
 title: "${article.title}"
 description: "${article.description}"
@@ -165,24 +203,34 @@ keywords: ${JSON.stringify([...article.keywords, ...topic.palabrasClave])}
 ${article.content}
 `;
 
-  const filePath = path.join(postDir, "page.mdx");
-  fs.writeFileSync(filePath, mdxContent, "utf-8");
-  console.log(`[auto-publish] ✅ Artículo guardado: ${filePath}`);
+  const filePath = `src/app/blog/(posts)/${topic.slug}/page.mdx`;
+  const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/${filePath}`;
+  const content = Buffer.from(mdxContent).toString("base64");
 
-  // Guardar también en posts-auto.ts (append)
-  const postsAutoPath = path.join(process.cwd(), "scripts", "generated-posts");
-  if (!fs.existsSync(postsAutoPath)) {
-    fs.mkdirSync(postsAutoPath, { recursive: true });
+  const response = await fetch(url, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${GITHUB_TOKEN}`,
+      Accept: "application/vnd.github.v3+json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      message: `feat: nuevo artículo "${article.title}"
+
+Generado automáticamente por auto-publish-blog
+Categoría: ${topic.categoria}`,
+      content,
+    }),
+  });
+
+  if (!response.ok) {
+    const error = await response.json();
+    console.error("[auto-publish] Failed to create article on GitHub:", error);
+    return false;
   }
 
-  const metadataPath = path.join(postsAutoPath, `${topic.slug}-${Date.now()}.json`);
-  fs.writeFileSync(metadataPath, JSON.stringify({
-    ...topic,
-    generatedTitle: article.title,
-    generatedDescription: article.description,
-    keywords: article.keywords,
-    publishedAt: new Date().toISOString(),
-  }, null, 2), "utf-8");
+  console.log(`[auto-publish] ✅ Artículo guardado en GitHub: ${filePath}`);
+  return true;
 }
 
 /**
@@ -264,9 +312,13 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "ANTHROPIC_API_KEY not configured" }, { status: 500 });
   }
 
+  if (!GITHUB_TOKEN) {
+    return NextResponse.json({ error: "GITHUB_TOKEN not configured" }, { status: 500 });
+  }
+
   try {
     // ── 1. Obtener siguiente tema a publicar ──
-    const topics = getTopicsQueue();
+    const topics = await getTopicsQueue();
     const nextTopic = getNextTopic(topics);
 
     if (!nextTopic) {
@@ -282,15 +334,20 @@ export async function GET(req: NextRequest) {
     const article = await generateArticleContent(nextTopic);
     console.log(`[auto-publish] ✅ Contenido generado: "${article.title}"`);
 
-    // ── 3. Guardar artículo ──
-    saveArticle(nextTopic, article);
+    // ── 3. Guardar artículo en GitHub ──
+    const saved = await saveArticleToGitHub(nextTopic, article);
+    if (!saved) {
+      return NextResponse.json({
+        error: "Failed to save article to GitHub",
+      }, { status: 500 });
+    }
 
     // ── 4. Marcar como publicado en la cola ──
     const topicIndex = topics.findIndex(t => t.slug === nextTopic.slug);
     if (topicIndex !== -1) {
       topics[topicIndex].published = true;
       topics[topicIndex].publishedAt = new Date().toISOString();
-      saveTopicsQueue(topics);
+      await saveTopicsQueue(topics);
     }
 
     // ── 5. Notificar a suscriptores por email ──
