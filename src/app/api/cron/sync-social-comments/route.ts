@@ -1,0 +1,80 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getHistoriasWithSocialPosts, addSocialComments } from "@/lib/historias-comunidad";
+import { getAllSocialComments } from "@/lib/social-media";
+
+export const runtime = "nodejs";
+export const maxDuration = 60; // 1 minute max
+
+const CRON_SECRET = process.env.CRON_SECRET ?? "";
+
+export async function GET(req: NextRequest) {
+  // ── Authentication ──
+  const authHeader = req.headers.get("authorization");
+  const secretParam = req.nextUrl.searchParams.get("secret");
+  const isAuthorized =
+    (authHeader === `Bearer ${CRON_SECRET}`) ||
+    (secretParam && secretParam === CRON_SECRET);
+
+  if (!CRON_SECRET || !isAuthorized) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    // ── 1. Obtener historias con posts en redes sociales ──
+    const historias = await getHistoriasWithSocialPosts();
+
+    if (historias.length === 0) {
+      return NextResponse.json({
+        success: true,
+        message: "No hay historias con posts en redes sociales",
+        synced: 0,
+      });
+    }
+
+    console.log(`[sync-comments] 🔄 Sincronizando comentarios de ${historias.length} historias`);
+
+    let totalAdded = 0;
+    const results: Array<{ id: string; titulo: string; added: number; total: number }> = [];
+
+    // ── 2. Para cada historia, obtener y guardar comentarios ──
+    for (const historia of historias) {
+      if (!historia.socialPosts) continue;
+
+      const comments = await getAllSocialComments(historia.socialPosts);
+
+      if (comments.length > 0) {
+        const { added, total } = await addSocialComments(historia.id, comments);
+        totalAdded += added;
+
+        if (added > 0) {
+          results.push({
+            id: historia.id,
+            titulo: historia.titulo,
+            added,
+            total,
+          });
+          console.log(`[sync-comments] ✅ ${historia.titulo}: +${added} comentarios (total: ${total})`);
+        }
+      }
+
+      // Delay para evitar rate limiting de APIs
+      await new Promise(resolve => setTimeout(resolve, 500));
+    }
+
+    console.log(`[sync-comments] ✅ Sincronización completada: ${totalAdded} nuevos comentarios`);
+
+    return NextResponse.json({
+      success: true,
+      historiasChecked: historias.length,
+      newCommentsAdded: totalAdded,
+      details: results,
+    });
+
+  } catch (error) {
+    console.error("[sync-comments] ❌ Error:", error);
+    return NextResponse.json({
+      error: "Failed to sync comments",
+      details: String(error),
+    }, { status: 500 });
+  }
+}

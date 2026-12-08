@@ -35,9 +35,23 @@ export interface HistoriaComunidad {
     instagram?: { postId: string; url: string };
   };
 
+  // Comentarios de redes sociales
+  socialComments?: SocialComment[];
+
   // Engagement (fase futura)
   likes?: number;
   views?: number;
+}
+
+export interface SocialComment {
+  id: string;
+  platform: "facebook" | "instagram";
+  postId: string;
+  authorName: string;
+  authorAvatar?: string;
+  message: string;
+  createdAt: string;
+  syncedAt: string;
 }
 
 interface HistoriasData {
@@ -274,6 +288,49 @@ export async function incrementViews(slug: string): Promise<boolean> {
 
   historias[idx].views = (historias[idx].views ?? 0) + 1;
   return saveHistorias(historias);
+}
+
+// ─────────────────────────────────────────────────────────────
+// Sincronizar comentarios de redes sociales
+// ─────────────────────────────────────────────────────────────
+
+export async function addSocialComments(
+  id: string,
+  newComments: SocialComment[]
+): Promise<{ added: number; total: number }> {
+  const historias = await getHistorias();
+  if (!historias) return { added: 0, total: 0 };
+
+  const idx = historias.findIndex((h) => h.id === id);
+  if (idx === -1) return { added: 0, total: 0 };
+
+  const existingComments = historias[idx].socialComments ?? [];
+  const existingIds = new Set(existingComments.map(c => c.id));
+
+  // Solo añadir comentarios que no existan ya
+  const uniqueNewComments = newComments.filter(c => !existingIds.has(c.id));
+
+  if (uniqueNewComments.length === 0) {
+    return { added: 0, total: existingComments.length };
+  }
+
+  // Añadir nuevos comentarios y ordenar por fecha
+  historias[idx].socialComments = [...existingComments, ...uniqueNewComments]
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+  const saved = await saveHistorias(historias);
+  if (!saved) return { added: 0, total: existingComments.length };
+
+  return {
+    added: uniqueNewComments.length,
+    total: historias[idx].socialComments.length,
+  };
+}
+
+export async function getHistoriasWithSocialPosts(): Promise<HistoriaComunidad[]> {
+  const historias = await getHistorias();
+  if (!historias) return [];
+  return historias.filter(h => h.socialPosts?.facebook || h.socialPosts?.instagram);
 }
 
 // ─────────────────────────────────────────────────────────────

@@ -447,3 +447,130 @@ export async function publishBlogArticleToAllSocials(
     instagram: results[1].status === "fulfilled" ? results[1].value ?? undefined : undefined,
   };
 }
+
+// ─────────────────────────────────────────────────────────────
+// OBTENER COMENTARIOS DE REDES SOCIALES
+// ─────────────────────────────────────────────────────────────
+
+import type { SocialComment } from "./historias-comunidad";
+
+interface FacebookComment {
+  id: string;
+  message: string;
+  created_time: string;
+  from?: {
+    name: string;
+    id: string;
+  };
+}
+
+interface InstagramComment {
+  id: string;
+  text: string;
+  timestamp: string;
+  username: string;
+}
+
+/**
+ * Obtiene comentarios de un post de Facebook
+ */
+export async function getFacebookComments(postId: string): Promise<SocialComment[]> {
+  if (!FACEBOOK_ACCESS_TOKEN) {
+    console.warn("[RRSS] ⚠️ Facebook credentials not configured for fetching comments");
+    return [];
+  }
+
+  try {
+    const response = await fetch(
+      `https://graph.facebook.com/v18.0/${postId}/comments?fields=id,message,created_time,from&access_token=${FACEBOOK_ACCESS_TOKEN}`,
+      {
+        headers: { Accept: "application/json" },
+      }
+    );
+
+    if (!response.ok) {
+      const error = await response.json();
+      console.error("[RRSS] ❌ Facebook comments fetch failed:", error);
+      return [];
+    }
+
+    const data = await response.json();
+    const comments: FacebookComment[] = data.data ?? [];
+
+    return comments.map((c) => ({
+      id: `fb_${c.id}`,
+      platform: "facebook" as const,
+      postId,
+      authorName: c.from?.name ?? "Usuario de Facebook",
+      message: c.message,
+      createdAt: c.created_time,
+      syncedAt: new Date().toISOString(),
+    }));
+  } catch (error) {
+    console.error("[RRSS] ❌ Facebook comments error:", error);
+    return [];
+  }
+}
+
+/**
+ * Obtiene comentarios de un post de Instagram
+ */
+export async function getInstagramComments(mediaId: string): Promise<SocialComment[]> {
+  if (!INSTAGRAM_ACCESS_TOKEN) {
+    console.warn("[RRSS] ⚠️ Instagram credentials not configured for fetching comments");
+    return [];
+  }
+
+  try {
+    const response = await fetch(
+      `https://graph.facebook.com/v18.0/${mediaId}/comments?fields=id,text,timestamp,username&access_token=${INSTAGRAM_ACCESS_TOKEN}`,
+      {
+        headers: { Accept: "application/json" },
+      }
+    );
+
+    if (!response.ok) {
+      const error = await response.json();
+      console.error("[RRSS] ❌ Instagram comments fetch failed:", error);
+      return [];
+    }
+
+    const data = await response.json();
+    const comments: InstagramComment[] = data.data ?? [];
+
+    return comments.map((c) => ({
+      id: `ig_${c.id}`,
+      platform: "instagram" as const,
+      postId: mediaId,
+      authorName: `@${c.username}`,
+      message: c.text,
+      createdAt: c.timestamp,
+      syncedAt: new Date().toISOString(),
+    }));
+  } catch (error) {
+    console.error("[RRSS] ❌ Instagram comments error:", error);
+    return [];
+  }
+}
+
+/**
+ * Obtiene todos los comentarios de una historia (Facebook + Instagram)
+ */
+export async function getAllSocialComments(
+  socialPosts: { facebook?: { postId: string }; instagram?: { postId: string } }
+): Promise<SocialComment[]> {
+  const comments: SocialComment[] = [];
+
+  if (socialPosts.facebook?.postId) {
+    const fbComments = await getFacebookComments(socialPosts.facebook.postId);
+    comments.push(...fbComments);
+  }
+
+  if (socialPosts.instagram?.postId) {
+    const igComments = await getInstagramComments(socialPosts.instagram.postId);
+    comments.push(...igComments);
+  }
+
+  // Ordenar por fecha más reciente
+  return comments.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+}
