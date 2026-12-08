@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import nodemailer from "nodemailer";
+import { revalidateTag } from "next/cache";
 import {
   getHistorias,
   createHistoria,
   updateSocialPosts,
+  HISTORIAS_TAG,
 } from "@/lib/historias-comunidad";
 import { publishToAllSocials } from "@/lib/social-media";
 import { CreateHistoriaSchema, validateData, getValidationErrorMessage } from "@/lib/validation-schemas";
@@ -75,6 +77,8 @@ export async function POST(req: NextRequest) {
     // Se ejecuta en background para no bloquear la respuesta
     if (result.historia && GMAIL_USER && GMAIL_PASS) {
       const historia = result.historia;
+      // Que la historia nueva salga ya en la web (lista y su página)
+      revalidateTag(HISTORIAS_TAG, { expire: 0 });
 
       // Email de agradecimiento
       const transporter = nodemailer.createTransport({
@@ -112,6 +116,7 @@ export async function POST(req: NextRequest) {
                 url: socialPosts.instagram.url,
               } : undefined,
             });
+            revalidateTag(HISTORIAS_TAG, { expire: 0 });
           }
         })
         .catch((err) => {

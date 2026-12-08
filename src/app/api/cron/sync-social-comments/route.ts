@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getHistoriasWithSocialPosts, addSocialComments } from "@/lib/historias-comunidad";
+import { revalidateTag } from "next/cache";
+import { getHistoriasWithSocialPosts, addSocialComments, HISTORIAS_TAG } from "@/lib/historias-comunidad";
 import { getAllSocialComments } from "@/lib/social-media";
 import { syncFeedComments } from "@/lib/social-comments-feed";
 
@@ -66,6 +67,8 @@ export async function GET(req: NextRequest) {
       // Delay para evitar rate limiting de APIs
       await new Promise(resolve => setTimeout(resolve, 500));
     }
+
+    if (totalAdded > 0) revalidateTag(HISTORIAS_TAG, { expire: 0 });
 
     console.log(`[sync-comments] ✅ Sincronización completada: ${totalAdded} nuevos comentarios`);
 

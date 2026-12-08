@@ -3,7 +3,6 @@
  * Almacenadas en GitHub Gist (archivo: historias-comunidad.json)
  */
 
-import { revalidateTag } from "next/cache";
 
 const GIST_ID = process.env.GIST_ID ?? "7313e3a55b8f6b3c74d19427fb1f30a2";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN ?? "";
@@ -131,10 +130,7 @@ export async function getHistoriasByAutor(email: string): Promise<HistoriaComuni
 // Escritura
 // ─────────────────────────────────────────────────────────────
 
-async function saveHistorias(
-  historias: HistoriaComunidad[],
-  opts: { revalidate?: boolean } = { revalidate: true }
-): Promise<boolean> {
+async function saveHistorias(historias: HistoriaComunidad[]): Promise<boolean> {
   if (!GITHUB_TOKEN) return false;
 
   const data: HistoriasData = {
@@ -162,14 +158,8 @@ async function saveHistorias(
       }),
     });
 
-    if (res.ok && opts.revalidate) {
-      // Que las páginas muestren ya el cambio (la historia nueva, sus posts, etc.)
-      try {
-        revalidateTag(HISTORIAS_TAG, { expire: 0 });
-      } catch (e) {
-        console.warn("[historias] revalidateTag no disponible aquí:", e);
-      }
-    }
+    // Las rutas de API que escriben llaman a revalidateTag(HISTORIAS_TAG) tras guardar
+    // (aquí no se puede: este módulo también lo importan componentes de cliente).
     return res.ok;
   } catch (e) {
     console.error("[historias] Error saving Gist:", e);
@@ -311,7 +301,7 @@ export async function incrementViews(slug: string): Promise<boolean> {
   if (idx === -1) return false;
 
   historias[idx].views = (historias[idx].views ?? 0) + 1;
-  return saveHistorias(historias, { revalidate: false });
+  return saveHistorias(historias);
 }
 
 // ─────────────────────────────────────────────────────────────
