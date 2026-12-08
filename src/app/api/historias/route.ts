@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import nodemailer from "nodemailer";
 import {
   getHistorias,
@@ -8,6 +8,8 @@ import {
 import { publishToAllSocials } from "@/lib/social-media";
 import { CreateHistoriaSchema, validateData, getValidationErrorMessage } from "@/lib/validation-schemas";
 import { emailHistoriaPublicada } from "@/lib/email-templates";
+
+export const maxDuration = 60;
 
 const GMAIL_USER = process.env.NEWSLETTER_GMAIL_USER ?? "";
 const GMAIL_PASS = process.env.NEWSLETTER_GMAIL_PASS ?? "";
@@ -80,7 +82,8 @@ export async function POST(req: NextRequest) {
         auth: { user: GMAIL_USER, pass: GMAIL_PASS },
       });
 
-      transporter.sendMail({
+      // after(): en Vercel la función se corta al responder; así el envío termina
+      after(() => transporter.sendMail({
         from: `"HispanosEnSuiza" <${GMAIL_USER}>`,
         to: historia.autorEmail,
         subject: `¡Tu historia "${historia.titulo}" está publicada! 🎉`,
@@ -92,10 +95,10 @@ export async function POST(req: NextRequest) {
         .catch((err) => {
           console.error("[historias] ❌ Error enviando email de bienvenida:", err);
           // No bloqueamos la respuesta si falla el email
-        });
+        }));
 
       // Publicar en redes sociales
-      publishToAllSocials(historia)
+      after(() => publishToAllSocials(historia)
         .then(async (socialPosts) => {
           // Guardar referencias a los posts en redes sociales
           if (socialPosts.facebook || socialPosts.instagram) {
@@ -114,7 +117,7 @@ export async function POST(req: NextRequest) {
         .catch((err) => {
           console.error("[historias] ❌ Social media publish failed:", err);
           // No bloqueamos la respuesta si falla RRSS
-        });
+        }));
     }
 
     return NextResponse.json({
