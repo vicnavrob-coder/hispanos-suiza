@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { buildMetadata, BASE_URL, breadcrumbSchema } from "@/lib/seo";
-import { getHistorias } from "@/lib/historias-comunidad";
+import { getHistorias, type SocialComment } from "@/lib/historias-comunidad";
 import HistoriasFeed from "@/components/HistoriasFeed";
 import HistoriaCard from "@/components/HistoriaCard";
 
@@ -14,6 +15,11 @@ export const metadata: Metadata = buildMetadata({
     "comunidad hispana suiza", "expatriados suiza experiencias",
   ],
 });
+
+interface CommentWithHistoria extends SocialComment {
+  historiaTitulo: string;
+  historiaSlug: string;
+}
 
 // Historias destacadas (ejemplos)
 const historiasDestacadas = [
@@ -42,13 +48,26 @@ const historiasDestacadas = [
 export default async function HistoriasRealesPage() {
   const historiasComunidad = await getHistorias() ?? [];
 
+  // Obtener últimos comentarios de todas las historias
+  const allComments: CommentWithHistoria[] = historiasComunidad
+    .filter(h => h.socialComments && h.socialComments.length > 0)
+    .flatMap(h =>
+      (h.socialComments ?? []).map(c => ({
+        ...c,
+        historiaTitulo: h.titulo,
+        historiaSlug: h.slug,
+      }))
+    )
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .slice(0, 10);
+
   const schema = breadcrumbSchema([
     { name: "Inicio", url: BASE_URL },
     { name: "Historias reales", url: `${BASE_URL}/historias-reales` },
   ]);
 
   return (
-    <div className="max-w-2xl mx-auto px-3 sm:px-4 py-5 sm:py-8">
+    <div className="max-w-6xl mx-auto px-3 sm:px-4 py-5 sm:py-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       {/* Header */}
@@ -59,21 +78,102 @@ export default async function HistoriasRealesPage() {
         </p>
       </div>
 
-      {/* Feed principal - Muro tipo Facebook */}
-      <HistoriasFeed initialHistorias={historiasComunidad} />
+      {/* Layout de dos columnas en desktop */}
+      <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
+        {/* Columna principal */}
+        <div className="flex-1 max-w-2xl">
+          {/* Feed principal - Muro tipo Facebook */}
+          <HistoriasFeed initialHistorias={historiasComunidad} />
 
-      {/* Separador */}
-      <div className="my-8 sm:my-10 flex items-center gap-3 sm:gap-4">
-        <div className="flex-1 h-px bg-gray-200"></div>
-        <span className="text-xs sm:text-sm text-gray-400 whitespace-nowrap">Historias destacadas</span>
-        <div className="flex-1 h-px bg-gray-200"></div>
-      </div>
+          {/* Separador */}
+          <div className="my-8 sm:my-10 flex items-center gap-3 sm:gap-4">
+            <div className="flex-1 h-px bg-gray-200"></div>
+            <span className="text-xs sm:text-sm text-gray-400 whitespace-nowrap">Historias destacadas</span>
+            <div className="flex-1 h-px bg-gray-200"></div>
+          </div>
 
-      {/* Historias destacadas (ejemplos) */}
-      <div className="space-y-3 sm:space-y-4">
-        {historiasDestacadas.map((historia, i) => (
-          <HistoriaCard key={`destacada-${i}`} historia={historia} variant="compact" />
-        ))}
+          {/* Historias destacadas (ejemplos) */}
+          <div className="space-y-3 sm:space-y-4">
+            {historiasDestacadas.map((historia, i) => (
+              <HistoriaCard key={`destacada-${i}`} historia={historia} variant="compact" />
+            ))}
+          </div>
+        </div>
+
+        {/* Columna lateral - Comentarios de redes sociales */}
+        <aside className="lg:w-80 flex-shrink-0">
+          <div className="lg:sticky lg:top-24">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+              <div className="bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-3">
+                <h2 className="text-white font-bold flex items-center gap-2">
+                  <span>💬</span> Comentarios en redes
+                </h2>
+                <p className="text-blue-100 text-xs mt-0.5">Lo que dice la comunidad en FB e IG</p>
+              </div>
+
+              {allComments.length > 0 ? (
+                <div className="divide-y divide-gray-100">
+                  {allComments.map((comment) => (
+                    <Link
+                      key={comment.id}
+                      href={`/historias-reales/${comment.historiaSlug}`}
+                      className="block p-3 hover:bg-gray-50 transition-colors"
+                    >
+                      <div className="flex items-start gap-2">
+                        <div
+                          className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0 ${
+                            comment.platform === "instagram"
+                              ? "bg-gradient-to-br from-purple-500 to-pink-500"
+                              : "bg-blue-600"
+                          }`}
+                        >
+                          {comment.platform === "instagram" ? "IG" : "FB"}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-xs font-medium text-gray-800 truncate">{comment.authorName}</p>
+                          <p className="text-xs text-gray-600 line-clamp-2 mt-0.5">{comment.message}</p>
+                          <p className="text-[10px] text-gray-400 mt-1 truncate">
+                            En: {comment.historiaTitulo}
+                          </p>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <div className="p-6 text-center">
+                  <div className="text-3xl mb-2">🌐</div>
+                  <p className="text-sm text-gray-500">
+                    Los comentarios de Facebook e Instagram aparecerán aquí
+                  </p>
+                  <p className="text-xs text-gray-400 mt-1">
+                    Síguenos en redes para participar
+                  </p>
+                </div>
+              )}
+
+              {/* Links a redes */}
+              <div className="bg-gray-50 px-4 py-3 flex justify-center gap-4">
+                <a
+                  href="https://facebook.com/hispanosensuiza"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 hover:text-blue-700 text-sm font-medium"
+                >
+                  Facebook
+                </a>
+                <a
+                  href="https://instagram.com/hispanosensuiza"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-pink-600 hover:text-pink-700 text-sm font-medium"
+                >
+                  Instagram
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   );
