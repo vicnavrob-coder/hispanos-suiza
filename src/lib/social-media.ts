@@ -7,11 +7,16 @@ import { HistoriaComunidad } from "./historias-comunidad";
 import { BASE_URL } from "./seo";
 import { logger } from "./logger";
 
-// Configuración de redes sociales
-const INSTAGRAM_ACCESS_TOKEN = process.env.INSTAGRAM_ACCESS_TOKEN ?? "";
-const INSTAGRAM_BUSINESS_ACCOUNT_ID = process.env.INSTAGRAM_BUSINESS_ACCOUNT_ID ?? "";
-const FACEBOOK_ACCESS_TOKEN = process.env.FACEBOOK_ACCESS_TOKEN ?? "";
-const FACEBOOK_PAGE_ID = process.env.FACEBOOK_PAGE_ID ?? "";
+// Configuración de redes sociales (usando variables META_*)
+const META_PAGE_ACCESS_TOKEN = process.env.META_PAGE_ACCESS_TOKEN ?? "";
+const META_PAGE_ID = process.env.META_PAGE_ID ?? "";
+const META_IG_USER_ID = process.env.META_IG_USER_ID ?? "";
+
+// Aliases para compatibilidad
+const INSTAGRAM_ACCESS_TOKEN = META_PAGE_ACCESS_TOKEN;
+const INSTAGRAM_BUSINESS_ACCOUNT_ID = META_IG_USER_ID;
+const FACEBOOK_ACCESS_TOKEN = META_PAGE_ACCESS_TOKEN;
+const FACEBOOK_PAGE_ID = META_PAGE_ID;
 
 interface SocialPost {
   platform: "instagram" | "facebook";
