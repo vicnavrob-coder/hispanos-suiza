@@ -55,8 +55,46 @@ export default async function SocialCommentsSidebar({
     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
     .slice(0, 10);
 
+  const avatarClass = (platform: SidebarComment["platform"]) =>
+    platform === "instagram" ? "bg-gradient-to-br from-purple-500 to-pink-500" : "bg-blue-600";
+
   return (
-    <aside className="lg:w-80 flex-shrink-0">
+    <>
+      {/* Móvil: tira horizontal deslizable encima del feed */}
+      {allComments.length > 0 && (
+        <section className="lg:hidden order-first -mx-3 sm:-mx-4" aria-label="Comentarios en redes">
+          <div className="flex items-center justify-between px-3 sm:px-4 mb-2">
+            <h2 className="text-sm font-bold text-gray-900 flex items-center gap-1.5">
+              <span>💬</span> Comentarios en redes
+            </h2>
+            <span className="text-[11px] text-gray-400">Desliza →</span>
+          </div>
+          <div className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory scrollbar-hide px-3 sm:px-4 pb-1">
+            {allComments.map((comment) => (
+              <Link
+                key={comment.id}
+                href={comment.href}
+                {...(comment.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="snap-start flex-shrink-0 w-[75%] max-w-[280px] bg-white rounded-xl border border-gray-200 shadow-sm p-3 active:bg-gray-50"
+              >
+                <div className="flex items-center gap-2 mb-1.5">
+                  <div className={`w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0 ${avatarClass(comment.platform)}`}>
+                    {comment.platform === "instagram" ? "IG" : "FB"}
+                  </div>
+                  <p className="text-xs font-medium text-gray-800 truncate">{comment.authorName}</p>
+                </div>
+                <p className="text-[13px] leading-snug text-gray-700 line-clamp-3">{comment.message}</p>
+                {comment.contexto && (
+                  <p className="text-[10px] text-gray-400 mt-1.5 truncate">En: {comment.contexto}</p>
+                )}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Escritorio: columna lateral fija */}
+    <aside className="hidden lg:block lg:w-80 flex-shrink-0">
       <div className="lg:sticky lg:top-24">
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
           <div className="bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-3">
@@ -132,5 +170,6 @@ export default async function SocialCommentsSidebar({
         </div>
       </div>
     </aside>
+    </>
   );
 }
