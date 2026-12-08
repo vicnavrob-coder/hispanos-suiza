@@ -3,9 +3,12 @@
  * Almacenadas en GitHub Gist (archivo: historias-comunidad.json)
  */
 
+import { revalidateTag } from "next/cache";
+
 const GIST_ID = process.env.GIST_ID ?? "7313e3a55b8f6b3c74d19427fb1f30a2";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN ?? "";
 const FILE_NAME = "historias-comunidad.json";
+export const HISTORIAS_TAG = "historias";
 
 export interface HistoriaComunidad {
   id: string;
@@ -66,7 +69,15 @@ interface HistoriasData {
 // Lectura
 // ─────────────────────────────────────────────────────────────
 
-export async function getHistorias(): Promise<HistoriaComunidad[] | null> {
+/**
+ * Lee las historias del Gist.
+ * - Por defecto usa la caché de Next (5 min, tag "historias") para las páginas.
+ * - Con { fresh: true } lee sin caché: OBLIGATORIO antes de escribir, porque si se
+ *   guarda una lista leída de la caché se borran las historias publicadas después.
+ */
+export async function getHistorias(
+  opts: { fresh?: boolean } = {}
+): Promise<HistoriaComunidad[] | null> {
   if (!GITHUB_TOKEN) {
     console.error("[historias] No GITHUB_TOKEN");
     return null;
@@ -78,7 +89,9 @@ export async function getHistorias(): Promise<HistoriaComunidad[] | null> {
         Authorization: `token ${GITHUB_TOKEN}`,
         Accept: "application/vnd.github.v3+json",
       },
-      next: { revalidate: 300 }, // Cache por 5 minutos, permite static generation
+      ...(opts.fresh
+        ? { cache: "no-store" as const }
+        : { next: { revalidate: 300, tags: [HISTORIAS_TAG] } }), // 5 min de caché para las páginas
     });
 
     if (!res.ok) {
@@ -118,7 +131,10 @@ export async function getHistoriasByAutor(email: string): Promise<HistoriaComuni
 // Escritura
 // ─────────────────────────────────────────────────────────────
 
-async function saveHistorias(historias: HistoriaComunidad[]): Promise<boolean> {
+async function saveHistorias(
+  historias: HistoriaComunidad[],
+  opts: { revalidate?: boolean } = { revalidate: true }
+): Promise<boolean> {
   if (!GITHUB_TOKEN) return false;
 
   const data: HistoriasData = {
@@ -146,6 +162,14 @@ async function saveHistorias(historias: HistoriaComunidad[]): Promise<boolean> {
       }),
     });
 
+    if (res.ok && opts.revalidate) {
+      // Que las páginas muestren ya el cambio (la historia nueva, sus posts, etc.)
+      try {
+        revalidateTag(HISTORIAS_TAG, { expire: 0 });
+      } catch (e) {
+        console.warn("[historias] revalidateTag no disponible aquí:", e);
+      }
+    }
     return res.ok;
   } catch (e) {
     console.error("[historias] Error saving Gist:", e);
@@ -209,7 +233,7 @@ export async function createHistoria(input: CreateHistoriaInput): Promise<Create
   }
 
   // Leer historias existentes
-  const historias = await getHistorias();
+  const historias = await getHistorias({ fresh: true });
   if (historias === null) {
     return { ok: false, error: "Error al acceder a la base de datos" };
   }
@@ -265,7 +289,7 @@ export async function updateSocialPosts(
   id: string,
   socialPosts: HistoriaComunidad["socialPosts"]
 ): Promise<boolean> {
-  const historias = await getHistorias();
+  const historias = await getHistorias({ fresh: true });
   if (!historias) return false;
 
   const idx = historias.findIndex((h) => h.id === id);
@@ -280,14 +304,14 @@ export async function updateSocialPosts(
 // ─────────────────────────────────────────────────────────────
 
 export async function incrementViews(slug: string): Promise<boolean> {
-  const historias = await getHistorias();
+  const historias = await getHistorias({ fresh: true });
   if (!historias) return false;
 
   const idx = historias.findIndex((h) => h.slug === slug);
   if (idx === -1) return false;
 
   historias[idx].views = (historias[idx].views ?? 0) + 1;
-  return saveHistorias(historias);
+  return saveHistorias(historias, { revalidate: false });
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -298,7 +322,7 @@ export async function addSocialComments(
   id: string,
   newComments: SocialComment[]
 ): Promise<{ added: number; total: number }> {
-  const historias = await getHistorias();
+  const historias = await getHistorias({ fresh: true });
   if (!historias) return { added: 0, total: 0 };
 
   const idx = historias.findIndex((h) => h.id === id);
