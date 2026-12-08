@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getHistoriasWithSocialPosts, addSocialComments } from "@/lib/historias-comunidad";
 import { getAllSocialComments } from "@/lib/social-media";
+import { syncFeedComments } from "@/lib/social-comments-feed";
 
 export const runtime = "nodejs";
 export const maxDuration = 60; // 1 minute max
@@ -20,12 +21,17 @@ export async function GET(req: NextRequest) {
   }
 
   try {
+    // ── 0. Feed global: comentarios de todas las publicaciones recientes de FB/IG ──
+    const feed = await syncFeedComments();
+    console.log(`[sync-comments] 🌐 Feed global: +${feed.added} (total ${feed.total})`, feed);
+
     // ── 1. Obtener historias con posts en redes sociales ──
     const historias = await getHistoriasWithSocialPosts();
 
     if (historias.length === 0) {
       return NextResponse.json({
         success: true,
+        feed,
         message: "No hay historias con posts en redes sociales",
         synced: 0,
       });
@@ -65,6 +71,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
+      feed,
       historiasChecked: historias.length,
       newCommentsAdded: totalAdded,
       details: results,

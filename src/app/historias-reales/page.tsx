@@ -4,6 +4,7 @@ import { buildMetadata, BASE_URL, breadcrumbSchema } from "@/lib/seo";
 import { getHistorias, type SocialComment } from "@/lib/historias-comunidad";
 import HistoriasFeed from "@/components/HistoriasFeed";
 import HistoriaCard from "@/components/HistoriaCard";
+import { getFeedComments } from "@/lib/social-comments-feed";
 
 export const metadata: Metadata = buildMetadata({
   title: "Historias reales — Comunidad de hispanohablantes en Suiza",
@@ -16,9 +17,15 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-interface CommentWithHistoria extends SocialComment {
-  historiaTitulo: string;
-  historiaSlug: string;
+interface SidebarComment {
+  id: string;
+  platform: SocialComment["platform"];
+  authorName: string;
+  message: string;
+  createdAt: string;
+  href: string;
+  external: boolean;
+  contexto?: string;
 }
 
 // Historias destacadas (ejemplos)
@@ -48,16 +55,36 @@ const historiasDestacadas = [
 export default async function HistoriasRealesPage() {
   const historiasComunidad = await getHistorias() ?? [];
 
-  // Obtener comentarios de redes sociales (guardados por el cron)
-  const allComments: CommentWithHistoria[] = historiasComunidad
-    .filter(h => h.socialComments && h.socialComments.length > 0)
-    .flatMap(h =>
-      (h.socialComments ?? []).map(c => ({
-        ...c,
-        historiaTitulo: h.titulo,
-        historiaSlug: h.slug,
-      }))
-    )
+  // Comentarios de redes sociales (guardados por el cron)
+  const feedComments = await getFeedComments();
+  const historiaComments: SidebarComment[] = historiasComunidad.flatMap(h =>
+    (h.socialComments ?? []).map(c => ({
+      id: c.id,
+      platform: c.platform,
+      authorName: c.authorName,
+      message: c.message,
+      createdAt: c.createdAt,
+      href: `/historias-reales/${h.slug}`,
+      external: false,
+      contexto: h.titulo,
+    }))
+  );
+  const seen = new Set(historiaComments.map(c => c.id));
+  const allComments: SidebarComment[] = [
+    ...historiaComments,
+    ...feedComments
+      .filter(c => !seen.has(c.id))
+      .map(c => ({
+        id: c.id,
+        platform: c.platform,
+        authorName: c.authorName,
+        message: c.message,
+        createdAt: c.createdAt,
+        href: c.postUrl ?? (c.platform === "instagram" ? "https://instagram.com/hispanosensuiza" : "https://facebook.com/hispanosensuiza"),
+        external: true,
+        contexto: c.postExcerpt,
+      })),
+  ]
     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
     .slice(0, 10);
 
@@ -116,7 +143,8 @@ export default async function HistoriasRealesPage() {
                   {allComments.map((comment) => (
                     <Link
                       key={comment.id}
-                      href={`/historias-reales/${comment.historiaSlug}`}
+                      href={comment.href}
+                      {...(comment.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="block p-3 hover:bg-gray-50 transition-colors"
                     >
                       <div className="flex items-start gap-2">
@@ -132,9 +160,11 @@ export default async function HistoriasRealesPage() {
                         <div className="flex-1 min-w-0">
                           <p className="text-xs font-medium text-gray-800 truncate">{comment.authorName}</p>
                           <p className="text-xs text-gray-600 line-clamp-2 mt-0.5">{comment.message}</p>
-                          <p className="text-[10px] text-gray-400 mt-1 truncate">
-                            En: {comment.historiaTitulo}
-                          </p>
+                          {comment.contexto && (
+                            <p className="text-[10px] text-gray-400 mt-1 truncate">
+                              En: {comment.contexto}
+                            </p>
+                          )}
                         </div>
                       </div>
                     </Link>
