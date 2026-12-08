@@ -6,6 +6,7 @@ Genera dashboard HTML con estado de todos los sistemas
 import os
 import json
 import subprocess
+import sys
 from datetime import datetime
 
 def generate_html_dashboard():
@@ -16,7 +17,7 @@ def generate_html_dashboard():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     project_dir = os.path.dirname(script_dir)
     check_script = os.path.join(script_dir, 'check-systems.py')
-    subprocess.run(['python3', check_script], cwd=project_dir)
+    subprocess.run([sys.executable, check_script], cwd=project_dir)
 
     # Leer el reporte generado
     report_file = os.path.join(script_dir, '..', 'system-status.json')
