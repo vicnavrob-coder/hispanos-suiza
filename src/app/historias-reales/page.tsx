@@ -48,7 +48,7 @@ const historiasDestacadas = [
 export default async function HistoriasRealesPage() {
   const historiasComunidad = await getHistorias() ?? [];
 
-  // Obtener últimos comentarios de todas las historias
+  // Obtener comentarios de redes sociales (guardados por el cron)
   const allComments: CommentWithHistoria[] = historiasComunidad
     .filter(h => h.socialComments && h.socialComments.length > 0)
     .flatMap(h =>
