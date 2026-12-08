@@ -4,6 +4,7 @@ import { categorias } from "@/lib/posts";
 import { getHistorias } from "@/lib/historias-comunidad";
 import { BASE_URL, buildMetadata, breadcrumbSchema } from "@/lib/seo";
 import HistoriasFeed from "@/components/HistoriasFeed";
+import SocialCommentsSidebar from "@/components/SocialCommentsSidebar";
 
 export const metadata: Metadata = buildMetadata({
   title: "Historias reales de hispanohablantes en Suiza",
@@ -64,9 +65,12 @@ export default async function HistoriasRealesBlogPage() {
         </div>
       </div>
 
-      {/* Feed de historias */}
-      <div className="max-w-2xl mx-auto px-3 sm:px-4 py-3 sm:py-4">
-        <HistoriasFeed initialHistorias={historiasComunidad} />
+      {/* Feed de historias + columna lateral con comentarios de redes */}
+      <div className="max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-4 flex flex-col lg:flex-row gap-6 lg:gap-8 lg:justify-center">
+        <div className="flex-1 max-w-2xl w-full mx-auto lg:mx-0">
+          <HistoriasFeed initialHistorias={historiasComunidad} />
+        </div>
+        <SocialCommentsSidebar historiasComunidad={historiasComunidad} />
       </div>
     </div>
   );
