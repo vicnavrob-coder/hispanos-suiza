@@ -145,6 +145,46 @@ export default async function HistoriaPage({ params }: Props) {
           </div>
         </div>
 
+        {/* Comentarios de redes sociales */}
+        {historia.socialComments && historia.socialComments.length > 0 && (
+          <section className="mt-10 pt-8 border-t border-gray-100">
+            <h2 className="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+              <span>💬</span> Comentarios de la comunidad
+              <span className="text-sm font-normal text-gray-400">({historia.socialComments.length})</span>
+            </h2>
+            <div className="space-y-4">
+              {historia.socialComments.map((comment) => (
+                <div
+                  key={comment.id}
+                  className="bg-gray-50 rounded-xl p-4 border border-gray-100"
+                >
+                  <div className="flex items-start gap-3">
+                    <div
+                      className={`w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0 ${
+                        comment.platform === "instagram" ? "bg-gradient-to-br from-purple-500 to-pink-500" : "bg-blue-600"
+                      }`}
+                    >
+                      {comment.platform === "instagram" ? "IG" : "FB"}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="font-semibold text-gray-800 text-sm">{comment.authorName}</span>
+                        <span className="text-xs text-gray-400">
+                          {new Date(comment.createdAt).toLocaleDateString("es-ES", {
+                            day: "numeric",
+                            month: "short",
+                          })}
+                        </span>
+                      </div>
+                      <p className="text-gray-700 text-sm leading-relaxed">{comment.message}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Footer */}
         <footer className="mt-10 pt-8 border-t border-gray-100">
           {/* Stats */}
