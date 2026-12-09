@@ -42,7 +42,8 @@ export async function POST(req: NextRequest) {
     );
 
     const caso: CasoSellado = { id, expediente, resultado, dudas };
-    return NextResponse.json({ id, caso: sellar("caso", caso), resumen, dudas });
+    const hayCarta = resultado.hallazgos.some((h) => h.tipo === "debe" || h.tipo === "pendiente" || (h.tipo === "revisar" && h.aQuien === "empresa"));
+    return NextResponse.json({ id, caso: sellar("caso", caso), resumen, dudas, hayCarta });
   } catch (e) {
     console.error("[revisor/analizar]", e);
     return NextResponse.json({ error: e instanceof Error ? e.message : "Error en la revisión." }, { status: 500 });

@@ -23,7 +23,7 @@ const MIMES_OK = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
 const MAX_BYTES = 4 * 1024 * 1024;
 
 interface Resumen { reclamableNeto: number; pendienteNeto: number; puntosAReclamar: number; puntosAComprobar: number }
-interface CasoGuardado { id: string; caso: string; resumen: Resumen; dudas: string[]; creado: number; sessionId?: string }
+interface CasoGuardado { id: string; caso: string; resumen: Resumen; dudas: string[]; creado: number; sessionId?: string; hayCarta?: boolean }
 interface Archivo { clave: string; file: File; categoria: Categoria; estado: "espera" | "leyendo" | "ok" | "error"; error?: string; doc?: string }
 interface Carta { destinatario: string; asunto: string; cartaDe: string; cartaEs: string }
 
@@ -132,16 +132,17 @@ export default function RevisorNominasPage() {
     }
   }
 
-  function anadir(categoria: Categoria, lista: FileList | null) {
-    if (!lista) return;
-    setError("");
+  /** Recibe los archivos YA copiados a un array (la FileList del input se vacía al resetearlo). */
+  function anadir(categoria: Categoria, files: File[]) {
+    if (!files.length) return;
     const max = CASILLAS.find((c) => c.id === categoria)!.max;
-    setArchivos((prev) => {
-      const ya = prev.filter((a) => a.categoria === categoria).length;
-      const nuevos = Array.from(lista).slice(0, Math.max(0, max - ya));
-      if (lista.length > nuevos.length) setError(`Como máximo ${max} archivo${max > 1 ? "s" : ""} en esa casilla.`);
-      return [...prev, ...nuevos.map((file) => ({ clave: `${Date.now()}-${Math.random()}`, file, categoria, estado: "espera" as const }))];
-    });
+    const ya = archivos.filter((a) => a.categoria === categoria).length;
+    const nuevos = files.slice(0, Math.max(0, max - ya));
+    setError(files.length > nuevos.length ? `Como máximo ${max} archivo${max > 1 ? "s" : ""} en esa casilla.` : "");
+    setArchivos((prev) => [
+      ...prev,
+      ...nuevos.map((file) => ({ clave: `${Date.now()}-${Math.random()}`, file, categoria, estado: "espera" as const })),
+    ]);
   }
 
   const hayNominas = archivos.some((a) => a.categoria === "nomina");
@@ -203,7 +204,7 @@ export default function RevisorNominasPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Error en la revisión.");
-      const g: CasoGuardado = { id: data.id, caso: data.caso, resumen: data.resumen, dudas: data.dudas ?? [], creado: Date.now() };
+      const g: CasoGuardado = { id: data.id, caso: data.caso, resumen: data.resumen, dudas: data.dudas ?? [], creado: Date.now(), hayCarta: data.hayCarta !== false };
       localStorage.setItem(CLAVE_LS, JSON.stringify(g));
       setGuardado(g);
       setArchivos([]);
@@ -292,6 +293,65 @@ export default function RevisorNominasPage() {
   );
 }
 
+/* ─── Miniatura de un archivo (foto o 1.ª página del PDF) ───────── */
+
+let pdfjsPromesa: Promise<typeof import("pdfjs-dist")> | null = null;
+function cargarPdfjs() {
+  pdfjsPromesa ??= import("pdfjs-dist").then((pdfjs) => {
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url).toString();
+    return pdfjs;
+  });
+  return pdfjsPromesa;
+}
+
+function Miniatura({ file }: { file: File }) {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [fallo, setFallo] = useState(false);
+  const esPdf = file.type === "application/pdf";
+
+  useEffect(() => {
+    if (!esPdf) {
+      const url = URL.createObjectURL(file);
+      if (imgRef.current) imgRef.current.src = url;
+      return () => URL.revokeObjectURL(url);
+    }
+    let cancelado = false;
+    (async () => {
+      try {
+        const pdfjs = await cargarPdfjs();
+        const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+        const pagina = await pdf.getPage(1);
+        const base = pagina.getViewport({ scale: 1 });
+        const viewport = pagina.getViewport({ scale: 320 / base.width });
+        const canvas = canvasRef.current;
+        if (cancelado || !canvas) return;
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await pagina.render({ canvas, viewport }).promise;
+        void pdf.destroy();
+      } catch {
+        if (!cancelado) setFallo(true);
+      }
+    })();
+    return () => { cancelado = true; };
+  }, [file, esPdf]);
+
+  if (fallo)
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center text-gray-400">
+        <span className="text-3xl">{esPdf ? "📄" : "🖼️"}</span>
+        <span className="text-[10px] font-semibold mt-1">{esPdf ? "PDF" : "Imagen"}</span>
+      </div>
+    );
+  return esPdf ? (
+    <canvas ref={canvasRef} className="w-full h-full object-cover object-top bg-white" />
+  ) : (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img ref={imgRef} alt={file.name} className="w-full h-full object-cover" onError={() => setFallo(true)} />
+  );
+}
+
 /* ─── Paso 1: subir documentos ──────────────────────────────────── */
 
 function Subida(p: {
@@ -299,7 +359,7 @@ function Subida(p: {
   leyendo: boolean;
   consentimiento: boolean;
   setConsentimiento: (v: boolean) => void;
-  anadir: (c: Categoria, l: FileList | null) => void;
+  anadir: (c: Categoria, files: File[]) => void;
   quitar: (clave: string) => void;
   revisar: () => void;
   hayNominas: boolean;
@@ -331,28 +391,41 @@ function Subida(p: {
                   multiple={c.max > 1}
                   disabled={lleno || p.leyendo}
                   onChange={(e) => {
-                    p.anadir(c.id, e.target.files);
+                    const files = Array.from(e.target.files ?? []); // copiar ANTES de vaciar el input
                     e.target.value = "";
+                    p.anadir(c.id, files);
                   }}
                 />
               </label>
             </div>
             {suyos.length > 0 && (
-              <ul className="mt-3 space-y-1.5">
+              <ul className="mt-3 grid grid-cols-3 sm:grid-cols-4 gap-2.5">
                 {suyos.map((a) => (
-                  <li key={a.clave} className="flex items-center gap-2 text-sm">
-                    <span className="w-5 text-center flex-shrink-0">
-                      {a.estado === "ok" ? "✅" : a.estado === "error" ? "⚠️" : a.estado === "leyendo" ? <span className="inline-block w-3 h-3 border-2 border-red-600 border-t-transparent rounded-full animate-spin" /> : "📄"}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-gray-800">{a.file.name}</span>
-                      {a.error && <span className="block text-xs text-red-700">{a.error}</span>}
-                    </span>
-                    {!p.leyendo && (
-                      <button onClick={() => p.quitar(a.clave)} className="text-gray-400 hover:text-red-600 px-2 py-1 text-lg leading-none" aria-label={`Quitar ${a.file.name}`}>
-                        ×
-                      </button>
-                    )}
+                  <li key={a.clave} className="min-w-0">
+                    <div
+                      className={`relative aspect-[3/4] rounded-xl overflow-hidden border-2 bg-gray-50 ${a.estado === "error" ? "border-red-400" : a.estado === "ok" ? "border-green-400" : "border-gray-200"}`}
+                    >
+                      <Miniatura file={a.file} />
+                      {a.estado === "leyendo" && (
+                        <div className="absolute inset-0 bg-white/70 flex items-center justify-center">
+                          <span className="w-6 h-6 border-[3px] border-red-600 border-t-transparent rounded-full animate-spin" />
+                        </div>
+                      )}
+                      {a.estado === "ok" && <span className="absolute bottom-1 left-1 text-sm leading-none">✅</span>}
+                      {a.estado === "error" && <span className="absolute bottom-1 left-1 text-sm leading-none">⚠️</span>}
+                      {!p.leyendo && (
+                        <button
+                          type="button"
+                          onClick={() => p.quitar(a.clave)}
+                          className="absolute top-1 right-1 w-7 h-7 rounded-full bg-black/60 text-white text-base leading-none flex items-center justify-center active:bg-black/80"
+                          aria-label={`Borrar ${a.file.name}`}
+                        >
+                          ×
+                        </button>
+                      )}
+                    </div>
+                    <p className="mt-1 text-[11px] text-gray-600 truncate" title={a.file.name}>{a.file.name}</p>
+                    {a.error && <p className="text-[11px] text-red-700 leading-tight">{a.error}</p>}
                   </li>
                 ))}
               </ul>
@@ -450,7 +523,13 @@ function Informe({ g, informe, adminToken, empezarDeNuevo }: { g: CasoGuardado; 
         <button onClick={() => window.print()} className="text-sm font-semibold px-4 py-2 rounded-full border border-gray-300 bg-white">🖨️ Imprimir o guardar en PDF</button>
         <button onClick={empezarDeNuevo} className="text-sm text-gray-500 underline">Empezar una revisión nueva</button>
       </div>
-      <FormCarta g={g} adminToken={adminToken} />
+      {g.hayCarta === false ? (
+        <section className="rounded-2xl border border-green-200 bg-green-50 p-4 text-sm text-green-900 print:hidden">
+          <strong>No hace falta carta de reclamación:</strong> con estos documentos no hay nada que reclamar a la empresa. Si tienes más nóminas o papeles, empieza una revisión nueva con todos.
+        </section>
+      ) : (
+        <FormCarta g={g} adminToken={adminToken} />
+      )}
       <style>{ESTILOS}</style>
     </div>
   );
