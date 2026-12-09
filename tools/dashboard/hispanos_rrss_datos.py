@@ -134,14 +134,19 @@ def recoger_facebook(token, page_id):
     # Visualizaciones de vídeo: necesitan el permiso read_insights
     if fb["videos"]:
         ins, err = _graph("%s/video_insights?metric=total_video_views" % fb["videos"][0]["id"], token)
-        fb["permiso_vistas"] = bool(ins and ins.get("data"))
+        fb["permiso_vistas"] = bool(ins and ins.get("data")) or not (err or "").startswith("HTTP 403")
         if fb["permiso_vistas"]:
             for v in fb["videos"]:
-                d, _ = _graph("%s/video_insights?metric=total_video_views" % v["id"], token)
-                try:
-                    v["vistas"] = d["data"][0]["values"][0]["value"]
-                except Exception:
-                    pass
+                # Vídeos normales: total_video_views · Reels: blue_reels_play_count / fb_reels_total_plays
+                for metrica in ("total_video_views", "blue_reels_play_count", "fb_reels_total_plays"):
+                    d, _ = _graph("%s/video_insights?metric=%s" % (v["id"], metrica), token)
+                    try:
+                        valor = d["data"][0]["values"][0]["value"]
+                    except Exception:
+                        continue
+                    if valor:
+                        v["vistas"] = valor
+                        break
     return fb
 
 

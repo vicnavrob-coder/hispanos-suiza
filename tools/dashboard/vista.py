@@ -655,7 +655,13 @@ def sec_videos(d):
         kpi("Visualizaciones", n(sum(vistas)) if vistas else "🔒", "de %s vídeos" % n(len(vistas)) if vistas else "falta el permiso de Meta", C["verde"], "👁️"),
     ])
     aviso = "" if permiso else ('<div class="alerta info"><span>🔒</span><div><b>Visualizaciones, alcance, guardados y compartidos</b>: al token de Meta le faltan los permisos <code>instagram_manage_insights</code> y <code>read_insights</code>. '
-                                'Se añaden en <a href="https://developers.facebook.com/tools/explorer" target="_blank">Graph API Explorer</a> (app «hispanos») y se guarda el nuevo token como META_PAGE_ACCESS_TOKEN en <code>.env.local</code>. Después esta tabla mostrará las visualizaciones de cada vídeo.</div></div>')
+                                '<ol style="margin:8px 0 0;padding-left:20px;line-height:1.7">'
+                                '<li>Entra en <a href="https://developers.facebook.com/tools/explorer" target="_blank">Graph API Explorer</a> con tu cuenta y elige la app «hispanos».</li>'
+                                '<li>En «Permisos» añade <code>read_insights</code> e <code>instagram_manage_insights</code> (sin quitar los que ya tiene) y pulsa «Generate Access Token».</li>'
+                                '<li>Para que no caduque: icono ⓘ junto al token → «Open in Access Token Tool» → «Extend Access Token».</li>'
+                                '<li>Con ese token, en «User or Page» elige la página «Hispanos en Suiza» y copia el token de página.</li>'
+                                '<li>Ponlo en <code>D:\\hispanos-suiza\\.env.local</code>, en la línea <code>META_PAGE_ACCESS_TOKEN=</code>, y vuelve a abrir el dashboard.</li></ol>'
+                                '<p class="sub" style="margin-top:6px">Este token es solo para el dashboard; el de la web (Vercel) no hace falta cambiarlo.</p></div></div>')
     etq, vf = _semanas([v for v in videos if v["red"] == "facebook"], "fecha")
     _, vi = _semanas([v for v in videos if v["red"] == "instagram"], "fecha")
     graf = grafica_linea([("Facebook", vf, C["facebook"]), ("Instagram", vi, C["instagram"])], etq, alto=220, area=False, ancho=560, leyenda="suma")
