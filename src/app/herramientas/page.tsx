@@ -5,7 +5,7 @@ import { buildMetadata, BASE_URL, breadcrumbSchema, itemListSchema, faqSchema } 
 
 export const metadata: Metadata = buildMetadata({
   title: "Herramientas gratuitas para vivir en Suiza — Calculadoras y comparadores",
-  description: "7 herramientas gratuitas para hispanohablantes en Suiza: generador CV profesional con foto, salario neto, comparador de salarios, seguros médicos, comparador de ciudades, permisos y más.",
+  description: "8 herramientas para hispanohablantes en Suiza: revisor de nóminas, generador CV profesional con foto, salario neto, comparador de salarios, seguros médicos, comparador de ciudades, permisos y más.",
   path: "/herramientas",
   ogImage: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=85&auto=format&fit=crop",
   keywords: [
@@ -26,6 +26,15 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const herramientas = [
+  {
+    icono: "🔍",
+    titulo: "Revisor de nóminas, contrato y pagos",
+    descripcion: "Sube tus nóminas (y si quieres el contrato, el banco y los papeles de la baja) y te decimos si te han pagado bien y cuánto puedes reclamar. Revisión rápida GRATIS; informe completo y carta de reclamación en alemán por 49 CHF.",
+    estado: "disponible",
+    href: "/herramientas/revisor-nominas",
+    color: "bg-rose-50 border-rose-200",
+    btnColor: "bg-rose-700",
+  },
   {
     icono: "📝",
     titulo: "Generador de CV Suizo Profesional",

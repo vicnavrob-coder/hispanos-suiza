@@ -73,8 +73,40 @@ async function getQueueData(): Promise<CVQueueData | null> {
   }
 }
 
+/** Días que se conservan los datos personales de un CV ya procesado (email, archivo, resultado). */
+export const DIAS_RETENCION_CV = 7;
+
+/**
+ * Borra los datos personales de los CV procesados hace más de DIAS_RETENCION_CV días.
+ * Queda solo el registro interno: id, tipo de archivo, estado y fechas. Devuelve cuántos ha limpiado.
+ */
+function purgarDatosPersonales(data: CVQueueData): number {
+  const limite = Date.now() - DIAS_RETENCION_CV * 86_400_000;
+  let n = 0;
+  for (const item of data.items) {
+    if (item.status !== "completed" && item.status !== "error") continue;
+    if (!item.processedAt || new Date(item.processedAt).getTime() > limite) continue;
+    if (!item.email && !item.fileName && !item.fileContent && !item.result) continue;
+    item.email = "";
+    item.fileName = "";
+    item.fileContent = "";
+    delete item.result;
+    n++;
+  }
+  return n;
+}
+
+/** Limpieza diaria (cron): aplica la retención aunque no lleguen CV nuevos. */
+export async function purgarCVsAntiguos(): Promise<number> {
+  const data = await getQueueData();
+  if (!data) return 0;
+  const n = purgarDatosPersonales(data);
+  if (n > 0) await saveQueueData(data);
+  return n;
+}
 async function saveQueueData(data: CVQueueData): Promise<boolean> {
   if (!GITHUB_TOKEN) return false;
+  purgarDatosPersonales(data);
 
   try {
     const res = await fetch(`https://api.github.com/gists/${GIST_ID}`, {

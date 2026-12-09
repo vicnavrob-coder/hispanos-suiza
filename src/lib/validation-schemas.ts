@@ -99,7 +99,7 @@ export type BlogPostInput = z.infer<typeof BlogPostSchema>;
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export const StripeCheckoutMetadataSchema = z.object({
-  plan: z.enum(['cv-single', 'cv-monthly', 'cv-yearly', 'premium']).optional(),
+  plan: z.enum(['cv-single', 'cv-monthly', 'cv-yearly', 'premium', 'revisor-nominas']).optional(),
   email: z.string().email('Email inválido').optional(),
 });
 

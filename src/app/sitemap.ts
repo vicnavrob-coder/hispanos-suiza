@@ -64,6 +64,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     // Herramientas (high priority - estas son las que convierten)
     {
+      url: `${BASE_URL}/herramientas/revisor-nominas`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
       url: `${BASE_URL}/herramientas/generador-cv`,
       lastModified: new Date(),
       changeFrequency: 'weekly',

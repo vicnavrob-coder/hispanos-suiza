@@ -3,6 +3,7 @@ import { revalidateTag } from "next/cache";
 import { getHistoriasWithSocialPosts, addSocialComments, HISTORIAS_TAG } from "@/lib/historias-comunidad";
 import { getAllSocialComments } from "@/lib/social-media";
 import { syncFeedComments } from "@/lib/social-comments-feed";
+import { purgarCVsAntiguos } from "@/lib/cv-queue";
 
 export const runtime = "nodejs";
 export const maxDuration = 60; // 1 minute max
@@ -23,6 +24,10 @@ export async function GET(req: NextRequest) {
 
   try {
     // ── 0. Feed global: comentarios de todas las publicaciones recientes de FB/IG ──
+    // Retención de datos: borrar los datos personales de CV procesados hace más de 7 días
+    const cvsPurgados = await purgarCVsAntiguos().catch(() => 0);
+    if (cvsPurgados) console.log(`[sync-comments] CV purgados: ${cvsPurgados}`);
+
     const feed = await syncFeedComments();
     console.log(`[sync-comments] 🌐 Feed global: +${feed.added} (total ${feed.total})`, feed);
 

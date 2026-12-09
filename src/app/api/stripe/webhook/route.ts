@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { activateSubscription, cancelSubscription, recordTranslation } from "@/lib/cv-usage";
 import { activatePremium, cancelPremium, updateSubscriptionStatus } from "@/lib/premium-users";
 import { StripeCheckoutMetadataSchema, validateData } from "@/lib/validation-schemas";
+import { registrar } from "@/lib/revisor/registro";
 import { logger } from "@/lib/logger";
 import { savePurchase, sendTemplateEmail } from "@/lib/stripe-helpers";
 
@@ -122,6 +123,11 @@ export async function POST(req: NextRequest) {
             } catch (error) {
               logger.error("Error processing Swiss Pack purchase", error instanceof Error ? error : new Error(String(error)));
             }
+          }
+          // Revisor laboral: solo se anota el pago en el registro anónimo (el informe se valida con Stripe)
+          else if (plan === "revisor-nominas" && session.metadata?.caso) {
+            await registrar(session.metadata.caso, { pagado: true, pagadoEn: new Date().toISOString(), importe: (session.amount_total ?? 0) / 100 });
+            logger.info("Revisor laboral pagado", { caso: session.metadata.caso });
           }
           // Handle CV plans
           else if (CV_PLANS.includes(plan)) {
