@@ -3,6 +3,7 @@ import { buildMetadata, BASE_URL, breadcrumbSchema } from "@/lib/seo";
 import { getHistorias } from "@/lib/historias-comunidad";
 import HistoriasFeed from "@/components/HistoriasFeed";
 import HistoriaCard from "@/components/HistoriaCard";
+import SocialCommentsSidebar from "@/components/SocialCommentsSidebar";
 
 export const metadata: Metadata = buildMetadata({
   title: "Historias reales — Comunidad de hispanohablantes en Suiza",
@@ -80,6 +81,7 @@ export default async function HistoriasRealesPage() {
             ))}
           </div>
         </div>
+        <SocialCommentsSidebar historiasComunidad={historiasComunidad} />
       </div>
     </div>
   );
