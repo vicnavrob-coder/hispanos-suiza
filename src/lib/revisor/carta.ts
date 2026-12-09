@@ -55,7 +55,7 @@ export async function redactarCarta(client: Anthropic, exp: Expediente, r: Resul
   };
   const res = await client.beta.messages.parse({
     model: MODELO,
-    max_tokens: 32000,
+    max_tokens: 16000, // más de ~21k obliga a usar streaming en el SDK
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
     thinking: { type: "adaptive" },
@@ -89,7 +89,10 @@ export function cifrasNoRespaldadas(texto: string, r: Resultado): string[] {
   add(r.tarifa?.pagada);
 
   const malas: string[] = [];
-  for (const m of texto.matchAll(/\d{1,3}(?:['’ .]\d{3})*[.,]\d{2}(?!\d)/g)) {
+  // Importes tipo 1'234.50, 1234.50 o 1.234,50. No cuentan las fechas (10.08.2026) ni trozos de
+  // números más largos (nº de siniestro 26.41350.26.8): nada de dígitos o separadores pegados.
+  const IMPORTE = /(?<![\d.,'’])(?:\d{1,3}(?:\.\d{3})+,\d{2}|\d{1,3}(?:['’]\d{3})+[.,]\d{2}|\d+[.,]\d{2})(?!\d)(?![.,]\d)/g;
+  for (const m of texto.matchAll(IMPORTE)) {
     const n = aNumero(m[0]);
     if (n != null && n >= 10 && !permitidos.has(Math.round(n * 100))) malas.push(m[0]);
   }

@@ -23,6 +23,7 @@ export async function POST(req: NextRequest) {
             product_data: {
               name: "Revisión laboral completa + carta en alemán",
               description: "Informe detallado de tu contrato, nóminas y pagos, y carta de reclamación en alemán con su traducción.",
+              tax_code: "txcd_10000000", // servicios electrónicos (obligatorio con Managed Payments)
             },
           },
           quantity: 1,
