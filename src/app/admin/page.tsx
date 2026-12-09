@@ -603,7 +603,7 @@ export default function AdminPage() {
         <header className="sticky top-0 z-10 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/50">
           <div className="px-8 py-4 flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-semibold text-white">
+              <h2 className="text-xl font-semibold text-white" style={{ color: "#fff", fontFamily: "inherit" }}>
                 {activeTab === 'overview' && 'Panel General'}
                 {activeTab === 'herramientas' && 'Uso de las herramientas'}
                 {activeTab === 'users' && 'Gestión de Usuarios'}

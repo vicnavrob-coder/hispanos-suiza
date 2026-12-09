@@ -50,7 +50,7 @@ function Bloque({ icono, titulo, insignia, children }: { icono: string; titulo: 
     <section className="bg-slate-800/50 rounded-2xl p-6 border border-slate-700/50">
       <div className="flex flex-wrap items-center gap-3 mb-5">
         <span className="text-2xl">{icono}</span>
-        <h3 className="text-lg font-semibold text-white">{titulo}</h3>
+        <h3 className="text-lg font-semibold" style={{ color: "#fff", fontFamily: "inherit" }}>{titulo}</h3>
         {insignia}
       </div>
       {children}
