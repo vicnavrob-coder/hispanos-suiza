@@ -8,6 +8,7 @@
 const GIST_ID = process.env.GIST_ID ?? "7313e3a55b8f6b3c74d19427fb1f30a2";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN ?? "";
 const FILE_NAME = "social-comments.json";
+export const FEED_TAG = "social-feed";
 
 const META_PAGE_ACCESS_TOKEN = process.env.META_PAGE_ACCESS_TOKEN ?? "";
 const META_PAGE_ID = process.env.META_PAGE_ID ?? "";
@@ -121,7 +122,7 @@ export async function getFeedComments(): Promise<FeedComment[]> {
         Authorization: `token ${GITHUB_TOKEN}`,
         Accept: "application/vnd.github.v3+json",
       },
-      next: { revalidate: 300 },
+      next: { revalidate: 300, tags: [FEED_TAG] },
     });
     if (!res.ok) return [];
     const gist = await res.json();
@@ -186,22 +187,24 @@ export async function syncFeedComments() {
  * solo del cron diario (el plan Hobby de Vercel no permite crons más frecuentes).
  */
 let sincronizando: Promise<unknown> | null = null;
-export async function sincronizarSiHaceFalta(minutos = 30): Promise<void> {
-  if (!GITHUB_TOKEN || !META_PAGE_ACCESS_TOKEN || sincronizando) return;
+export async function sincronizarSiHaceFalta(minutos = 30): Promise<boolean> {
+  if (!GITHUB_TOKEN || !META_PAGE_ACCESS_TOKEN || sincronizando) return false;
   try {
     const res = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
       headers: { Authorization: `token ${GITHUB_TOKEN}`, Accept: "application/vnd.github.v3+json" },
       cache: "no-store",
     });
-    if (!res.ok) return;
+    if (!res.ok) return false;
     const content = (await res.json()).files?.[FILE_NAME]?.content;
     const ultimo = content ? (JSON.parse(content) as FeedData).lastSynced : null;
-    if (ultimo && Date.now() - new Date(ultimo).getTime() < minutos * 60_000) return;
+    if (ultimo && Date.now() - new Date(ultimo).getTime() < minutos * 60_000) return false;
     sincronizando = syncFeedComments();
     const r = await sincronizando;
     console.log("[social-feed] sincronización automática", r);
+    return true;
   } catch (e) {
     console.error("[social-feed] sincronización automática", e);
+    return false;
   } finally {
     sincronizando = null;
   }

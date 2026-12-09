@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { getHistoriasWithSocialPosts, addSocialComments, HISTORIAS_TAG } from "@/lib/historias-comunidad";
 import { getAllSocialComments } from "@/lib/social-media";
-import { syncFeedComments } from "@/lib/social-comments-feed";
+import { syncFeedComments, FEED_TAG } from "@/lib/social-comments-feed";
 import { purgarCVsAntiguos } from "@/lib/cv-queue";
 
 export const runtime = "nodejs";
@@ -30,6 +30,7 @@ export async function GET(req: NextRequest) {
 
     const feed = await syncFeedComments();
     console.log(`[sync-comments] 🌐 Feed global: +${feed.added} (total ${feed.total})`, feed);
+    if (feed.added > 0) revalidateTag(FEED_TAG, { expire: 0 });
 
     // ── 1. Obtener historias con posts en redes sociales ──
     const historias = await getHistoriasWithSocialPosts();
