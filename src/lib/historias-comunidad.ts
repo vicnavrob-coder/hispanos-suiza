@@ -279,14 +279,22 @@ export async function updateSocialPosts(
   id: string,
   socialPosts: HistoriaComunidad["socialPosts"]
 ): Promise<boolean> {
-  const historias = await getHistorias({ fresh: true });
-  if (!historias) return false;
-
-  const idx = historias.findIndex((h) => h.id === id);
-  if (idx === -1) return false;
-
-  historias[idx].socialPosts = socialPosts;
-  return saveHistorias(historias);
+  // Reintentos: GitHub puede tardar unos segundos en devolver la historia recién creada, y otra
+  // escritura (p. ej. el contador de vistas) puede pisar este cambio. Se comprueba que quedó guardado.
+  for (let intento = 0; intento < 5; intento++) {
+    if (intento > 0) await new Promise((r) => setTimeout(r, 3000));
+    const historias = await getHistorias({ fresh: true });
+    const idx = historias?.findIndex((h) => h.id === id) ?? -1;
+    if (!historias || idx === -1) continue;
+    historias[idx].socialPosts = { ...historias[idx].socialPosts, ...socialPosts };
+    if (!(await saveHistorias(historias))) continue;
+    await new Promise((r) => setTimeout(r, 1500));
+    const comprobacion = await getHistorias({ fresh: true });
+    const guardada = comprobacion?.find((h) => h.id === id)?.socialPosts;
+    if (guardada && (!socialPosts?.facebook || guardada.facebook?.postId === socialPosts.facebook.postId) && (!socialPosts?.instagram || guardada.instagram?.postId === socialPosts.instagram.postId)) return true;
+  }
+  console.error(`[historias] ❌ No se pudieron guardar los posts de redes de ${id}`);
+  return false;
 }
 
 // ─────────────────────────────────────────────────────────────

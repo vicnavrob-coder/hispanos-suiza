@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { HistoriaComunidad, SocialComment } from "@/lib/historias-comunidad";
-import { getFeedComments } from "@/lib/social-comments-feed";
+import { after } from "next/server";
+import { getFeedComments, sincronizarSiHaceFalta } from "@/lib/social-comments-feed";
 import { URL_RED } from "@/lib/redes";
 
 interface SidebarComment {
@@ -25,6 +26,8 @@ export default async function SocialCommentsSidebar({
 }) {
   // Comentarios de redes sociales (guardados por el cron)
   const feedComments = await getFeedComments();
+  // Traer comentarios nuevos en segundo plano si la última sincronización tiene más de 30 min
+  after(() => sincronizarSiHaceFalta(30));
   const historiaComments: SidebarComment[] = historiasComunidad.flatMap(h =>
     (h.socialComments ?? []).map(c => ({
       id: c.id,

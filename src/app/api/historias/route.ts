@@ -11,7 +11,7 @@ import { publishToAllSocials } from "@/lib/social-media";
 import { CreateHistoriaSchema, validateData, getValidationErrorMessage } from "@/lib/validation-schemas";
 import { emailHistoriaPublicada } from "@/lib/email-templates";
 
-export const maxDuration = 60;
+export const maxDuration = 180; // publicar en RRSS (Instagram procesa la imagen) + guardar los enlaces
 
 const GMAIL_USER = process.env.NEWSLETTER_GMAIL_USER ?? "";
 const GMAIL_PASS = process.env.NEWSLETTER_GMAIL_PASS ?? "";

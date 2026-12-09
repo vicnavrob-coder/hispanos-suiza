@@ -179,3 +179,30 @@ export async function syncFeedComments() {
     saved,
   };
 }
+
+/**
+ * Sincroniza si la última vez fue hace más de `minutos` (por defecto 30).
+ * Se llama en segundo plano al regenerar las páginas de historias, para no depender
+ * solo del cron diario (el plan Hobby de Vercel no permite crons más frecuentes).
+ */
+let sincronizando: Promise<unknown> | null = null;
+export async function sincronizarSiHaceFalta(minutos = 30): Promise<void> {
+  if (!GITHUB_TOKEN || !META_PAGE_ACCESS_TOKEN || sincronizando) return;
+  try {
+    const res = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
+      headers: { Authorization: `token ${GITHUB_TOKEN}`, Accept: "application/vnd.github.v3+json" },
+      cache: "no-store",
+    });
+    if (!res.ok) return;
+    const content = (await res.json()).files?.[FILE_NAME]?.content;
+    const ultimo = content ? (JSON.parse(content) as FeedData).lastSynced : null;
+    if (ultimo && Date.now() - new Date(ultimo).getTime() < minutos * 60_000) return;
+    sincronizando = syncFeedComments();
+    const r = await sincronizando;
+    console.log("[social-feed] sincronización automática", r);
+  } catch (e) {
+    console.error("[social-feed] sincronización automática", e);
+  } finally {
+    sincronizando = null;
+  }
+}

@@ -81,6 +81,19 @@ ${hashtags.join(" ")}
  * Publica en Instagram (requiere Facebook Graph API)
  * https://developers.facebook.com/docs/instagram-api/guides/content-publishing
  */
+/** Espera a que Instagram termine de procesar el contenedor (status_code FINISHED). Máx. ~40 s. */
+async function esperarContenedorIG(creationId: string): Promise<boolean> {
+  for (let i = 0; i < 20; i++) {
+    try {
+      const r = await fetch(`https://graph.facebook.com/v18.0/${creationId}?fields=status_code&access_token=${INSTAGRAM_ACCESS_TOKEN}`);
+      const j = await r.json();
+      if (j.status_code === "FINISHED") return true;
+      if (j.status_code === "ERROR" || j.status_code === "EXPIRED") return false;
+    } catch {}
+    await new Promise((res) => setTimeout(res, 2000));
+  }
+  return false;
+}
 /** Enlace real del post de Instagram (la API lo da con el campo permalink). */
 async function permalinkInstagram(mediaId: string, fallback: string): Promise<string> {
   try {
@@ -130,6 +143,13 @@ export async function publishToInstagram(
     }
 
     const { id: creationId } = await containerResponse.json();
+
+    // Instagram procesa la imagen en segundo plano: publicar antes de que termine falla (error 9007)
+    if (!(await esperarContenedorIG(creationId))) {
+      console.error("[RRSS] ❌ Instagram: el contenedor no quedó listo", creationId);
+      logger.social("Instagram", undefined, false, new Error("Contenedor no listo: " + creationId));
+      return null;
+    }
 
     // Paso 2: Publicar el container
     const publishResponse = await fetch(
@@ -408,6 +428,13 @@ export async function publishBlogArticleToInstagram(
     }
 
     const { id: creationId } = await containerResponse.json();
+
+    // Instagram procesa la imagen en segundo plano: publicar antes de que termine falla (error 9007)
+    if (!(await esperarContenedorIG(creationId))) {
+      console.error("[RRSS] ❌ Instagram: el contenedor no quedó listo", creationId);
+      logger.social("Instagram", undefined, false, new Error("Contenedor no listo: " + creationId));
+      return null;
+    }
 
     // Paso 2: Publicar el container
     const publishResponse = await fetch(
