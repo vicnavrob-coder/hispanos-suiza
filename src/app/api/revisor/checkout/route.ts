@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getStripe } from "@/lib/stripe";
-import { abrir, PLAN, PRECIO_CHF } from "@/lib/revisor/caso";
+import { abrir, PLAN, PRECIO_CHF, REVISOR_GRATIS } from "@/lib/revisor/caso";
 import type { CasoSellado } from "../analizar/route";
 
 export const runtime = "nodejs";
 
 /** Crea el pago de Stripe para un caso (49 CHF). Solo viaja el id del caso, nunca sus datos. */
 export async function POST(req: NextRequest) {
+  if (REVISOR_GRATIS) return NextResponse.json({ error: "Ahora mismo la revisión completa es gratis." }, { status: 400 });
   try {
     const { caso } = await req.json();
     const { id } = abrir<CasoSellado>("caso", caso);

@@ -4,7 +4,7 @@ import { buildMetadata, BASE_URL, breadcrumbSchema, webAppSchema, faqSchema } fr
 export const metadata: Metadata = buildMetadata({
   title: "Revisor de nóminas, contrato y pagos en Suiza — ¿Te deben dinero?",
   description:
-    "Sube tu contrato, tus nóminas (Lohnabrechnung) y los ingresos del banco: comprobamos si te han pagado bien, qué te llega solo y qué puedes reclamar. Revisión rápida gratis; informe completo y carta en alemán por 49 CHF.",
+    "Sube tu contrato, tus nóminas (Lohnabrechnung) y los ingresos del banco: comprobamos si te han pagado bien, qué te llega solo y qué puedes reclamar. Gratis: informe completo y carta de reclamación en alemán.",
   path: "/herramientas/revisor-nominas",
   ogImage: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=85&auto=format&fit=crop",
   keywords: [

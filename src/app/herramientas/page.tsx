@@ -29,7 +29,7 @@ const herramientas = [
   {
     icono: "🔍",
     titulo: "Revisor de nóminas, contrato y pagos",
-    descripcion: "Sube tus nóminas (y si quieres el contrato, el banco y los papeles de la baja) y te decimos si te han pagado bien y cuánto puedes reclamar. Revisión rápida GRATIS; informe completo y carta de reclamación en alemán por 49 CHF.",
+    descripcion: "Sube tus nóminas (y si quieres el contrato, el banco y los papeles de la baja) y te decimos si te han pagado bien y cuánto puedes reclamar. GRATIS: informe completo y carta de reclamación en alemán.",
     estado: "disponible",
     href: "/herramientas/revisor-nominas",
     color: "bg-rose-50 border-rose-200",

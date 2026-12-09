@@ -7,9 +7,10 @@
  */
 import crypto from "node:crypto";
 import { getStripe } from "@/lib/stripe";
+import { REVISOR_GRATIS } from "./config";
 
 export const CADUCIDAD_DIAS = 30;
-export const PRECIO_CHF = 49;
+export { PRECIO_CHF, REVISOR_GRATIS } from "./config";
 export const PLAN = "revisor-nominas";
 
 function clave(): Buffer {
@@ -52,6 +53,7 @@ export function nuevoId(): string {
 
 /** ¿Ha pagado este caso? (sesión de Stripe pagada para este id, o token de administrador). */
 export async function estaPagado(casoId: string, sessionId?: unknown, adminToken?: unknown): Promise<boolean> {
+  if (REVISOR_GRATIS) return true;
   const admin = process.env.ADMIN_TOKEN;
   if (admin && typeof adminToken === "string" && adminToken.length > 0 && adminToken === admin) return true;
   if (typeof sessionId !== "string" || !sessionId.startsWith("cs_")) return false;

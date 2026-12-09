@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { mdAHtml } from "@/lib/revisor/md";
+import { REVISOR_GRATIS, PRECIO_CHF } from "@/lib/revisor/config";
 
 /* ─── Configuración ─────────────────────────────────────────────── */
 
@@ -16,7 +17,7 @@ const CASILLAS: { id: Categoria; titulo: string; ayuda: string; max: number; obl
   { id: "accidente", titulo: "Suva / seguro de accidentes", ayuda: "Solo si tuviste un accidente: declaración o cálculo del Taggeld", max: 2 },
 ];
 
-const PRECIO = 49;
+const PRECIO = PRECIO_CHF;
 const CLAVE_LS = "revisor-caso-v1";
 const DIAS_CADUCIDAD = 30;
 const MIMES_OK = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
@@ -100,7 +101,7 @@ export default function RevisorNominasPage() {
       const conSesion = sessionId ? { ...g, sessionId } : g;
       if (sessionId) localStorage.setItem(CLAVE_LS, JSON.stringify(conSesion));
       setGuardado(conSesion);
-      if (conSesion.sessionId || adminRef.current) void cargarInforme(conSesion);
+      if (REVISOR_GRATIS || conSesion.sessionId || adminRef.current) void cargarInforme(conSesion);
       else setFase("resumen");
     } else {
       setFase("subir");
@@ -208,7 +209,7 @@ export default function RevisorNominasPage() {
       localStorage.setItem(CLAVE_LS, JSON.stringify(g));
       setGuardado(g);
       setArchivos([]);
-      if (adminRef.current) await cargarInforme(g);
+      if (REVISOR_GRATIS || adminRef.current) await cargarInforme(g);
       else setFase("resumen");
       window.scrollTo({ top: 0 });
     } catch (e) {
@@ -447,7 +448,7 @@ function Subida(p: {
         disabled={p.leyendo || !p.hayNominas || !p.consentimiento}
         className="w-full bg-red-600 text-white font-bold py-3.5 rounded-full disabled:opacity-40 active:bg-red-700 transition-colors"
       >
-        {p.leyendo ? `Leyendo documentos… ${hechos}/${p.archivos.length}` : "Revisar mis documentos gratis"}
+        {p.leyendo ? `Leyendo documentos… ${hechos}/${p.archivos.length}` : REVISOR_GRATIS ? "Revisar mis documentos (gratis)" : "Revisar mis documentos gratis"}
       </button>
       {p.leyendo && <p className="text-xs text-center text-gray-500">Cada documento tarda entre 20 segundos y un minuto. No cierres esta página.</p>}
     </div>
@@ -490,6 +491,7 @@ function ResumenGratis({ g, pagar, pagando, cancelado, empezarDeNuevo }: { g: Ca
         </div>
       </div>
 
+      {!REVISOR_GRATIS && (
       <section className="rounded-2xl border border-gray-200 bg-white p-5">
         <h2 className="font-bold text-gray-900 mb-2">Informe completo + carta en alemán · {PRECIO} CHF</h2>
         <ul className="text-sm text-gray-700 space-y-1.5 mb-4">
@@ -502,6 +504,7 @@ function ResumenGratis({ g, pagar, pagando, cancelado, empezarDeNuevo }: { g: Ca
           {pagando ? "Abriendo el pago…" : `Ver el informe completo (${PRECIO} CHF)`}
         </button>
       </section>
+      )}
 
       {g.dudas.length > 0 && (
         <p className="text-xs text-gray-500">Hay {g.dudas.length} dato{g.dudas.length === 1 ? "" : "s"} que no se ha{g.dudas.length === 1 ? "" : "n"} podido leer bien; el informe completo los detalla.</p>
