@@ -44,8 +44,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         respuesta: "No. Los documentos se leen y se descartan en el momento. El resultado viaja cifrado y solo se guarda en tu navegador, que lo borra a los 30 días. Nosotros solo guardamos un registro anónimo, sin nombres ni datos de salud.",
       },
       {
-        pregunta: "¿Es asesoramiento jurídico?",
-        respuesta: "No. Es una revisión orientativa hecha con tus documentos y la ley suiza vigente. Si la empresa o la aseguradora no te dan la razón, consulta con tu sindicato (Unia, Syna) o con un abogado.",
+        pregunta: "¿En qué se basa la revisión?",
+        respuesta: "En tus propios documentos y en la ley suiza vigente: cada punto está fundamentado y contrastado con bases legales (Código de Obligaciones, ley del seguro de accidentes UVG, ATSG...).",
       },
     ]),
   ];

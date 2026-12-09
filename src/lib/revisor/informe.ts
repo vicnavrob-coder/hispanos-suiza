@@ -50,6 +50,6 @@ export function informeMarkdown(exp: Expediente, r: Resultado, dudas: string[] =
     s += `\n</details>\n`;
   }
   if (dudas.length) s += `\n## Datos que no he podido leer bien\n\n${dudas.map((d) => `- ${d}`).join("\n")}\n`;
-  s += `\n---\n*Revisión orientativa hecha con tus documentos y la ley suiza vigente. No es asesoramiento jurídico. Si la empresa o la aseguradora no te dan la razón, consulta con tu sindicato (Unia, Syna) o con un abogado.*\n`;
+  s += `\n---\n*Revisión hecha con tus documentos, fundamentada y contrastada con bases legales.*\n`;
   return s;
 }

@@ -286,8 +286,7 @@ export default function RevisorNominasPage() {
       ) : null}
 
       <footer className="mt-10 text-xs text-gray-400 leading-relaxed border-t border-gray-100 pt-4">
-        Revisión orientativa hecha con tus documentos y la ley suiza vigente; no es asesoramiento jurídico. Si la empresa o la
-        aseguradora no te dan la razón, consulta con tu sindicato (Unia, Syna) o con un abogado. Tus documentos no se guardan: se
+        Revisión hecha con tus documentos, fundamentada y contrastada con bases legales. Tus documentos no se guardan: se
         leen y se descartan. El resultado se guarda cifrado solo en tu navegador y se borra a los {DIAS_CADUCIDAD} días.
       </footer>
     </div>
@@ -523,7 +522,7 @@ function Informe({ g, informe, adminToken, empezarDeNuevo }: { g: CasoGuardado; 
     <div className="space-y-6">
       <article className="informe-revisor rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 text-sm text-gray-800" dangerouslySetInnerHTML={{ __html: html }} />
       <div className="flex flex-wrap gap-3 print:hidden">
-        <button onClick={() => window.print()} className="text-sm font-semibold px-4 py-2 rounded-full border border-gray-300 bg-white">🖨️ Imprimir o guardar en PDF</button>
+        <BotonesDocumento md={informe} titulo="Revisión de tus nóminas y pagos" archivo="revision-nominas.pdf" />
         <button onClick={empezarDeNuevo} className="text-sm text-gray-500 underline">Empezar una revisión nueva</button>
       </div>
       {g.hayCarta === false ? (
@@ -601,7 +600,7 @@ function FormCarta({ g, adminToken }: { g: CasoGuardado; adminToken: string | nu
           >
             {copiado ? "¡Copiada!" : "Copiar texto"}
           </button>
-          <button onClick={() => window.print()} className="text-sm font-semibold px-4 py-2 rounded-full border border-gray-300">🖨️ Imprimir o PDF</button>
+          <BotonesDocumento md={texto} titulo={carta.asunto} archivo={`carta-reclamacion-${idioma}.pdf`} />
           <button onClick={() => setCarta(null)} className="text-sm text-gray-500 underline">Cambiar datos</button>
         </div>
       </section>
@@ -630,6 +629,65 @@ function FormCarta({ g, adminToken }: { g: CasoGuardado; adminToken: string | nu
         {cargando ? "Redactando la carta (1–2 minutos)…" : "Escribir la carta"}
       </button>
     </form>
+  );
+}
+
+/* ─── Descargar PDF / imprimir (solo el documento, sin la web) ──── */
+
+const escHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** Imprime solo el documento, desde un iframe oculto con su propio HTML. */
+function imprimirDocumento(titulo: string, html: string) {
+  const iframe = document.createElement("iframe");
+  iframe.setAttribute("aria-hidden", "true");
+  iframe.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  document.body.appendChild(iframe);
+  const doc = iframe.contentDocument!;
+  doc.open();
+  doc.write(
+    `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${escHtml(titulo)}</title><style>` +
+      `body{font-family:Arial,Helvetica,sans-serif;color:#111827;font-size:12px;margin:0;padding:0}` +
+      `@page{size:A4;margin:16mm}${ESTILOS}</style></head><body><div class="informe-revisor">` +
+      html.replace(/<details>/g, "<details open>") +
+      `</div></body></html>`
+  );
+  doc.close();
+  setTimeout(() => {
+    iframe.contentWindow?.focus();
+    iframe.contentWindow?.print();
+    setTimeout(() => iframe.remove(), 60_000);
+  }, 250);
+}
+
+function BotonesDocumento({ md, titulo, archivo }: { md: string; titulo: string; archivo: string }) {
+  const [generando, setGenerando] = useState(false);
+  const [fallo, setFallo] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        disabled={generando}
+        onClick={async () => {
+          setGenerando(true);
+          setFallo(false);
+          try {
+            const { descargarPdfMarkdown } = await import("@/lib/revisor/pdf");
+            await descargarPdfMarkdown(md, archivo);
+          } catch {
+            setFallo(true);
+          } finally {
+            setGenerando(false);
+          }
+        }}
+        className="text-sm font-semibold px-4 py-2 rounded-full bg-gray-900 text-white disabled:opacity-50"
+      >
+        {generando ? "Generando PDF…" : "⬇️ Descargar PDF"}
+      </button>
+      <button type="button" onClick={() => imprimirDocumento(titulo, mdAHtml(md))} className="text-sm font-semibold px-4 py-2 rounded-full border border-gray-300 bg-white">
+        🖨️ Imprimir
+      </button>
+      {fallo && <span className="text-xs text-red-700 self-center">No se ha podido crear el PDF. Usa «Imprimir» y elige «Guardar como PDF».</span>}
+    </>
   );
 }
 
