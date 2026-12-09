@@ -32,20 +32,27 @@ def _leer_env():
     return env
 
 
-def _get(url, timeout=20):
-    """GET JSON. Devuelve (datos, error)."""
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return json.load(r), None
-    except urllib.error.HTTPError as e:
+def _get(url, timeout=40, intentos=3):
+    """GET JSON con reintentos ante cortes o tiempos agotados. Devuelve (datos, error)."""
+    import time as _t
+    error = None
+    for i in range(intentos):
         try:
-            msg = json.loads(e.read()).get("error", {}).get("message", "")
-        except Exception:
-            msg = str(e)
-        return None, "HTTP %s: %s" % (e.code, msg[:160])
-    except Exception as e:
-        return None, str(e)[:160]
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.load(r), None
+        except urllib.error.HTTPError as e:
+            try:
+                msg = json.loads(e.read()).get("error", {}).get("message", "")
+            except Exception:
+                msg = str(e)
+            error = "HTTP %s: %s" % (e.code, msg[:160])
+            if e.code < 500 and e.code != 429:
+                return None, error  # error definitivo (permiso, parámetro...): no reintentar
+        except Exception as e:
+            error = str(e)[:160]
+        _t.sleep(2 * (i + 1))
+    return None, error
 
 
 def _graph(path, token):
@@ -71,6 +78,22 @@ def _primera_linea(texto, n=90):
     return t if len(t) <= n else t[: n - 1] + "…"
 
 
+def _adjunto(p, campo):
+    for a in ((p.get("attachments") or {}).get("data") or []):
+        if a.get(campo):
+            return a[campo]
+    return ""
+
+
+def _tipo_fb(p):
+    tipos = {"photo": "foto", "video": "vídeo", "video_inline": "vídeo", "video_autoplay": "vídeo", "album": "álbum", "share": "enlace", "link": "enlace", "event": "evento"}
+    for a in ((p.get("attachments") or {}).get("data") or []):
+        t = (a.get("media_type") or a.get("type") or "").lower()
+        if t:
+            return tipos.get(t, t)
+    return "texto"
+
+
 # ─── Facebook ────────────────────────────────────────────────────────────────
 
 def recoger_facebook(token, page_id):
@@ -84,11 +107,12 @@ def recoger_facebook(token, page_id):
         return fb
     fb.update(ok=True, nombre=pagina.get("name", ""), seguidores=pagina.get("followers_count") or pagina.get("fan_count") or 0)
 
-    posts, _ = _paginar("%s/posts?fields=id,created_time,message,permalink_url,shares,reactions.summary(true).limit(0),comments.summary(true).limit(0)&limit=50" % page_id, token, 100)
+    posts, _ = _paginar("%s/posts?fields=id,created_time,message,story,permalink_url,shares,attachments{media_type,type,title,description},reactions.summary(true).limit(0),comments.summary(true).limit(0)&limit=50" % page_id, token, 100)
     for p in posts:
         fb["posts"].append({
             "red": "facebook", "id": p["id"], "fecha": p.get("created_time", ""),
-            "texto": _primera_linea(p.get("message")), "url": p.get("permalink_url", ""),
+            "texto": _primera_linea(p.get("message") or _adjunto(p, "description") or _adjunto(p, "title") or p.get("story")),
+            "url": p.get("permalink_url", ""), "tipo": _tipo_fb(p),
             "reacciones": ((p.get("reactions") or {}).get("summary") or {}).get("total_count", 0),
             "comentarios": ((p.get("comments") or {}).get("summary") or {}).get("total_count", 0),
             "compartidos": (p.get("shares") or {}).get("count", 0),
