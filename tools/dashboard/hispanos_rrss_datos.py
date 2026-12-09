@@ -167,7 +167,7 @@ def recoger_instagram(token, ig_id):
     for m in media:
         item = {
             "red": "instagram", "id": m["id"], "fecha": m.get("timestamp", ""),
-            "texto": _primera_linea(m.get("caption")), "url": m.get("permalink", ""),
+            "texto": _primera_linea(m.get("caption")), "texto_completo": m.get("caption") or "", "url": m.get("permalink", ""),
             "tipo": "reel" if m.get("media_type") == "VIDEO" else ("carrusel" if m.get("media_type") == "CAROUSEL_ALBUM" else "imagen"),
             "reacciones": m.get("like_count", 0), "comentarios": m.get("comments_count", 0), "compartidos": None,
         }
@@ -216,6 +216,55 @@ def recoger_tiktok(usuario=TIKTOK_USUARIO):
     return tt
 
 
+
+# ─── YouTube (página pública + feed RSS, sin necesidad de permisos) ───────────
+
+YT_CANAL = "UCeImY_6is5XFAL3L6FeOUfQ"
+YT_USUARIO = "HispanosEnSuiza"
+
+
+def recoger_youtube():
+    yt = {"ok": False, "error": None, "usuario": "@" + YT_USUARIO, "canal": YT_CANAL, "nombre": "", "suscriptores": None,
+          "num_videos": 0, "descripcion": "", "videos": [], "url": "https://www.youtube.com/@" + YT_USUARIO}
+    try:
+        req = urllib.request.Request(yt["url"], headers={"User-Agent": UA, "Accept-Language": "es-ES,es;q=0.9", "Cookie": "SOCS=CAI; CONSENT=YES+1"})
+        html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+        m = re.search(r"var ytInitialData = (\{.*?\});</script>", html)
+        if m:
+            data = m.group(1)
+            textos = re.findall(r'"content":"([^"]{1,80})"', data)
+            yt["nombre"] = textos[0] if textos else ""
+            for t in textos:
+                sm = re.match(r"([\d.,]+)\s*(mil|M)?\s*suscriptor", t)
+                if sm:
+                    num = float(sm.group(1).replace(".", "").replace(",", "."))
+                    yt["suscriptores"] = int(num * (1000 if sm.group(2) == "mil" else 1000000 if sm.group(2) == "M" else 1))
+                vm = re.match(r"([\d.,]+)\s*v[ií]deos?", t)
+                if vm:
+                    yt["num_videos"] = int(vm.group(1).replace(".", "").replace(",", ""))
+            d = re.search(r'"description":"([^"]*)"', data)
+            yt["descripcion"] = d.group(1) if d else ""
+        # Vídeos (últimos 15) con visualizaciones y me gusta desde el feed RSS público
+        req = urllib.request.Request("https://www.youtube.com/feeds/videos.xml?channel_id=" + YT_CANAL, headers={"User-Agent": UA})
+        xml = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+        for entrada in re.findall(r"<entry>(.*?)</entry>", xml, re.S):
+            g = lambda pat: (re.search(pat, entrada, re.S) or [None, ""])[1]
+            vid = g(r"<yt:videoId>(.*?)</yt:videoId>")
+            vistas = g(r'<media:statistics views="(\d+)"')
+            likes = g(r'<media:starRating count="(\d+)"')
+            yt["videos"].append({
+                "red": "youtube", "id": vid, "fecha": g(r"<published>(.*?)</published>"),
+                "texto": _primera_linea(g(r"<title>(.*?)</title>")), "url": "https://www.youtube.com/watch?v=" + vid,
+                "duracion": None, "likes": int(likes) if likes else 0, "comentarios": None,
+                "vistas": int(vistas) if vistas else None,
+                "short": "/shorts/" in entrada,
+            })
+        yt["num_videos"] = max(yt["num_videos"], len(yt["videos"]))
+        yt["ok"] = True
+    except Exception as e:
+        yt["error"] = str(e)[:160]
+    return yt
+
 # ─── Web: comentarios traídos y publicaciones automáticas ────────────────────
 
 def recoger_web():
@@ -248,7 +297,7 @@ def recoger_web():
 
 # ─── Historial diario (control) ──────────────────────────────────────────────
 
-def actualizar_historial(fb, ig, tt):
+def actualizar_historial(fb, ig, tt, yt=None):
     """Guarda la foto de hoy y devuelve el historial completo {fecha: foto}."""
     try:
         hist = json.load(open(HISTORIAL, encoding="utf-8")) if os.path.exists(HISTORIAL) else {}
@@ -256,10 +305,10 @@ def actualizar_historial(fb, ig, tt):
         hist = {}
     hoy = datetime.now().strftime("%Y-%m-%d")
     foto = {
-        "seguidores": {"facebook": fb.get("seguidores", 0), "instagram": ig.get("seguidores", 0), "tiktok": tt.get("seguidores", 0)},
+        "seguidores": {"facebook": fb.get("seguidores", 0), "instagram": ig.get("seguidores", 0), "tiktok": tt.get("seguidores", 0), "youtube": (yt or {}).get("suscriptores") or 0},
         "videos": {},
     }
-    for v in fb.get("videos", []) + ig.get("videos", []):
+    for v in fb.get("videos", []) + ig.get("videos", []) + (yt or {}).get("videos", []):
         foto["videos"]["%s:%s" % (v["red"], v["id"])] = {"likes": v.get("likes", 0), "comentarios": v.get("comentarios", 0), "vistas": v.get("vistas")}
     if fb.get("ok") or ig.get("ok"):
         hist[hoy] = foto
@@ -280,9 +329,10 @@ def recoger_rrss():
     fb = recoger_facebook(token, env.get("META_PAGE_ID", ""))
     ig = recoger_instagram(token, env.get("META_IG_USER_ID", ""))
     tt = recoger_tiktok()
+    yt = recoger_youtube()
     web = recoger_web()
-    hist = actualizar_historial(fb, ig, tt)
-    return {"facebook": fb, "instagram": ig, "tiktok": tt, "web": web, "historial": hist,
+    hist = actualizar_historial(fb, ig, tt, yt)
+    return {"facebook": fb, "instagram": ig, "tiktok": tt, "youtube": yt, "web": web, "historial": hist,
             "generado": datetime.now().isoformat()}
 
 

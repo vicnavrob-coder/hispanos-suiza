@@ -4,11 +4,12 @@ Gráficas en SVG propio (sin librerías externas), tema claro, menú lateral, ad
 """
 import html
 import json
+import re
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 
 ROJO = "#C8102E"
-C = {"facebook": "#1877F2", "instagram": "#E1306C", "tiktok": "#111827", "web": "#C8102E", "google": "#34A853",
+C = {"facebook": "#1877F2", "instagram": "#E1306C", "tiktok": "#111827", "youtube": "#FF0000", "web": "#C8102E", "google": "#34A853",
      "azul": "#2563EB", "verde": "#059669", "ambar": "#D97706", "morado": "#7C3AED", "gris": "#94A3B8"}
 PAISES = {"Switzerland": "Suiza", "Spain": "España", "Colombia": "Colombia", "Mexico": "México", "Argentina": "Argentina",
           "Venezuela": "Venezuela", "Peru": "Perú", "Chile": "Chile", "Ecuador": "Ecuador", "United States": "EE. UU.",
@@ -269,6 +270,9 @@ def alertas(d):
     tt = rr.get("tiktok") or {}
     if tt.get("ok") and not tt.get("videos"):
         out.append(("aviso", "<b>TikTok @hispanosensuiza</b> está vacío: 0 vídeos y %s. Subir el primer vídeo y poner la biografía con el enlace a la web." % ("sin biografía" if not tt.get("bio") else "con biografía")))
+    yt = rr.get("youtube") or {}
+    if yt.get("ok") and not yt.get("num_videos"):
+        out.append(("aviso", "<b>YouTube @HispanosEnSuiza</b> está vacío: 0 vídeos%s. Los reels de Instagram se pueden subir como Shorts." % (" y sin descripción" if not yt.get("descripcion") else "")))
     if rr and not ((rr.get("instagram") or {}).get("permiso_vistas") or (rr.get("facebook") or {}).get("permiso_vistas")):
         out.append(("info", "Las <b>visualizaciones y el alcance</b> de publicaciones y vídeos no se pueden leer: al token de Meta le faltan los permisos <code>instagram_manage_insights</code> y <code>read_insights</code>."))
     bd = d.get("bd") or {}
@@ -295,7 +299,7 @@ def alertas(d):
 
 def sec_resumen(d):
     w, g, bd, br, rr, st = d.get("web") or {}, d.get("google") or {}, d.get("bd") or {}, d.get("brevo") or {}, d.get("rrss") or {}, d.get("stripe") or {}
-    seg = sum((rr.get(r) or {}).get("seguidores", 0) for r in ("facebook", "instagram", "tiktok"))
+    seg = sum((rr.get(r) or {}).get("seguidores", 0) for r in ("facebook", "instagram", "tiktok")) + ((rr.get("youtube") or {}).get("suscriptores") or 0)
     usuarios = bd.get("usuarios", [])
     reg30 = sum(1 for u in usuarios if dt(u.get("createdAt")) and dt(u.get("createdAt")) >= datetime.now() - timedelta(days=30))
     ingresos90 = sum(p["importe"] for p in st.get("pagos", []))
@@ -310,7 +314,7 @@ def sec_resumen(d):
         kpi("Visitantes totales", n(w.get("usuarios_total")), "desde el lanzamiento (01/10/2026)", C["azul"], "🌍"),
         kpi("Usuarios registrados", n(len(usuarios)), "+%s en 30 días" % n(reg30), C["verde"], "👤"),
         kpi("Suscriptores newsletter", n(br.get("total")), "%s en la base de datos de la web" % n(len(bd.get("suscriptores", []))), C["morado"], "✉️"),
-        kpi("Seguidores en redes", n(seg), "FB %s · IG %s · TikTok %s" % tuple(n((rr.get(r) or {}).get("seguidores", 0)) for r in ("facebook", "instagram", "tiktok")), C["facebook"], "📱"),
+        kpi("Seguidores en redes", n(seg), "FB %s · IG %s · TikTok %s · YouTube %s" % (tuple(n((rr.get(r) or {}).get("seguidores", 0)) for r in ("facebook", "instagram", "tiktok")) + (n((rr.get("youtube") or {}).get("suscriptores") or 0),)), C["facebook"], "📱"),
         kpi("Clics desde Google", n(g.get("clics")), variacion(g.get("clics", 0), g.get("clics_prev", 0)), C["google"], "🔍"),
         kpi("Ingresos (90 días)", chf(ingresos90), "MRR %s · %s suscripciones" % (chf(st.get("mrr", 0)), n(st.get("suscripciones", 0))), C["ambar"], "💰"),
         kpi("Uso de herramientas", n(len(revisor) + cv_gen), "%s revisiones de nómina · %s CV generados" % (n(len(revisor)), n(cv_gen)), C["morado"], "🧰"),
@@ -427,40 +431,163 @@ def sec_usuarios(d):
             + tarjeta("📧 Campañas de email enviadas (Brevo)", tabla(["Fecha", "Campaña", "Enviados", "Aperturas", "Clics"], camp, {2: "num", 3: "num", 4: "num"})))
 
 
+DIAS_SEMANA = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+EXPLICACIONES = {
+    "facebook": [
+        ("Seguidores", "personas que siguen la página y ven sus publicaciones en su muro."),
+        ("Reacciones", "«Me gusta», «Me encanta», «Me divierte»… en cada publicación."),
+        ("Comentarios", "respuestas escritas: es la interacción que más valora Facebook."),
+        ("Compartidos", "veces que alguien publicó tu contenido en su muro o lo envió: es lo que más alcance da."),
+        ("Interacciones", "reacciones + comentarios + compartidos."),
+        ("Tasa de interacción", "interacciones medias por publicación ÷ seguidores. En Facebook, más de un 1 % ya es bueno y más de un 3 % es muy bueno."),
+    ],
+    "instagram": [
+        ("Seguidores", "cuentas que siguen @hispanosensuiza."),
+        ("Me gusta", "corazones en cada publicación."),
+        ("Comentarios", "respuestas escritas: Instagram muestra más lo que genera conversación."),
+        ("Reels", "vídeos cortos verticales: es el formato que Instagram más enseña a gente que aún no te sigue."),
+        ("Interacciones", "me gusta + comentarios (los compartidos y guardados necesitan el permiso de estadísticas de Meta)."),
+        ("Tasa de interacción", "interacciones medias por publicación ÷ seguidores. En Instagram, más de un 3 % es buena señal."),
+    ],
+}
+
+
+def _inter(p):
+    return (p.get("reacciones") or 0) + (p.get("comentarios") or 0) + (p.get("compartidos") or 0)
+
+
+def _media(vals):
+    vals = list(vals)
+    return sum(vals) / len(vals) if vals else 0
+
+
+def _conclusiones(red, posts, seguidores):
+    """Frases en lenguaje claro sacadas de los datos."""
+    out = []
+    if len(posts) < 4:
+        return ["Todavía hay pocas publicaciones para sacar conclusiones."]
+    por_tipo = defaultdict(list)
+    for p in posts:
+        por_tipo[p.get("tipo") or "post"].append(_inter(p))
+    medias = {t: _media(v) for t, v in por_tipo.items() if len(v) >= 2}
+    if len(medias) >= 2:
+        orden_t = sorted(medias, key=medias.get, reverse=True)
+        mejor, peor = orden_t[0], orden_t[1]  # se compara con el segundo mejor, no con el peor
+        if medias[peor] > 0 and medias[mejor] / medias[peor] >= 1.5:
+            out.append("Los <b>%s</b> funcionan mejor: tienen de media <b>%s veces más interacción</b> que el siguiente formato, %s (%s frente a %s por publicación)." % (
+                e(mejor + "s" if not mejor.endswith("s") else mejor), n(medias[mejor] / medias[peor], 1), e(peor + "s" if not peor.endswith("s") else peor), n(medias[mejor], 1), n(medias[peor], 1)))
+        else:
+            out.append("El tipo de publicación con más interacción media es <b>%s</b> (%s por publicación)." % (e(mejor), n(medias[mejor], 1)))
+    por_dia = defaultdict(list)
+    por_hora = defaultdict(list)
+    for p in posts:
+        d = dt(p["fecha"])
+        if d:
+            por_dia[d.weekday()].append(_inter(p))
+            por_hora[d.hour].append(_inter(p))
+    dias_ok = {k: _media(v) for k, v in por_dia.items() if len(v) >= 2}
+    if dias_ok:
+        md = max(dias_ok, key=dias_ok.get)
+        out.append("El día con más interacción es el <b>%s</b> (%s de media por publicación)." % (DIAS_SEMANA[md].lower(), n(dias_ok[md], 1)))
+    horas_ok = {k: _media(v) for k, v in por_hora.items() if len(v) >= 2}
+    if horas_ok:
+        mh = max(horas_ok, key=horas_ok.get)
+        out.append("La mejor franja horaria es sobre las <b>%02d:00</b>." % mh)
+    p30 = [p for p in posts if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30)]
+    if p30 and seguidores:
+        tasa = _media(_inter(p) for p in p30) / seguidores * 100
+        ref = 1 if red == "facebook" else 3
+        out.append("Tasa de interacción de los últimos 30 días: <b>%s %%</b> (%s; referencia: %s %%)." % (n(tasa, 2), "por encima de lo habitual" if tasa >= ref else "por debajo de lo habitual", ref))
+    sin_coment = sum(1 for p in p30 if not p.get("comentarios"))
+    if p30 and sin_coment / len(p30) > 0.7:
+        out.append("El %s de las publicaciones del mes no tiene comentarios: terminar con una pregunta ayuda a abrir conversación." % pct(sin_coment / len(p30), 0))
+    return out
+
+
+def _explicaciones(red):
+    filas = EXPLICACIONES.get(red, [])
+    return '<div class="explica"><b>¿Qué significa cada dato?</b><ul>%s</ul></div>' % "".join("<li><b>%s</b>: %s</li>" % (a, b) for a, b in filas)
+
+
 def _red_seccion(red, datos, hist):
     if not datos or not datos.get("ok"):
-        return tarjeta("%s" % red.capitalize(), vacio("No se han podido leer los datos: %s" % e((datos or {}).get("error"))))
+        return tarjeta(red.capitalize(), vacio("No se han podido leer los datos: %s" % e((datos or {}).get("error"))))
     col = C[red]
     posts = datos.get("posts", [])
     ahora = datetime.now()
+    seg = datos.get("seguidores", 0)
     p30 = [p for p in posts if dt(p["fecha"]) and dt(p["fecha"]) >= ahora - timedelta(days=30)]
-    inter = lambda p: (p.get("reacciones") or 0) + (p.get("comentarios") or 0) + (p.get("compartidos") or 0)
-    i30 = sum(inter(p) for p in p30)
+    p30a = [p for p in posts if dt(p["fecha"]) and ahora - timedelta(days=60) <= dt(p["fecha"]) < ahora - timedelta(days=30)]
+    i30 = sum(_inter(p) for p in p30)
+    i30a = sum(_inter(p) for p in p30a)
+    reac = sum(p.get("reacciones") or 0 for p in p30)
+    com = sum(p.get("comentarios") or 0 for p in p30)
+    comp = sum(p.get("compartidos") or 0 for p in p30)
+    tasa = (_media(_inter(p) for p in p30) / seg * 100) if (p30 and seg) else 0
     fechas_h = sorted(hist)
-    seg_hist = [(hist[f].get("seguidores") or {}).get(red, 0) for f in fechas_h]
     hace7 = [f for f in fechas_h if f <= (ahora - timedelta(days=7)).strftime("%Y-%m-%d")]
-    delta = (datos.get("seguidores", 0) - (hist[hace7[-1]]["seguidores"].get(red, 0))) if hace7 else None
+    delta = (seg - (hist[hace7[-1]]["seguidores"].get(red, 0))) if hace7 else None
+    nombre_reac = "Reacciones" if red == "facebook" else "Me gusta"
     kpis = "".join([
-        kpi("Seguidores", n(datos.get("seguidores")), ("%s%s en 7 días" % ("+" if delta and delta > 0 else "", n(delta))) if delta is not None else "evolución: desde el %s" % (fecha(fechas_h[0], False) if fechas_h else "hoy"), col),
-        kpi("Publicaciones (30 días)", n(len(p30)), "%s en total registradas" % n(len(posts)), col),
-        kpi("Interacciones (30 días)", n(i30), "media %s por publicación" % (n(i30 / len(p30), 1) if p30 else "—"), col),
-        kpi("Vídeos", n(len(datos.get("videos", []))), "subidos (todos)", col),
+        kpi("Seguidores", n(seg), ("%s%s en 7 días" % ("+" if delta and delta > 0 else "", n(delta))) if delta is not None else "crecimiento: se mide desde el %s" % (fecha(fechas_h[0], False) if fechas_h else "hoy"), col),
+        kpi("Publicaciones (30 días)", n(len(p30)), "%s por semana · %s el mes anterior" % (n(len(p30) / 4.3, 1), n(len(p30a))), col),
+        kpi("Interacciones (30 días)", n(i30), variacion(i30, i30a, "vs 30 días anteriores"), col),
+        kpi("Tasa de interacción", n(tasa, 2) + " %", "interacciones por publicación ÷ seguidores (ref. %s %%)" % (1 if red == "facebook" else 3), col),
+        kpi(nombre_reac + " (30 días)", n(reac), "media %s por publicación" % n(reac / len(p30), 1) if p30 else "", col),
+        kpi("Comentarios (30 días)", n(com), "media %s por publicación" % n(com / len(p30), 1) if p30 else "", col),
+        kpi("Compartidos (30 días)" if red == "facebook" else "Vídeos (reels)", n(comp) if red == "facebook" else n(len(datos.get("videos", []))),
+            ("media %s por publicación" % n(comp / len(p30), 1) if p30 else "") if red == "facebook" else "%s en total publicados" % n(datos.get("total") or len(posts)), col),
+        kpi("Mejor publicación del mes", n(max((_inter(p) for p in p30), default=0)), "interacciones", col),
     ])
-    etq, vals = _semanas(posts, "fecha", inter)
+    concl = "".join("<li>%s</li>" % c for c in _conclusiones(red, posts, seg))
+    # Rendimiento por tipo
+    por_tipo = defaultdict(list)
+    for p in posts:
+        por_tipo[p.get("tipo") or "post"].append(_inter(p))
+    filas_tipo = [[e(t.capitalize()), n(len(v)), n(_media(v), 1), n(max(v) if v else 0)] for t, v in sorted(por_tipo.items(), key=lambda x: -_media(x[1]))]
+    # Día y hora
+    por_dia = defaultdict(list)
+    por_hora = defaultdict(list)
+    for p in posts:
+        d = dt(p["fecha"])
+        if d:
+            por_dia[d.weekday()].append(_inter(p))
+            por_hora[d.hour].append(_inter(p))
+    dias_vals = [round(_media(por_dia.get(i, [])), 1) for i in range(7)]
+    horas = sorted(por_hora)
+    etq, vals = _semanas(posts, "fecha", _inter)
     etq2, vals2 = _semanas(posts, "fecha")
-    top = sorted(p30, key=inter, reverse=True)[:6]
-    filas_top = [[fecha(p["fecha"]), '<a href="%s" target="_blank">%s</a>' % (e(p["url"]), e(p.get("texto") or "(%s sin texto)" % (p.get("tipo") or "publicación"))), e(p.get("tipo") or "post"), n(p.get("reacciones")), n(p.get("comentarios")), n(p.get("compartidos"))] for p in top]
-    ult = [[fecha(p["fecha"]), '<a href="%s" target="_blank">%s</a>' % (e(p["url"]), e(p.get("texto") or "(%s sin texto)" % (p.get("tipo") or "publicación"))), e(p.get("tipo") or "post"), n(p.get("reacciones")), n(p.get("comentarios")), n(p.get("compartidos"))] for p in posts[:15]]
-    graf_seg = grafica_linea([("Seguidores", seg_hist, col)], [f[8:10] + "/" + f[5:7] for f in fechas_h], alto=200, ancho=560, leyenda="ultimo") if len(fechas_h) >= 2 else vacio("La evolución de seguidores se irá dibujando: se guarda una foto cada día que se abre el dashboard (desde el %s)." % (fecha(fechas_h[0], False) if fechas_h else "hoy"))
+    fila = lambda p: [fecha(p["fecha"]), '<a href="%s" target="_blank">%s</a>' % (e(p["url"]), e(p.get("texto") or "(%s sin texto)" % (p.get("tipo") or "publicación"))), e(p.get("tipo") or "post"), n(p.get("reacciones")), n(p.get("comentarios")), n(p.get("compartidos")), n(_inter(p))]
+    cab = ["Fecha", "Publicación", "Tipo", "❤️ " + nombre_reac, "💬 Coment.", "🔁 Compart.", "Total"]
+    al = {3: "num", 4: "num", 5: "num", 6: "num"}
+    top = sorted(p30, key=_inter, reverse=True)[:8]
+    seg_hist = [(hist[f].get("seguidores") or {}).get(red, 0) for f in fechas_h]
+    graf_seg = grafica_linea([("Seguidores", seg_hist, col)], [f[8:10] + "/" + f[5:7] for f in fechas_h], alto=200, ancho=560, leyenda="ultimo") if len(fechas_h) >= 2 else vacio("La evolución de seguidores se dibuja con una foto diaria cada vez que se abre el dashboard (desde el %s)." % (fecha(fechas_h[0], False) if fechas_h else "hoy"))
     extra = ""
     if red == "instagram":
-        tipos = Counter(p.get("tipo") or "post" for p in posts)
-        extra = tarjeta("🧩 Tipo de publicaciones", donut([("Reels", tipos.get("reel", 0), col), ("Imágenes", tipos.get("imagen", 0), C["ambar"]), ("Carruseles", tipos.get("carrusel", 0), C["morado"])], "%s posts" % n(len(posts))))
+        tags = defaultdict(list)
+        for p in posts:
+            for t in set(re.findall(r"#\w+", p.get("texto_completo") or p.get("texto") or "")):
+                tags[t.lower()].append(_inter(p))
+        filas_tags = [[e(t), n(len(v)), n(_media(v), 1)] for t, v in sorted(tags.items(), key=lambda x: -len(x[1]))[:12]]
+        extra = tarjeta("#️⃣ Hashtags más usados", tabla(["Hashtag", "Veces", "Interacción media"], filas_tags, {1: "num", 2: "num"}) if filas_tags else vacio("No hay hashtags en el texto de las publicaciones leídas."))
     return ('<div class="kpis k4">%s</div>' % kpis
+            + '<div class="grid g2">%s%s</div>' % (tarjeta("💡 Conclusiones", '<ul class="concl">%s</ul>' % concl), _explicaciones(red) and tarjeta("📖 Cómo leer estos datos", _explicaciones(red)))
             + '<div class="grid g2">%s%s</div>' % (tarjeta("💬 Interacciones por semana", grafica_barras(vals, etq, col)), tarjeta("🗓️ Publicaciones por semana", grafica_barras(vals2, etq2, C["gris"])))
-            + '<div class="grid g2">%s%s</div>' % (tarjeta("📈 Seguidores", graf_seg), extra or tarjeta("🏆 Mejor publicación del mes", (tabla(["Fecha", "Publicación", "Tipo", "❤️", "💬", "🔁"], filas_top[:1], {3: "num", 4: "num", 5: "num"}) if filas_top else vacio("Sin publicaciones este mes"))))
-            + tarjeta("🏆 Publicaciones con más interacción · 30 días", tabla(["Fecha", "Publicación", "Tipo", "❤️ Reacciones", "💬 Coment.", "🔁 Compart."], filas_top, {3: "num", 4: "num", 5: "num"}))
-            + tarjeta("🕒 Últimas publicaciones", tabla(["Fecha", "Publicación", "Tipo", "❤️ Reacciones", "💬 Coment.", "🔁 Compart."], ult, {3: "num", 4: "num", 5: "num"})))
+            + '<div class="grid g2">%s%s</div>' % (tarjeta("📅 Interacción media según el día de publicación", grafica_barras(dias_vals, [d[:3] for d in DIAS_SEMANA], col, formato=lambda v: n(v, 1))),
+                                                 tarjeta("🕐 Interacción media según la hora de publicación", grafica_barras([round(_media(por_hora[h]), 1) for h in horas], ["%02d h" % h for h in horas], col, formato=lambda v: n(v, 1)) if horas else vacio("Sin datos")))
+            + '<div class="grid g2">%s%s</div>' % (tarjeta("🧩 Qué tipo de publicación funciona mejor", tabla(["Tipo", "Publicaciones", "Interacción media", "Máximo"], filas_tipo, {1: "num", 2: "num", 3: "num"})), tarjeta("📈 Seguidores", graf_seg))
+            + (('<div class="grid g2">%s%s</div>' % (extra, tarjeta("🏆 Top 3 del mes", lista_barras([('<a href="%s" target="_blank">%s</a>' % (e(p["url"]), e((p.get("texto") or p.get("tipo") or "")[:50])), _inter(p)) for p in top[:3]], col)))) if extra else "")
+            + tarjeta("🏆 Publicaciones con más interacción · 30 días", tabla(cab, [fila(p) for p in top], al))
+            + tarjeta("🕒 Últimas publicaciones (%s registradas)" % n(len(posts)), tabla(cab, [fila(p) for p in posts[:20]], al)))
+
+
+def _perfil_por_empezar(red, d, pasos, info_html):
+    col = C[red]
+    if not d or not d.get("ok"):
+        return tarjeta(red.capitalize(), vacio("No se ha podido leer el perfil público: %s" % e((d or {}).get("error"))))
+    lista = "".join("<li>%s %s</li>" % ("✅" if ok else "☐", txt) for ok, txt in pasos)
+    return ('<div class="grid g2">%s%s</div>' % (tarjeta("📋 Estado de la cuenta", info_html), tarjeta("✅ Lo que falta para arrancar", '<ul class="pasos">%s</ul>' % lista)))
 
 
 def sec_redes(d):
@@ -468,17 +595,40 @@ def sec_redes(d):
     if not rr:
         return vacio("No hay datos de redes: %s" % e((d.get("errores") or {}).get("rrss")))
     hist = rr.get("historial") or {}
-    fb, ig, tt = rr["facebook"], rr["instagram"], rr["tiktok"]
+    fb, ig, tt, yt = rr["facebook"], rr["instagram"], rr["tiktok"], rr.get("youtube") or {}
+    total = (fb.get("seguidores") or 0) + (ig.get("seguidores") or 0) + (tt.get("seguidores") or 0) + (yt.get("suscriptores") or 0)
     comparativa = "".join([
-        kpi("📘 Facebook", n(fb.get("seguidores")), '<a href="https://www.facebook.com/1264239076783291" target="_blank">Hispanos en Suiza ↗</a>', C["facebook"]),
-        kpi("📸 Instagram", n(ig.get("seguidores")), '<a href="https://www.instagram.com/hispanosensuiza" target="_blank">@hispanosensuiza ↗</a> · %s posts' % n(ig.get("total")), C["instagram"]),
-        kpi("🎵 TikTok", n(tt.get("seguidores")), '<a href="https://www.tiktok.com/@hispanosensuiza" target="_blank">@hispanosensuiza ↗</a> · %s vídeos · %s me gusta' % (n(tt.get("videos")), n(tt.get("me_gusta"))), C["tiktok"]),
+        kpi("📘 Facebook", n(fb.get("seguidores")), 'seguidores · <a href="https://www.facebook.com/1264239076783291" target="_blank">abrir ↗</a>', C["facebook"]),
+        kpi("📸 Instagram", n(ig.get("seguidores")), 'seguidores · %s posts · <a href="https://www.instagram.com/hispanosensuiza" target="_blank">abrir ↗</a>' % n(ig.get("total")), C["instagram"]),
+        kpi("🎵 TikTok", n(tt.get("seguidores")), 'seguidores · %s vídeos · <a href="https://www.tiktok.com/@hispanosensuiza" target="_blank">abrir ↗</a>' % n(tt.get("videos")), C["tiktok"]),
+        kpi("▶️ YouTube", n(yt.get("suscriptores") or 0), 'suscriptores · %s vídeos · <a href="%s" target="_blank">abrir ↗</a>' % (n(yt.get("num_videos")), e(yt.get("url") or "https://www.youtube.com/@HispanosEnSuiza")), C["youtube"]),
     ])
-    tt_html = tarjeta("🎵 TikTok", ('<div class="pendiente"><b>Cuenta creada pero sin empezar.</b><ul><li>%s Biografía con el enlace a hispanosensuiza.ch</li><li>%s Primer vídeo publicado</li><li>☐ Conectar la publicación automática (cuando haya vídeos)</li></ul></div>'
-                                      % ("✅" if tt.get("bio") else "☐", "✅" if tt.get("videos") else "☐")) if tt.get("ok") else vacio("No se ha podido leer el perfil público: %s" % e(tt.get("error"))))
-    return ('<div class="kpis k3">%s</div>' % comparativa
-            + '<div class="subtabs"><button class="st on" data-st="fb">📘 Facebook</button><button class="st" data-st="ig">📸 Instagram</button><button class="st" data-st="tt">🎵 TikTok</button></div>'
-            + '<div class="stp" id="st-fb">%s</div><div class="stp" id="st-ig" hidden>%s</div><div class="stp" id="st-tt" hidden>%s</div>' % (_red_seccion("facebook", fb, hist), _red_seccion("instagram", ig, hist), tt_html))
+    reparto = donut([("Facebook", fb.get("seguidores") or 0, C["facebook"]), ("Instagram", ig.get("seguidores") or 0, C["instagram"]), ("TikTok", tt.get("seguidores") or 0, C["tiktok"]), ("YouTube", yt.get("suscriptores") or 0, C["youtube"])], "%s en total" % n(total))
+    tt_info = ('<div class="stat"><span>Usuario</span><b>@hispanosensuiza</b></div><div class="stat"><span>Seguidores</span><b>%s</b></div><div class="stat"><span>Siguiendo</span><b>%s</b></div>'
+               '<div class="stat"><span>Vídeos</span><b>%s</b></div><div class="stat"><span>Me gusta totales</span><b>%s</b></div><div class="stat"><span>Biografía</span><b>%s</b></div>'
+               '<p class="sub">TikTok no da estadísticas sin una app aprobada: estos datos salen del perfil público.</p>') % (n(tt.get("seguidores")), n(tt.get("siguiendo")), n(tt.get("videos")), n(tt.get("me_gusta")), e(tt.get("bio")) or "❌ vacía")
+    tt_html = _perfil_por_empezar("tiktok", tt, [(bool(tt.get("bio")), "Biografía con el enlace a hispanosensuiza.ch"), (bool(tt.get("videos")), "Primer vídeo publicado (se pueden reaprovechar los reels de Instagram)"), ((tt.get("videos") or 0) >= 10, "10 vídeos publicados"), (False, "Publicación automática desde la web")], tt_info)
+    yt_info = ('<div class="stat"><span>Canal</span><b>%s · @HispanosEnSuiza</b></div><div class="stat"><span>Suscriptores</span><b>%s</b></div><div class="stat"><span>Vídeos</span><b>%s</b></div>'
+               '<div class="stat"><span>Descripción</span><b>%s</b></div><p class="sub">Datos del canal público y de su feed. Cuando haya vídeos aparecerán aquí y en la sección Vídeos con sus visualizaciones y me gusta.</p>') % (
+        e(yt.get("nombre") or "Hispanos en Suiza"), n(yt.get("suscriptores")) if yt.get("suscriptores") is not None else "oculto o 0", n(yt.get("num_videos")), e(yt.get("descripcion")) or "❌ vacía")
+    yt_html = _perfil_por_empezar("youtube", yt, [(bool(yt.get("descripcion")), "Descripción del canal con el enlace a la web"), (bool(yt.get("num_videos")), "Primer vídeo o Short publicado (los reels sirven como Shorts)"), ((yt.get("num_videos") or 0) >= 10, "10 vídeos publicados"), (False, "Permiso de YouTube en el token de Google para estadísticas completas")], yt_info)
+    if yt.get("videos"):
+        yt_html += tarjeta("▶️ Vídeos del canal", tabla(["Fecha", "Vídeo", "Visualizaciones", "Me gusta"], [[fecha(v["fecha"]), '<a href="%s" target="_blank">%s</a>' % (e(v["url"]), e(v["texto"])), n(v.get("vistas")), n(v.get("likes"))] for v in yt["videos"]], {2: "num", 3: "num"}))
+    return ('<div class="kpis k4">%s</div>' % comparativa
+            + '<div class="grid g2">%s%s</div>' % (tarjeta("👥 Reparto de seguidores", reparto), tarjeta("📌 Resumen por red", tabla(["Red", "Seguidores", "Publicaciones (30 d)", "Interacciones (30 d)", "Tasa"], [
+                ["📘 Facebook", n(fb.get("seguidores")), n(len([p for p in fb.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30)])), n(sum(_inter(p) for p in fb.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30))), _tasa(fb)],
+                ["📸 Instagram", n(ig.get("seguidores")), n(len([p for p in ig.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30)])), n(sum(_inter(p) for p in ig.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30))), _tasa(ig)],
+                ["🎵 TikTok", n(tt.get("seguidores")), n(tt.get("videos")), "—", "—"],
+                ["▶️ YouTube", n(yt.get("suscriptores") or 0), n(yt.get("num_videos")), "—", "—"]], {1: "num", 2: "num", 3: "num", 4: "num"})))
+            + '<div class="subtabs"><button class="st on" data-st="fb">📘 Facebook</button><button class="st" data-st="ig">📸 Instagram</button><button class="st" data-st="tt">🎵 TikTok</button><button class="st" data-st="yt">▶️ YouTube</button></div>'
+            + '<div class="stp" id="st-fb">%s</div><div class="stp" id="st-ig" hidden>%s</div><div class="stp" id="st-tt" hidden>%s</div><div class="stp" id="st-yt" hidden>%s</div>' % (
+                _red_seccion("facebook", fb, hist), _red_seccion("instagram", ig, hist), tt_html, yt_html))
+
+
+def _tasa(d):
+    posts = [p for p in d.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30)]
+    seg = d.get("seguidores") or 0
+    return (n(_media(_inter(p) for p in posts) / seg * 100, 2) + " %") if (posts and seg) else "—"
 
 
 def sec_videos(d):
@@ -486,7 +636,8 @@ def sec_videos(d):
     if not rr:
         return vacio("No hay datos de vídeos.")
     fb, ig, tt, hist = rr["facebook"], rr["instagram"], rr["tiktok"], rr.get("historial") or {}
-    videos = sorted(fb.get("videos", []) + ig.get("videos", []), key=lambda v: v.get("fecha", ""), reverse=True)
+    yt = rr.get("youtube") or {}
+    videos = sorted(fb.get("videos", []) + ig.get("videos", []) + yt.get("videos", []), key=lambda v: v.get("fecha", ""), reverse=True)
     ahora = datetime.now()
     en = lambda v, dias: bool(dt(v.get("fecha")) and dt(v.get("fecha")) >= ahora - timedelta(days=dias))
     hoy = ahora.strftime("%Y-%m-%d")
@@ -497,7 +648,7 @@ def sec_videos(d):
     vistas = [v.get("vistas") for v in videos if v.get("vistas") is not None]
     permiso = fb.get("permiso_vistas") or ig.get("permiso_vistas")
     kpis = "".join([
-        kpi("Vídeos subidos", n(len(videos)), "Facebook %s · Instagram %s · TikTok %s" % (n(len(fb.get("videos", []))), n(len(ig.get("videos", []))), n(tt.get("videos", 0))), C["azul"], "🎬"),
+        kpi("Vídeos subidos", n(len(videos)), "Facebook %s · Instagram %s · TikTok %s · YouTube %s" % (n(len(fb.get("videos", []))), n(len(ig.get("videos", []))), n(tt.get("videos", 0)), n(yt.get("num_videos", 0))), C["azul"], "🎬"),
         kpi("Últimos 7 días", n(sum(1 for v in videos if en(v, 7))), "%s en 30 días" % n(sum(1 for v in videos if en(v, 30))), C["morado"], "🗓️"),
         kpi("Me gusta", n(likes), "media %s por vídeo" % n(likes / len(videos), 1) if videos else "", C["web"], "❤️"),
         kpi("Comentarios", n(com), "media %s por vídeo" % n(com / len(videos), 1) if videos else "", C["ambar"], "💬"),
@@ -516,10 +667,10 @@ def sec_videos(d):
         dur = ("%d:%02d" % (v["duracion"] // 60, v["duracion"] % 60)) if v.get("duracion") else "—"
         filas += ('<tr data-red="%s"><td data-v="%s">%s</td><td><span class="chip %s">%s</span></td><td><a href="%s" target="_blank">%s</a></td><td class="num">%s</td>'
                   '<td class="num" data-v="%s">%s</td><td class="num" data-v="%s">%s</td><td class="num" data-v="%s">%s</td><td class="num">%s</td></tr>') % (
-            v["red"], e(v.get("fecha")), fecha(v.get("fecha")), v["red"], "Facebook" if v["red"] == "facebook" else "Instagram", e(v.get("url")), e(v.get("texto") or "(sin texto)"), dur,
+            v["red"], e(v.get("fecha")), fecha(v.get("fecha")), v["red"], {"facebook": "Facebook", "instagram": "Instagram", "youtube": "YouTube"}.get(v["red"], v["red"]), e(v.get("url")), e(v.get("texto") or "(sin texto)"), dur,
             v.get("likes") or 0, n(v.get("likes")), v.get("comentarios") or 0, n(v.get("comentarios")), v.get("vistas") or 0, n(v.get("vistas")) if v.get("vistas") is not None else "🔒", evol)
     controles = ('<div class="filtros"><button class="fv on" data-red="todos">Todos</button><button class="fv" data-red="facebook">📘 Facebook</button>'
-                 '<button class="fv" data-red="instagram">📸 Instagram</button><input id="buscar-video" placeholder="Buscar vídeo…"></div>')
+                 '<button class="fv" data-red="instagram">📸 Instagram</button><button class="fv" data-red="youtube">▶️ YouTube</button><input id="buscar-video" placeholder="Buscar vídeo…"></div>')
     tabla_v = ('<div class="tabla-w"><table id="tabla-videos"><thead><tr><th data-col="0" class="ord">Fecha</th><th>Red</th><th>Vídeo</th><th class="num">Duración</th>'
                '<th data-col="4" class="ord num">❤️ Me gusta</th><th data-col="5" class="ord num">💬 Coment.</th><th data-col="6" class="ord num">👁️ Vistas</th><th class="num">Desde la última foto</th></tr></thead><tbody>%s</tbody></table></div>' % filas)
     top = sorted(videos, key=lambda v: (v.get("likes") or 0) + 3 * (v.get("comentarios") or 0), reverse=True)[:5]
@@ -672,7 +823,7 @@ th.ord{cursor:pointer}th.ord:after{content:" ↕";color:#CBD5E1}
 .filtros{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.filtros button,.subtabs button{border:1px solid var(--borde);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
 .filtros button.on,.subtabs button.on{background:var(--txt);color:#fff;border-color:var(--txt)}.filtros input{border:1px solid var(--borde);border-radius:8px;padding:6px 10px;font-size:13px;min-width:180px}
 .subtabs{display:flex;gap:8px;margin:4px 0 16px}.pendiente ul{margin:8px 0 0;padding-left:18px;line-height:1.9}hr{border:0;border-top:1px solid var(--borde);margin:14px 0}
-.menu-movil{display:none}
+.menu-movil{display:none}.concl{margin:0;padding-left:18px;line-height:1.75}.concl li{margin-bottom:6px}.explica ul{margin:6px 0 0;padding-left:18px;line-height:1.7;color:#334155}.pasos{list-style:none;padding:0;margin:0;line-height:2.1}.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #F1F5F9}.stat span{color:var(--sub)}.chip.youtube{background:#FEE2E2;color:#DC2626}
 @media(max-width:1100px){.g3{grid-template-columns:1fr 1fr}.k4{grid-template-columns:1fr 1fr}}
 @media(max-width:820px){nav{position:static;width:auto;flex-direction:row;overflow-x:auto;padding:10px;gap:6px}.marca,.pie{display:none}nav a{white-space:nowrap;padding:8px 10px}
 .app{flex-direction:column}main{margin-left:0;padding:18px 14px 50px}.g2,.g3,.k3,.k4{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.kpi-v{font-size:22px}}
