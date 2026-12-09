@@ -1,11 +1,14 @@
-import { NextRequest, NextResponse, after } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { cartaReclamacion, type DatosRemitente } from "@/lib/revisor";
 import { abrir, estaPagado } from "@/lib/revisor/caso";
-import { registrar } from "@/lib/revisor/registro";
+import { registrar, cartaYaGenerada } from "@/lib/revisor/registro";
 import type { CasoSellado } from "../analizar/route";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
+
+// Casos con una carta en curso en esta instancia (evita dos peticiones a la vez del mismo caso).
+const enCurso = new Set<string>();
 
 const texto = (v: unknown, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -33,9 +36,19 @@ export async function POST(req: NextRequest) {
     const hayQueReclamar = c.resultado.hallazgos.some((h) => h.tipo === "debe" || h.tipo === "pendiente" || (h.tipo === "revisar" && h.aQuien === "empresa"));
     if (!hayQueReclamar) return NextResponse.json({ error: "No hay nada que reclamar a la empresa: no hace falta carta." }, { status: 400 });
 
-    const carta = await cartaReclamacion(c.expediente, c.resultado, rem);
-    if (typeof sessionId === "string") after(() => registrar(c.id, { carta: true }));
-    return NextResponse.json({ carta });
+    // Una sola carta por revisión (por compra). El administrador puede repetirla para pruebas.
+    const esAdmin = !!process.env.ADMIN_TOKEN && adminToken === process.env.ADMIN_TOKEN;
+    if (!esAdmin && (enCurso.has(c.id) || (await cartaYaGenerada(c.id))))
+      return NextResponse.json({ error: "La carta de esta revisión ya se ha generado. Solo se puede generar una carta por revisión.", yaGenerada: true }, { status: 409 });
+
+    enCurso.add(c.id);
+    try {
+      const carta = await cartaReclamacion(c.expediente, c.resultado, rem);
+      await registrar(c.id, { carta: true });
+      return NextResponse.json({ carta });
+    } finally {
+      enCurso.delete(c.id);
+    }
   } catch (e) {
     console.error("[revisor/carta]", e);
     return NextResponse.json({ error: "No se ha podido redactar la carta. Inténtalo de nuevo en unos minutos." }, { status: 500 });

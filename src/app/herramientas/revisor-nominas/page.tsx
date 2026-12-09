@@ -24,7 +24,7 @@ const MIMES_OK = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
 const MAX_BYTES = 4 * 1024 * 1024;
 
 interface Resumen { reclamableNeto: number; pendienteNeto: number; puntosAReclamar: number; puntosAComprobar: number }
-interface CasoGuardado { id: string; caso: string; resumen: Resumen; dudas: string[]; creado: number; sessionId?: string; hayCarta?: boolean }
+interface CasoGuardado { id: string; caso: string; resumen: Resumen; dudas: string[]; creado: number; sessionId?: string; hayCarta?: boolean; carta?: Carta }
 interface Archivo { clave: string; file: File; categoria: Categoria; estado: "espera" | "leyendo" | "ok" | "error"; error?: string; doc?: string }
 interface Carta { destinatario: string; asunto: string; cartaDe: string; cartaEs: string }
 
@@ -542,7 +542,7 @@ function FormCarta({ g, adminToken }: { g: CasoGuardado; adminToken: string | nu
     nombre: "", direccion: "", lugar: "", email: "", telefono: "", afiliacionSindicato: "",
     plazo: new Date(Date.now() + 14 * 86_400_000).toISOString().slice(0, 10),
   }));
-  const [carta, setCarta] = useState<Carta | null>(null);
+  const [carta, setCarta] = useState<Carta | null>(g.carta ?? null);
   const [idioma, setIdioma] = useState<"de" | "es">("de");
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState("");
@@ -561,6 +561,11 @@ function FormCarta({ g, adminToken }: { g: CasoGuardado; adminToken: string | nu
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "No se ha podido redactar la carta.");
       setCarta(data.carta);
+      // Guardar la carta con la revisión: se puede volver a ver y descargar, pero no generar otra.
+      try {
+        const guardado = JSON.parse(localStorage.getItem(CLAVE_LS) ?? "null") as CasoGuardado | null;
+        if (guardado?.id === g.id) localStorage.setItem(CLAVE_LS, JSON.stringify({ ...guardado, carta: data.carta }));
+      } catch {}
     } catch (e) {
       setError(e instanceof Error ? e.message : "Error");
     } finally {
@@ -601,7 +606,6 @@ function FormCarta({ g, adminToken }: { g: CasoGuardado; adminToken: string | nu
             {copiado ? "¡Copiada!" : "Copiar texto"}
           </button>
           <BotonesDocumento md={texto} titulo={carta.asunto} archivo={`carta-reclamacion-${idioma}.pdf`} />
-          <button onClick={() => setCarta(null)} className="text-sm text-gray-500 underline">Cambiar datos</button>
         </div>
       </section>
     );
@@ -611,6 +615,7 @@ function FormCarta({ g, adminToken }: { g: CasoGuardado; adminToken: string | nu
     <form onSubmit={generar} className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 space-y-3 print:hidden">
       <h2 className="font-bold text-gray-900">Carta de reclamación en alemán</h2>
       <p className="text-xs text-gray-500">Tus datos solo se usan para escribir la carta; no se guardan.</p>
+      <p className="text-xs rounded-lg bg-yellow-50 border border-yellow-200 text-yellow-900 p-2.5">⚠️ <strong>Solo se puede generar una carta por revisión.</strong> Revisa bien tus datos antes de pulsar el botón: después no se pueden cambiar.</p>
       <div className="grid sm:grid-cols-2 gap-3">
         {campo("nombre", "Nombre y apellidos *", { required: true, autoComplete: "name" })}
         {campo("lugar", "Ciudad desde la que escribes *", { required: true, placeholder: "Ej. Luzern" })}

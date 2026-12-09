@@ -40,6 +40,20 @@ async function guardar(casos: RegistroCaso[]) {
   });
 }
 
+/**
+ * ¿Ya se generó la carta de este caso? (una carta por revisión/compra).
+ * Si el registro no se puede leer, devuelve false para no bloquear el servicio.
+ */
+export async function cartaYaGenerada(id: string): Promise<boolean> {
+  if (!GITHUB_TOKEN) return false;
+  try {
+    return (await leer()).some((c) => c.id === id && c.carta === true);
+  } catch (e) {
+    console.error("[revisor/registro] lectura", e);
+    return false;
+  }
+}
+
 /** Crea o actualiza un caso del registro. Nunca lanza: el registro no debe romper el servicio. */
 export async function registrar(id: string, cambios: Partial<RegistroCaso>) {
   if (!GITHUB_TOKEN) return;
