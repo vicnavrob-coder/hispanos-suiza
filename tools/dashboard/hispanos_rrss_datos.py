@@ -1,0 +1,272 @@
+"""
+Datos de redes sociales de HispanosEnSuiza para el dashboard (Facebook, Instagram, TikTok)
+y registro diario para llevar el control de los vídeos y de los seguidores.
+
+Compatible con Python 3.8. Solo lectura de las APIs (no publica nada).
+Historial: data/hispanos_rrss_historial.json (una foto por día, se guardan 180 días).
+"""
+import json
+import os
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta
+
+GRAPH = "https://graph.facebook.com/v18.0"
+GIST_ID = "7313e3a55b8f6b3c74d19427fb1f30a2"
+TIKTOK_USUARIO = "hispanosensuiza"
+HISTORIAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "hispanos_rrss_historial.json")
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+
+
+def _leer_env():
+    env = {}
+    ruta = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".env.local"))
+    if os.path.exists(ruta):
+        for l in open(ruta, encoding="utf-8"):
+            l = l.strip()
+            if l and not l.startswith("#") and "=" in l:
+                k, v = l.split("=", 1)
+                env[k.strip()] = v.strip().strip('"').strip("'")
+    return env
+
+
+def _get(url, timeout=20):
+    """GET JSON. Devuelve (datos, error)."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.load(r), None
+    except urllib.error.HTTPError as e:
+        try:
+            msg = json.loads(e.read()).get("error", {}).get("message", "")
+        except Exception:
+            msg = str(e)
+        return None, "HTTP %s: %s" % (e.code, msg[:160])
+    except Exception as e:
+        return None, str(e)[:160]
+
+
+def _graph(path, token):
+    sep = "&" if "?" in path else "?"
+    return _get("%s/%s%saccess_token=%s" % (GRAPH, path, sep, token))
+
+
+def _paginar(path, token, maximo=200):
+    """Recorre la paginación de la Graph API hasta `maximo` elementos."""
+    datos, url = [], "%s/%s%saccess_token=%s" % (GRAPH, path, "&" if "?" in path else "?", token)
+    error = None
+    while url and len(datos) < maximo:
+        d, error = _get(url)
+        if not d:
+            break
+        datos.extend(d.get("data", []))
+        url = (d.get("paging") or {}).get("next")
+    return datos[:maximo], error
+
+
+def _primera_linea(texto, n=90):
+    t = (texto or "").strip().split("\n")[0].strip()
+    return t if len(t) <= n else t[: n - 1] + "…"
+
+
+# ─── Facebook ────────────────────────────────────────────────────────────────
+
+def recoger_facebook(token, page_id):
+    fb = {"ok": False, "error": None, "seguidores": 0, "nombre": "", "posts": [], "videos": []}
+    if not token or not page_id:
+        fb["error"] = "Falta META_PAGE_ACCESS_TOKEN o META_PAGE_ID"
+        return fb
+    pagina, err = _graph("%s?fields=name,fan_count,followers_count,link" % page_id, token)
+    if not pagina:
+        fb["error"] = err
+        return fb
+    fb.update(ok=True, nombre=pagina.get("name", ""), seguidores=pagina.get("followers_count") or pagina.get("fan_count") or 0)
+
+    posts, _ = _paginar("%s/posts?fields=id,created_time,message,permalink_url,shares,reactions.summary(true).limit(0),comments.summary(true).limit(0)&limit=50" % page_id, token, 100)
+    for p in posts:
+        fb["posts"].append({
+            "red": "facebook", "id": p["id"], "fecha": p.get("created_time", ""),
+            "texto": _primera_linea(p.get("message")), "url": p.get("permalink_url", ""),
+            "reacciones": ((p.get("reactions") or {}).get("summary") or {}).get("total_count", 0),
+            "comentarios": ((p.get("comments") or {}).get("summary") or {}).get("total_count", 0),
+            "compartidos": (p.get("shares") or {}).get("count", 0),
+        })
+
+    videos, _ = _paginar("%s/videos?fields=id,created_time,description,title,length,permalink_url,likes.summary(true).limit(0),comments.summary(true).limit(0)&limit=50" % page_id, token, 200)
+    for v in videos:
+        url = v.get("permalink_url", "")
+        if url.startswith("/"):
+            url = "https://www.facebook.com" + url
+        fb["videos"].append({
+            "red": "facebook", "id": v["id"], "fecha": v.get("created_time", ""),
+            "texto": _primera_linea(v.get("description") or v.get("title")), "url": url,
+            "duracion": round(v.get("length") or 0),
+            "likes": ((v.get("likes") or {}).get("summary") or {}).get("total_count", 0),
+            "comentarios": ((v.get("comments") or {}).get("summary") or {}).get("total_count", 0),
+            "vistas": None,
+        })
+    # Visualizaciones de vídeo: necesitan el permiso read_insights
+    if fb["videos"]:
+        ins, err = _graph("%s/video_insights?metric=total_video_views" % fb["videos"][0]["id"], token)
+        fb["permiso_vistas"] = bool(ins and ins.get("data"))
+        if fb["permiso_vistas"]:
+            for v in fb["videos"]:
+                d, _ = _graph("%s/video_insights?metric=total_video_views" % v["id"], token)
+                try:
+                    v["vistas"] = d["data"][0]["values"][0]["value"]
+                except Exception:
+                    pass
+    return fb
+
+
+# ─── Instagram ───────────────────────────────────────────────────────────────
+
+def recoger_instagram(token, ig_id):
+    ig = {"ok": False, "error": None, "seguidores": 0, "usuario": "", "total": 0, "posts": [], "videos": [], "permiso_vistas": False}
+    if not token or not ig_id:
+        ig["error"] = "Falta META_PAGE_ACCESS_TOKEN o META_IG_USER_ID"
+        return ig
+    cuenta, err = _graph("%s?fields=username,followers_count,media_count" % ig_id, token)
+    if not cuenta:
+        ig["error"] = err
+        return ig
+    ig.update(ok=True, usuario=cuenta.get("username", ""), seguidores=cuenta.get("followers_count", 0), total=cuenta.get("media_count", 0))
+
+    media, _ = _paginar("%s/media?fields=id,media_type,media_product_type,timestamp,caption,permalink,thumbnail_url,like_count,comments_count&limit=50" % ig_id, token, 200)
+    # ¿Hay permiso para las visualizaciones (instagram_manage_insights)?
+    videos = [m for m in media if m.get("media_type") == "VIDEO"]
+    if videos:
+        d, _ = _graph("%s/insights?metric=views,reach,saved,shares" % videos[0]["id"], token)
+        ig["permiso_vistas"] = bool(d and d.get("data"))
+    for m in media:
+        item = {
+            "red": "instagram", "id": m["id"], "fecha": m.get("timestamp", ""),
+            "texto": _primera_linea(m.get("caption")), "url": m.get("permalink", ""),
+            "tipo": "reel" if m.get("media_type") == "VIDEO" else ("carrusel" if m.get("media_type") == "CAROUSEL_ALBUM" else "imagen"),
+            "reacciones": m.get("like_count", 0), "comentarios": m.get("comments_count", 0), "compartidos": None,
+        }
+        ig["posts"].append(item)
+        if m.get("media_type") == "VIDEO":
+            v = {"red": "instagram", "id": m["id"], "fecha": item["fecha"], "texto": item["texto"], "url": item["url"],
+                 "duracion": None, "likes": item["reacciones"], "comentarios": item["comentarios"],
+                 "vistas": None, "alcance": None, "guardados": None, "compartidos": None}
+            if ig["permiso_vistas"]:
+                d, _ = _graph("%s/insights?metric=views,reach,saved,shares" % m["id"], token)
+                for met in (d or {}).get("data", []):
+                    val = (met.get("values") or [{}])[0].get("value")
+                    if met.get("name") == "views":
+                        v["vistas"] = val
+                    elif met.get("name") == "reach":
+                        v["alcance"] = val
+                    elif met.get("name") == "saved":
+                        v["guardados"] = val
+                    elif met.get("name") == "shares":
+                        v["compartidos"] = val
+            ig["videos"].append(v)
+    return ig
+
+
+# ─── TikTok (perfil público) ─────────────────────────────────────────────────
+
+def recoger_tiktok(usuario=TIKTOK_USUARIO):
+    tt = {"ok": False, "error": None, "usuario": usuario, "seguidores": 0, "siguiendo": 0, "me_gusta": 0, "videos": 0, "bio": ""}
+    try:
+        req = urllib.request.Request("https://www.tiktok.com/@%s" % usuario, headers={"User-Agent": UA, "Accept-Language": "es-ES,es;q=0.9"})
+        html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
+        m = re.search(r'"uniqueId":"%s"' % re.escape(usuario), html)
+        if not m:
+            tt["error"] = "No se encontró el perfil en la página pública"
+            return tt
+
+        def num(clave):
+            r = re.search(r'"%s":(\d+)' % clave, html)
+            return int(r.group(1)) if r else 0
+        bio = re.search(r'"signature":"([^"]*)"', html)
+        tt.update(ok=True, seguidores=num("followerCount"), siguiendo=num("followingCount"),
+                  me_gusta=num("heartCount") or num("heart"), videos=num("videoCount"),
+                  bio=bio.group(1) if bio else "")
+    except Exception as e:
+        tt["error"] = str(e)[:160]
+    return tt
+
+
+# ─── Web: comentarios traídos y publicaciones automáticas ────────────────────
+
+def recoger_web():
+    web = {"ok": False, "comentarios": [], "ultima_sync": None, "historias": []}
+    d, err = _get("https://api.github.com/gists/%s" % GIST_ID)
+    if not d:
+        web["error"] = err
+        return web
+    files = d.get("files", {})
+    try:
+        sc = json.loads(files["social-comments.json"]["content"])
+        web["comentarios"] = sc.get("comments", [])
+        web["ultima_sync"] = sc.get("lastSynced")
+    except Exception:
+        pass
+    try:
+        h = json.loads(files["historias-comunidad.json"]["content"])
+        h = h if isinstance(h, list) else h.get("historias", [])
+        for x in sorted(h, key=lambda x: x.get("createdAt", ""), reverse=True)[:15]:
+            sp = x.get("socialPosts") or {}
+            web["historias"].append({
+                "fecha": x.get("createdAt", ""), "titulo": x.get("titulo", ""), "slug": x.get("slug", ""),
+                "facebook": (sp.get("facebook") or {}).get("url"), "instagram": (sp.get("instagram") or {}).get("url"),
+            })
+    except Exception:
+        pass
+    web["ok"] = True
+    return web
+
+
+# ─── Historial diario (control) ──────────────────────────────────────────────
+
+def actualizar_historial(fb, ig, tt):
+    """Guarda la foto de hoy y devuelve el historial completo {fecha: foto}."""
+    try:
+        hist = json.load(open(HISTORIAL, encoding="utf-8")) if os.path.exists(HISTORIAL) else {}
+    except Exception:
+        hist = {}
+    hoy = datetime.now().strftime("%Y-%m-%d")
+    foto = {
+        "seguidores": {"facebook": fb.get("seguidores", 0), "instagram": ig.get("seguidores", 0), "tiktok": tt.get("seguidores", 0)},
+        "videos": {},
+    }
+    for v in fb.get("videos", []) + ig.get("videos", []):
+        foto["videos"]["%s:%s" % (v["red"], v["id"])] = {"likes": v.get("likes", 0), "comentarios": v.get("comentarios", 0), "vistas": v.get("vistas")}
+    if fb.get("ok") or ig.get("ok"):
+        hist[hoy] = foto
+    limite = (datetime.now() - timedelta(days=180)).strftime("%Y-%m-%d")
+    hist = {k: v for k, v in hist.items() if k >= limite}
+    try:
+        os.makedirs(os.path.dirname(HISTORIAL), exist_ok=True)
+        json.dump(hist, open(HISTORIAL, "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception:
+        pass
+    return hist
+
+
+def recoger_rrss():
+    """Punto de entrada: todo lo que necesita el dashboard."""
+    env = _leer_env()
+    token = env.get("META_PAGE_ACCESS_TOKEN", "")
+    fb = recoger_facebook(token, env.get("META_PAGE_ID", ""))
+    ig = recoger_instagram(token, env.get("META_IG_USER_ID", ""))
+    tt = recoger_tiktok()
+    web = recoger_web()
+    hist = actualizar_historial(fb, ig, tt)
+    return {"facebook": fb, "instagram": ig, "tiktok": tt, "web": web, "historial": hist,
+            "generado": datetime.now().isoformat()}
+
+
+if __name__ == "__main__":
+    d = recoger_rrss()
+    fb, ig, tt, web = d["facebook"], d["instagram"], d["tiktok"], d["web"]
+    print("Facebook :", "OK" if fb["ok"] else fb["error"], "| seguidores", fb["seguidores"], "| posts", len(fb["posts"]), "| vídeos", len(fb["videos"]), "| vistas:", "sí" if fb.get("permiso_vistas") else "sin permiso")
+    print("Instagram:", "OK" if ig["ok"] else ig["error"], "| seguidores", ig["seguidores"], "| publicaciones", ig["total"], "| reels", len(ig["videos"]), "| vistas:", "sí" if ig["permiso_vistas"] else "sin permiso")
+    print("TikTok   :", "OK" if tt["ok"] else tt["error"], "| seguidores", tt["seguidores"], "| vídeos", tt["videos"], "| me gusta", tt["me_gusta"])
+    print("Web      :", "OK" if web["ok"] else web.get("error"), "| comentarios", len(web["comentarios"]), "| historias", len(web["historias"]))
+    print("Historial:", len(d["historial"]), "días")

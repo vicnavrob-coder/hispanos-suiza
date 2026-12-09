@@ -54,3 +54,9 @@ scripts/publish-social-updates.js
 # Dashboard generated files
 dashboard.html
 system-status.json
+
+# Dashboard ejecutivo (PC): claves, historial y HTML generado
+tools/dashboard/secretos/
+tools/dashboard/data/
+dashboard-ejecutivo.html
+__pycache__/
