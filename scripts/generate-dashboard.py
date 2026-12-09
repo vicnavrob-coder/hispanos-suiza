@@ -307,6 +307,8 @@ def generate_html_dashboard():
 
         {generate_revisor_cards(report['systems'])}
 
+        {generate_pagos_html(report)}
+
         <div class="systems-grid">
             {generate_sections_html(report['systems'])}
         </div>
@@ -332,6 +334,71 @@ def generate_html_dashboard():
     print(f"   Abrir con: open dashboard.html\n")
 
     return dashboard_file
+
+def _fecha(s):
+    if not s:
+        return '—'
+    try:
+        return datetime.fromisoformat(str(s).replace('Z', '+00:00')).astimezone().strftime('%d/%m/%Y %H:%M')
+    except Exception:
+        return str(s)[:16]
+
+
+def _esc(s):
+    import html as _h
+    return _h.escape(str(s if s is not None else '—'))
+
+
+def generate_pagos_html(report):
+    """Sección con quién ha comprado/usa las herramientas de pago."""
+    pagos = report.get('pagos')
+    if pagos is None:
+        return ''
+    tabla = 'width:100%;border-collapse:collapse;font-size:.875rem'
+    th = 'text-align:left;padding:.5rem;border-bottom:2px solid #e2e8f0;color:#4a5568'
+    td = 'padding:.5rem;border-bottom:1px solid #edf2f7;color:#2d3748'
+    html = '<div class="system-section" style="margin-bottom:2rem"><h2>💳 Herramientas de pago: compras y uso</h2>'
+
+    if pagos.get('parcial'):
+        html += ('<p style="background:#fffaf0;border:1px solid #fbd38d;color:#744210;padding:.75rem 1rem;border-radius:8px;margin-bottom:1rem;font-size:.875rem">'
+                 'Solo se ven las compras de plantillas guardadas en su Gist. Para ver <strong>todos los pagos de Stripe</strong> '
+                 '(Premium, generador y traductor de CV, revisor, Starter Pack…) y las suscripciones activas, crea el archivo '
+                 '<code>.env.local</code> en la carpeta del proyecto con la línea <code>ADMIN_TOKEN=…</code> (el mismo valor que en Vercel).</p>')
+    else:
+        # Resumen por producto
+        html += f'<table style="{tabla};margin-bottom:1.5rem"><tr><th style="{th}">Producto</th><th style="{th};text-align:right">Compras</th><th style="{th};text-align:right">Importe (CHF)</th><th style="{th}">Última compra</th></tr>'
+        for nombre, p in sorted(pagos.get('porProducto', {}).items(), key=lambda x: -x[1]['importe']):
+            html += f'<tr><td style="{td}">{_esc(nombre)}</td><td style="{td};text-align:right">{p["compras"]}</td><td style="{td};text-align:right">{p["importe"]:.2f}</td><td style="{td}">{_fecha(p.get("ultima"))}</td></tr>'
+        if not pagos.get('porProducto'):
+            html += f'<tr><td style="{td}" colspan="4">Todavía no hay compras.</td></tr>'
+        html += f'<tr><td style="{td};font-weight:700">Total</td><td style="{td};text-align:right;font-weight:700">{pagos.get("totalCompras", 0)}</td><td style="{td};text-align:right;font-weight:700">{pagos.get("totalImporte", 0):.2f}</td><td style="{td}"></td></tr></table>'
+
+        subs = pagos.get('suscripciones', {})
+        cv = pagos.get('cvTraductor') or {}
+        html += '<div style="display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;font-size:.875rem;color:#2d3748">'
+        html += '<div style="background:#f7fafc;border-radius:8px;padding:.75rem 1rem"><strong>Suscripciones activas:</strong> ' + (', '.join(f'{_esc(k)}: {v}' for k, v in subs.items()) or 'ninguna') + '</div>'
+        if cv:
+            html += (f'<div style="background:#f7fafc;border-radius:8px;padding:.75rem 1rem"><strong>Traductor de CV:</strong> {cv.get("usuarios", 0)} usuarios · '
+                     f'{cv.get("totalTranslations", 0)} traducciones ({cv.get("freeTranslations", 0)} gratis, {cv.get("paidTranslations", 0)} de pago)</div>')
+        html += '</div>'
+
+    # Últimas compras (quién)
+    compras = pagos.get('compras', [])
+    html += f'<h3 style="font-size:1rem;color:#2d3748;margin-bottom:.5rem">Últimas compras</h3><div style="overflow-x:auto"><table style="{tabla}"><tr><th style="{th}">Fecha</th><th style="{th}">Producto</th><th style="{th};text-align:right">Importe</th><th style="{th}">Cliente</th></tr>'
+    for c in sorted(compras, key=lambda x: str(x.get('fecha') or ''), reverse=True)[:30]:
+        cliente = ' · '.join(_esc(x) for x in (c.get('nombre'), c.get('email')) if x)
+        html += f'<tr><td style="{td};white-space:nowrap">{_fecha(c.get("fecha"))}</td><td style="{td}">{_esc(c.get("producto"))}</td><td style="{td};text-align:right;white-space:nowrap">{float(c.get("importe") or 0):.2f} {_esc(c.get("moneda", "CHF"))}</td><td style="{td}">{cliente or "—"}</td></tr>'
+    if not compras:
+        html += f'<tr><td style="{td}" colspan="4">Sin compras registradas.</td></tr>'
+    html += '</table></div>'
+
+    # Revisor (gratis): uso del registro anónimo
+    reg = report.get('systems', {}).get('revisor_registro') or {}
+    if reg.get('status') == 'ok':
+        html += (f'<p style="margin-top:1rem;font-size:.875rem;color:#4a5568">🔍 <strong>Revisor de nóminas</strong> (registro anónimo, sin datos personales): '
+                 f'{reg.get("total", 0)} revisiones · {reg.get("cartas", 0)} cartas · {reg.get("pagos", 0)} pagos.</p>')
+    return html + '</div>'
+
 
 def generate_revisor_cards(systems):
     """Fila de cifras del revisor de nóminas (del registro anónimo)."""
@@ -394,6 +461,9 @@ def generate_sections_html(systems):
         'API Endpoints': [
             'api_newsletter_invalid'
         ],
+        'Herramientas de pago': [
+            'pagos'
+        ],
         'Revisor de nóminas': [
             'revisor_pagina',
             'revisor_modo',
@@ -428,6 +498,7 @@ def generate_sections_html(systems):
 
     section_icons = {
         'Deployment & Hosting': '🚀',
+        'Herramientas de pago': '💳',
         'Revisor de nóminas': '🔍',
         'Comunidad y redes': '💬',
         'Datos y cuentas': '🔐',
@@ -528,6 +599,7 @@ def format_system_name(key):
         'cv_retencion': 'Retención de datos de CV (7 días)',
         'auth_session': 'Login de usuarios (next-auth)',
         'crons': 'Crons programados (vercel.json)',
+        'pagos': 'Compras y suscripciones (Stripe)',
     }
     return names.get(key, key.replace('_', ' ').title())
 

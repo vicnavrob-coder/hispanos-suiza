@@ -288,6 +288,40 @@ def check_crons() -> Dict[str, Any]:
         return {'status': 'error', 'error': str(e)}
 
 
+TEMPLATE_PURCHASES_GIST_ID = 'a0c5d852317cdc395f37e9d4f237bd26'
+
+
+def check_pagos(report: Dict[str, Any]) -> Dict[str, Any]:
+    """Compras y uso de las herramientas de pago (Stripe vía /api/admin/pagos, con ADMIN_TOKEN)."""
+    token = os.getenv('ADMIN_TOKEN', '')
+    if not token:
+        # Sin token: solo lo que se puede leer sin clave (compras de plantillas guardadas en su Gist)
+        try:
+            req = urllib.request.Request(f'https://api.github.com/gists/{TEMPLATE_PURCHASES_GIST_ID}',
+                                         headers={'User-Agent': 'hispanos-dashboard', 'Accept': 'application/vnd.github.v3+json'})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                g = json.loads(r.read().decode('utf-8'))
+            compras = json.loads(g['files']['purchases.json']['content'] or '[]')
+            report['pagos'] = {
+                'parcial': True,
+                'compras': [{'fecha': c.get('timestamp'), 'producto': c.get('product'), 'importe': c.get('amount'),
+                             'moneda': (c.get('currency') or 'chf').upper(), 'email': c.get('email'), 'nombre': c.get('name')} for c in compras],
+            }
+        except Exception:
+            report['pagos'] = {'parcial': True, 'compras': []}
+        return {'status': 'info', 'message': 'Para ver todos los pagos de Stripe, pon ADMIN_TOKEN en .env.local'}
+    req = urllib.request.Request(f'{SITE}/api/admin/pagos',
+                                 headers={'Authorization': f'Bearer {token}', 'User-Agent': 'hispanos-dashboard'})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = json.loads(r.read().decode('utf-8'))
+    except urllib.error.HTTPError as e:
+        return {'status': 'error', 'error': 'ADMIN_TOKEN incorrecto' if e.code == 401 else f'HTTP {e.code}'}
+    report['pagos'] = data
+    subs = sum(data.get('suscripciones', {}).values())
+    return {'status': 'ok', 'detail': f"{data.get('totalCompras', 0)} compras · {data.get('totalImporte', 0):.2f} CHF · {subs} suscripciones activas"}
+
+
 def check_env_vars() -> Dict[str, Any]:
     """Verifica variables de entorno críticas"""
     required_vars = [
@@ -428,7 +462,7 @@ def generate_report() -> Dict[str, Any]:
         except Exception as e:
             r = {'status': 'error', 'error': str(e)}
         report['systems'][clave] = r
-        icon = {'ok': f"{GREEN}✓{RESET}", 'warning': f"{YELLOW}⚠{RESET}"}.get(r.get('status'), f"{RED}✗{RESET}")
+        icon = {'ok': f"{GREEN}✓{RESET}", 'warning': f"{YELLOW}⚠{RESET}", 'info': '○'}.get(r.get('status'), f"{RED}✗{RESET}")
         print(f"{icon} {r.get('detail') or r.get('message') or r.get('error') or ''}")
 
     # 4b. REVISOR DE NÓMINAS
@@ -439,6 +473,10 @@ def generate_report() -> Dict[str, Any]:
     paso("API carta", 'revisor_carta_api', check_revisor_carta_api)
     if gist:
         paso("Registro de uso", 'revisor_registro', lambda: check_revisor_registro(gist))
+
+    # 4b'. HERRAMIENTAS DE PAGO
+    print(f"\n{BLUE}━━━ HERRAMIENTAS DE PAGO ━━━{RESET}")
+    paso("Compras y suscripciones (Stripe)", 'pagos', lambda: check_pagos(report))
 
     # 4c. COMUNIDAD Y REDES
     print(f"\n{BLUE}━━━ COMUNIDAD Y REDES ━━━{RESET}")

@@ -271,3 +271,10 @@ export async function getUsageStats(): Promise<CVUsageData["stats"] | null> {
   const data = await getUsageData();
   return data?.stats ?? null;
 }
+
+/** Resumen de uso del traductor de CV (para el panel de administración). */
+export async function getCVUsageResumen() {
+  const data = await getUsageData();
+  if (!data) return null;
+  return { usuarios: data.users.length, ...data.stats };
+}
