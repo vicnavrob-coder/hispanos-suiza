@@ -1,6 +1,5 @@
 import NextAuth, { NextAuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
-import EmailProvider from "next-auth/providers/email";
 import { Octokit } from "@octokit/rest";
 
 // GitHub Gist para almacenar usuarios (simple, usando el mismo sistema que ya tienes)
@@ -90,17 +89,8 @@ export const authOptions: NextAuthOptions = {
       clientId: process.env.GOOGLE_CLIENT_ID || "",
       clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
     }),
-    EmailProvider({
-      server: {
-        host: process.env.EMAIL_SERVER_HOST || "smtp.gmail.com",
-        port: 587,
-        auth: {
-          user: process.env.NEWSLETTER_GMAIL_USER || "",
-          pass: process.env.NEWSLETTER_GMAIL_PASS || "",
-        },
-      },
-      from: process.env.EMAIL_FROM || "noreply@hispanosensuiza.ch",
-    }),
+    // EmailProvider quitado: el acceso por email de next-auth exige un adapter (base de datos) y
+    // sin él /api/auth/session daba 500. El acceso por email va por /api/auth/codigo (modal de la web).
   ],
   pages: {
     signIn: "/auth/signin",

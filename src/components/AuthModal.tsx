@@ -22,7 +22,7 @@ declare global {
 const GA_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "";
 
 export default function AuthModal() {
-  const { showModal, closeModal, registerUser, loginUser, loginUserWithGoogle } = useAuth();
+  const { showModal, closeModal, registerUser, loginUser, loginUserWithGoogle, enviarCodigo, verificarCodigo } = useAuth();
 
   const [emailOpen, setEmailOpen] = useState(false);
   const [isLogin, setIsLogin]     = useState(false);
@@ -31,6 +31,11 @@ export default function AuthModal() {
   const [password, setPassword]   = useState("");
   const [error, setError]         = useState("");
   const [submitting, setSubmitting] = useState(false);
+  // Acceso con código por email (cuenta creada en otro dispositivo o datos del navegador borrados)
+  const [modoCodigo, setModoCodigo] = useState(false);
+  const [codigoEnviado, setCodigoEnviado] = useState(false);
+  const [codigo, setCodigo] = useState("");
+  const [aviso, setAviso] = useState("");
 
   const googleBtnRef = useRef<HTMLDivElement>(null);
   const googleInitRef = useRef(false);
@@ -45,6 +50,10 @@ export default function AuthModal() {
       setNombre("");
       setEmail("");
       setPassword("");
+      setModoCodigo(false);
+      setCodigoEnviado(false);
+      setCodigo("");
+      setAviso("");
       googleInitRef.current = false;
     }
   }, [showModal]);
@@ -124,9 +133,44 @@ export default function AuthModal() {
       if (!res.ok) setError(res.error ?? "Error al crear cuenta.");
     } else {
       const res = loginUser(email, password);
+      if (res.sinCuentaLocal) {
+        // La cuenta no está en este navegador: entrar con un código enviado al email
+        setModoCodigo(true);
+        setAviso("Tu cuenta no está guardada en este dispositivo. Te enviamos un código a tu email para entrar.");
+        setSubmitting(false);
+        await pedirCodigo();
+        return;
+      }
       if (!res.ok) setError(res.error ?? "Email o contraseña incorrectos.");
     }
     setSubmitting(false);
+  }
+
+  async function pedirCodigo() {
+    setError("");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { setError("Escribe tu email."); return; }
+    setSubmitting(true);
+    const r = await enviarCodigo(email.trim());
+    setSubmitting(false);
+    if (!r.ok) { setError(r.error ?? "No se ha podido enviar el código."); return; }
+    if (r.registrado === false) {
+      setModoCodigo(false);
+      setIsLogin(false);
+      setAviso("");
+      setError("No hay ninguna cuenta con ese email. Créala gratis aquí abajo.");
+      return;
+    }
+    setCodigoEnviado(true);
+    setAviso(`Te hemos enviado un código de 6 dígitos a ${email.trim()}. Mira también en spam.`);
+  }
+
+  async function entrarConCodigo(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    setSubmitting(true);
+    const r = await verificarCodigo(email.trim(), codigo);
+    setSubmitting(false);
+    if (!r.ok) setError(r.error ?? "Código incorrecto.");
   }
 
   return (
@@ -203,8 +247,58 @@ export default function AuthModal() {
             }} />
           ) : null}
 
-          {/* ── Toggle email ── */}
-          {!emailOpen ? (
+          {/* ── Acceso con código ── */}
+          {modoCodigo ? (
+            <form onSubmit={codigoEnviado ? entrarConCodigo : (e) => { e.preventDefault(); void pedirCodigo(); }} className="space-y-2.5 pt-1">
+              <div className="flex items-center gap-3">
+                <div className="flex-1 h-px" style={{ background: "#E5E7EB" }} />
+                <span className="text-xs text-[#9CA3AF]">Entrar con un código</span>
+                <div className="flex-1 h-px" style={{ background: "#E5E7EB" }} />
+              </div>
+              {aviso && <p className="text-xs text-[#374151] bg-[#F8F6F3] rounded-lg px-3 py-2">{aviso}</p>}
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => { setEmail(e.target.value); setCodigoEnviado(false); }}
+                placeholder="tu@email.com"
+                required
+                className="w-full rounded-xl px-4 py-3 text-base sm:text-sm text-[#0A0A0A] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C8102E] transition-all"
+                style={{ border: "1.5px solid #E5E7EB" }}
+              />
+              {codigoEnviado && (
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  value={codigo}
+                  onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ""))}
+                  placeholder="Código de 6 dígitos"
+                  required
+                  autoFocus
+                  className="w-full rounded-xl px-4 py-3 text-center text-lg tracking-[0.4em] font-bold text-[#0A0A0A] placeholder:tracking-normal placeholder:text-sm placeholder:font-normal placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C8102E]"
+                  style={{ border: "1.5px solid #E5E7EB" }}
+                />
+              )}
+              {error && <p className="text-xs text-red-600 px-1">{error}</p>}
+              <button
+                type="submit"
+                disabled={submitting || (codigoEnviado && codigo.length !== 6)}
+                className="w-full text-white font-bold py-3 rounded-xl text-sm transition-all hover:opacity-90 disabled:opacity-60 active:scale-[0.98]"
+                style={{ background: "#C8102E" }}
+              >
+                {submitting ? "Un momento…" : codigoEnviado ? "Entrar →" : "Enviarme el código →"}
+              </button>
+              {codigoEnviado && (
+                <button type="button" onClick={() => void pedirCodigo()} disabled={submitting} className="w-full text-center text-xs text-[#6B7280] hover:text-[#C8102E] py-1">
+                  No me ha llegado: enviar otro
+                </button>
+              )}
+              <button type="button" onClick={() => { setModoCodigo(false); setError(""); setAviso(""); setEmailOpen(true); }} className="w-full text-center text-xs text-[#6B7280] hover:text-[#C8102E] py-1">
+                ← Volver
+              </button>
+            </form>
+          ) : !emailOpen ? (
             <button
               onClick={() => setEmailOpen(true)}
               className="w-full py-2.5 text-sm text-[#6B7280] hover:text-[#0A0A0A] transition-colors font-medium"
@@ -281,6 +375,15 @@ export default function AuthModal() {
                   ? "¿No tienes cuenta? Créala gratis"
                   : "¿Ya tienes cuenta? Inicia sesión"}
               </button>
+              {isLogin && (
+                <button
+                  type="button"
+                  onClick={() => { setModoCodigo(true); setCodigoEnviado(false); setError(""); setAviso(""); }}
+                  className="w-full text-center text-xs font-semibold text-[#C8102E] hover:underline py-1"
+                >
+                  ¿Te registraste en otro móvil u ordenador? Entra con un código
+                </button>
+              )}
             </form>
           )}
         </div>
