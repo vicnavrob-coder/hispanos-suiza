@@ -21,14 +21,17 @@ interface User {
 }
 
 // Funciones helper para gestionar usuarios en Gist
-async function getUsersFromGist(): Promise<User[]> {
+/** null = no se puede leer o users.json no es una lista (p. ej. USERS_GIST_ID apunta a la base de datos principal): no escribir. */
+async function getUsersFromGist(): Promise<User[] | null> {
+  if (!USERS_GIST_ID) return null;
   try {
     const { data } = await octokit.gists.get({ gist_id: USERS_GIST_ID });
     const content = data.files?.["users.json"]?.content;
-    return content ? JSON.parse(content) : [];
+    const parsed = content ? JSON.parse(content) : [];
+    return Array.isArray(parsed) ? parsed : null;
   } catch (error) {
     console.error("Error reading users from Gist:", error);
-    return [];
+    return null;
   }
 }
 
@@ -49,7 +52,7 @@ async function saveUsersToGist(users: User[]): Promise<void> {
 
 async function getUserByEmail(email: string): Promise<User | null> {
   const users = await getUsersFromGist();
-  return users.find((u) => u.email === email) || null;
+  return users?.find((u) => u.email === email) || null;
 }
 
 async function createOrUpdateUser(
@@ -58,6 +61,10 @@ async function createOrUpdateUser(
   image: string | null
 ): Promise<User> {
   const users = await getUsersFromGist();
+  if (!users) {
+    // No se puede guardar con seguridad: sesión sin registro en el Gist
+    return { id: `user_${email}`, email, name, image, isPremium: false, createdAt: new Date().toISOString() };
+  }
   const existingUser = users.find((u) => u.email === email);
 
   if (existingUser) {

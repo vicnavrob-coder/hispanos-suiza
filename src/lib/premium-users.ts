@@ -26,10 +26,14 @@ async function getUsersFromGist(): Promise<PremiumUser[]> {
   try {
     const { data } = await octokit.gists.get({ gist_id: USERS_GIST_ID });
     const content = data.files?.["users.json"]?.content;
-    return content ? JSON.parse(content) : [];
+    const parsed = content ? JSON.parse(content) : [];
+    // Protección: si users.json no es una lista, USERS_GIST_ID apunta a otro Gist (p. ej. la base de datos
+    // principal, donde users.json es { users, stats }). No tocarlo para no sobrescribirlo.
+    if (!Array.isArray(parsed)) throw new Error("users.json de USERS_GIST_ID no es una lista: no se modifica");
+    return parsed;
   } catch (error) {
     console.error("Error reading users from Gist:", error);
-    return [];
+    throw error;
   }
 }
 
@@ -56,7 +60,8 @@ async function saveUsersToGist(users: PremiumUser[]): Promise<void> {
  * Get user by email
  */
 export async function getUserByEmail(email: string): Promise<PremiumUser | null> {
-  const users = await getUsersFromGist();
+  const users = await getUsersFromGist().catch(() => null);
+  if (!users) return null as never; // Gist ilegible o con otro formato: no tocar nada
   return users.find((u) => u.email === email) || null;
 }
 
@@ -69,7 +74,8 @@ export async function activatePremium(
   subscriptionId: string,
   subscriptionStatus: PremiumUser["subscriptionStatus"] = "active"
 ): Promise<void> {
-  const users = await getUsersFromGist();
+  const users = await getUsersFromGist().catch(() => null);
+  if (!users) return null as never; // Gist ilegible o con otro formato: no tocar nada
   const userIndex = users.findIndex((u) => u.email === email);
 
   if (userIndex >= 0) {
@@ -102,7 +108,8 @@ export async function activatePremium(
  * Cancel premium subscription for a user
  */
 export async function cancelPremium(email: string): Promise<void> {
-  const users = await getUsersFromGist();
+  const users = await getUsersFromGist().catch(() => null);
+  if (!users) return null as never; // Gist ilegible o con otro formato: no tocar nada
   const userIndex = users.findIndex((u) => u.email === email);
 
   if (userIndex >= 0) {
@@ -121,7 +128,8 @@ export async function updateSubscriptionStatus(
   email: string,
   status: PremiumUser["subscriptionStatus"]
 ): Promise<void> {
-  const users = await getUsersFromGist();
+  const users = await getUsersFromGist().catch(() => null);
+  if (!users) return null as never; // Gist ilegible o con otro formato: no tocar nada
   const userIndex = users.findIndex((u) => u.email === email);
 
   if (userIndex >= 0) {

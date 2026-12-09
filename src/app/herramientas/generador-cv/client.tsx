@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { useSession } from "next-auth/react";
+import { useAuth } from "@/contexts/AuthContext";
 import { generateSwissCV } from "@/lib/cv-generator";
 import type { CVData, ExperienciaLaboral, Formacion, Idioma, Referencia } from "@/types/cv";
 import { NIVELES_IDIOMA, CANTONES } from "@/types/cv";
@@ -18,10 +18,12 @@ const STEPS = [
   { id: "preview", label: "Previsualizar", icon: "👁️" },
 ];
 
-const CV_USAGE_KEY = "hispanos_cv_usage_count";
+const CV_BORRADOR_KEY = "hispanos_cv_borrador";
 
 export default function CVGeneratorClient() {
-  const { data: session, status } = useSession();
+  const { user, openModal } = useAuth();
+  const [comprobando, setComprobando] = useState(false);
+  const [aviso, setAviso] = useState<{ tipo: "ok" | "error" | "info"; texto: string } | null>(null);
   const [currentStep, setCurrentStep] = useState<Step>("personal");
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
@@ -46,20 +48,26 @@ export default function CVGeneratorClient() {
     setCvData(prev => ({ ...prev, [field]: value }));
   };
 
-  // Check if user needs to pay
-  const getCVUsageCount = (): number => {
-    if (typeof window === "undefined") return 0;
-    const count = localStorage.getItem(CV_USAGE_KEY);
-    return count ? parseInt(count, 10) : 0;
-  };
-
-  const incrementCVUsage = () => {
-    if (typeof window === "undefined") return;
-    const currentCount = getCVUsageCount();
-    localStorage.setItem(CV_USAGE_KEY, String(currentCount + 1));
-  };
-
-  const isFirstCV = () => getCVUsageCount() === 0;
+  /* ── Borrador: el CV se guarda solo en este navegador mientras se escribe ── */
+  const [borradorCargado, setBorradorCargado] = useState(false);
+  useEffect(() => {
+    void Promise.resolve().then(() => {
+      try {
+        const g = localStorage.getItem(CV_BORRADOR_KEY);
+        if (g) setCvData((prev) => ({ ...prev, ...(JSON.parse(g) as CVData) }));
+      } catch {}
+      setBorradorCargado(true);
+    });
+  }, []);
+  useEffect(() => {
+    if (!borradorCargado) return;
+    try {
+      localStorage.setItem(CV_BORRADOR_KEY, JSON.stringify(cvData));
+    } catch {
+      // Sin espacio (foto muy grande): guardar sin la foto para no perder lo demás
+      try { localStorage.setItem(CV_BORRADOR_KEY, JSON.stringify({ ...cvData, foto: "" })); } catch {}
+    }
+  }, [cvData, borradorCargado]);
 
   /** Registro anónimo de uso (sin datos personales) para el panel de administración. */
   const registrarUsoCV = (evento: string) => {
@@ -71,81 +79,137 @@ export default function CVGeneratorClient() {
     }).catch(() => {});
   };
 
-  const handleDownloadClick = () => {
-    // Usuario premium: CVs ilimitados
-    if (session?.user?.isPremium) {
-      downloadPDF();
-      registrarUsoCV("generado-premium");
+  const downloadPDF = (datos: CVData = cvData) => {
+    const pdf = generateSwissCV(datos);
+    pdf.save(`CV_${datos.nombre}_${datos.apellidos}_Swiss.pdf`.replace(/\s+/g, "_"));
+  };
+
+  /** POST a la API del CV; si la cookie de sesión no existe aún, la abre con la cuenta del navegador y reintenta. */
+  const postCV = async (url: string, body: object) => {
+    const enviar = () => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    let res = await enviar();
+    if (res.status === 401 && user) {
+      await fetch("/api/auth/sesion", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(user) }).catch(() => null);
+      res = await enviar();
+    }
+    return res;
+  };
+
+  const handleDownloadClick = async () => {
+    setAviso(null);
+    if (!cvData.nombre.trim() || !cvData.apellidos.trim()) {
+      setAviso({ tipo: "error", texto: "Rellena al menos tu nombre y apellidos en «Datos personales»." });
       return;
     }
-
-    // Usuario no premium: primer CV gratis, luego necesita premium
-    if (isFirstCV()) {
-      downloadPDF();
-      incrementCVUsage();
-      registrarUsoCV("generado-gratis");
-    } else {
-      // Mostrar modal para upgrade a premium
-      setShowUpgradeModal(true);
-      registrarUsoCV("limite-alcanzado");
+    // Hace falta cuenta (gratis) para el primer CV y para pagar
+    if (!user) {
+      descargaPendiente.current = true;
+      openModal();
+      return;
+    }
+    setComprobando(true);
+    try {
+      // Pago suelto reciente (2 h): volver a descargar sin pagar otra vez
+      const pagoReciente = sessionStorage.getItem("cv-pago-reciente");
+      if (pagoReciente) {
+        const v = await fetch("/api/cv/verificar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId: pagoReciente }) }).then((r) => r.json()).catch(() => ({ ok: false }));
+        if (v.ok) {
+          downloadPDF();
+          setAviso({ tipo: "ok", texto: "CV descargado de nuevo (incluido en tu pago)." });
+          return;
+        }
+        sessionStorage.removeItem("cv-pago-reciente");
+      }
+      const res = await postCV("/api/cv/acceso", { accion: "consultar" });
+      const acceso = await res.json();
+      if (!res.ok) throw new Error(acceso.error ?? "No se ha podido comprobar tu acceso.");
+      if (acceso.premium) {
+        downloadPDF();
+        registrarUsoCV("generado-premium");
+        setAviso({ tipo: "ok", texto: "CV descargado. Con Premium puedes descargar todos los que quieras." });
+      } else if (acceso.gratis) {
+        const r = await postCV("/api/cv/acceso", { accion: "gratis" });
+        const d = await r.json();
+        if (!d.ok) throw new Error("No se ha podido usar tu CV gratis. Inténtalo de nuevo.");
+        downloadPDF();
+        registrarUsoCV("generado-gratis");
+        setAviso({ tipo: "ok", texto: "¡Listo! Tu primer CV es gratis. Los siguientes: 6,99 CHF cada uno o Premium ilimitado." });
+      } else {
+        setShowUpgradeModal(true);
+        registrarUsoCV("limite-alcanzado");
+      }
+    } catch (e) {
+      setAviso({ tipo: "error", texto: e instanceof Error ? e.message : "Error" });
+    } finally {
+      setComprobando(false);
     }
   };
 
-  const downloadPDF = () => {
-    const pdf = generateSwissCV(cvData);
-    pdf.save(`CV_${cvData.nombre}_${cvData.apellidos}_Swiss.pdf`);
-  };
+  // Tras iniciar sesión desde «Descargar», seguir con la descarga
+  const descargaPendiente = useRef(false);
+  useEffect(() => {
+    if (user && descargaPendiente.current) {
+      descargaPendiente.current = false;
+      void handleDownloadClick();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
 
-  const handleUpgrade = async () => {
-    if (!session?.user?.email) {
-      alert("Por favor, inicia sesión primero");
-      window.location.href = "/auth/signin?callbackUrl=" + encodeURIComponent(window.location.href);
+  const handleUpgrade = async (modo: "unico" | "premium") => {
+    if (!user) {
+      setShowUpgradeModal(false);
+      openModal();
       return;
     }
-
     setIsProcessingPayment(true);
     registrarUsoCV("pago-iniciado");
-
     try {
-      const response = await fetch("/api/stripe/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: session.user.email,
-          nombre: session.user.name || cvData.nombre + " " + cvData.apellidos,
-          plan: "premium",
-          returnUrl: window.location.href,
-        }),
-      });
-
-      const data = await response.json();
-
-      if (data.url) {
-        // Redirect to Stripe checkout
-        window.location.href = data.url;
-      } else {
-        throw new Error(data.error || "Error al crear la sesión de pago");
-      }
+      const res = await postCV("/api/cv/checkout", { modo });
+      const data = await res.json();
+      if (!res.ok || !data.url) throw new Error(data.error || "Error al crear la sesión de pago");
+      window.location.href = data.url; // el CV queda guardado en el borrador
     } catch (error) {
       console.error("Payment error:", error);
-      alert("Error al procesar el pago. Por favor, intenta de nuevo.");
+      setAviso({ tipo: "error", texto: "No se ha podido abrir el pago. Inténtalo de nuevo." });
       setIsProcessingPayment(false);
     }
   };
 
-  // Check for payment success
+  // Vuelta de Stripe: comprobar el pago y descargar el CV guardado
   useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("payment") === "success") {
-      // Payment successful, allow download and increment usage
-      downloadPDF();
-      incrementCVUsage();
-      registrarUsoCV("generado-tras-pago");
-      // Clean URL
-      window.history.replaceState({}, "", window.location.pathname);
+    if (!borradorCargado) return;
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get("session_id");
+    const cancelado = params.get("cancelado");
+    if (!sessionId && !cancelado) return;
+    window.history.replaceState({}, "", window.location.pathname);
+    if (cancelado) {
+      void Promise.resolve().then(() => setAviso({ tipo: "info", texto: "Pago cancelado. Tu CV sigue guardado aquí." }));
+      return;
     }
-  }, []);
-
+    void (async () => {
+      setCurrentStep("preview");
+      try {
+        const res = await fetch("/api/cv/verificar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId }) });
+        const r = await res.json();
+        if (!r.ok) throw new Error(r.error ?? "No se ha podido comprobar el pago.");
+        const datos = JSON.parse(localStorage.getItem(CV_BORRADOR_KEY) ?? "null") as CVData | null;
+        if (!datos?.nombre) throw new Error("Pago correcto, pero no encuentro tu CV en este navegador. Escríbenos a soporte@hispanosensuiza.ch con el justificante.");
+        downloadPDF(datos);
+        registrarUsoCV("generado-tras-pago");
+        setAviso({
+          tipo: "ok",
+          texto: r.tipo === "premium"
+            ? "¡Bienvenido a Premium! Tu CV se ha descargado y puedes crear todos los que quieras."
+            : "¡Pago recibido! Tu CV se ha descargado. Si no lo ves, pulsa «Descargar CV» en las próximas 2 horas.",
+        });
+        if (r.tipo === "unico") sessionStorage.setItem("cv-pago-reciente", String(sessionId));
+      } catch (e) {
+        setAviso({ tipo: "error", texto: e instanceof Error ? e.message : "Error" });
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [borradorCargado]);
   const stepIndex = STEPS.findIndex(s => s.id === currentStep);
 
   return (
@@ -224,6 +288,12 @@ export default function CVGeneratorClient() {
             <PreviewStep cvData={cvData} downloadPDF={downloadPDF} />
           )}
 
+          {aviso && (
+            <div className={`mt-6 rounded-lg p-3 text-sm ${aviso.tipo === "ok" ? "bg-green-50 border border-green-200 text-green-800" : aviso.tipo === "error" ? "bg-red-50 border border-red-200 text-red-800" : "bg-blue-50 border border-blue-200 text-blue-800"}`}>
+              {aviso.texto}
+            </div>
+          )}
+
           {/* Navigation Buttons */}
           <div className="flex justify-between mt-8 pt-6 border-t">
             {stepIndex > 0 && (
@@ -244,121 +314,61 @@ export default function CVGeneratorClient() {
               </button>
             ) : (
               <button
-                onClick={handleDownloadClick}
-                className="ml-auto px-8 py-3 bg-gradient-to-r from-[#27AE60] to-[#229954] text-white rounded-lg hover:from-[#229954] hover:to-[#1E8449] transition font-bold"
+                onClick={() => void handleDownloadClick()}
+                disabled={comprobando}
+                className="ml-auto px-8 py-3 bg-gradient-to-r from-[#27AE60] to-[#229954] text-white rounded-lg hover:from-[#229954] hover:to-[#1E8449] transition font-bold disabled:opacity-60"
               >
-                📥 {isFirstCV() ? "Descargar CV Gratis" : "Descargar CV"}
+                {comprobando ? "Comprobando…" : "📥 Descargar CV"}
               </button>
             )}
           </div>
         </div>
       </div>
 
-      {/* Premium Upgrade Modal */}
+      {/* Ventana de pago: CV suelto o Premium */}
       {showUpgradeModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-8 relative">
-            <button
-              onClick={() => setShowUpgradeModal(false)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl"
-              disabled={isProcessingPayment}
-            >
-              ×
-            </button>
+        <div className="fixed inset-0 bg-black/50 flex items-end sm:items-center justify-center z-50 p-0 sm:p-4" onClick={(e) => { if (e.target === e.currentTarget && !isProcessingPayment) setShowUpgradeModal(false); }}>
+          <div className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl max-w-lg w-full p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto">
+            <button onClick={() => setShowUpgradeModal(false)} className="absolute top-3 right-4 text-gray-400 hover:text-gray-600 text-2xl" disabled={isProcessingPayment} aria-label="Cerrar">×</button>
+            <h3 className="text-2xl font-bold text-gray-800 mb-1 pr-6">Descarga tu CV</h3>
+            <p className="text-gray-600 text-sm mb-5">Ya usaste tu CV gratis. Tu CV está guardado: elige cómo seguir.</p>
 
-            <div className="text-center">
-              <div className="w-20 h-20 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                </svg>
-              </div>
-              <h3 className="text-3xl font-bold text-gray-800 mb-2">
-                ¡Upgrade a Premium!
-              </h3>
-              <p className="text-gray-600 mb-4">
-                Tu primer CV fue gratis. Para CVs ilimitados y todas las funciones premium:
-              </p>
-              <div className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl p-4 mb-6">
-                <p className="text-4xl font-bold text-amber-600">
-                  2,99 CHF<span className="text-lg text-gray-500">/mes</span>
-                </p>
-                <p className="text-sm text-gray-600 mt-1">Cancela cuando quieras</p>
-              </div>
-
-              <div className="bg-white border border-gray-200 rounded-xl p-4 mb-6 text-left">
-                <h4 className="font-bold text-gray-800 mb-3">Con Premium obtienes:</h4>
-                <div className="space-y-2 text-sm text-gray-700">
-                  <div className="flex items-start gap-2">
-                    <svg className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span><strong>CVs ilimitados</strong> (ahorra 6,99 CHF por CV)</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <svg className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span>Comparador de salarios en 26 cantones</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <svg className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span>Comparador de 16 ciudades suizas</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <svg className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span>Búsquedas ilimitadas de salarios</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <svg className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span>Exportar informes PDF ilimitados</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <svg className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span>Consejos personalizados de ahorro</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <svg className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span>Soporte prioritario</span>
-                  </div>
-                </div>
-              </div>
-
+            <div className="space-y-3">
               <button
-                onClick={handleUpgrade}
+                onClick={() => void handleUpgrade("unico")}
                 disabled={isProcessingPayment}
-                className="w-full py-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl hover:from-amber-600 hover:to-orange-600 transition font-bold text-lg disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+                className="w-full text-left rounded-xl border-2 border-gray-200 hover:border-[#27AE60] p-4 transition disabled:opacity-50"
               >
-                {isProcessingPayment ? (
-                  <span className="flex items-center justify-center">
-                    <svg className="animate-spin h-5 w-5 mr-3" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                    </svg>
-                    Procesando...
-                  </span>
-                ) : (
-                  `Suscribirme a Premium - 2,99 CHF/mes →`
-                )}
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-bold text-gray-900">Solo este CV</p>
+                    <p className="text-xs text-gray-500 mt-0.5">Pago único · descarga inmediata</p>
+                  </div>
+                  <p className="text-2xl font-bold text-[#27AE60] whitespace-nowrap">6,99 CHF</p>
+                </div>
               </button>
 
-              <p className="text-xs text-gray-500 mt-4">
-                Pago seguro con Stripe. Cancela cuando quieras. Sin compromisos.
-              </p>
+              <button
+                onClick={() => void handleUpgrade("premium")}
+                disabled={isProcessingPayment}
+                className="w-full text-left rounded-xl border-2 border-amber-300 bg-amber-50 hover:border-amber-500 p-4 transition disabled:opacity-50 relative"
+              >
+                <span className="absolute -top-2.5 right-3 bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">MÁS POPULAR</span>
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-bold text-gray-900">Premium · CV ilimitados</p>
+                    <p className="text-xs text-gray-600 mt-0.5">Crea y actualiza todos los CV que quieras (uno por oferta)</p>
+                  </div>
+                  <p className="text-2xl font-bold text-amber-600 whitespace-nowrap">2,99<span className="text-sm text-gray-500"> CHF/mes</span></p>
+                </div>
+              </button>
             </div>
+
+            {isProcessingPayment && <p className="text-center text-sm text-gray-500 mt-4">Abriendo el pago seguro…</p>}
+            <p className="text-xs text-gray-500 mt-5 text-center">Pago seguro con Stripe. Premium se cancela cuando quieras, sin permanencia.</p>
           </div>
         </div>
-      )}
-    </div>
+      )}    </div>
   );
 }
 
