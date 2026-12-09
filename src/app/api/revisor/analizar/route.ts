@@ -3,6 +3,7 @@ import { montarExpediente, LIMITES, type Categoria } from "@/lib/revisor/extraer
 import { revisar, resumenGratis, type DocumentoExtraido } from "@/lib/revisor";
 import { abrir, sellar, nuevoId } from "@/lib/revisor/caso";
 import { registrar } from "@/lib/revisor/registro";
+import { avanceGratis } from "@/lib/revisor/avance";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -29,7 +30,7 @@ export async function POST(req: NextRequest) {
     const hoy = new Date().toISOString().slice(0, 10);
     const { expediente, dudas } = montarExpediente(leidos.map((l) => l.doc), hoy);
     const resultado = revisar(expediente);
-    const resumen = resumenGratis(resultado);
+    const resumen = { ...resumenGratis(resultado), avisos: avanceGratis(resultado) };
     const id = nuevoId();
 
     after(() =>

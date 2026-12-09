@@ -23,7 +23,7 @@ const DIAS_CADUCIDAD = 30;
 const MIMES_OK = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
 const MAX_BYTES = 4 * 1024 * 1024;
 
-interface Resumen { reclamableNeto: number; pendienteNeto: number; puntosAReclamar: number; puntosAComprobar: number }
+interface Resumen { reclamableNeto: number; pendienteNeto: number; puntosAReclamar: number; puntosAComprobar: number; avisos?: { tipo: "debe" | "pendiente" | "revisar"; etiqueta: string }[] }
 interface CasoGuardado { id: string; caso: string; resumen: Resumen; dudas: string[]; creado: number; sessionId?: string; hayCarta?: boolean; carta?: Carta }
 interface Archivo { clave: string; file: File; categoria: Categoria; estado: "espera" | "leyendo" | "ok" | "error"; error?: string; doc?: string }
 interface Carta { destinatario: string; asunto: string; cartaDe: string; cartaEs: string }
@@ -456,53 +456,98 @@ function Subida(p: {
 
 /* ─── Paso 2: resumen gratis ────────────────────────────────────── */
 
+const GRUPOS_AVANCE = [
+  { tipo: "debe", titulo: "Te deben (se puede reclamar)", icono: "💰", color: "border-red-200 bg-red-50" },
+  { tipo: "pendiente", titulo: "Te falta por cobrar (debería llegarte)", icono: "⏳", color: "border-amber-200 bg-amber-50" },
+  { tipo: "revisar", titulo: "Irregularidades para revisar", icono: "⚠️", color: "border-orange-200 bg-orange-50" },
+] as const;
+
 function ResumenGratis({ g, pagar, pagando, cancelado, empezarDeNuevo }: { g: CasoGuardado; pagar: () => void; pagando: boolean; cancelado: boolean; empezarDeNuevo: () => void }) {
   const r = g.resumen;
-  const algo = r.reclamableNeto > 0 || r.puntosAReclamar > 0;
+  const avisos = r.avisos ?? [];
+  const reclamar = r.reclamableNeto > 0 || r.puntosAReclamar > 0;
+  const hayAlgo = reclamar || r.pendienteNeto > 0 || r.puntosAComprobar > 0 || avisos.length > 0;
+  const nRevisar = avisos.filter((a) => a.tipo === "revisar").length || r.puntosAComprobar;
+
   return (
     <div className="space-y-4">
       {cancelado && <div className="rounded-xl bg-yellow-50 border border-yellow-200 text-yellow-800 text-sm p-3">El pago se ha cancelado. Tu revisión sigue guardada aquí.</div>}
 
-      <section className={`rounded-2xl p-5 sm:p-6 text-center ${algo ? "bg-red-50 border border-red-200" : "bg-green-50 border border-green-200"}`}>
-        {algo ? (
+      {/* Titular */}
+      <section className={`rounded-2xl p-5 sm:p-6 text-center border ${reclamar ? "bg-red-50 border-red-200" : hayAlgo ? "bg-amber-50 border-amber-200" : "bg-green-50 border-green-200"}`}>
+        {reclamar ? (
           <>
             <p className="text-sm text-gray-600">Podrías tener sin cobrar</p>
             <p className="text-4xl sm:text-5xl font-extrabold text-red-700 my-2">{chf(r.reclamableNeto)} CHF</p>
-            <p className="text-sm text-gray-600">netos aproximados, en {r.puntosAReclamar} punto{r.puntosAReclamar === 1 ? "" : "s"} que se pueden reclamar</p>
+            <p className="text-sm text-gray-600">netos aproximados que puedes reclamar</p>
+          </>
+        ) : hayAlgo ? (
+          <>
+            <p className="text-3xl mb-1">⚠️</p>
+            <p className="font-bold text-amber-900 text-lg">Hemos encontrado cosas que conviene revisar</p>
+            <p className="text-sm text-gray-600 mt-1">No hay un importe claro que reclamar ahora, pero hay puntos de tus nóminas que no están del todo bien o que tienes que vigilar.</p>
           </>
         ) : (
           <>
             <p className="text-3xl mb-1">✅</p>
-            <p className="font-bold text-green-800 text-lg">No hemos encontrado nada que reclamar</p>
-            <p className="text-sm text-gray-600 mt-1">Con los documentos que has subido, las cuentas cuadran.</p>
+            <p className="font-bold text-green-800 text-lg">Todo en orden</p>
+            <p className="text-sm text-gray-600 mt-1">Con los documentos que has subido, las cuentas cuadran y no hemos visto irregularidades.</p>
           </>
+        )}
+        {r.pendienteNeto > 0 && (
+          <p className="mt-3 text-sm text-gray-700">
+            Además, te falta por cobrar <strong>{chf(r.pendienteNeto)} CHF</strong> que deberían llegarte.
+          </p>
         )}
       </section>
 
-      <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-2xl bg-white border border-gray-200 p-4">
-          <p className="text-xs text-gray-500">Te llega solo (pendiente)</p>
-          <p className="text-lg font-bold text-gray-900">{chf(r.pendienteNeto)} CHF</p>
-        </div>
-        <div className="rounded-2xl bg-white border border-gray-200 p-4">
-          <p className="text-xs text-gray-500">Puntos para comprobar</p>
-          <p className="text-lg font-bold text-gray-900">{r.puntosAComprobar}</p>
-        </div>
-      </div>
+      {/* Qué hemos encontrado (sin detalle) */}
+      {hayAlgo && (
+        <section className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
+          <h2 className="font-bold text-gray-900 mb-1">Qué hemos encontrado</h2>
+          <p className="text-xs text-gray-500 mb-3">La explicación de cada punto, cuánto es, la base legal y qué hacer están en el informe completo.</p>
+          {avisos.length > 0 ? (
+            <div className="space-y-3">
+              {GRUPOS_AVANCE.map((gr) => {
+                const lista = avisos.filter((a) => a.tipo === gr.tipo);
+                if (!lista.length) return null;
+                return (
+                  <div key={gr.tipo} className={`rounded-xl border p-3 ${gr.color}`}>
+                    <p className="text-sm font-semibold text-gray-900 mb-1.5">{gr.icono} {gr.titulo} · {lista.length}</p>
+                    <ul className="space-y-1">
+                      {lista.map((a) => (
+                        <li key={a.etiqueta} className="flex items-start gap-2 text-sm text-gray-800">
+                          <span className="flex-shrink-0" aria-hidden>🔒</span>
+                          <span>{a.etiqueta}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="text-sm text-gray-700">
+              {r.puntosAReclamar} punto{r.puntosAReclamar === 1 ? "" : "s"} para reclamar y {nRevisar} para revisar.
+            </p>
+          )}
+        </section>
+      )}
 
-      {!REVISOR_GRATIS && (
-      <section className="rounded-2xl border border-gray-200 bg-white p-5">
-        <h2 className="font-bold text-gray-900 mb-2">Informe completo + carta en alemán · {PRECIO} CHF</h2>
-        <ul className="text-sm text-gray-700 space-y-1.5 mb-4">
-          <li>✔️ Cada punto explicado: cuánto, por qué y la base legal</li>
-          <li>✔️ Qué reclamar a la empresa, qué al seguro y qué comprobar</li>
-          <li>✔️ Carta de reclamación en alemán formal, con su traducción, lista para enviar</li>
-          <li>✔️ Pago único y seguro con Stripe, sin suscripción</li>
-        </ul>
-        <button onClick={pagar} disabled={pagando} className="w-full bg-red-600 text-white font-bold py-3.5 rounded-full disabled:opacity-50 active:bg-red-700">
-          {pagando ? "Abriendo el pago…" : `Ver el informe completo (${PRECIO} CHF)`}
-        </button>
-      </section>
+      {/* Pago (solo si hay algo que contar) */}
+      {!REVISOR_GRATIS && hayAlgo && (
+        <section className="rounded-2xl border-2 border-red-200 bg-white p-5">
+          <h2 className="font-bold text-gray-900 mb-2">Informe completo + carta legal en alemán · {PRECIO} CHF</h2>
+          <ul className="text-sm text-gray-700 space-y-1.5 mb-4">
+            <li>✔️ Cada punto explicado en español: cuánto es, por qué y con qué base legal</li>
+            <li>✔️ Qué reclamar a la empresa, qué al seguro y qué vigilar</li>
+            <li>✔️ Carta de reclamación en alemán formal, con su traducción, lista para enviar</li>
+            <li>✔️ Pago único y seguro con Stripe, sin suscripción</li>
+          </ul>
+          <button onClick={pagar} disabled={pagando} className="w-full bg-red-600 text-white font-bold py-3.5 rounded-full disabled:opacity-50 active:bg-red-700">
+            {pagando ? "Abriendo el pago…" : reclamar ? `Reclamar mis ${chf(r.reclamableNeto)} CHF · ${PRECIO} CHF` : `Ver el informe completo · ${PRECIO} CHF`}
+          </button>
+        </section>
       )}
 
       {g.dudas.length > 0 && (
@@ -513,7 +558,6 @@ function ResumenGratis({ g, pagar, pagando, cancelado, empezarDeNuevo }: { g: Ca
     </div>
   );
 }
-
 /* ─── Paso 3: informe y carta (pagado) ──────────────────────────── */
 
 function Informe({ g, informe, adminToken, empezarDeNuevo }: { g: CasoGuardado; informe: string; adminToken: string | null; empezarDeNuevo: () => void }) {
