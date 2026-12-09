@@ -226,6 +226,23 @@ def check_revisor_registro(gist: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def check_generador_cv(gist: Dict[str, Any]) -> Dict[str, Any]:
+    """Uso anónimo del generador de CV (herramientas-uso.json; se registra desde el 09-dic-2026)."""
+    data = (gist_json(gist, 'herramientas-uso.json') or {}).get('herramientas', {}).get('generador-cv')
+    if not data:
+        return {'status': 'ok', 'detail': 'sin usos registrados todavía (registro desde 09/12/2026)', 'generados': 0, 'eventos': {}}
+    ev = data.get('eventos', {})
+    generados = sum(v for k, v in ev.items() if k.startswith('generado'))
+    semana = 0
+    from datetime import timedelta
+    hoy = datetime.now().date()
+    for d, eventos in data.get('porDia', {}).items():
+        if (hoy - datetime.fromisoformat(d).date()).days < 7:
+            semana += sum(v for k, v in eventos.items() if k.startswith('generado'))
+    return {'status': 'ok', 'detail': f"{generados} CV generados · {semana} esta semana · {ev.get('limite-alcanzado', 0)} llegaron al límite · {ev.get('pago-iniciado', 0)} pagos iniciados",
+            'generados': generados, 'semana': semana, 'eventos': ev, 'ultimo': data.get('ultimo')}
+
+
 def check_social_comments(gist: Dict[str, Any]) -> Dict[str, Any]:
     """Cron diario de comentarios de FB/IG: última sincronización y recuento."""
     data = gist_json(gist, 'social-comments.json')
@@ -477,6 +494,8 @@ def generate_report() -> Dict[str, Any]:
     # 4b'. HERRAMIENTAS DE PAGO
     print(f"\n{BLUE}━━━ HERRAMIENTAS DE PAGO ━━━{RESET}")
     paso("Compras y suscripciones (Stripe)", 'pagos', lambda: check_pagos(report))
+    if gist:
+        paso("Generador de CV (uso)", 'generador_cv', lambda: check_generador_cv(gist))
 
     # 4c. COMUNIDAD Y REDES
     print(f"\n{BLUE}━━━ COMUNIDAD Y REDES ━━━{RESET}")

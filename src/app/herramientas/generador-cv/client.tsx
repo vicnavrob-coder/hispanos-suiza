@@ -61,10 +61,21 @@ export default function CVGeneratorClient() {
 
   const isFirstCV = () => getCVUsageCount() === 0;
 
+  /** Registro anónimo de uso (sin datos personales) para el panel de administración. */
+  const registrarUsoCV = (evento: string) => {
+    fetch("/api/herramientas/uso", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ herramienta: "generador-cv", evento }),
+      keepalive: true,
+    }).catch(() => {});
+  };
+
   const handleDownloadClick = () => {
     // Usuario premium: CVs ilimitados
     if (session?.user?.isPremium) {
       downloadPDF();
+      registrarUsoCV("generado-premium");
       return;
     }
 
@@ -72,9 +83,11 @@ export default function CVGeneratorClient() {
     if (isFirstCV()) {
       downloadPDF();
       incrementCVUsage();
+      registrarUsoCV("generado-gratis");
     } else {
       // Mostrar modal para upgrade a premium
       setShowUpgradeModal(true);
+      registrarUsoCV("limite-alcanzado");
     }
   };
 
@@ -91,6 +104,7 @@ export default function CVGeneratorClient() {
     }
 
     setIsProcessingPayment(true);
+    registrarUsoCV("pago-iniciado");
 
     try {
       const response = await fetch("/api/stripe/checkout", {
@@ -126,6 +140,7 @@ export default function CVGeneratorClient() {
       // Payment successful, allow download and increment usage
       downloadPDF();
       incrementCVUsage();
+      registrarUsoCV("generado-tras-pago");
       // Clean URL
       window.history.replaceState({}, "", window.location.pathname);
     }

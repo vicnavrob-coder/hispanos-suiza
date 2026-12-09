@@ -21,6 +21,11 @@ export interface RegistroCaso {
   carta?: boolean;
 }
 
+/** Todos los casos del registro (para el panel de administración). */
+export async function leerRegistro(): Promise<RegistroCaso[]> {
+  return leer();
+}
+
 async function leer(): Promise<RegistroCaso[]> {
   const res = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
     headers: { Authorization: `token ${GITHUB_TOKEN}`, Accept: "application/vnd.github.v3+json" },

@@ -416,7 +416,14 @@ def generate_revisor_cards(systems):
         ('Pagos', reg.get('pagos', 0), f'{reg.get("ingresos_chf", 0):.2f} CHF ingresados', '#48bb78'),
         ('Modo', modo_txt.split(' ')[0], f'Última revisión: {ultimo_txt}', color_modo),
     ]
-    html = '<h2 style="color:white;margin:0 0 1rem;font-size:1.25rem">🔍 Revisor de nóminas</h2><div class="summary-cards">'
+    cv = systems.get('generador_cv') or {}
+    if cv.get('status') == 'ok':
+        ev = cv.get('eventos', {})
+        tarjetas += [
+            ('CV generados', cv.get('generados', 0), f'{cv.get("semana", 0)} en los últimos 7 días', '#38b2ac'),
+            ('Generador CV: límite', ev.get('limite-alcanzado', 0), f'{ev.get("pago-iniciado", 0)} pagos iniciados', '#ed8936'),
+        ]
+    html = '<h2 style="color:white;margin:0 0 1rem;font-size:1.25rem">🧰 Uso de las herramientas</h2><div class="summary-cards">'
     for titulo, valor, etiqueta, color in tarjetas:
         html += f'''
             <div class="summary-card" style="border-left:4px solid {color}">
@@ -462,7 +469,8 @@ def generate_sections_html(systems):
             'api_newsletter_invalid'
         ],
         'Herramientas de pago': [
-            'pagos'
+            'pagos',
+            'generador_cv'
         ],
         'Revisor de nóminas': [
             'revisor_pagina',
@@ -600,6 +608,7 @@ def format_system_name(key):
         'auth_session': 'Login de usuarios (next-auth)',
         'crons': 'Crons programados (vercel.json)',
         'pagos': 'Compras y suscripciones (Stripe)',
+        'generador_cv': 'Generador de CV (uso anónimo)',
     }
     return names.get(key, key.replace('_', ' ').title())
 

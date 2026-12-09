@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
+import HerramientasTab from './HerramientasTab';
 
 type Subscriber = {
   email: string;
@@ -54,7 +55,7 @@ type SystemsReport = {
   };
 };
 
-type Tab = 'overview' | 'users' | 'subscribers' | 'unia' | 'systems';
+type Tab = 'overview' | 'herramientas' | 'users' | 'subscribers' | 'unia' | 'systems';
 
 // Sparkline component for mini charts
 function Sparkline({ data, color = '#10b981', height = 30 }: { data: number[]; color?: string; height?: number }) {
@@ -529,6 +530,12 @@ export default function AdminPage() {
             onClick={() => setActiveTab('overview')}
           />
           <NavItem
+            icon="🧰"
+            label="Herramientas"
+            active={activeTab === 'herramientas'}
+            onClick={() => setActiveTab('herramientas')}
+          />
+          <NavItem
             icon="👥"
             label="Usuarios"
             active={activeTab === 'users'}
@@ -598,6 +605,7 @@ export default function AdminPage() {
             <div>
               <h2 className="text-xl font-semibold text-white">
                 {activeTab === 'overview' && 'Panel General'}
+                {activeTab === 'herramientas' && 'Uso de las herramientas'}
                 {activeTab === 'users' && 'Gestión de Usuarios'}
                 {activeTab === 'subscribers' && 'Suscriptores Email'}
                 {activeTab === 'unia' && 'Citas UNIA'}
@@ -1169,7 +1177,9 @@ export default function AdminPage() {
           )}
 
           {/* SYSTEMS TAB */}
-          {activeTab === 'systems' && systemsReport && (
+          {activeTab === 'herramientas' && <HerramientasTab token={token} />}
+
+        {activeTab === 'systems' && systemsReport && (
             <div className="space-y-6">
               {/* Summary */}
               <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50">

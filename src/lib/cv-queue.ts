@@ -259,3 +259,13 @@ export async function cleanupOldItems(): Promise<number> {
   await saveQueueData(data);
   return toRemove.length;
 }
+
+/** Recuento de la cola del traductor de CV por estado (para el panel de administración, sin datos personales). */
+export async function getQueueStats() {
+  const data = await getQueueData();
+  if (!data) return null;
+  const porEstado: Record<string, number> = {};
+  for (const i of data.items) porEstado[i.status] = (porEstado[i.status] ?? 0) + 1;
+  const ultimo = data.items.reduce<string | null>((m, i) => (!m || i.createdAt > m ? i.createdAt : m), null);
+  return { total: data.items.length, porEstado, ultimo, ...data.stats };
+}
