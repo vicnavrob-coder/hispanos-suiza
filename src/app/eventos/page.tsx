@@ -524,7 +524,7 @@ export default function EventosPage() {
           </p>
 
           <a
-            href="mailto:info@hispanosensuiza.ch"
+            href="mailto:hispanosensuiza@gmail.com"
             className="inline-flex items-center justify-center gap-2 font-semibold px-6 py-3.5 rounded-full text-sm transition-opacity hover:opacity-85 active:scale-[0.98]"
             style={{
               background: '#C8102E',

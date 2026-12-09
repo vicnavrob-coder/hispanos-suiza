@@ -2998,7 +2998,7 @@ Un cordial saludo,<br>
 <p>Solo 2 plazas disponibles por mes. Si estás decidido a venir a Suiza y quieres hacerlo bien desde el principio, este es tu momento.</p>
 <p><a href="/starter-pack-vip" style="display: inline-block; background: #C8102E; color: white; padding: 16px 32px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 18px; margin: 24px 0;">Reservar mi plaza ahora →</a></p>
 
-<p>¿Tienes dudas? Escríbeme directamente y te las resuelvo: <a href="mailto:vicnavrob@gmail.com">vicnavrob@gmail.com</a></p>
+<p>¿Tienes dudas? Escríbeme directamente y te las resuelvo: <a href="mailto:hispanosensuiza@gmail.com">hispanosensuiza@gmail.com</a></p>
 
 <h2>Recursos gratuitos relacionados</h2>
 <ul>

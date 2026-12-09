@@ -5,6 +5,7 @@
  */
 
 import type { Metadata } from "next";
+import { SAME_AS, CORREO_PROYECTO } from "@/lib/redes";
 
 export const BASE_URL = "https://hispanosensuiza.ch";
 export const SITE_NAME = "HispanosEnSuiza";
@@ -96,10 +97,7 @@ export function organizationSchema() {
     },
     description: "La guía real para hispanohablantes que viven o quieren vivir en Suiza.",
     inLanguage: "es",
-    sameAs: [
-      "https://twitter.com/hispanosensuiza",
-      "https://instagram.com/hispanosensuiza",
-    ],
+    sameAs: SAME_AS,
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
@@ -379,15 +377,12 @@ export function localBusinessSchema(opts?: {
       { "@type": "Country", name: "Venezuela" },
     ],
     priceRange: opts?.priceRange ?? "CHF 0-19",
-    sameAs: [
-      "https://twitter.com/hispanosensuiza",
-      "https://instagram.com/hispanosensuiza",
-    ],
+    sameAs: SAME_AS,
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
       availableLanguage: ["Spanish", "English"],
-      email: "soporte@hispanosensuiza.ch",
+      email: CORREO_PROYECTO,
     },
     aggregateRating: {
       "@type": "AggregateRating",

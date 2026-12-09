@@ -106,7 +106,7 @@ export default function RevisorNominasPage() {
     } else {
       setFase("subir");
       if (sessionId)
-        setError("Has pagado, pero no encuentro tu revisión en este navegador. Ábrela desde el mismo móvil u ordenador donde subiste los documentos, o escríbenos a soporte@hispanosensuiza.ch con el justificante de pago.");
+        setError("Has pagado, pero no encuentro tu revisión en este navegador. Ábrela desde el mismo móvil u ordenador donde subiste los documentos, o escríbenos a hispanosensuiza@gmail.com con el justificante de pago.");
     }
   }
 

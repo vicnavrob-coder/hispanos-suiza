@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { SAME_AS } from "@/lib/redes";
 
 interface SEOProps {
   title: string;
@@ -112,8 +113,6 @@ export function generateMetadata({
       title: fullTitle,
       description,
       images: [ogImage],
-      creator: "@HispanosSuiza",
-      site: "@HispanosSuiza",
     },
     viewport: {
       width: "device-width",
@@ -147,11 +146,7 @@ export function generateOrganizationSchema() {
     logo: `${BASE_URL}/logo.svg`,
     description:
       "Guías prácticas, herramientas y recursos para hispanohablantes que viven o quieren vivir en Suiza.",
-    sameAs: [
-      "https://www.facebook.com/HispanosSuiza",
-      "https://www.instagram.com/hispanossuiza",
-      "https://www.linkedin.com/company/hispanos-suiza",
-    ],
+    sameAs: SAME_AS,
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "Customer Service",

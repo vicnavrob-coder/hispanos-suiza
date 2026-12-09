@@ -81,6 +81,17 @@ ${hashtags.join(" ")}
  * Publica en Instagram (requiere Facebook Graph API)
  * https://developers.facebook.com/docs/instagram-api/guides/content-publishing
  */
+/** Enlace real del post de Instagram (la API lo da con el campo permalink). */
+async function permalinkInstagram(mediaId: string, fallback: string): Promise<string> {
+  try {
+    const r = await fetch(`https://graph.facebook.com/v18.0/${mediaId}?fields=permalink&access_token=${INSTAGRAM_ACCESS_TOKEN}`);
+    const j = await r.json();
+    return typeof j.permalink === "string" ? j.permalink : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export async function publishToInstagram(
   historia: HistoriaComunidad
 ): Promise<SocialPost | null> {
@@ -147,7 +158,7 @@ export async function publishToInstagram(
     return {
       platform: "instagram",
       postId,
-      url: storyUrl, // Instagram no da URL directa del post
+      url: await permalinkInstagram(postId, storyUrl),
       publishedAt: new Date().toISOString(),
     };
   } catch (error) {
@@ -425,7 +436,7 @@ export async function publishBlogArticleToInstagram(
     return {
       platform: "instagram",
       postId,
-      url: `${BASE_URL}/blog/${articulo.slug}`,
+      url: await permalinkInstagram(postId, `${BASE_URL}/blog/${articulo.slug}`),
       publishedAt: new Date().toISOString(),
     };
   } catch (error) {

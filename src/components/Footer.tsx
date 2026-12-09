@@ -1,5 +1,6 @@
 import Link from "next/link";
 import NewsletterForm from "./NewsletterForm";
+import { REDES, CORREO_PROYECTO, type Red } from "@/lib/redes";
 
 export default function Footer() {
   return (
@@ -29,6 +30,25 @@ export default function Footer() {
             >
               La guía real para hispanohablantes que viven o quieren vivir en Suiza. Información verificada con experiencias reales.
             </p>
+            {/* Redes sociales y contacto (fuente única: src/lib/redes.ts) */}
+            <div className="flex items-center gap-2 mt-5" aria-label="Redes sociales">
+              {REDES.map((r) => (
+                <a
+                  key={r.id}
+                  href={r.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${r.nombre} ${r.usuario}`}
+                  title={`${r.nombre} · ${r.usuario}`}
+                  className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#C8102E] text-white flex items-center justify-center transition-colors"
+                >
+                  <IconoRed id={r.id} />
+                </a>
+              ))}
+            </div>
+            <a href={`mailto:${CORREO_PROYECTO}`} className="block mt-3 text-xs text-[#9CA3AF] hover:text-white transition-colors break-all">
+              {CORREO_PROYECTO}
+            </a>
           </div>
 
           {/* Contenido */}
@@ -129,4 +149,13 @@ export default function Footer() {
       </div>
     </footer>
   );
+}
+
+function IconoRed({ id }: { id: Red["id"] }) {
+  const p = { className: "w-[18px] h-[18px]", fill: "currentColor", viewBox: "0 0 24 24", "aria-hidden": true } as const;
+  if (id === "facebook")
+    return <svg {...p}><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z" /></svg>;
+  if (id === "instagram")
+    return <svg {...p}><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c2.4 0 2.7 0 3.7.1 2.4.1 3.6 1.3 3.7 3.7.1 1 .1 1.3.1 3.7s0 2.7-.1 3.7c-.1 2.4-1.3 3.6-3.7 3.7-1 .1-1.3.1-3.7.1s-2.7 0-3.7-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-1-.1-1.3-.1-3.7s0-2.7.1-3.7C4.7 6 5.9 4.8 8.3 4.7c1-.1 1.3-.1 3.7-.1zM12 3c-2.4 0-2.8 0-3.8.1C5 3.2 3.2 5 3.1 8.2 3 9.2 3 9.6 3 12s0 2.8.1 3.8c.1 3.2 1.9 5 5.1 5.1 1 .1 1.4.1 3.8.1s2.8 0 3.8-.1c3.2-.1 5-1.9 5.1-5.1.1-1 .1-1.4.1-3.8s0-2.8-.1-3.8C20.8 5 19 3.2 15.8 3.1 14.8 3 14.4 3 12 3z" /></svg>;
+  return <svg {...p}><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z" /></svg>;
 }

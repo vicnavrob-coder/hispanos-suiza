@@ -194,7 +194,7 @@ export default function CVGeneratorClient() {
         const r = await res.json();
         if (!r.ok) throw new Error(r.error ?? "No se ha podido comprobar el pago.");
         const datos = JSON.parse(localStorage.getItem(CV_BORRADOR_KEY) ?? "null") as CVData | null;
-        if (!datos?.nombre) throw new Error("Pago correcto, pero no encuentro tu CV en este navegador. Escríbenos a soporte@hispanosensuiza.ch con el justificante.");
+        if (!datos?.nombre) throw new Error("Pago correcto, pero no encuentro tu CV en este navegador. Escríbenos a hispanosensuiza@gmail.com con el justificante.");
         downloadPDF(datos);
         registrarUsoCV("generado-tras-pago");
         setAviso({

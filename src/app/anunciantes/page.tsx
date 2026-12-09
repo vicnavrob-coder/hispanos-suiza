@@ -109,10 +109,10 @@ export default function AnunciantesPage() {
         <h2 className="text-2xl font-black text-white mb-2">¿Interesado en colaborar?</h2>
         <p className="text-white/80 mb-6 text-sm">Cuéntanos tu producto y te proponemos el formato más adecuado.</p>
         <a
-          href="mailto:VNR.IAsolutions@gmail.com?subject=Colaboración%20HispanosEnSuiza"
+          href="mailto:hispanosensuiza@gmail.com?subject=Colaboración%20HispanosEnSuiza"
           className="inline-block bg-white text-[#C8102E] font-bold px-8 py-3 rounded-full text-sm hover:bg-gray-50 transition-colors"
         >
-          Escríbenos → VNR.IAsolutions@gmail.com
+          Escríbenos → hispanosensuiza@gmail.com
         </a>
       </div>
 

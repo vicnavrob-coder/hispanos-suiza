@@ -296,10 +296,10 @@ QUÉ INCLUYE:
 
 GARANTÍA 30 DÍAS:
 Si no cumple expectativas, reembolso completo sin preguntas.
-Email: soporte@hispanosensuiza.ch
+Email: hispanosensuiza@gmail.com
 
 ¿NECESITAS AYUDA?
-Email: soporte@hispanosensuiza.ch
+Email: hispanosensuiza@gmail.com
 Web: https://hispanosensuiza.ch
 Respuesta: 24-48h hábiles
 

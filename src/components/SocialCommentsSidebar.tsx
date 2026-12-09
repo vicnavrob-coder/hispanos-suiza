@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { HistoriaComunidad, SocialComment } from "@/lib/historias-comunidad";
 import { getFeedComments } from "@/lib/social-comments-feed";
+import { URL_RED } from "@/lib/redes";
 
 interface SidebarComment {
   id: string;
@@ -47,7 +48,7 @@ export default async function SocialCommentsSidebar({
         authorName: c.authorName,
         message: c.message,
         createdAt: c.createdAt,
-        href: c.postUrl ?? (c.platform === "instagram" ? "https://instagram.com/hispanosensuiza" : "https://facebook.com/hispanosensuiza"),
+        href: c.postUrl ?? (c.platform === "instagram" ? URL_RED.instagram : URL_RED.facebook),
         external: true,
         contexto: c.postExcerpt,
       })),
@@ -151,7 +152,7 @@ export default async function SocialCommentsSidebar({
           {/* Links a redes */}
           <div className="bg-gray-50 px-4 py-3 flex justify-center gap-4">
             <a
-              href="https://facebook.com/hispanosensuiza"
+              href={URL_RED.facebook}
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-600 hover:text-blue-700 text-sm font-medium"
@@ -159,7 +160,7 @@ export default async function SocialCommentsSidebar({
               Facebook
             </a>
             <a
-              href="https://instagram.com/hispanosensuiza"
+              href={URL_RED.instagram}
               target="_blank"
               rel="noopener noreferrer"
               className="text-pink-600 hover:text-pink-700 text-sm font-medium"
