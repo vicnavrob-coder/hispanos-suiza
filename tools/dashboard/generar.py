@@ -1,4 +1,4 @@
-﻿"""
+"""
 Genera el dashboard de HispanosEnSuiza: recoge los datos y escribe dashboard-ejecutivo.html en la carpeta del proyecto.
 Uso: python generar.py   (lo lanza abrir_dashboard.bat, el icono del escritorio)
 """
@@ -20,7 +20,12 @@ if __name__ == "__main__":
     d = datos.recoger_todo()
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
     json.dump(d, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, default=str)
-    open(SALIDA, "w", encoding="utf-8").write(vista.pagina(d))
+    html = vista.pagina(d)
+    open(SALIDA, "w", encoding="utf-8").write(html)
+    # Copia en la ruta del dashboard antiguo, para que una pestaña o marcador viejo muestre el nuevo al recargar
+    antigua = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Nexus", "hispanos_dashboard.html")
+    if os.environ.get("LOCALAPPDATA") and os.path.isdir(os.path.dirname(antigua)):
+        open(antigua, "w", encoding="utf-8").write(html)
     print("Dashboard generado en %.0f s: %s" % (time.time() - t0, SALIDA))
     if d["errores"]:
         print("Fuentes con error:", ", ".join(d["errores"]))
