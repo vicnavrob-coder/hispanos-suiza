@@ -25,7 +25,7 @@ def generate_html_dashboard():
         print("❌ No se encontró system-status.json")
         return
 
-    with open(report_file, 'r') as f:
+    with open(report_file, 'r', encoding='utf-8') as f:
         report = json.load(f)
 
     # Generar HTML
@@ -197,6 +197,8 @@ def generate_html_dashboard():
         .system-item.ok {{ border-left-color: #48bb78; }}
         .system-item.warning {{ border-left-color: #ed8936; }}
         .system-item.error {{ border-left-color: #f56565; }}
+        .system-item.info {{ border-left-color: #cbd5e0; }}
+        .status-icon.info {{ background: #cbd5e0; }}
 
         .system-name {{
             font-weight: 500;
@@ -299,25 +301,24 @@ def generate_html_dashboard():
             <div class="summary-card">
                 <h3>Total</h3>
                 <div class="value" style="color: #667eea;">{report['summary']['total']}</div>
-                <div class="label">Sistemas monitoreados</div>
+                <div class="label">Sistemas comprobados{(" · " + str(report["summary"].get("info", 0)) + " no comprobables desde el PC") if report["summary"].get("info") else ""}</div>
             </div>
         </div>
+
+        {generate_revisor_cards(report['systems'])}
 
         <div class="systems-grid">
             {generate_sections_html(report['systems'])}
         </div>
 
-        <button class="refresh-btn" onclick="location.reload()">🔄 Actualizar Estado</button>
+        <p style="color:white;margin-top:2rem;opacity:.9">🔄 Para actualizar los datos, vuelve a abrir <code>scripts\\dashboard.bat</code> (genera el panel con datos nuevos).</p>
 
         <div class="footer">
             Dashboard generado automáticamente • HispanosEnSuiza © 2026
         </div>
     </div>
 
-    <script>
-        // Auto-refresh cada 5 minutos
-        setTimeout(() => location.reload(), 300000);
-    </script>
+
 </body>
 </html>
 """
@@ -331,6 +332,32 @@ def generate_html_dashboard():
     print(f"   Abrir con: open dashboard.html\n")
 
     return dashboard_file
+
+def generate_revisor_cards(systems):
+    """Fila de cifras del revisor de nóminas (del registro anónimo)."""
+    reg = systems.get('revisor_registro') or {}
+    modo = systems.get('revisor_modo') or {}
+    if reg.get('status') != 'ok':
+        return ''
+    ultimo = reg.get('ultimo')
+    ultimo_txt = datetime.fromisoformat(ultimo.replace('Z', '+00:00')).astimezone().strftime('%d/%m/%Y %H:%M') if ultimo else '—'
+    modo_txt = modo.get('detail', '—')
+    color_modo = '#48bb78' if modo.get('gratis') else '#667eea'
+    tarjetas = [
+        ('Revisiones de nóminas', reg.get('total', 0), f'{reg.get("semana", 0)} en los últimos 7 días', '#667eea'),
+        ('Cartas generadas', reg.get('cartas', 0), 'una por revisión', '#ed8936'),
+        ('Pagos', reg.get('pagos', 0), f'{reg.get("ingresos_chf", 0):.2f} CHF ingresados', '#48bb78'),
+        ('Modo', modo_txt.split(' ')[0], f'Última revisión: {ultimo_txt}', color_modo),
+    ]
+    html = '<h2 style="color:white;margin:0 0 1rem;font-size:1.25rem">🔍 Revisor de nóminas</h2><div class="summary-cards">'
+    for titulo, valor, etiqueta, color in tarjetas:
+        html += f'''
+            <div class="summary-card" style="border-left:4px solid {color}">
+                <h3>{titulo}</h3>
+                <div class="value" style="color:{color}">{valor}</div>
+                <div class="label">{etiqueta}</div>
+            </div>'''
+    return html + '</div>'
 
 def get_health_class(percentage):
     """Retorna clase CSS según porcentaje de salud"""
@@ -365,13 +392,30 @@ def generate_sections_html(systems):
             'page_home_page'
         ],
         'API Endpoints': [
-            'api_newsletter_valid',
             'api_newsletter_invalid'
+        ],
+        'Revisor de nóminas': [
+            'revisor_pagina',
+            'revisor_modo',
+            'revisor_api',
+            'revisor_carta_api',
+            'revisor_registro'
+        ],
+        'Comunidad y redes': [
+            'page_historias_reales',
+            'page_blog_historias',
+            'social_comments',
+            'historias_db'
+        ],
+        'Datos y cuentas': [
+            'cv_retencion',
+            'auth_session',
+            'crons'
         ],
         'Database & Storage': [
             'gist_database'
         ],
-        'Email System': [
+        'Variables de entorno': [
             'environment_variables'
         ],
         'Payment System': [
@@ -384,10 +428,13 @@ def generate_sections_html(systems):
 
     section_icons = {
         'Deployment & Hosting': '🚀',
+        'Revisor de nóminas': '🔍',
+        'Comunidad y redes': '💬',
+        'Datos y cuentas': '🔐',
         'Frontend Pages': '📄',
         'API Endpoints': '🔌',
         'Database & Storage': '💾',
-        'Email System': '📧',
+        'Variables de entorno': '📧',
         'Payment System': '💳',
         'Build System': '🔧'
     }
@@ -409,7 +456,9 @@ def generate_sections_html(systems):
                 name = format_system_name(key)
 
                 detail = ''
-                if status == 'ok':
+                if system.get('detail'):
+                    detail = system['detail']
+                elif status == 'ok':
                     if 'http_code' in system:
                         detail = f"HTTP {system['http_code']}"
                     elif 'state' in system:
@@ -422,15 +471,16 @@ def generate_sections_html(systems):
                         detail = f"{system['dependencies']} packages"
                     elif 'present' in system:
                         detail = f"{len(system['present'])}/{system['total']} vars"
-                elif 'error' in system:
-                    detail = system['error'][:50]
-                elif 'message' in system:
+                elif system.get('error'):
+                    detail = system['error'][:90]
+                elif system.get('message'):
                     detail = system['message']
 
                 status_text = {
                     'ok': 'Operativo',
                     'warning': 'Advertencia',
-                    'error': 'Error'
+                    'error': 'Error',
+                    'info': 'No comprobable'
                 }.get(status, 'Desconocido')
 
                 html += f'''
@@ -461,11 +511,23 @@ def format_system_name(key):
         'page_template_emigrar': 'Template Emigrar Suiza',
         'page_home_page': 'Home Page',
         'api_newsletter_valid': 'Newsletter API (valid input)',
-        'api_newsletter_invalid': 'Newsletter API (validation)',
+        'api_newsletter_invalid': 'Newsletter API (validación de datos)',
         'gist_database': 'GitHub Gist Database',
         'environment_variables': 'Environment Variables',
         'stripe_mode': 'Stripe Payment Gateway',
-        'build_system': 'Build Dependencies'
+        'build_system': 'Build Dependencies',
+        'revisor_pagina': 'Página /herramientas/revisor-nominas',
+        'revisor_modo': 'Modo de cobro',
+        'revisor_api': 'API de análisis + cifrado de casos',
+        'revisor_carta_api': 'API de la carta en alemán',
+        'revisor_registro': 'Registro de uso (anónimo)',
+        'page_historias_reales': 'Historias reales (menú) /historias-reales',
+        'page_blog_historias': 'Historias reales (blog) /blog/historias-reales',
+        'social_comments': 'Comentarios de Facebook/Instagram (cron diario)',
+        'historias_db': 'Historias de la comunidad',
+        'cv_retencion': 'Retención de datos de CV (7 días)',
+        'auth_session': 'Login de usuarios (next-auth)',
+        'crons': 'Crons programados (vercel.json)',
     }
     return names.get(key, key.replace('_', ' ').title())
 

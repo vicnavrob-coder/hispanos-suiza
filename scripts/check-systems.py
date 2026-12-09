@@ -75,7 +75,7 @@ def check_vercel_deployment() -> Dict[str, Any]:
     """Verifica el estado del deployment en Vercel"""
     token = os.getenv('VERCEL_TOKEN', '')
     if not token:
-        return {'status': 'warning', 'message': 'No VERCEL_TOKEN found'}
+        return {'status': 'info', 'message': 'Sin VERCEL_TOKEN en este equipo (no comprobable desde aquí)'}
 
     try:
         req = urllib.request.Request(
@@ -117,6 +117,176 @@ def check_github_gist(gist_id: str, token: str) -> Dict[str, Any]:
             }
     except Exception as e:
         return {'status': 'error', 'error': str(e)}
+
+MAIN_GIST_ID = '7313e3a55b8f6b3c74d19427fb1f30a2'
+SITE = 'https://hispanosensuiza.ch'
+PROJECT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+
+
+def fetch_main_gist() -> Dict[str, Any]:
+    """Lee el Gist principal (base de datos). Con GITHUB_TOKEN si existe; si no, sin autenticar."""
+    headers = {'Accept': 'application/vnd.github.v3+json', 'User-Agent': 'hispanos-dashboard'}
+    token = os.getenv('GITHUB_TOKEN', '')
+    if token:
+        headers['Authorization'] = f'token {token}'
+    req = urllib.request.Request(f'https://api.github.com/gists/{MAIN_GIST_ID}', headers=headers)
+    with urllib.request.urlopen(req, timeout=15) as response:
+        return json.loads(response.read().decode('utf-8'))
+
+
+def gist_json(gist: Dict[str, Any], name: str) -> Any:
+    f = gist.get('files', {}).get(name)
+    if not f:
+        return None
+    content = f.get('content')
+    if f.get('truncated') and f.get('raw_url'):
+        with urllib.request.urlopen(urllib.request.Request(f['raw_url'], headers={'User-Agent': 'hispanos-dashboard'}), timeout=15) as r:
+            content = r.read().decode('utf-8')
+    return json.loads(content) if content else None
+
+
+def post_json(url: str, payload: Dict[str, Any]) -> tuple:
+    """POST JSON y devuelve (código HTTP, cuerpo JSON o texto) sin lanzar excepción por 4xx/5xx."""
+    req = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'),
+                                 headers={'Content-Type': 'application/json', 'User-Agent': 'hispanos-dashboard'})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            body = r.read().decode('utf-8')
+            code = r.status
+    except urllib.error.HTTPError as e:
+        body = e.read().decode('utf-8', 'replace')
+        code = e.code
+    try:
+        return code, json.loads(body)
+    except Exception:
+        return code, body
+
+
+def parse_iso(s: str) -> datetime:
+    return datetime.fromisoformat(s.replace('Z', '+00:00').replace('+0000', '+00:00'))
+
+
+def horas_desde(s: str) -> float:
+    from datetime import timezone
+    return (datetime.now(timezone.utc) - parse_iso(s)).total_seconds() / 3600
+
+
+def check_revisor_modo() -> Dict[str, Any]:
+    """Lee el interruptor de cobro del revisor (src/lib/revisor/config.ts)."""
+    import re
+    path = os.path.join(PROJECT_DIR, 'src', 'lib', 'revisor', 'config.ts')
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            src = f.read()
+        gratis = re.search(r'REVISOR_GRATIS\s*=\s*(true|false)', src)
+        precio = re.search(r'PRECIO_CHF\s*=\s*(\d+)', src)
+        es_gratis = gratis and gratis.group(1) == 'true'
+        return {'status': 'ok', 'detail': 'GRATIS (sin cobro)' if es_gratis else f'COBRANDO {precio.group(1) if precio else "?"} CHF',
+                'gratis': bool(es_gratis)}
+    except Exception as e:
+        return {'status': 'error', 'error': str(e)}
+
+
+def check_revisor_api() -> Dict[str, Any]:
+    """La API del revisor responde y tiene el secreto de cifrado (un token falso debe dar 'Caso no válido')."""
+    code, body = post_json(f'{SITE}/api/revisor/analizar', {'docs': ['A' * 64]})
+    msg = body.get('error', '') if isinstance(body, dict) else str(body)[:80]
+    if 'no válido' in msg:
+        return {'status': 'ok', 'detail': 'responde y cifra'}
+    if 'REVISOR_SECRET' in msg:
+        return {'status': 'error', 'error': 'Falta el secreto de cifrado en Vercel'}
+    return {'status': 'error', 'error': f'HTTP {code}: {msg}'}
+
+
+def check_revisor_carta_api() -> Dict[str, Any]:
+    code, body = post_json(f'{SITE}/api/revisor/carta', {'caso': 'A' * 64})
+    msg = body.get('error', '') if isinstance(body, dict) else str(body)[:80]
+    # Con un caso falso, la ruta descifra y falla controladamente (500 con mensaje propio) o 'no válido'
+    if code in (400, 402, 409, 500) and isinstance(body, dict) and 'error' in body:
+        return {'status': 'ok', 'detail': 'responde'}
+    return {'status': 'error', 'error': f'HTTP {code}: {msg}'}
+
+
+def check_revisor_registro(gist: Dict[str, Any]) -> Dict[str, Any]:
+    """Estadísticas del registro anónimo del revisor (revisor-casos.json)."""
+    data = gist_json(gist, 'revisor-casos.json') or {'casos': []}
+    casos = data.get('casos', [])
+    semana = [c for c in casos if c.get('creado') and horas_desde(c['creado']) <= 24 * 7]
+    pagados = [c for c in casos if c.get('pagado')]
+    ingresos = sum(c.get('importe', 0) or 0 for c in pagados)
+    cartas = [c for c in casos if c.get('carta')]
+    ultimo = max((c['creado'] for c in casos if c.get('creado')), default=None)
+    reclamable = sum(c.get('reclamableNeto', 0) or 0 for c in casos)
+    return {
+        'status': 'ok',
+        'detail': f"{len(casos)} revisiones · {len(semana)} esta semana · {len(cartas)} cartas · {len(pagados)} pagos",
+        'total': len(casos), 'semana': len(semana), 'cartas': len(cartas), 'pagos': len(pagados),
+        'ingresos_chf': ingresos, 'reclamable_detectado_chf': round(reclamable, 2),
+        'ultimo': ultimo,
+    }
+
+
+def check_social_comments(gist: Dict[str, Any]) -> Dict[str, Any]:
+    """Cron diario de comentarios de FB/IG: última sincronización y recuento."""
+    data = gist_json(gist, 'social-comments.json')
+    if not data:
+        return {'status': 'warning', 'message': 'Sin datos de comentarios'}
+    comentarios = data.get('comments', [])
+    fb = sum(1 for c in comentarios if c.get('platform') == 'facebook')
+    ig = sum(1 for c in comentarios if c.get('platform') == 'instagram')
+    h = horas_desde(data['lastSynced']) if data.get('lastSynced') else 999
+    ultimo = max((c['createdAt'] for c in comentarios if c.get('createdAt')), default=None)
+    status = 'ok' if h <= 26 else 'warning'
+    return {
+        'status': status,
+        'detail': f"última sync hace {h:.0f} h · {fb} FB · {ig} IG",
+        'message': f"El cron no sincroniza desde hace {h:.0f} h" if status != 'ok' else None,
+        'facebook': fb, 'instagram': ig, 'last_synced': data.get('lastSynced'), 'ultimo_comentario': ultimo,
+    }
+
+
+def check_historias(gist: Dict[str, Any]) -> Dict[str, Any]:
+    data = gist_json(gist, 'historias-comunidad.json')
+    historias = data if isinstance(data, list) else (data or {}).get('historias', [])
+    con_redes = sum(1 for h in historias if h.get('socialPosts'))
+    return {'status': 'ok', 'detail': f"{len(historias)} historias · {con_redes} publicadas en redes", 'total': len(historias)}
+
+
+def check_cv_retencion(gist: Dict[str, Any]) -> Dict[str, Any]:
+    """Protección de datos: ningún CV procesado debe conservar datos personales más de 7 días."""
+    data = gist_json(gist, 'cv-queue.json') or {'items': []}
+    items = data.get('items', [])
+    pendientes = sum(1 for i in items if i.get('status') == 'pending')
+    caducados = [i for i in items
+                 if i.get('status') in ('completed', 'error') and i.get('processedAt')
+                 and horas_desde(i['processedAt']) > 24 * 8
+                 and (i.get('email') or i.get('fileName') or i.get('fileContent') or i.get('result'))]
+    if caducados:
+        return {'status': 'warning', 'message': f"{len(caducados)} CV con datos personales de más de 7 días (se borran en el cron diario)"}
+    return {'status': 'ok', 'detail': f"{len(items)} CV en registro · {pendientes} pendientes · retención 7 días OK"}
+
+
+def check_auth() -> Dict[str, Any]:
+    try:
+        req = urllib.request.Request(f'{SITE}/api/auth/session', headers={'User-Agent': 'hispanos-dashboard'})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return {'status': 'ok', 'http_code': r.status}
+    except urllib.error.HTTPError as e:
+        return {'status': 'error', 'http_code': e.code,
+                'error': f'HTTP {e.code} en /api/auth/session (falta config de next-auth en Vercel)'}
+    except Exception as e:
+        return {'status': 'error', 'error': str(e)}
+
+
+def check_crons() -> Dict[str, Any]:
+    try:
+        with open(os.path.join(PROJECT_DIR, 'vercel.json'), 'r', encoding='utf-8') as f:
+            crons = json.load(f).get('crons', [])
+        return {'status': 'ok', 'detail': ' · '.join(f"{c['path'].rsplit('/', 1)[-1]} ({c['schedule']})" for c in crons),
+                'crons': crons}
+    except Exception as e:
+        return {'status': 'error', 'error': str(e)}
+
 
 def check_env_vars() -> Dict[str, Any]:
     """Verifica variables de entorno críticas"""
@@ -223,50 +393,67 @@ def generate_report() -> Dict[str, Any]:
     # 3. API ENDPOINTS
     print(f"\n{BLUE}━━━ 3. API ENDPOINTS ━━━{RESET}")
 
-    print("  • Newsletter API (valid)...", end=' ')
-    api_check = check_api_endpoint(
-        'https://hispanosensuiza.ch/api/newsletter',
-        method='POST',
-        data={'email': 'test@example.com', 'nombre': 'Test', 'origen': 'newsletter'}
-    )
-    report['systems']['api_newsletter_valid'] = api_check
-    if api_check['status'] == 'ok':
-        resp = api_check.get('response', {})
-        is_valid = resp.get('ok') is not None
-        print(f"{GREEN}✓{RESET}" if is_valid else f"{YELLOW}⚠{RESET}")
+    # Solo se comprueba la validación (email y origen inválidos): no suscribe a nadie en producción.
+    print("  • Newsletter API (validación)...", end=' ')
+    code, body = post_json(f'{SITE}/api/newsletter', {'email': 'no-es-un-email', 'nombre': 'Test', 'origen': 'invalid'})
+    if code == 400 and isinstance(body, dict) and 'error' in body:
+        report['systems']['api_newsletter_invalid'] = {'status': 'ok', 'detail': 'rechaza datos inválidos (HTTP 400)'}
+        print(f"{GREEN}✓{RESET}")
+    elif code == 429:
+        report['systems']['api_newsletter_invalid'] = {'status': 'ok', 'detail': 'responde (límite de peticiones activo, HTTP 429)'}
+        print(f"{GREEN}✓{RESET} (429)")
     else:
+        report['systems']['api_newsletter_invalid'] = {'status': 'error', 'error': f'HTTP {code}'}
         print(f"{RED}✗{RESET}")
-
-    print("  • Newsletter API (invalid)...", end=' ')
-    api_invalid = check_api_endpoint(
-        'https://hispanosensuiza.ch/api/newsletter',
-        method='POST',
-        data={'email': 'test@example.com', 'nombre': 'Test', 'origen': 'invalid'}
-    )
-    report['systems']['api_newsletter_invalid'] = api_invalid
-    if api_invalid['status'] == 'ok':
-        resp = api_invalid.get('response', {})
-        rejects = 'error' in resp
-        print(f"{GREEN}✓ (rejects correctly){RESET}" if rejects else f"{YELLOW}⚠{RESET}")
-    else:
-        print(f"{RED}✗{RESET}")
-
     # 4. DATABASE (GitHub Gist)
     print(f"\n{BLUE}━━━ 4. DATABASE (GitHub Gist) ━━━{RESET}")
 
-    github_token = os.getenv('GITHUB_TOKEN', '')
-    if github_token:
-        print("  • Subscribers Gist...", end=' ')
-        # Gist ID from env or default
-        gist_check = check_github_gist(
-            'a0c5d852317cdc395f37e9d4f237bd26',  # Template purchases
-            github_token
-        )
-        report['systems']['gist_database'] = gist_check
-        print(f"{GREEN}✓{RESET}" if gist_check['status'] == 'ok' else f"{RED}✗{RESET}")
-    else:
-        print(f"  • Subscribers Gist... {YELLOW}⚠ (no token){RESET}")
-        report['systems']['gist_database'] = {'status': 'warning', 'message': 'No GITHUB_TOKEN'}
+    print("  • Gist principal...", end=' ')
+    gist = None
+    try:
+        gist = fetch_main_gist()
+        report['systems']['gist_database'] = {
+            'status': 'ok', 'files_count': len(gist.get('files', {})),
+            'detail': f"{len(gist.get('files', {}))} archivos · actualizado {gist.get('updated_at', '')[:16].replace('T', ' ')}",
+        }
+        print(f"{GREEN}✓{RESET}")
+    except Exception as e:
+        report['systems']['gist_database'] = {'status': 'error', 'error': str(e)}
+        print(f"{RED}✗{RESET}")
+
+    def paso(nombre: str, clave: str, fn):
+        print(f"  • {nombre}...", end=' ')
+        try:
+            r = fn()
+        except Exception as e:
+            r = {'status': 'error', 'error': str(e)}
+        report['systems'][clave] = r
+        icon = {'ok': f"{GREEN}✓{RESET}", 'warning': f"{YELLOW}⚠{RESET}"}.get(r.get('status'), f"{RED}✗{RESET}")
+        print(f"{icon} {r.get('detail') or r.get('message') or r.get('error') or ''}")
+
+    # 4b. REVISOR DE NÓMINAS
+    print(f"\n{BLUE}━━━ REVISOR DE NÓMINAS ━━━{RESET}")
+    paso("Página", 'revisor_pagina', lambda: check_url(f'{SITE}/herramientas/revisor-nominas'))
+    paso("Modo de cobro", 'revisor_modo', check_revisor_modo)
+    paso("API análisis + cifrado", 'revisor_api', check_revisor_api)
+    paso("API carta", 'revisor_carta_api', check_revisor_carta_api)
+    if gist:
+        paso("Registro de uso", 'revisor_registro', lambda: check_revisor_registro(gist))
+
+    # 4c. COMUNIDAD Y REDES
+    print(f"\n{BLUE}━━━ COMUNIDAD Y REDES ━━━{RESET}")
+    paso("Historias reales (menú)", 'page_historias_reales', lambda: check_url(f'{SITE}/historias-reales'))
+    paso("Historias reales (blog)", 'page_blog_historias', lambda: check_url(f'{SITE}/blog/historias-reales'))
+    if gist:
+        paso("Comentarios FB/IG (cron)", 'social_comments', lambda: check_social_comments(gist))
+        paso("Historias de la comunidad", 'historias_db', lambda: check_historias(gist))
+
+    # 4d. PROTECCIÓN DE DATOS Y CUENTAS
+    print(f"\n{BLUE}━━━ DATOS Y CUENTAS ━━━{RESET}")
+    if gist:
+        paso("Retención de CV (7 días)", 'cv_retencion', lambda: check_cv_retencion(gist))
+    paso("Login (next-auth)", 'auth_session', check_auth)
+    paso("Crons programados", 'crons', check_crons)
 
     # 5. EMAIL SYSTEM
     print(f"\n{BLUE}━━━ 5. EMAIL SYSTEM ━━━{RESET}")
@@ -277,7 +464,9 @@ def generate_report() -> Dict[str, Any]:
     if env_check['status'] == 'ok':
         print(f"  • Gmail SMTP Config... {GREEN}✓{RESET} ({len(env_check['present'])}/{env_check['total']})")
     else:
-        print(f"  • Gmail SMTP Config... {YELLOW}⚠{RESET} (missing: {', '.join(env_check['missing'])})")
+        env_check['status'] = 'info'
+        env_check['message'] = 'Sin .env.local en este equipo: las variables están en Vercel (no comprobable desde aquí)'
+        print(f"  • Variables de entorno... {YELLOW}⚠{RESET} ({env_check['message']})")
 
     # 6. PAYMENT SYSTEM
     print(f"\n{BLUE}━━━ 6. PAYMENT SYSTEM ━━━{RESET}")
@@ -290,8 +479,9 @@ def generate_report() -> Dict[str, Any]:
         print(f"  • Stripe... {YELLOW}⚠ (TEST mode){RESET}")
         report['systems']['stripe_mode'] = {'status': 'warning', 'mode': 'TEST'}
     else:
-        print(f"  • Stripe... {RED}✗ (no key){RESET}")
-        report['systems']['stripe_mode'] = {'status': 'error', 'mode': 'MISSING'}
+        msg = 'Clave en Vercel, no en este equipo (no comprobable desde aquí)'
+        print(f"  • Stripe... {YELLOW}⚠{RESET} ({msg})")
+        report['systems']['stripe_mode'] = {'status': 'info', 'message': msg}
 
     # 7. BUILD SYSTEM
     print(f"\n{BLUE}━━━ 7. BUILD SYSTEM ━━━{RESET}")
@@ -307,7 +497,9 @@ def generate_report() -> Dict[str, Any]:
     # SUMMARY
     print(f"\n{BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━{RESET}")
 
-    total_systems = len(report['systems'])
+    # 'info' = no comprobable desde este equipo: no cuenta para la salud
+    info_systems = sum(1 for s in report['systems'].values() if s.get('status') == 'info')
+    total_systems = len(report['systems']) - info_systems
     ok_systems = sum(1 for s in report['systems'].values() if s.get('status') == 'ok')
     warning_systems = sum(1 for s in report['systems'].values() if s.get('status') == 'warning')
     error_systems = sum(1 for s in report['systems'].values() if s.get('status') == 'error')
@@ -333,6 +525,7 @@ def generate_report() -> Dict[str, Any]:
         'ok': ok_systems,
         'warning': warning_systems,
         'error': error_systems,
+        'info': info_systems,
         'health_percentage': health_percentage
     }
 
