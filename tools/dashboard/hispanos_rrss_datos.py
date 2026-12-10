@@ -11,7 +11,17 @@ import re
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
+
+
+def _paralelo(funcion, elementos, hilos=10):
+    """Aplica `funcion` a cada elemento con varias peticiones a la vez (la Graph API va lenta de una en una)."""
+    elementos = list(elementos)
+    if not elementos:
+        return []
+    with ThreadPoolExecutor(max_workers=min(hilos, len(elementos))) as ex:
+        return list(ex.map(funcion, elementos))
 
 GRAPH = "https://graph.facebook.com/v18.0"
 GIST_ID = "7313e3a55b8f6b3c74d19427fb1f30a2"
@@ -32,7 +42,7 @@ def _leer_env():
     return env
 
 
-def _get(url, timeout=40, intentos=3):
+def _get(url, timeout=20, intentos=3):
     """GET JSON con reintentos ante cortes o tiempos agotados. Devuelve (datos, error)."""
     import time as _t
     error = None
@@ -103,8 +113,8 @@ def _serie_insights(obj_id, metricas, token, dias=56, extra=""):
     hasta = int(_t.time())
     desde = hasta - dias * 86400
     series, errores = {}, {}
-    for m in metricas:
-        d, err = _graph("%s/insights?metric=%s&period=day&since=%d&until=%d%s" % (obj_id, m, desde, hasta, extra), token)
+    respuestas = _paralelo(lambda m: _graph("%s/insights?metric=%s&period=day&since=%d&until=%d%s" % (obj_id, m, desde, hasta, extra), token), metricas)
+    for m, (d, err) in zip(metricas, respuestas):
         try:
             series[m] = [[v["end_time"][:10], v.get("value") or 0] for v in d["data"][0]["values"]]
         except Exception:
@@ -130,9 +140,10 @@ def _cuenta_instagram(ig_id, token):
     import time as _t
     ahora = int(_t.time())
     c = {"actual": {}, "anterior": {}, "series": {}, "errores": {}}
-    for m in IG_TOTALES:
-        c["actual"][m], err = _total_ig(ig_id, m, token, ahora - 28 * 86400, ahora)
-        c["anterior"][m], _ = _total_ig(ig_id, m, token, ahora - 56 * 86400, ahora - 28 * 86400)
+    actual = _paralelo(lambda m: _total_ig(ig_id, m, token, ahora - 28 * 86400, ahora), IG_TOTALES)
+    anterior = _paralelo(lambda m: _total_ig(ig_id, m, token, ahora - 56 * 86400, ahora - 28 * 86400), IG_TOTALES)
+    for m, (val, err), (val_ant, _) in zip(IG_TOTALES, actual, anterior):
+        c["actual"][m], c["anterior"][m] = val, val_ant
         if err:
             c["errores"][m] = err
     c["series"], err2 = _serie_insights(ig_id, ["reach", "follower_count"], token, dias=28)
@@ -189,7 +200,7 @@ def recoger_facebook(token, page_id):
         ins, err = _graph("%s/video_insights?metric=total_video_views" % fb["videos"][0]["id"], token)
         fb["permiso_vistas"] = bool(ins and ins.get("data")) or not (err or "").startswith("HTTP 403")
         if fb["permiso_vistas"]:
-            for v in fb["videos"]:
+            def _vistas_video(v):
                 # Vídeos normales: total_video_views · Reels: blue_reels_play_count / fb_reels_total_plays
                 for metrica in ("total_video_views", "blue_reels_play_count", "fb_reels_total_plays"):
                     d, _ = _graph("%s/video_insights?metric=%s" % (v["id"], metrica), token)
@@ -200,6 +211,7 @@ def recoger_facebook(token, page_id):
                     if valor:
                         v["vistas"] = valor
                         break
+            _paralelo(_vistas_video, fb["videos"])
     return fb
 
 
@@ -223,7 +235,9 @@ def recoger_instagram(token, ig_id):
         ig["permiso_vistas"] = bool(d and d.get("data"))
     if ig["permiso_vistas"]:
         ig["cuenta"] = _cuenta_instagram(ig_id, token)
-    for m in media:
+    estadisticas = _paralelo(lambda m: _graph("%s/insights?metric=views,reach,saved,shares" % m["id"], token)[0], media) \
+        if ig["permiso_vistas"] else [None] * len(media)
+    for m, d in zip(media, estadisticas):
         item = {
             "red": "instagram", "id": m["id"], "fecha": m.get("timestamp", ""),
             "texto": _primera_linea(m.get("caption")), "texto_completo": m.get("caption") or "", "url": m.get("permalink", ""),
@@ -231,8 +245,7 @@ def recoger_instagram(token, ig_id):
             "reacciones": m.get("like_count", 0), "comentarios": m.get("comments_count", 0), "compartidos": None,
             "vistas": None, "alcance": None, "guardados": None,
         }
-        if ig["permiso_vistas"]:
-            d, _ = _graph("%s/insights?metric=views,reach,saved,shares" % m["id"], token)
+        if d:
             for met in (d or {}).get("data", []):
                 val = (met.get("values") or [{}])[0].get("value")
                 clave = {"views": "vistas", "reach": "alcance", "saved": "guardados", "shares": "compartidos"}.get(met.get("name"))
