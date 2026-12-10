@@ -264,26 +264,44 @@ def recoger_instagram(token, ig_id):
 # ─── TikTok (perfil público) ─────────────────────────────────────────────────
 
 def recoger_tiktok(usuario=TIKTOK_USUARIO):
-    tt = {"ok": False, "error": None, "usuario": usuario, "seguidores": 0, "siguiendo": 0, "me_gusta": 0, "videos": 0, "bio": ""}
+    """Perfil público de TikTok (sin app aprobada no hay estadísticas por vídeo). Lee el JSON que la página
+    trae incrustado; si TikTok cambia el formato, cae a buscar los números en el HTML."""
+    tt = {"ok": False, "error": None, "usuario": usuario, "nombre": "", "seguidores": 0, "siguiendo": 0, "me_gusta": 0,
+          "videos": 0, "bio": "", "enlace": "", "creada": "", "privada": False, "verificada": False,
+          "url": "https://www.tiktok.com/@%s" % usuario, "leido": datetime.now().isoformat(timespec="minutes")}
     try:
-        req = urllib.request.Request("https://www.tiktok.com/@%s" % usuario, headers={"User-Agent": UA, "Accept-Language": "es-ES,es;q=0.9"})
+        req = urllib.request.Request(tt["url"], headers={"User-Agent": UA, "Accept-Language": "es-ES,es;q=0.9"})
         html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
-        m = re.search(r'"uniqueId":"%s"' % re.escape(usuario), html)
-        if not m:
-            tt["error"] = "No se encontró el perfil en la página pública"
+        m = re.search(r'<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>', html, re.S)
+        info = None
+        if m:
+            try:
+                info = json.loads(m.group(1))["__DEFAULT_SCOPE__"]["webapp.user-detail"]["userInfo"]
+            except Exception:
+                info = None
+        if info and (info.get("user") or {}).get("uniqueId", "").lower() == usuario.lower():
+            u, st = info["user"], info.get("stats") or {}
+            creada = u.get("createTime")
+            tt.update(ok=True, nombre=u.get("nickname", ""), seguidores=st.get("followerCount", 0), siguiendo=st.get("followingCount", 0),
+                      me_gusta=st.get("heartCount") or st.get("heart") or 0, videos=st.get("videoCount", 0),
+                      bio=u.get("signature", ""), enlace=((u.get("bioLink") or {}).get("link") or ""),
+                      creada=datetime.fromtimestamp(creada).strftime("%Y-%m-%d") if creada else "",
+                      privada=bool(u.get("privateAccount")), verificada=bool(u.get("verified")))
+            return tt
+        if not re.search(r'"uniqueId":"%s"' % re.escape(usuario), html):
+            tt["error"] = "No se encontró el perfil en la página pública de TikTok"
             return tt
 
         def num(clave):
             r = re.search(r'"%s":(\d+)' % clave, html)
             return int(r.group(1)) if r else 0
-        bio = re.search(r'"signature":"([^"]*)"', html)
+        bio = re.search(r'"signature":"((?:[^"\\]|\\.)*)"', html)
         tt.update(ok=True, seguidores=num("followerCount"), siguiendo=num("followingCount"),
                   me_gusta=num("heartCount") or num("heart"), videos=num("videoCount"),
-                  bio=bio.group(1) if bio else "")
+                  bio=json.loads('"%s"' % bio.group(1)) if bio else "")
     except Exception as e:
         tt["error"] = str(e)[:160]
     return tt
-
 
 
 # ─── YouTube (página pública + feed RSS, sin necesidad de permisos) ───────────

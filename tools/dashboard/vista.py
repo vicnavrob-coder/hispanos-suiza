@@ -269,7 +269,9 @@ def alertas(d):
     rr = d.get("rrss") or {}
     tt = rr.get("tiktok") or {}
     if tt.get("ok") and not tt.get("videos"):
-        out.append(("aviso", "<b>TikTok @hispanosensuiza</b> está vacío: 0 vídeos y %s. Subir el primer vídeo y poner la biografía con el enlace a la web." % ("sin biografía" if not tt.get("bio") else "con biografía")))
+        out.append(("aviso", "<b>TikTok @hispanosensuiza</b> todavía no tiene vídeos (%s seguidor%s). Subir el primer vídeo: valen los reels de Instagram%s." % (n(tt.get("seguidores")), "" if tt.get("seguidores") == 1 else "es", "" if "hispanosensuiza.ch" in (tt.get("bio") or "").lower() else ", y poner hispanosensuiza.ch en la biografía")))
+    elif not tt.get("ok") and rr:
+        out.append(("error", "No se ha podido leer el perfil de <b>TikTok</b>: %s" % e(tt.get("error"))))
     yt = rr.get("youtube") or {}
     if yt.get("ok") and not yt.get("num_videos"):
         out.append(("aviso", "<b>YouTube @HispanosEnSuiza</b> está vacío: 0 vídeos%s. Los reels de Instagram se pueden subir como Shorts." % (" y sin descripción" if not yt.get("descripcion") else "")))
@@ -637,12 +639,12 @@ def _red_seccion(red, datos, hist):
             + tarjeta("🕒 Últimas publicaciones (%s registradas)" % n(len(posts)), tabla(cab, [fila(p) for p in posts[:20]], al)))
 
 
-def _perfil_por_empezar(red, d, pasos, info_html):
+def _perfil_por_empezar(red, d, pasos, info_html, extra=""):
     col = C[red]
     if not d or not d.get("ok"):
         return tarjeta(red.capitalize(), vacio("No se ha podido leer el perfil público: %s" % e((d or {}).get("error"))))
     lista = "".join("<li>%s %s</li>" % ("✅" if ok else "☐", txt) for ok, txt in pasos)
-    return ('<div class="grid g2">%s%s</div>' % (tarjeta("📋 Estado de la cuenta", info_html), tarjeta("✅ Lo que falta para arrancar", '<ul class="pasos">%s</ul>' % lista)))
+    return ('<div class="grid g2">%s%s</div>' % (tarjeta("📋 Estado de la cuenta", info_html), '<div>%s%s</div>' % (tarjeta("✅ Lo que falta para arrancar", '<ul class="pasos">%s</ul>' % lista), extra)))
 
 
 def sec_redes(d):
@@ -659,10 +661,22 @@ def sec_redes(d):
         kpi("▶️ YouTube", n(yt.get("suscriptores") or 0), 'suscriptores · %s vídeos · <a href="%s" target="_blank">abrir ↗</a>' % (n(yt.get("num_videos")), e(yt.get("url") or "https://www.youtube.com/@HispanosEnSuiza")), C["youtube"]),
     ])
     reparto = donut([("Facebook", fb.get("seguidores") or 0, C["facebook"]), ("Instagram", ig.get("seguidores") or 0, C["instagram"]), ("TikTok", tt.get("seguidores") or 0, C["tiktok"]), ("YouTube", yt.get("suscriptores") or 0, C["youtube"])], "%s en total" % n(total))
-    tt_info = ('<div class="stat"><span>Usuario</span><b>@hispanosensuiza</b></div><div class="stat"><span>Seguidores</span><b>%s</b></div><div class="stat"><span>Siguiendo</span><b>%s</b></div>'
-               '<div class="stat"><span>Vídeos</span><b>%s</b></div><div class="stat"><span>Me gusta totales</span><b>%s</b></div><div class="stat"><span>Biografía</span><b>%s</b></div>'
-               '<p class="sub">TikTok no da estadísticas sin una app aprobada: estos datos salen del perfil público.</p>') % (n(tt.get("seguidores")), n(tt.get("siguiendo")), n(tt.get("videos")), n(tt.get("me_gusta")), e(tt.get("bio")) or "❌ vacía")
-    tt_html = _perfil_por_empezar("tiktok", tt, [(bool(tt.get("bio")), "Biografía con el enlace a hispanosensuiza.ch"), (bool(tt.get("videos")), "Primer vídeo publicado (se pueden reaprovechar los reels de Instagram)"), ((tt.get("videos") or 0) >= 10, "10 vídeos publicados"), (False, "Publicación automática desde la web")], tt_info)
+    tt_web = "hispanosensuiza.ch" in ((tt.get("enlace") or "") + (tt.get("bio") or "")).lower()
+    tt_bio = e(tt.get("bio") or "").replace("\n", "<br>") or "❌ vacía"
+    tt_info = ('<div class="stat"><span>Cuenta</span><b>%s · @%s</b></div><div class="stat"><span>Seguidores</span><b>%s</b></div><div class="stat"><span>Siguiendo</span><b>%s</b></div>'
+               '<div class="stat"><span>Vídeos</span><b>%s</b></div><div class="stat"><span>Me gusta totales</span><b>%s</b></div>'
+               '<div class="stat"><span>Biografía</span><b>%s</b></div><div class="stat"><span>Enlace del perfil</span><b>%s</b></div>'
+               '<div class="stat"><span>Creada</span><b>%s</b></div><div class="stat"><span>Tipo</span><b>%s</b></div>'
+               '<p class="sub">Leído del perfil público el %s · <a href="%s" target="_blank">abrir en TikTok ↗</a>. TikTok no da visualizaciones por vídeo sin una app aprobada.</p>') % (
+        e(tt.get("nombre") or "Hispanos en Suiza"), e(tt.get("usuario") or "hispanosensuiza"), n(tt.get("seguidores")), n(tt.get("siguiendo")), n(tt.get("videos")), n(tt.get("me_gusta")),
+        tt_bio, ('<a href="%s" target="_blank">%s</a>' % (e(tt["enlace"]), e(tt["enlace"]))) if tt.get("enlace") else "❌ sin enlace (TikTok lo permite con 1.000 seguidores; mientras, ponerlo en la biografía)",
+        fecha(tt.get("creada"), False) if tt.get("creada") else "—", ("🔒 privada" if tt.get("privada") else "pública") + (" · verificada" if tt.get("verificada") else ""),
+        fecha(tt.get("leido")) if tt.get("leido") else "hoy", e(tt.get("url") or "https://www.tiktok.com/@hispanosensuiza"))
+    tt_pasos = [(bool(tt.get("bio")), "Biografía rellenada"), (tt_web, "hispanosensuiza.ch en la biografía o el enlace del perfil"), (bool(tt.get("videos")), "Primer vídeo publicado (se pueden reaprovechar los reels de Instagram)"), ((tt.get("videos") or 0) >= 10, "10 vídeos publicados"), ((tt.get("seguidores") or 0) >= 1000, "1.000 seguidores (desbloquea el enlace clicable)")]
+    fechas_tt = [f for f in sorted(hist) if "tiktok" in (hist[f].get("seguidores") or {})]
+    tt_graf = tarjeta("📈 Seguidores de TikTok", grafica_linea([("Seguidores", [hist[f]["seguidores"]["tiktok"] for f in fechas_tt], C["tiktok"])], [f[8:10] + "/" + f[5:7] for f in fechas_tt], alto=200, ancho=560, leyenda="ultimo")
+                       if len(fechas_tt) >= 2 else vacio("La evolución se dibuja con una foto diaria cada vez que se abre el dashboard."))
+    tt_html = _perfil_por_empezar("tiktok", tt, tt_pasos, tt_info, tt_graf)
     yt_info = ('<div class="stat"><span>Canal</span><b>%s · @HispanosEnSuiza</b></div><div class="stat"><span>Suscriptores</span><b>%s</b></div><div class="stat"><span>Vídeos</span><b>%s</b></div>'
                '<div class="stat"><span>Descripción</span><b>%s</b></div><p class="sub">Datos del canal público y de su feed. Cuando haya vídeos aparecerán aquí y en la sección Vídeos con sus visualizaciones y me gusta.</p>') % (
         e(yt.get("nombre") or "Hispanos en Suiza"), n(yt.get("suscriptores")) if yt.get("suscriptores") is not None else "oculto o 0", n(yt.get("num_videos")), e(yt.get("descripcion")) or "❌ vacía")
@@ -671,10 +685,10 @@ def sec_redes(d):
         yt_html += tarjeta("▶️ Vídeos del canal", tabla(["Fecha", "Vídeo", "Visualizaciones", "Me gusta"], [[fecha(v["fecha"]), '<a href="%s" target="_blank">%s</a>' % (e(v["url"]), e(v["texto"])), n(v.get("vistas")), n(v.get("likes"))] for v in yt["videos"]], {2: "num", 3: "num"}))
     return ('<div class="kpis k4">%s</div>' % comparativa
             + '<div class="grid g2">%s%s</div>' % (tarjeta("👥 Reparto de seguidores", reparto), tarjeta("📌 Resumen por red", tabla(["Red", "Seguidores", "Publicaciones (30 d)", "Interacciones (30 d)", "Tasa"], [
-                ["📘 Facebook", n(fb.get("seguidores")), n(len([p for p in fb.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30)])), n(sum(_inter(p) for p in fb.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30))), _tasa(fb)],
-                ["📸 Instagram", n(ig.get("seguidores")), n(len([p for p in ig.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30)])), n(sum(_inter(p) for p in ig.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30))), _tasa(ig)],
-                ["🎵 TikTok", n(tt.get("seguidores")), n(tt.get("videos")), "—", "—"],
-                ["▶️ YouTube", n(yt.get("suscriptores") or 0), n(yt.get("num_videos")), "—", "—"]], {1: "num", 2: "num", 3: "num", 4: "num"})))
+                ["📘\u00a0Facebook", n(fb.get("seguidores")), n(len([p for p in fb.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30)])), n(sum(_inter(p) for p in fb.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30))), _tasa(fb)],
+                ["📸\u00a0Instagram", n(ig.get("seguidores")), n(len([p for p in ig.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30)])), n(sum(_inter(p) for p in ig.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30))), _tasa(ig)],
+                ["🎵\u00a0TikTok", n(tt.get("seguidores")), n(tt.get("videos")), "—", "—"],
+                ["▶️\u00a0YouTube", n(yt.get("suscriptores") or 0), n(yt.get("num_videos")), "—", "—"]], {1: "num", 2: "num", 3: "num", 4: "num"})))
             + '<div class="subtabs"><button class="st on" data-st="fb">📘 Facebook</button><button class="st" data-st="ig">📸 Instagram</button><button class="st" data-st="tt">🎵 TikTok</button><button class="st" data-st="yt">▶️ YouTube</button></div>'
             + '<div class="stp" id="st-fb">%s</div><div class="stp" id="st-ig" hidden>%s</div><div class="stp" id="st-tt" hidden>%s</div><div class="stp" id="st-yt" hidden>%s</div>' % (
                 _red_seccion("facebook", fb, hist), _red_seccion("instagram", ig, hist), tt_html, yt_html))
@@ -731,11 +745,11 @@ def sec_videos(d):
             v["red"], e(v.get("fecha")), fecha(v.get("fecha")), v["red"], {"facebook": "Facebook", "instagram": "Instagram", "youtube": "YouTube"}.get(v["red"], v["red"]), e(v.get("url")), e(v.get("texto") or "(sin texto)"), dur,
             v.get("likes") or 0, n(v.get("likes")), v.get("comentarios") or 0, n(v.get("comentarios")), v.get("vistas") or 0, n(v.get("vistas")) if v.get("vistas") is not None else "🔒", evol)
     controles = ('<div class="filtros"><button class="fv on" data-red="todos">Todos</button><button class="fv" data-red="facebook">📘 Facebook</button>'
-                 '<button class="fv" data-red="instagram">📸 Instagram</button><button class="fv" data-red="youtube">▶️ YouTube</button><input id="buscar-video" placeholder="Buscar vídeo…"></div>')
+                 '<button class="fv" data-red="instagram">📸 Instagram</button><button class="fv" data-red="youtube">▶️ YouTube</button><button class="fv" data-red="tiktok">🎵 TikTok</button><input id="buscar-video" placeholder="Buscar vídeo…"></div>')
     tabla_v = ('<div class="tabla-w"><table id="tabla-videos"><thead><tr><th data-col="0" class="ord">Fecha</th><th>Red</th><th>Vídeo</th><th class="num">Duración</th>'
-               '<th data-col="4" class="ord num">❤️ Me gusta</th><th data-col="5" class="ord num">💬 Coment.</th><th data-col="6" class="ord num">👁️ Vistas</th><th class="num">Desde la última foto</th></tr></thead><tbody>%s</tbody></table></div>' % filas)
+               '<th data-col="4" class="ord num">❤️ Me gusta</th><th data-col="5" class="ord num">💬 Coment.</th><th data-col="6" class="ord num">👁️ Vistas</th><th class="num">Desde la última foto</th></tr></thead><tbody>%s<tr class="sin-videos" hidden><td colspan="8" class="sub" style="text-align:center;padding:18px">No hay vídeos de esta red con ese filtro. TikTok solo da el número de vídeos del perfil público (ahora %s), no la lista.</td></tr></tbody></table></div>' % (filas, n(tt.get("videos", 0))))
     top = sorted(videos, key=lambda v: (v.get("likes") or 0) + 3 * (v.get("comentarios") or 0), reverse=True)[:5]
-    top_html = lista_barras([('<a href="%s" target="_blank">%s %s</a>' % (e(v["url"]), "📘" if v["red"] == "facebook" else "📸", e((v.get("texto") or "(sin texto)")[:55])), v.get("likes") or 0) for v in top], C["web"], max_items=5)
+    top_html = lista_barras([('<a href="%s" target="_blank">%s %s</a>' % (e(v["url"]), {"facebook": "📘", "instagram": "📸", "youtube": "▶️"}.get(v["red"], "🎬"), e((v.get("texto") or "(sin texto)")[:55])), v.get("likes") or 0) for v in top], C["web"], max_items=5)
     return (aviso + '<div class="kpis">%s</div>' % kpis
             + '<div class="grid g2">%s%s</div>' % (tarjeta("🗓️ Vídeos subidos por semana · 12 semanas", graf), tarjeta("🏆 Los 5 vídeos con más me gusta", top_html))
             + tarjeta("🎬 Control de vídeos (%s)" % n(len(videos)), tabla_v, controles)
@@ -896,9 +910,9 @@ function ir(s){document.querySelectorAll('.sec').forEach(function(x){x.hidden=x.
 document.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();history.replaceState(null,'','#'+a.dataset.s);ir(a.dataset.s)})});
 if(location.hash&&document.getElementById('s-'+location.hash.slice(1)))ir(location.hash.slice(1));
 document.querySelectorAll('.st').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.st').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.stp').forEach(function(p){p.hidden=p.id!=='st-'+b.dataset.st})})});
-var redV='todos';function filtrarV(){var q=(document.getElementById('buscar-video')||{}).value||'';q=q.toLowerCase();document.querySelectorAll('#tabla-videos tbody tr').forEach(function(tr){tr.hidden=!((redV==='todos'||tr.dataset.red===redV)&&tr.textContent.toLowerCase().indexOf(q)>=0)})}
+var redV='todos';function filtrarV(){var q=(document.getElementById('buscar-video')||{}).value||'';q=q.toLowerCase();var vis=0;document.querySelectorAll('#tabla-videos tbody tr[data-red]').forEach(function(tr){tr.hidden=!((redV==='todos'||tr.dataset.red===redV)&&tr.textContent.toLowerCase().indexOf(q)>=0);if(!tr.hidden)vis++});var sv=document.querySelector('#tabla-videos .sin-videos');if(sv)sv.hidden=vis>0}
 document.querySelectorAll('.fv').forEach(function(b){b.addEventListener('click',function(){redV=b.dataset.red;document.querySelectorAll('.fv').forEach(function(x){x.classList.toggle('on',x===b)});filtrarV()})});
 var bv=document.getElementById('buscar-video');if(bv)bv.addEventListener('input',filtrarV);
 var dir={};document.querySelectorAll('#tabla-videos th.ord').forEach(function(th){th.addEventListener('click',function(){var c=+th.dataset.col,tb=document.querySelector('#tabla-videos tbody');dir[c]=!dir[c];
-Array.prototype.slice.call(tb.rows).sort(function(a,b){var x=a.cells[c].dataset.v,y=b.cells[c].dataset.v,nx=parseFloat(x),ny=parseFloat(y),r=(!isNaN(nx)&&!isNaN(ny))?nx-ny:String(x).localeCompare(String(y));return dir[c]?-r:r}).forEach(function(f){tb.appendChild(f)})})});
+Array.prototype.slice.call(tb.rows).filter(function(f){return f.dataset.red}).sort(function(a,b){var x=a.cells[c].dataset.v,y=b.cells[c].dataset.v,nx=parseFloat(x),ny=parseFloat(y),r=(!isNaN(nx)&&!isNaN(ny))?nx-ny:String(x).localeCompare(String(y));return dir[c]?-r:r}).forEach(function(f){tb.appendChild(f)})})});
 </script></body></html>"""
