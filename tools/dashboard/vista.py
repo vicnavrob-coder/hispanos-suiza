@@ -509,6 +509,58 @@ def _explicaciones(red):
     return '<div class="explica"><b>¿Qué significa cada dato?</b><ul>%s</ul></div>' % "".join("<li><b>%s</b>: %s</li>" % (a, b) for a, b in filas)
 
 
+def _suma(serie, desde, hasta=None):
+    return sum(v for f, v in serie if f >= desde and (hasta is None or f < hasta))
+
+
+def _bloque_alcance(red, datos):
+    """Alcance, vistas y seguidores nuevos de la cuenta (estadísticas oficiales de Meta)."""
+    col = C[red]
+    cta = datos.get("cuenta") or {}
+    if red == "instagram" and not cta:
+        return tarjeta("📊 Alcance y vistas de Instagram", vacio("Falta el permiso <b>instagram_manage_insights</b> en el token de Meta. En cuanto esté, aquí saldrán vistas, alcance, visitas al perfil, clics a la web y guardados, por cuenta y por publicación."))
+    if red == "facebook":
+        se = cta.get("series") or {}
+        if not se:
+            return ""
+        hoy = datetime.now()
+        d28, d56 = (hoy - timedelta(days=28)).strftime("%Y-%m-%d"), (hoy - timedelta(days=56)).strftime("%Y-%m-%d")
+        t = lambda m: _suma(se.get(m, []), d28)
+        a = lambda m: _suma(se.get(m, []), d56, d28)
+        kp = "".join([
+            kpi("Vistas (28 días)", n(t("page_media_view")), variacion(t("page_media_view"), a("page_media_view"), "vs 28 días anteriores"), col),
+            kpi("Alcance diario medio", n(t("page_total_media_view_unique") / 28), "personas distintas que ven la página cada día", col),
+            kpi("Reproducciones de vídeo (28 días)", n(t("page_video_views")), variacion(t("page_video_views"), a("page_video_views"), "vs 28 días anteriores"), col),
+            kpi("Nuevos seguidores (28 días)", n(t("page_daily_follows_unique")), "%s visitas a la página · %s interacciones" % (n(t("page_views_total")), n(t("page_post_engagements"))), col),
+        ])
+        dias = [f for f, _ in se.get("page_media_view", []) if f >= d28]
+        val = lambda m: dict(se.get(m, []))
+        vm, va, vf = val("page_media_view"), val("page_total_media_view_unique"), val("page_daily_follows_unique")
+        etq = [f[8:10] + "/" + f[5:7] for f in dias]
+        return ('<div class="kpis k4">%s</div>' % kp
+                + '<div class="grid g2">%s%s</div>' % (
+                    tarjeta("👀 Vistas y alcance por día · 28 días", grafica_linea([("Vistas", [vm.get(f, 0) for f in dias], col), ("Alcance", [va.get(f, 0) for f in dias], C["gris"])], etq, alto=220, ancho=560, leyenda="suma")),
+                    tarjeta("➕ Nuevos seguidores por día · 28 días", grafica_barras([vf.get(f, 0) for f in dias], etq, col))))
+    # Instagram con permiso
+    ac, an = cta.get("actual") or {}, cta.get("anterior") or {}
+    v = lambda m: n(ac.get(m)) if ac.get(m) is not None else "—"
+    kp = "".join([
+        kpi("Vistas (28 días)", v("views"), variacion(ac.get("views") or 0, an.get("views") or 0, "vs 28 días anteriores"), col),
+        kpi("Cuentas alcanzadas (28 días)", v("reach"), variacion(ac.get("reach") or 0, an.get("reach") or 0, "vs 28 días anteriores"), col),
+        kpi("Visitas al perfil (28 días)", v("profile_views"), "%s clics al enlace de la web" % v("website_clicks"), col),
+        kpi("Cuentas que interactúan", v("accounts_engaged"), "%s interacciones · %s guardados · %s compartidos" % (v("total_interactions"), v("saves"), v("shares")), col),
+    ])
+    se = cta.get("series") or {}
+    graf = ""
+    if se.get("reach"):
+        etq = [f[8:10] + "/" + f[5:7] for f, _ in se["reach"]]
+        graf += tarjeta("👀 Cuentas alcanzadas por día · 28 días", grafica_linea([("Alcance", [x for _, x in se["reach"]], col)], etq, alto=220, ancho=560, leyenda="media"))
+    if se.get("follower_count"):
+        etq = [f[8:10] + "/" + f[5:7] for f, _ in se["follower_count"]]
+        graf += tarjeta("➕ Nuevos seguidores por día · 28 días", grafica_barras([x for _, x in se["follower_count"]], etq, col))
+    return '<div class="kpis k4">%s</div>' % kp + ('<div class="grid g2">%s</div>' % graf if graf else "")
+
+
 def _red_seccion(red, datos, hist):
     if not datos or not datos.get("ok"):
         return tarjeta(red.capitalize(), vacio("No se han podido leer los datos: %s" % e((datos or {}).get("error"))))
@@ -557,9 +609,11 @@ def _red_seccion(red, datos, hist):
     horas = sorted(por_hora)
     etq, vals = _semanas(posts, "fecha", _inter)
     etq2, vals2 = _semanas(posts, "fecha")
-    fila = lambda p: [fecha(p["fecha"]), '<a href="%s" target="_blank">%s</a>' % (e(p["url"]), e(p.get("texto") or "(%s sin texto)" % (p.get("tipo") or "publicación"))), e(p.get("tipo") or "post"), n(p.get("reacciones")), n(p.get("comentarios")), n(p.get("compartidos")), n(_inter(p))]
-    cab = ["Fecha", "Publicación", "Tipo", "❤️ " + nombre_reac, "💬 Coment.", "🔁 Compart.", "Total"]
-    al = {3: "num", 4: "num", 5: "num", 6: "num"}
+    con_vistas = any(p.get("vistas") is not None for p in posts)
+    nv = lambda x: n(x) if x is not None else "—"
+    fila = lambda p: [fecha(p["fecha"]), '<a href="%s" target="_blank">%s</a>' % (e(p["url"]), e(p.get("texto") or "(%s sin texto)" % (p.get("tipo") or "publicación"))), e(p.get("tipo") or "post")] + ([nv(p.get("vistas"))] + ([nv(p.get("alcance"))] if red == "instagram" else []) if con_vistas else []) + [n(p.get("reacciones")), n(p.get("comentarios")), nv(p.get("compartidos"))] + ([nv(p.get("guardados"))] if red == "instagram" and con_vistas else []) + [n(_inter(p))]
+    cab = ["Fecha", "Publicación", "Tipo"] + (["👀 Vistas"] + (["👥 Alcance"] if red == "instagram" else []) if con_vistas else []) + ["❤️ " + nombre_reac, "💬 Coment.", "🔁 Compart."] + (["🔖 Guard."] if red == "instagram" and con_vistas else []) + ["Total"]
+    al = {i: "num" for i in range(3, len(cab))}
     top = sorted(p30, key=_inter, reverse=True)[:8]
     seg_hist = [(hist[f].get("seguidores") or {}).get(red, 0) for f in fechas_h]
     graf_seg = grafica_linea([("Seguidores", seg_hist, col)], [f[8:10] + "/" + f[5:7] for f in fechas_h], alto=200, ancho=560, leyenda="ultimo") if len(fechas_h) >= 2 else vacio("La evolución de seguidores se dibuja con una foto diaria cada vez que se abre el dashboard (desde el %s)." % (fecha(fechas_h[0], False) if fechas_h else "hoy"))
@@ -572,6 +626,7 @@ def _red_seccion(red, datos, hist):
         filas_tags = [[e(t), n(len(v)), n(_media(v), 1)] for t, v in sorted(tags.items(), key=lambda x: -len(x[1]))[:12]]
         extra = tarjeta("#️⃣ Hashtags más usados", tabla(["Hashtag", "Veces", "Interacción media"], filas_tags, {1: "num", 2: "num"}) if filas_tags else vacio("No hay hashtags en el texto de las publicaciones leídas."))
     return ('<div class="kpis k4">%s</div>' % kpis
+            + _bloque_alcance(red, datos)
             + '<div class="grid g2">%s%s</div>' % (tarjeta("💡 Conclusiones", '<ul class="concl">%s</ul>' % concl), _explicaciones(red) and tarjeta("📖 Cómo leer estos datos", _explicaciones(red)))
             + '<div class="grid g2">%s%s</div>' % (tarjeta("💬 Interacciones por semana", grafica_barras(vals, etq, col)), tarjeta("🗓️ Publicaciones por semana", grafica_barras(vals2, etq2, C["gris"])))
             + '<div class="grid g2">%s%s</div>' % (tarjeta("📅 Interacción media según el día de publicación", grafica_barras(dias_vals, [d[:3] for d in DIAS_SEMANA], col, formato=lambda v: n(v, 1))),
@@ -832,7 +887,7 @@ th.ord{cursor:pointer}th.ord:after{content:" ↕";color:#CBD5E1}
 .menu-movil{display:none}.concl{margin:0;padding-left:18px;line-height:1.75}.concl li{margin-bottom:6px}.explica ul{margin:6px 0 0;padding-left:18px;line-height:1.7;color:#334155}.pasos{list-style:none;padding:0;margin:0;line-height:2.1}.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #F1F5F9}.stat span{color:var(--sub)}.chip.youtube{background:#FEE2E2;color:#DC2626}
 @media(max-width:1100px){.g3{grid-template-columns:1fr 1fr}.k4{grid-template-columns:1fr 1fr}}
 @media(max-width:820px){nav{position:static;width:auto;flex-direction:row;overflow-x:auto;padding:10px;gap:6px}.marca,.pie{display:none}nav a{white-space:nowrap;padding:8px 10px}
-.app{flex-direction:column}main{margin-left:0;padding:18px 14px 50px}.g2,.g3,.k3,.k4{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.kpi-v{font-size:22px}}
+.app{flex-direction:column}main{margin-left:0;padding:18px 14px 50px}.g2,.g3,.k3,.k4{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi-v{font-size:22px}main{min-width:0;width:100%;box-sizing:border-box}.kpi{min-width:0;padding:12px 12px}.subtabs{overflow-x:auto;flex-wrap:nowrap}.subtabs button{white-space:nowrap}.grid>*{min-width:0}}
 </style></head><body><div class="app">
 <nav><div class="marca"><div class="logo">CH</div><div><b>HispanosEnSuiza</b><small>Dashboard del proyecto</small></div></div>{{MENU}}<div class="pie">Generado el {{GENERADO}}<br>Para actualizar, vuelve a abrir el icono del escritorio.</div></nav>
 <main><div class="top"><div><h1>Dashboard de HispanosEnSuiza</h1><p>Datos generados el {{GENERADO}} · hispanosensuiza.ch</p></div></div>{{CUERPO}}</main></div>

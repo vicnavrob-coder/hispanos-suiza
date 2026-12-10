@@ -94,6 +94,52 @@ def _tipo_fb(p):
     return "texto"
 
 
+# ─── Estadísticas de cuenta (alcance, vistas, seguidores…) ───────────────────
+
+def _serie_insights(obj_id, metricas, token, dias=56, extra=""):
+    """Series diarias {metrica: [[fecha, valor], ...]} de los últimos `dias` días. Pide cada métrica por separado
+    para que una que Meta haya retirado no tumbe las demás."""
+    import time as _t
+    hasta = int(_t.time())
+    desde = hasta - dias * 86400
+    series, errores = {}, {}
+    for m in metricas:
+        d, err = _graph("%s/insights?metric=%s&period=day&since=%d&until=%d%s" % (obj_id, m, desde, hasta, extra), token)
+        try:
+            series[m] = [[v["end_time"][:10], v.get("value") or 0] for v in d["data"][0]["values"]]
+        except Exception:
+            errores[m] = err or "sin datos"
+    return series, errores
+
+
+def _total_ig(ig_id, metrica, token, desde, hasta):
+    d, err = _graph("%s/insights?metric=%s&period=day&metric_type=total_value&since=%d&until=%d" % (ig_id, metrica, desde, hasta), token)
+    try:
+        return d["data"][0]["total_value"]["value"], None
+    except Exception:
+        return None, err or "sin datos"
+
+
+FB_METRICAS = ["page_media_view", "page_total_media_view_unique", "page_post_engagements", "page_views_total",
+               "page_daily_follows_unique", "page_video_views"]
+IG_TOTALES = ["views", "reach", "profile_views", "accounts_engaged", "total_interactions", "website_clicks", "likes", "comments", "shares", "saves"]
+
+
+def _cuenta_instagram(ig_id, token):
+    """Totales de 28 días (y los 28 anteriores) + series diarias de alcance y seguidores nuevos."""
+    import time as _t
+    ahora = int(_t.time())
+    c = {"actual": {}, "anterior": {}, "series": {}, "errores": {}}
+    for m in IG_TOTALES:
+        c["actual"][m], err = _total_ig(ig_id, m, token, ahora - 28 * 86400, ahora)
+        c["anterior"][m], _ = _total_ig(ig_id, m, token, ahora - 56 * 86400, ahora - 28 * 86400)
+        if err:
+            c["errores"][m] = err
+    c["series"], err2 = _serie_insights(ig_id, ["reach", "follower_count"], token, dias=28)
+    c["errores"].update(err2)
+    return c
+
+
 # ─── Facebook ────────────────────────────────────────────────────────────────
 
 def recoger_facebook(token, page_id):
@@ -107,8 +153,12 @@ def recoger_facebook(token, page_id):
         return fb
     fb.update(ok=True, nombre=pagina.get("name", ""), seguidores=pagina.get("followers_count") or pagina.get("fan_count") or 0)
 
-    posts, _ = _paginar("%s/posts?fields=id,created_time,message,story,permalink_url,shares,attachments{media_type,type,title,description},reactions.summary(true).limit(0),comments.summary(true).limit(0)&limit=50" % page_id, token, 100)
+    campos = "id,created_time,message,story,permalink_url,shares,attachments{media_type,type,title,description},reactions.summary(true).limit(0),comments.summary(true).limit(0)"
+    posts, err = _paginar("%s/posts?fields=%s,insights.metric(post_media_view,post_total_media_view_unique,post_clicks)&limit=50" % (page_id, campos), token, 100)
+    if not posts and err:  # sin permiso de estadísticas: sin vistas ni alcance por publicación
+        posts, _ = _paginar("%s/posts?fields=%s&limit=50" % (page_id, campos), token, 100)
     for p in posts:
+        ins = {i.get("name"): ((i.get("values") or [{}])[0].get("value")) for i in ((p.get("insights") or {}).get("data") or [])}
         fb["posts"].append({
             "red": "facebook", "id": p["id"], "fecha": p.get("created_time", ""),
             "texto": _primera_linea(p.get("message") or _adjunto(p, "description") or _adjunto(p, "title") or p.get("story")),
@@ -116,7 +166,10 @@ def recoger_facebook(token, page_id):
             "reacciones": ((p.get("reactions") or {}).get("summary") or {}).get("total_count", 0),
             "comentarios": ((p.get("comments") or {}).get("summary") or {}).get("total_count", 0),
             "compartidos": (p.get("shares") or {}).get("count", 0),
+            "vistas": ins.get("post_media_view"), "clics": ins.get("post_clicks"),
         })
+    fb["cuenta"] = {}
+    fb["cuenta"]["series"], fb["cuenta"]["errores"] = _serie_insights(page_id, FB_METRICAS, token)
 
     videos, _ = _paginar("%s/videos?fields=id,created_time,description,title,length,permalink_url,likes.summary(true).limit(0),comments.summary(true).limit(0)&limit=50" % page_id, token, 200)
     for v in videos:
@@ -165,34 +218,32 @@ def recoger_instagram(token, ig_id):
 
     media, _ = _paginar("%s/media?fields=id,media_type,media_product_type,timestamp,caption,permalink,thumbnail_url,like_count,comments_count&limit=50" % ig_id, token, 200)
     # ¿Hay permiso para las visualizaciones (instagram_manage_insights)?
-    videos = [m for m in media if m.get("media_type") == "VIDEO"]
-    if videos:
-        d, _ = _graph("%s/insights?metric=views,reach,saved,shares" % videos[0]["id"], token)
+    if media:
+        d, _ = _graph("%s/insights?metric=views,reach" % media[0]["id"], token)
         ig["permiso_vistas"] = bool(d and d.get("data"))
+    if ig["permiso_vistas"]:
+        ig["cuenta"] = _cuenta_instagram(ig_id, token)
     for m in media:
         item = {
             "red": "instagram", "id": m["id"], "fecha": m.get("timestamp", ""),
             "texto": _primera_linea(m.get("caption")), "texto_completo": m.get("caption") or "", "url": m.get("permalink", ""),
             "tipo": "reel" if m.get("media_type") == "VIDEO" else ("carrusel" if m.get("media_type") == "CAROUSEL_ALBUM" else "imagen"),
             "reacciones": m.get("like_count", 0), "comentarios": m.get("comments_count", 0), "compartidos": None,
+            "vistas": None, "alcance": None, "guardados": None,
         }
+        if ig["permiso_vistas"]:
+            d, _ = _graph("%s/insights?metric=views,reach,saved,shares" % m["id"], token)
+            for met in (d or {}).get("data", []):
+                val = (met.get("values") or [{}])[0].get("value")
+                clave = {"views": "vistas", "reach": "alcance", "saved": "guardados", "shares": "compartidos"}.get(met.get("name"))
+                if clave:
+                    item[clave] = val
         ig["posts"].append(item)
         if m.get("media_type") == "VIDEO":
             v = {"red": "instagram", "id": m["id"], "fecha": item["fecha"], "texto": item["texto"], "url": item["url"],
                  "duracion": None, "likes": item["reacciones"], "comentarios": item["comentarios"],
                  "vistas": None, "alcance": None, "guardados": None, "compartidos": None}
-            if ig["permiso_vistas"]:
-                d, _ = _graph("%s/insights?metric=views,reach,saved,shares" % m["id"], token)
-                for met in (d or {}).get("data", []):
-                    val = (met.get("values") or [{}])[0].get("value")
-                    if met.get("name") == "views":
-                        v["vistas"] = val
-                    elif met.get("name") == "reach":
-                        v["alcance"] = val
-                    elif met.get("name") == "saved":
-                        v["guardados"] = val
-                    elif met.get("name") == "shares":
-                        v["compartidos"] = val
+            v.update(vistas=item["vistas"], alcance=item["alcance"], guardados=item["guardados"], compartidos=item["compartidos"])
             ig["videos"].append(v)
     return ig
 
