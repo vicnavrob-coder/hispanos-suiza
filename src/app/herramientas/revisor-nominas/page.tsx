@@ -92,6 +92,16 @@ export default function RevisorNominasPage() {
     if (admin) sessionStorage.setItem("revisor-admin", admin);
     adminRef.current = sessionStorage.getItem("revisor-admin");
 
+    // Enlace del email: #caso=...&s=... reabre la revisión pagada en cualquier navegador.
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    const casoEnlace = hash.get("caso");
+    const sesionEnlace = hash.get("s");
+    if (casoEnlace && sesionEnlace) {
+      window.history.replaceState(null, "", window.location.pathname);
+      void cargarInforme({ id: "", caso: casoEnlace, resumen: { reclamableNeto: 0, pendienteNeto: 0, puntosAReclamar: 0, puntosAComprobar: 0 }, dudas: [], creado: Date.now(), sessionId: sesionEnlace }, { recuperar: true });
+      return;
+    }
+
     const g = leerGuardado();
     const sessionId = params.get("session_id");
     if (params.get("cancelado")) setCancelado(true);
@@ -101,7 +111,7 @@ export default function RevisorNominasPage() {
       const conSesion = sessionId ? { ...g, sessionId } : g;
       if (sessionId) localStorage.setItem(CLAVE_LS, JSON.stringify(conSesion));
       setGuardado(conSesion);
-      if (REVISOR_GRATIS || conSesion.sessionId || adminRef.current) void cargarInforme(conSesion);
+      if (REVISOR_GRATIS || conSesion.sessionId || adminRef.current) void cargarInforme(conSesion, { enviarEmail: !!sessionId });
       else setFase("resumen");
     } else {
       setFase("subir");
@@ -110,19 +120,31 @@ export default function RevisorNominasPage() {
     }
   }
 
-  async function cargarInforme(g: CasoGuardado) {
+  async function cargarInforme(g: CasoGuardado, opts: { enviarEmail?: boolean; recuperar?: boolean } = {}) {
     setError("");
     try {
       const res = await fetch("/api/revisor/informe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ caso: g.caso, sessionId: g.sessionId, adminToken: adminRef.current }),
+        body: JSON.stringify({ caso: g.caso, sessionId: g.sessionId, adminToken: adminRef.current, enviarEmail: !!opts.enviarEmail }),
       });
       const data = await res.json();
       if (!res.ok) {
+        if (opts.recuperar) {
+          setFase("subir");
+          setError(data.error ?? "No se ha podido abrir la revisión del enlace.");
+          return;
+        }
         setFase("resumen");
         if (res.status !== 402) setError(data.error ?? "No se ha podido cargar el informe.");
         return;
+      }
+      if (opts.recuperar) {
+        // Revisión abierta desde el enlace del email: guardarla en este navegador (sin pisar la carta si ya estaba).
+        const previo = leerGuardado();
+        const g2: CasoGuardado = { ...g, id: data.id, resumen: data.resumen, dudas: data.dudas ?? [], hayCarta: data.hayCarta !== false, carta: previo?.id === data.id ? previo?.carta : undefined };
+        localStorage.setItem(CLAVE_LS, JSON.stringify(g2));
+        setGuardado(g2);
       }
       setInforme(data.informe);
       setFase("informe");
@@ -289,7 +311,7 @@ export default function RevisorNominasPage() {
 
       <footer className="mt-10 text-xs text-gray-400 leading-relaxed border-t border-gray-100 pt-4">
         Revisión hecha con tus documentos, fundamentada y contrastada con bases legales. Tus documentos no se guardan: se
-        leen y se descartan. El resultado se guarda cifrado solo en tu navegador y se borra a los {DIAS_CADUCIDAD} días.
+        leen y se descartan. El resultado se guarda cifrado solo en tu navegador y se borra a los {DIAS_CADUCIDAD} días. Si pagas, te enviamos el informe y un enlace para recuperarlo al email que pongas en el pago.
       </footer>
     </div>
   );
@@ -664,7 +686,7 @@ function FormCarta({ g, adminToken }: { g: CasoGuardado; adminToken: string | nu
   return (
     <form onSubmit={generar} className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 space-y-3 print:hidden">
       <h2 className="font-bold text-gray-900">Carta de reclamación en alemán</h2>
-      <p className="text-xs text-gray-500">Tus datos solo se usan para escribir la carta; no se guardan.</p>
+      <p className="text-xs text-gray-500">Tus datos solo se usan para escribir la carta; no se guardan. Te enviaremos una copia de la carta a tu email.</p>
       <p className="text-xs rounded-lg bg-yellow-50 border border-yellow-200 text-yellow-900 p-2.5">⚠️ <strong>Solo se puede generar una carta por revisión.</strong> Revisa bien tus datos antes de pulsar el botón: después no se pueden cambiar.</p>
       <div className="grid sm:grid-cols-2 gap-3">
         {campo("nombre", "Nombre y apellidos *", { required: true, autoComplete: "name" })}

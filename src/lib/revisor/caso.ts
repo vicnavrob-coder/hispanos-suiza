@@ -6,6 +6,7 @@
  * solo un registro interno anónimo (registro.ts). Los tokens caducan a los 30 días.
  */
 import crypto from "node:crypto";
+import zlib from "node:zlib";
 import { getStripe } from "@/lib/stripe";
 import { REVISOR_GRATIS } from "./config";
 
@@ -19,26 +20,31 @@ function clave(): Buffer {
   return Buffer.from(crypto.hkdfSync("sha256", secreto, "hispanosensuiza", "revisor-laboral-v1", 32));
 }
 
-/** Cifra un objeto y lo devuelve como texto base64url. */
+/** Prefijo de los tokens comprimidos (el «.» no existe en base64url, así que no se confunde con los antiguos). */
+const V2 = "v2.";
+
+/** Cifra un objeto (comprimido, para que quepa en un enlace) y lo devuelve como texto. */
 export function sellar(tipo: string, datos: unknown): string {
   const iv = crypto.randomBytes(12);
   const cipher = crypto.createCipheriv("aes-256-gcm", clave(), iv);
   cipher.setAAD(Buffer.from(tipo));
-  const json = JSON.stringify({ t: Date.now(), d: datos });
-  const enc = Buffer.concat([cipher.update(json, "utf8"), cipher.final()]);
-  return Buffer.concat([iv, cipher.getAuthTag(), enc]).toString("base64url");
+  const json = zlib.deflateRawSync(Buffer.from(JSON.stringify({ t: Date.now(), d: datos }), "utf8"));
+  const enc = Buffer.concat([cipher.update(json), cipher.final()]);
+  return V2 + Buffer.concat([iv, cipher.getAuthTag(), enc]).toString("base64url");
 }
 
 /** Descifra un token de `sellar`. Lanza un error si está manipulado o caducado. */
 export function abrir<T>(tipo: string, token: unknown): T {
   if (typeof token !== "string" || token.length < 40) throw new Error("Caso no válido.");
-  const buf = Buffer.from(token, "base64url");
+  const comprimido = token.startsWith(V2);
+  const buf = Buffer.from(comprimido ? token.slice(V2.length) : token, "base64url");
   const decipher = crypto.createDecipheriv("aes-256-gcm", clave(), buf.subarray(0, 12));
   decipher.setAAD(Buffer.from(tipo));
   decipher.setAuthTag(buf.subarray(12, 28));
   let json: string;
   try {
-    json = Buffer.concat([decipher.update(buf.subarray(28)), decipher.final()]).toString("utf8");
+    const claro = Buffer.concat([decipher.update(buf.subarray(28)), decipher.final()]);
+    json = (comprimido ? zlib.inflateRawSync(claro) : claro).toString("utf8");
   } catch {
     throw new Error("Caso no válido.");
   }
@@ -60,16 +66,22 @@ export function esAdmin(adminToken: unknown): boolean {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+/** Sesión de Stripe pagada para este caso: devuelve el email del comprador ("" si no lo hay), o null si no está pagada. */
+export async function sesionPagada(casoId: string, sessionId?: unknown): Promise<{ email: string } | null> {
+  if (typeof sessionId !== "string" || !sessionId.startsWith("cs_")) return null;
+  try {
+    const s = await getStripe().checkout.sessions.retrieve(sessionId);
+    // "no_payment_required": pagado con un código de descuento del 100 %.
+    const ok = (s.payment_status === "paid" || s.payment_status === "no_payment_required") && s.status === "complete" && s.metadata?.plan === PLAN && s.metadata?.caso === casoId;
+    return ok ? { email: s.customer_details?.email ?? "" } : null;
+  } catch {
+    return null;
+  }
+}
+
 /** ¿Ha pagado este caso? (sesión de Stripe pagada para este id, o token de administrador). */
 export async function estaPagado(casoId: string, sessionId?: unknown, adminToken?: unknown): Promise<boolean> {
   if (REVISOR_GRATIS) return true;
   if (esAdmin(adminToken)) return true;
-  if (typeof sessionId !== "string" || !sessionId.startsWith("cs_")) return false;
-  try {
-    const s = await getStripe().checkout.sessions.retrieve(sessionId);
-    // "no_payment_required": pagado con un código de descuento del 100 %.
-    return (s.payment_status === "paid" || s.payment_status === "no_payment_required") && s.status === "complete" && s.metadata?.plan === PLAN && s.metadata?.caso === casoId;
-  } catch {
-    return false;
-  }
+  return (await sesionPagada(casoId, sessionId)) != null;
 }

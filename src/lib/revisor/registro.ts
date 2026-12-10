@@ -19,6 +19,9 @@ export interface RegistroCaso {
   pagadoEn?: string;
   importe?: number;
   carta?: boolean;
+  /** Ya se envió el email con el informe / con la carta (para no repetirlos). */
+  emailInforme?: boolean;
+  emailCarta?: boolean;
 }
 
 /** Todos los casos del registro (para el panel de administración). */
@@ -56,6 +59,16 @@ export async function cartaYaGenerada(id: string): Promise<boolean> {
   } catch (e) {
     console.error("[revisor/registro] lectura", e);
     return false;
+  }
+}
+
+/** Datos de un caso del registro (null si no está o no se puede leer). */
+export async function leerCaso(id: string): Promise<RegistroCaso | null> {
+  if (!GITHUB_TOKEN) return null;
+  try {
+    return (await leer()).find((c) => c.id === id) ?? null;
+  } catch {
+    return null;
   }
 }
 

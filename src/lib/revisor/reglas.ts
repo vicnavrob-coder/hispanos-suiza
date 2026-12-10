@@ -190,7 +190,14 @@ export function revisar(exp: Expediente): Resultado {
     const pctDia = new Map<number, number>();
     for (const x of certs)
       for (let d = Math.max(aDia(x.desde), aDia(inicioTaggeld)); d <= aDia(x.hasta); d++) pctDia.set(d, x.porcentajeIncapacidad);
-    const pagados = diasDeRangos(lineasTaggeld.filter((l) => l.desde && l.hasta).map((l) => ({ desde: l.desde!, hasta: l.hasta! })));
+    // Días pagados: los de la indemnización diaria y también los de salario (la empresa puede seguir pagando el
+    // sueldo durante la baja y cobrar ella la indemnización de la aseguradora).
+    const lineasSalario = nominas.flatMap((n) => n.lineas.filter((l) => TIPOS_SALARIO.has(l.tipo) && l.tipo !== "13a"));
+    const pagados = diasDeRangos([...lineasTaggeld, ...lineasSalario].filter((l) => l.desde && l.hasta).map((l) => ({ desde: l.desde!, hasta: l.hasta! })));
+    // Meses de la baja cuyo salario no detalla fechas: si además no hay ninguna línea de indemnización, no se puede saber
+    // si esos días se pagaron como salario.
+    const mesesBaja = new Set([...pctDia.keys()].map((d) => aIso(d).slice(0, 7)));
+    const salarioSinFechasEnBaja = nominas.some((n) => mesesBaja.has(`${n.anio}-${String(n.mes).padStart(2, "0")}`) && n.lineas.some((l) => l.tipo === "salario" && (!l.desde || !l.hasta)));
     const ultimaNomina = nominas[nominas.length - 1];
     // Lo que falta del último mes liquidado suele llegar en la nómina siguiente (certificados que llegan tarde):
     // solo se reclama lo que falta de meses anteriores.
@@ -198,11 +205,11 @@ export function revisar(exp: Expediente): Resultado {
     const tarifaDia = pagada ?? tarifa?.hipotesis[0].tarifa ?? 0;
 
     // Si alguna línea de Taggeld no indica sus fechas, no se puede saber QUÉ días se pagaron: se comparan cantidades.
-    const sinFechas = lineasTaggeld.some((l) => !l.desde || !l.hasta);
+    const sinFechas = lineasTaggeld.some((l) => !l.desde || !l.hasta) || (lineasTaggeld.length === 0 && salarioSinFechasEnBaja);
     let faltan = [...pctDia.keys()].filter((d) => !pagados.has(d));
     if (sinFechas) {
       const debidos = [...pctDia.entries()].filter(([d]) => d <= finPagado).reduce((s, [, p]) => s + p / 100, 0);
-      const cantidades = lineasTaggeld.map((l) => (l.cantidad != null ? l.cantidad * ((l.tasa ?? pagada ?? 0) / (pagada || l.tasa || 1)) : null));
+      const cantidades = lineasTaggeld.length === 0 ? [null] : lineasTaggeld.map((l) => (l.cantidad != null ? l.cantidad * ((l.tasa ?? pagada ?? 0) / (pagada || l.tasa || 1)) : null));
       const pagadosN = cantidades.every((x) => x != null) ? cantidades.reduce((s, x) => s + (x ?? 0), 0) : null;
       const diferencia = pagadosN == null ? null : r2(debidos - pagadosN);
       if (diferencia == null || diferencia > 0.5)
@@ -212,7 +219,9 @@ export function revisar(exp: Expediente): Resultado {
           titulo: diferencia == null ? "No se puede comprobar qué días de baja te han pagado" : `Faltan unos ${n1(diferencia)} días de baja por pagar`,
           explicacion:
             diferencia == null
-              ? "Las nóminas no indican ni las fechas ni el número de días de la indemnización diaria, así que no se pueden cruzar con los certificados médicos."
+              ? lineasTaggeld.length === 0
+                ? "Las nóminas no tienen ninguna línea de indemnización diaria (Taggeld) y el salario no indica qué días paga, así que no se puede saber si la empresa te siguió pagando el sueldo durante la baja."
+                : "Las nóminas no indican ni las fechas ni el número de días de la indemnización diaria, así que no se pueden cruzar con los certificados médicos."
               : `Según los certificados te corresponden ${n1(debidos)} días de indemnización hasta el ${fmtFecha(aIso(finPagado))}, y las nóminas pagan ${n1(pagadosN!)}. Las nóminas no dicen qué días son, así que no se puede saber cuáles faltan. A ${chf(tarifaDia)} CHF/día.`,
           importeBruto: diferencia == null ? null : r2(diferencia * tarifaDia),
           importeNeto: diferencia == null ? null : r2(diferencia * tarifaDia * (1 - qst)),
@@ -262,7 +271,9 @@ export function revisar(exp: Expediente): Resultado {
     }
 
     // Días pagados sin certificado
-    const sinCert = [...pagados].filter((d) => d >= aDia(inicioTaggeld) && !pctDia.has(d));
+    // Solo los días pagados como indemnización: los de salario son trabajo normal y no necesitan certificado.
+    const pagadosTaggeld = diasDeRangos(lineasTaggeld.filter((l) => l.desde && l.hasta).map((l) => ({ desde: l.desde!, hasta: l.hasta! })));
+    const sinCert = [...pagadosTaggeld].filter((d) => d >= aDia(inicioTaggeld) && !pctDia.has(d));
     if (certs.length && sinCert.length)
       for (const r of rangosDeDias(sinCert))
         h.push({

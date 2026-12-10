@@ -1,6 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { cartaReclamacion, type DatosRemitente } from "@/lib/revisor";
-import { abrir, estaPagado, esAdmin as tokenAdmin } from "@/lib/revisor/caso";
+import { abrir, estaPagado, esAdmin as tokenAdmin, sesionPagada } from "@/lib/revisor/caso";
+import { enviarCarta, enlaceRecuperar } from "@/lib/revisor/email";
 import { registrar, cartaYaGenerada } from "@/lib/revisor/registro";
 import type { CasoSellado } from "../analizar/route";
 
@@ -45,6 +46,16 @@ export async function POST(req: NextRequest) {
     try {
       const carta = await cartaReclamacion(c.expediente, c.resultado, rem);
       await registrar(c.id, { carta: true });
+      // Copia de la carta al email del comprador (solo compras reales, no el administrador).
+      if (typeof sessionId === "string" && !esAdmin)
+        after(async () => {
+          try {
+            const s = await sesionPagada(c.id, sessionId);
+            if (s?.email && (await enviarCarta(s.email, carta, enlaceRecuperar(caso, sessionId)))) await registrar(c.id, { emailCarta: true });
+          } catch (e) {
+            console.error("[revisor/carta] email", e);
+          }
+        });
       return NextResponse.json({ carta });
     } finally {
       enCurso.delete(c.id);
