@@ -11,7 +11,9 @@ export async function POST(req: NextRequest) {
   try {
     const { caso } = await req.json();
     const { id } = abrir<CasoSellado>("caso", caso);
-    const origin = req.headers.get("origin") || "https://hispanosensuiza.ch";
+    const PERMITIDOS = ["https://hispanosensuiza.ch", "https://www.hispanosensuiza.ch", "http://localhost:3000"];
+    const pedido = req.headers.get("origin") ?? "";
+    const origin = PERMITIDOS.includes(pedido) ? pedido : "https://hispanosensuiza.ch";
     const pagina = `${origin}/herramientas/revisor-nominas`;
 
     const session = await getStripe().checkout.sessions.create({

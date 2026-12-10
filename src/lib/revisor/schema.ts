@@ -128,6 +128,8 @@ export interface Hallazgo {
   confianza: Confianza;
   aQuien: "empresa" | "aseguradora" | "hacienda" | "sindicato" | null;
   accion: string | null;
+  /** Solo información (no es un problema de sus nóminas): no cuenta en el resumen gratis ni para pedir el pago. */
+  informativo?: boolean;
 }
 
 export interface Resultado {

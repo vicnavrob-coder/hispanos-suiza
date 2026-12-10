@@ -6,12 +6,18 @@ import type { Expediente, Hallazgo, Resultado, Nomina, Contrato } from "./schema
 import { aDia, aIso, diasDeRangos, rangosDeDias, sumarDias, fmtFecha, mesesEntre } from "./fechas";
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
+const n1 = (n: number) => n.toLocaleString("de-CH", { maximumFractionDigits: 1 });
 const chf = (n: number) => n.toLocaleString("de-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /** Salario máximo asegurado UVG (art. 22 UVV), vigente desde 2016. */
 export const SALARIO_MAX_ASEGURADO = 148_200;
 
 const TIPOS_SALARIO = new Set(["salario", "plus", "vacaciones", "13a"]);
+/** Previsión profesional (2.º pilar): importe fijo según el reglamento de la caja, no un % del contrato. */
+const ES_BVG = /\b(BVG|PK|LPP|Pensionskasse|berufliche Vorsorge|2\.?\s*S[äa]ule)\b/i;
+const esBvg = (concepto: string) => ES_BVG.test(concepto);
+/** ¿Es día laborable (lunes a viernes)? */
+const laborable = (dia: number) => { const w = new Date(dia * 86_400_000).getUTCDay(); return w >= 1 && w <= 5; };
 
 function tasaImpuesto(exp: Expediente): number {
   // La tasa más reciente aplicada (la que se usará en lo pendiente).
@@ -60,16 +66,21 @@ export function revisar(exp: Expediente): Resultado {
   // 2. Cotizaciones sociales ------------------------------------------------------
   for (const n of nominas) {
     const base = n.lineas.filter((l) => TIPOS_SALARIO.has(l.tipo)).reduce((s, l) => s + l.importe, 0);
-    const cotiz = -n.lineas.filter((l) => l.tipo === "cotizacion").reduce((s, l) => s + l.importe, 0);
+    const contratoBvg = !!exp.contrato?.cotizaciones.some((x) => esBvg(x.nombre));
+    const cotizAll = n.lineas.filter((l) => l.tipo === "cotizacion");
+    // La BVG puede seguir descontándose durante la baja (según el reglamento de la caja) y, si el contrato no la
+    // menciona, es un importe fijo que no se puede comparar con los % del contrato.
+    const cotizSinBvg = -cotizAll.filter((l) => !esBvg(l.concepto)).reduce((s, l) => s + l.importe, 0);
+    const cotiz = contratoBvg ? -cotizAll.reduce((s, l) => s + l.importe, 0) : cotizSinBvg;
     const taggeld = n.lineas.filter((l) => l.tipo === "taggeld").reduce((s, l) => s + l.importe, 0);
-    if (base <= 0 && taggeld > 0 && cotiz > 0.5) {
+    if (base <= 0 && taggeld > 0 && cotizSinBvg > 0.5) {
       h.push({
         id: `cotiz-taggeld-${n.anio}-${n.mes}`,
         tipo: "debe",
         titulo: `Cotizaciones descontadas sobre la indemnización de ${nombreMes(n.mes)}`,
-        explicacion: `La indemnización diaria del seguro no paga AHV/ALV ni otras cotizaciones, y aun así te descontaron ${chf(cotiz)} CHF.`,
-        importeBruto: r2(cotiz),
-        importeNeto: r2(cotiz),
+        explicacion: `La indemnización diaria del seguro no paga AHV/ALV ni otras cotizaciones, y aun así te descontaron ${chf(cotizSinBvg)} CHF (sin contar la previsión BVG, que sí puede seguir descontándose).`,
+        importeBruto: r2(cotizSinBvg),
+        importeNeto: r2(cotizSinBvg),
         baseLegal: ["Art. 6 ap. 2 letra b AHVV"],
         confianza: "alta",
         aQuien: "empresa",
@@ -186,7 +197,32 @@ export function revisar(exp: Expediente): Resultado {
     const finPagado = ultimaNomina ? aDia(finMesAnterior(ultimaNomina)) : 0;
     const tarifaDia = pagada ?? tarifa?.hipotesis[0].tarifa ?? 0;
 
-    const faltan = [...pctDia.keys()].filter((d) => !pagados.has(d));
+    // Si alguna línea de Taggeld no indica sus fechas, no se puede saber QUÉ días se pagaron: se comparan cantidades.
+    const sinFechas = lineasTaggeld.some((l) => !l.desde || !l.hasta);
+    let faltan = [...pctDia.keys()].filter((d) => !pagados.has(d));
+    if (sinFechas) {
+      const debidos = [...pctDia.entries()].filter(([d]) => d <= finPagado).reduce((s, [, p]) => s + p / 100, 0);
+      const cantidades = lineasTaggeld.map((l) => (l.cantidad != null ? l.cantidad * ((l.tasa ?? pagada ?? 0) / (pagada || l.tasa || 1)) : null));
+      const pagadosN = cantidades.every((x) => x != null) ? cantidades.reduce((s, x) => s + (x ?? 0), 0) : null;
+      const diferencia = pagadosN == null ? null : r2(debidos - pagadosN);
+      if (diferencia == null || diferencia > 0.5)
+        h.push({
+          id: "dias-sinfechas",
+          tipo: diferencia == null ? "revisar" : "debe",
+          titulo: diferencia == null ? "No se puede comprobar qué días de baja te han pagado" : `Faltan unos ${n1(diferencia)} días de baja por pagar`,
+          explicacion:
+            diferencia == null
+              ? "Las nóminas no indican ni las fechas ni el número de días de la indemnización diaria, así que no se pueden cruzar con los certificados médicos."
+              : `Según los certificados te corresponden ${n1(debidos)} días de indemnización hasta el ${fmtFecha(aIso(finPagado))}, y las nóminas pagan ${n1(pagadosN!)}. Las nóminas no dicen qué días son, así que no se puede saber cuáles faltan. A ${chf(tarifaDia)} CHF/día.`,
+          importeBruto: diferencia == null ? null : r2(diferencia * tarifaDia),
+          importeNeto: diferencia == null ? null : r2(diferencia * tarifaDia * (1 - qst)),
+          baseLegal: ["Art. 16 UVG (derecho a la indemnización diaria)", "Art. 19 ap. 2 ATSG"],
+          confianza: "media",
+          aQuien: "empresa",
+          accion: "Pedir a la empresa el detalle de los días de indemnización pagados (o la «Taggeldabrechnung» de la aseguradora).",
+        });
+      faltan = []; // sin fechas no se generan rangos de días concretos
+    }
     const faltanAtrasados = faltan.filter((d) => d <= finPagado);
     const faltanFuturos = faltan.filter((d) => d > finPagado);
 
@@ -244,10 +280,14 @@ export function revisar(exp: Expediente): Resultado {
 
     // 4c. Día del accidente y los dos siguientes (días de espera)
     const diaAcc = aDia(acc.fecha);
-    const salarioDiaAcc = nominas.some((n) =>
-      n.lineas.some((l) => TIPOS_SALARIO.has(l.tipo) && l.desde && l.hasta && aDia(l.desde) <= diaAcc && diaAcc <= aDia(l.hasta)),
-    );
-    if (!salarioDiaAcc && c?.salarioHoraBase) {
+    const cubre = (dia: number) =>
+      nominas.some((n) => n.lineas.some((l) => (TIPOS_SALARIO.has(l.tipo) || l.tipo === "taggeld") && l.desde && l.hasta && aDia(l.desde) <= dia && dia <= aDia(l.hasta)));
+    // ¿La nómina del mes del accidente detalla las fechas de las horas? Si no, no se puede saber qué días se pagaron.
+    const [ya, ma] = acc.fecha.split("-").map(Number);
+    const nominaMesAcc = nominas.find((n) => n.anio === ya && n.mes === ma);
+    const fechasFiables = !!nominaMesAcc && nominaMesAcc.lineas.filter((l) => TIPOS_SALARIO.has(l.tipo)).every((l) => l.desde && l.hasta);
+    const salarioDiaAcc = cubre(diaAcc);
+    if (!salarioDiaAcc && c?.salarioHoraBase && laborable(diaAcc)) {
       let horas: number | null = null;
       if (acc.horaAccidente) {
         const [hh, mm] = acc.horaAccidente.split(":").map(Number);
@@ -258,37 +298,44 @@ export function revisar(exp: Expediente): Resultado {
       const bruto = horas != null ? r2(horas * hora) : null;
       h.push({
         id: "dia-accidente",
-        tipo: "debe",
+        tipo: fechasFiables ? "debe" : "revisar",
         titulo: `Horas trabajadas el día del accidente (${fmtFecha(acc.fecha)})`,
         explicacion:
-          horas != null
-            ? `Ese día trabajaste unas ${horas.toFixed(2)} h hasta el accidente y no aparecen en ninguna nómina. A ${chf(hora)} CHF/h son ${chf(bruto!)} CHF brutos. Ajusta las horas si empezaste a otra hora.`
-            : "Ese día trabajaste hasta el accidente y esas horas no aparecen en ninguna nómina.",
+          (horas != null
+            ? `Ese día trabajaste unas ${horas.toFixed(2)} h hasta el accidente (contando desde las 7:00). A ${chf(hora)} CHF/h son ${chf(bruto!)} CHF brutos. Ajusta las horas si empezaste a otra hora.`
+            : "Ese día trabajaste hasta el accidente.") +
+          (fechasFiables ? " Esas horas no aparecen en ninguna nómina." : " La nómina no detalla qué días paga, así que comprueba en tu hoja de horas si ese día está incluido."),
         importeBruto: bruto,
         importeNeto: bruto != null ? r2(bruto * (1 - cot - qst)) : null,
         baseLegal: ["Art. 322 OR (salario por el trabajo hecho)"],
-        confianza: horas != null ? "media" : "baja",
+        confianza: fechasFiables && horas != null ? "media" : "baja",
         aQuien: "empresa",
-        accion: "Reclamar las horas trabajadas ese día con la hoja de horas.",
+        accion: fechasFiables ? "Reclamar las horas trabajadas ese día con la hoja de horas." : "Comparar la nómina con tu hoja de horas de ese día.",
       });
     }
-    if (c) {
+    // Días de espera: los 2 días siguientes al accidente. Solo cuentan los laborables que no estén ya pagados.
+    const espera = [diaAcc + 1, diaAcc + 2].filter((d) => laborable(d) && !cubre(d));
+    if (c && espera.length) {
       const corto = (c.temporal && (c.duracionMaximaMeses ?? 99) <= 3) || mesesEntre(c.fechaInicio, acc.fecha) < 3;
+      const dudoso = corto || !fechasFiables;
       const diario = c.salarioHoraBase && c.horasSemanales ? (c.salarioHoraBase * (1 + (c.porcentaje13a ?? 0) / 100) * c.horasSemanales) / 5 : null;
-      const bruto = diario ? r2(diario * 0.8 * 2) : null;
+      const bruto = diario ? r2(diario * 0.8 * espera.length) : null;
+      const diasTxt = espera.map((d) => fmtFecha(aIso(d))).join(" y ");
       h.push({
         id: "dias-espera",
-        tipo: corto ? "revisar" : "debe",
-        titulo: `Los dos días siguientes al accidente (${fmtFecha(sumarDias(acc.fecha, 1))} y ${fmtFecha(sumarDias(acc.fecha, 2))})`,
+        tipo: dudoso ? "revisar" : "debe",
+        titulo: `Días de espera tras el accidente (${diasTxt})`,
         explicacion: corto
           ? `La aseguradora paga desde el 3.er día. La ley solo obliga a la empresa a pagar el 80 % de los días anteriores si la relación laboral dura o ha durado más de 3 meses, y tu contrato era más corto. Puede que tu convenio colectivo sí lo cubra${bruto ? ` (serían unos ${chf(bruto)} CHF brutos)` : ""}.`
-          : `La empresa debe pagar el 80 % de esos días${bruto ? `: unos ${chf(bruto)} CHF brutos` : ""}.`,
-        importeBruto: corto ? null : bruto,
-        importeNeto: corto || !bruto ? null : r2(bruto * (1 - cot - qst)),
+          : !fechasFiables
+            ? `La empresa debe pagar el 80 % de esos días${bruto ? ` (unos ${chf(bruto)} CHF brutos)` : ""}. La nómina no detalla qué días paga, así que comprueba si ya están incluidos.`
+            : `La empresa debe pagar el 80 % de esos días laborables y no aparecen en ninguna nómina${bruto ? `: unos ${chf(bruto)} CHF brutos` : ""}.`,
+        importeBruto: dudoso ? null : bruto,
+        importeNeto: dudoso || !bruto ? null : r2(bruto * (1 - cot - qst)),
         baseLegal: ["Art. 324a y 324b ap. 3 OR", "Art. 16 ap. 2 UVG", c.sector ? `Convenio colectivo (${c.sector})` : "Convenio colectivo, si existe"],
-        confianza: corto ? "baja" : "alta",
+        confianza: corto ? "baja" : fechasFiables ? "alta" : "media",
         aQuien: corto ? "sindicato" : "empresa",
-        accion: corto ? "Preguntar a la empresa o al sindicato si el convenio cubre esos dos días." : "Reclamarlos a la empresa.",
+        accion: corto ? "Preguntar a la empresa o al sindicato si el convenio cubre esos días." : fechasFiables ? "Reclamarlos a la empresa." : "Preguntar a la empresa si esos días están pagados y, si no, reclamarlos.",
       });
     }
 
@@ -319,6 +366,7 @@ export function revisar(exp: Expediente): Resultado {
       confianza: "alta",
       aQuien: "aseguradora",
       accion: "Antes del alta, preguntar por escrito a la médica si quedarán secuelas permanentes.",
+      informativo: true,
     });
   }
 
@@ -334,7 +382,13 @@ export function revisar(exp: Expediente): Resultado {
     const recibido = r2(recibidos.reduce((s, p) => s + p.importe, 0));
     const segunNominas = r2(nominas.reduce((s, n) => s + cobradoNomina(n), 0));
     const ultimoPago = recibidos.length ? recibidos[recibidos.length - 1].fecha : null;
-    const plazoCumplido = aDia(exp.hoy) > aDia(limite);
+    // ¿Hay justificantes de todos los meses? Cada nómina se paga en su mes o en el siguiente: si para alguna
+    // nómina no hay ningún ingreso en esos dos meses, faltan justificantes y la diferencia no es fiable.
+    const mesDe = (f: string) => Number(f.slice(0, 4)) * 12 + Number(f.slice(5, 7)) - 1;
+    const mesesConPago = new Set(recibidos.map((p) => mesDe(p.fecha)));
+    const sinJustificante = nominas.filter((n) => { const m = n.anio * 12 + n.mes - 1; return !mesesConPago.has(m) && !mesesConPago.has(m + 1); });
+    const completo = sinJustificante.length === 0;
+    const plazoCumplido = aDia(exp.hoy) > aDia(limite) && completo;
     banco = { recibido, segunNominas, diferencia: r2(segunNominas - recibido), desde: inicio, hasta: limite, ultimoPago };
     const dif = r2(segunNominas - recibido);
     if (dif > 1) {
@@ -342,13 +396,13 @@ export function revisar(exp: Expediente): Resultado {
         id: "banco",
         tipo: plazoCumplido ? "debe" : "revisar",
         titulo: `Te han ingresado ${chf(dif)} CHF menos de lo que dicen las nóminas`,
-        explicacion: `Según las nóminas de ${nombreMes(primera.mes)} a ${nombreMes(ultima.mes)} tenías que recibir ${chf(segunNominas)} CHF netos, y en el banco han entrado ${chf(recibido)} CHF entre el ${fmtFecha(inicio)} y el ${fmtFecha(limite)}.${plazoCumplido ? "" : " Puede que falte algún pago que todavía está dentro de plazo."}`,
+        explicacion: `Según las nóminas de ${nombreMes(primera.mes)} a ${nombreMes(ultima.mes)} tenías que recibir ${chf(segunNominas)} CHF netos, y en los justificantes que has subido entran ${chf(recibido)} CHF entre el ${fmtFecha(inicio)} y el ${fmtFecha(limite)}.${!completo ? ` No hay ningún ingreso para la nómina de ${sinJustificante.map((n) => nombreMes(n.mes)).join(", ")}: si no has subido todos los justificantes del banco, esta diferencia no vale.` : plazoCumplido ? "" : " Puede que falte algún pago que todavía está dentro de plazo."}`,
         importeBruto: null,
         importeNeto: plazoCumplido ? dif : null,
         baseLegal: ["Art. 322 y 323 OR (pago del salario a fin de mes)", "Art. 323b OR"],
         confianza: plazoCumplido ? "alta" : "media",
         aQuien: "empresa",
-        accion: plazoCumplido ? "Reclamar la diferencia con las nóminas y los justificantes del banco." : "Volver a comprobarlo cuando acabe el plazo de pago.",
+        accion: plazoCumplido ? "Reclamar la diferencia con las nóminas y los justificantes del banco." : !completo ? "Subir los justificantes del banco de todos los meses y repetir la revisión." : "Volver a comprobarlo cuando acabe el plazo de pago.",
       });
     } else if (dif < -1) {
       h.push({
@@ -393,6 +447,7 @@ export function revisar(exp: Expediente): Resultado {
       confianza: "media",
       aQuien: "hacienda",
       accion: `Pedir la revisión a la Hacienda del cantón antes del 31.03.${anio + 1} (consúltalo antes con el sindicato).`,
+      informativo: true,
     });
   }
 

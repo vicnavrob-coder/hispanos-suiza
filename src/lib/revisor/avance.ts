@@ -16,6 +16,7 @@ const ETIQUETAS: [prefijo: string, etiqueta: string][] = [
   ["cotiz", "Cotizaciones sociales mal calculadas"],
   ["desc", "Descuentos en nómina que la empresa tendría que justificar"],
   ["tarifa", "El cálculo de tu indemnización diaria"],
+  ["dias-sinfechas", "Días de baja que no cuadran con los certificados"],
   ["dias", "Días de baja sin pagar"],
   ["pend", "Días de baja que todavía te tienen que pagar"],
   ["sincert", "Días pagados sin certificado médico"],
@@ -37,7 +38,7 @@ export function avanceGratis(r: Resultado): AvisoAvance[] {
   const vistos = new Set<string>();
   const avisos: AvisoAvance[] = [];
   for (const h of r.hallazgos) {
-    if (h.tipo === "ok") continue;
+    if (h.tipo === "ok" || h.informativo) continue;
     const a: AvisoAvance = { tipo: h.tipo, etiqueta: etiqueta(h) };
     const clave = `${a.tipo}|${a.etiqueta}`;
     if (vistos.has(clave)) continue;

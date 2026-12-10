@@ -29,7 +29,7 @@ export async function revisarDocumentos(archivos: Archivo[], opts: { hoy?: strin
 /** Versión gratuita: solo el total que podría faltar, sin detalle (gancho para pagar). */
 export function resumenGratis(r: ReturnType<typeof revisar>) {
   const debe = r.hallazgos.filter((h) => h.tipo === "debe").length;
-  const revisarN = r.hallazgos.filter((h) => h.tipo === "revisar").length;
+  const revisarN = r.hallazgos.filter((h) => h.tipo === "revisar" && !h.informativo).length;
   return {
     reclamableNeto: r.totales.reclamableNeto,
     pendienteNeto: r.totales.pendienteNeto,

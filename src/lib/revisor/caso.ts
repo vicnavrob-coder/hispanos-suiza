@@ -51,15 +51,24 @@ export function nuevoId(): string {
   return `rv_${Date.now().toString(36)}_${crypto.randomBytes(4).toString("hex")}`;
 }
 
+/** ¿Es el token de administrador? (comparación en tiempo constante) */
+export function esAdmin(adminToken: unknown): boolean {
+  const admin = process.env.ADMIN_TOKEN;
+  if (!admin || typeof adminToken !== "string" || !adminToken) return false;
+  const a = Buffer.from(adminToken);
+  const b = Buffer.from(admin);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
 /** ¿Ha pagado este caso? (sesión de Stripe pagada para este id, o token de administrador). */
 export async function estaPagado(casoId: string, sessionId?: unknown, adminToken?: unknown): Promise<boolean> {
   if (REVISOR_GRATIS) return true;
-  const admin = process.env.ADMIN_TOKEN;
-  if (admin && typeof adminToken === "string" && adminToken.length > 0 && adminToken === admin) return true;
+  if (esAdmin(adminToken)) return true;
   if (typeof sessionId !== "string" || !sessionId.startsWith("cs_")) return false;
   try {
     const s = await getStripe().checkout.sessions.retrieve(sessionId);
-    return s.payment_status === "paid" && s.metadata?.plan === PLAN && s.metadata?.caso === casoId;
+    // "no_payment_required": pagado con un código de descuento del 100 %.
+    return (s.payment_status === "paid" || s.payment_status === "no_payment_required") && s.status === "complete" && s.metadata?.plan === PLAN && s.metadata?.caso === casoId;
   } catch {
     return false;
   }

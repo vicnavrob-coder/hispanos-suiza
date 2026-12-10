@@ -238,6 +238,8 @@ export default function RevisorNominasPage() {
   }
 
   function empezarDeNuevo() {
+    // Una revisión pagada solo vive en este navegador: avisar antes de borrarla.
+    if (guardado?.sessionId && !window.confirm("Vas a borrar tu revisión pagada de este navegador. Si no has descargado el informe y la carta, no podrás recuperarlos. ¿Seguro que quieres empezar otra?")) return;
     localStorage.removeItem(CLAVE_LS);
     setGuardado(null);
     setInforme("");
@@ -537,11 +539,15 @@ function ResumenGratis({ g, pagar, pagando, cancelado, empezarDeNuevo }: { g: Ca
       {/* Pago (solo si hay algo que contar) */}
       {!REVISOR_GRATIS && hayAlgo && (
         <section className="rounded-2xl border-2 border-red-200 bg-white p-5">
-          <h2 className="font-bold text-gray-900 mb-2">Informe completo + carta legal en alemán · {PRECIO} CHF</h2>
+          <h2 className="font-bold text-gray-900 mb-2">{g.hayCarta === false ? "Informe completo" : "Informe completo + carta legal en alemán"} · {PRECIO} CHF</h2>
           <ul className="text-sm text-gray-700 space-y-1.5 mb-4">
             <li>✔️ Cada punto explicado en español: cuánto es, por qué y con qué base legal</li>
             <li>✔️ Qué reclamar a la empresa, qué al seguro y qué vigilar</li>
-            <li>✔️ Carta de reclamación en alemán formal, con su traducción, lista para enviar</li>
+            {g.hayCarta === false ? (
+              <li>ℹ️ Con estos documentos no hay nada que reclamar a la empresa, así que no incluye carta de reclamación</li>
+            ) : (
+              <li>✔️ Carta de reclamación en alemán formal, con su traducción, lista para enviar</li>
+            )}
             <li>✔️ Pago único y seguro con Stripe, sin suscripción</li>
           </ul>
           <button onClick={pagar} disabled={pagando} className="w-full bg-red-600 text-white font-bold py-3.5 rounded-full disabled:opacity-50 active:bg-red-700">

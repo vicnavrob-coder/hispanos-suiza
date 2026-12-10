@@ -5,7 +5,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
-import type { Expediente, Resultado } from "./schema";
+import type { Expediente, Hallazgo, Resultado } from "./schema";
 import { MODELO } from "./extraer";
 
 export const Carta = z.object({
@@ -42,7 +42,10 @@ Recibes los hallazgos de una revisión hecha con código. Reglas:
 - La traducción al español debe decir exactamente lo mismo.`;
 
 export async function redactarCarta(client: Anthropic, exp: Expediente, r: Resultado, rem: DatosRemitente): Promise<Carta> {
-  const relevantes = r.hallazgos.filter((h) => h.tipo !== "ok" && (h.aQuien === "empresa" || h.tipo !== "revisar"));
+  // Solo lo que se pide a la EMPRESA: lo de la aseguradora, Hacienda o el sindicato va por otra vía.
+  const relevantes = r.hallazgos.filter((h) => h.tipo !== "ok" && !h.informativo && h.aQuien === "empresa");
+  const sumar = (t: Hallazgo["tipo"], k: "importeBruto" | "importeNeto") => Math.round(relevantes.filter((h) => h.tipo === t).reduce((s, h) => s + (h[k] ?? 0), 0) * 100) / 100;
+  const totalesEmpresa = { reclamableNeto: sumar("debe", "importeNeto"), reclamableBruto: sumar("debe", "importeBruto"), pendienteNeto: sumar("pendiente", "importeNeto") };
   const datos = {
     remitente: rem,
     empresa: exp.contrato?.empleador ?? null,
@@ -51,7 +54,7 @@ export async function redactarCarta(client: Anthropic, exp: Expediente, r: Resul
     nominasAnexas: exp.nominas.map((n) => `Lohnabrechnung ${n.mes}/${n.anio}`),
     certificadosAnexos: exp.certificados.map((c) => `${c.desde} – ${c.hasta} (${c.porcentajeIncapacidad} %)`),
     hallazgos: relevantes,
-    totales: r.totales,
+    totales: totalesEmpresa,
   };
   const res = await client.beta.messages.parse({
     model: MODELO,
@@ -66,7 +69,7 @@ export async function redactarCarta(client: Anthropic, exp: Expediente, r: Resul
   if (res.stop_reason === "refusal") throw new Error("El modelo rechazó redactar la carta.");
   if (!res.parsed_output) throw new Error("No se pudo generar la carta.");
   const carta = res.parsed_output;
-  const raras = cifrasNoRespaldadas(carta.cartaDe, r);
+  const raras = [...new Set([...cifrasNoRespaldadas(carta.cartaDe, r), ...cifrasNoRespaldadas(carta.cartaEs, r)])];
   if (raras.length) throw new Error(`La carta contiene importes que no salen de la revisión: ${raras.join(", ")}`);
   return carta;
 }
@@ -85,6 +88,10 @@ export function cifrasNoRespaldadas(texto: string, r: Resultado): string[] {
   const dp = r.hallazgos.filter((h) => h.tipo === "debe" || h.tipo === "pendiente");
   add(dp.reduce((s, h) => s + (h.importeBruto ?? 0), 0));
   add(dp.reduce((s, h) => s + (h.importeNeto ?? 0), 0));
+  // los mismos totales contando solo lo que se pide a la empresa (lo que lleva la carta)
+  for (const tipos of [["debe"], ["pendiente"], ["debe", "pendiente"]])
+    for (const k of ["importeBruto", "importeNeto"] as const)
+      add(r.hallazgos.filter((h) => h.aQuien === "empresa" && tipos.includes(h.tipo)).reduce((s, h) => s + (h[k] ?? 0), 0));
   r.tarifa?.hipotesis.forEach((x) => add(x.tarifa));
   add(r.tarifa?.pagada);
 

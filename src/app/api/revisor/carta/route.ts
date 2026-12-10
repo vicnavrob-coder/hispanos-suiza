@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cartaReclamacion, type DatosRemitente } from "@/lib/revisor";
-import { abrir, estaPagado } from "@/lib/revisor/caso";
+import { abrir, estaPagado, esAdmin as tokenAdmin } from "@/lib/revisor/caso";
 import { registrar, cartaYaGenerada } from "@/lib/revisor/registro";
 import type { CasoSellado } from "../analizar/route";
 
@@ -33,11 +33,11 @@ export async function POST(req: NextRequest) {
     if (!rem.nombre || !rem.direccion || !rem.lugar || !/^\d{4}-\d{2}-\d{2}$/.test(rem.plazo))
       return NextResponse.json({ error: "Rellena nombre, dirección, lugar y plazo." }, { status: 400 });
 
-    const hayQueReclamar = c.resultado.hallazgos.some((h) => h.tipo === "debe" || h.tipo === "pendiente" || (h.tipo === "revisar" && h.aQuien === "empresa"));
+    const hayQueReclamar = c.resultado.hallazgos.some((h) => h.tipo !== "ok" && !h.informativo && h.aQuien === "empresa");
     if (!hayQueReclamar) return NextResponse.json({ error: "No hay nada que reclamar a la empresa: no hace falta carta." }, { status: 400 });
 
     // Una sola carta por revisión (por compra). El administrador puede repetirla para pruebas.
-    const esAdmin = !!process.env.ADMIN_TOKEN && adminToken === process.env.ADMIN_TOKEN;
+    const esAdmin = tokenAdmin(adminToken);
     if (!esAdmin && (enCurso.has(c.id) || (await cartaYaGenerada(c.id))))
       return NextResponse.json({ error: "La carta de esta revisión ya se ha generado. Solo se puede generar una carta por revisión.", yaGenerada: true }, { status: 409 });
 

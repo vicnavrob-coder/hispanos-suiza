@@ -3,12 +3,12 @@ import { getCVUsageResumen } from "@/lib/cv-usage";
 
 /** Nombre legible de cada producto/plan de pago. */
 export const PRODUCTOS: Record<string, string> = {
-  premium: "Premium (suscripciÃ³n)",
+  premium: "Premium (suscripción)",
   "cv-generator": "Generador de CV",
   "cv-single": "Traductor de CV (1 CV)",
   "cv-monthly": "Traductor de CV (mensual)",
   "cv-yearly": "Traductor de CV (anual)",
-  "revisor-nominas": "Revisor de nÃ³minas",
+  "revisor-nominas": "Revisor de nóminas",
   "template-emigrar-suiza": "Template Notion: emigrar a Suiza",
   "swiss-starter-pack": "Swiss Starter Pack",
 };
@@ -17,7 +17,7 @@ export const PRODUCTOS: Record<string, string> = {
 export async function resumenPagos() {
   const stripe = getStripe();
 
-  // Compras completadas (las 300 mÃ¡s recientes)
+  // Compras completadas (las 300 más recientes)
   const compras: Array<{ fecha: string; producto: string; clave: string; importe: number; moneda: string; email: string | null; nombre: string | null; modo: string }> = [];
   for await (const s of stripe.checkout.sessions.list({ limit: 100, status: "complete" })) {
     if (s.payment_status !== "paid" && s.payment_status !== "no_payment_required") continue;
