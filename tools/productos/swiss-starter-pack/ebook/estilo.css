@@ -1,0 +1,51 @@
+@page { size: A4; margin: 20mm 18mm 22mm 18mm; }
+@page :first { margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 10.6pt; line-height: 1.55; color: #1f2328; margin: 0; }
+h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; color: #0A0A0A; line-height: 1.2; }
+h1 { font-size: 25pt; margin: 0 0 6mm; }
+h2 { font-size: 15pt; margin: 8mm 0 3mm; color: #C8102E; break-after: avoid; }
+h3 { font-size: 12pt; margin: 6mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 3mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin: 0 0 1.2mm; }
+a { color: #A00D24; text-decoration: none; }
+strong { color: #0A0A0A; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 9.6pt; }
+tr { break-inside: avoid; }
+thead, tr:first-child { break-after: avoid; }
+th { background: #0A0A0A; color: #fff; text-align: left; padding: 2mm 2.5mm; font-weight: 600; }
+td { border-bottom: 1px solid #E8E5E0; padding: 1.8mm 2.5mm; vertical-align: top; }
+tr:nth-child(even) td { background: #F8F6F3; }
+.capitulo { break-before: page; }
+.num { font-family: Georgia, serif; color: #C8102E; font-size: 11pt; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2mm; }
+.intro { font-size: 11.5pt; color: #374151; border-left: 3px solid #C8102E; padding-left: 4mm; margin-bottom: 6mm; }
+.caja { background: #F8F6F3; border: 1px solid #E8E5E0; border-radius: 3mm; padding: 3.5mm 4.5mm; margin: 3mm 0 5mm; break-inside: avoid; }
+.caja h4 { margin: 0 0 1.5mm; font-size: 10.8pt; }
+.caja p:last-child, .caja ul:last-child { margin-bottom: 0; }
+.ojo { background: #FEF2F2; border-color: #FECACA; }
+.ojo h4 { color: #A00D24; }
+.truco { background: #ECFDF5; border-color: #A7F3D0; }
+.truco h4 { color: #047857; }
+.de { font-style: italic; color: #374151; }
+.check li { list-style: none; position: relative; }
+.check li::before { content: "☐"; position: absolute; left: -5.5mm; color: #C8102E; }
+.dos { columns: 2; column-gap: 8mm; }
+.dos li { break-inside: avoid; }
+.pie { font-size: 8.6pt; color: #6B7280; }
+.portada { height: 297mm; width: 210mm; background: #0A0A0A; color: #fff; padding: 30mm 22mm; position: relative; }
+.portada .marca { font-family: Georgia, serif; font-size: 14pt; letter-spacing: 1px; color: #fff; }
+.portada .marca span { color: #C8102E; font-weight: bold; }
+.portada h1 { color: #fff; font-size: 40pt; margin: 55mm 0 6mm; line-height: 1.05; }
+.portada .sub { font-size: 15pt; color: #D1D5DB; max-width: 150mm; }
+.portada .ed { position: absolute; bottom: 28mm; left: 22mm; right: 22mm; border-top: 1px solid #333; padding-top: 6mm; color: #9CA3AF; font-size: 10pt; }
+.portada .cruz { position: absolute; top: 28mm; right: 22mm; width: 22mm; height: 22mm; background: #C8102E; border-radius: 2mm; }
+.portada .cruz::before, .portada .cruz::after { content: ""; position: absolute; background: #fff; }
+.portada .cruz::before { left: 9mm; top: 4mm; width: 4mm; height: 14mm; }
+.portada .cruz::after { left: 4mm; top: 9mm; width: 14mm; height: 4mm; }
+.indice { break-before: page; }
+.indice ol { padding-left: 0; list-style: none; counter-reset: c; }
+.indice li { counter-increment: c; padding: 0.5mm 0; margin: 0; border-bottom: 1px dotted #D1D5DB; font-size: 10pt; }
+.indice li::before { content: counter(c, decimal-leading-zero) "  "; color: #C8102E; font-family: Georgia, serif; }
+.glos td:first-child { font-weight: 600; white-space: nowrap; }

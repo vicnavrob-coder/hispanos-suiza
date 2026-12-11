@@ -40,6 +40,27 @@ const SERVICIOS = [
     color: "from-red-600 to-red-700",
   },
   {
+    id: "pack",
+    nombre: "Swiss Starter Pack",
+    subtitulo: "Para conseguir trabajo en Suiza",
+    descripcion: "Guía de 39 páginas en español, plantillas de CV y cartas en alemán y francés y calculadora de sueldo neto. Edición 2027.",
+    precio: "67 CHF",
+    precioOriginal: null,
+    badge: "Trabajo",
+    badgeColor: "bg-emerald-600",
+    destacados: [
+      "📘 Guía PDF de 39 páginas, 18 capítulos",
+      "📝 CV suizo en alemán y francés",
+      "✉️ 3 cartas de motivación y 5 emails",
+      "🧮 Calculadora de sueldo neto (Excel)",
+      "📄 Permisos, contrato, nómina e impuestos",
+      "⚡ Descarga inmediata",
+    ],
+    cta: "Ver el pack",
+    link: "/productos/swiss-starter-pack",
+    color: "from-emerald-600 to-emerald-700",
+  },
+  {
     id: "revisor",
     nombre: "Revisor de nóminas",
     subtitulo: "Para quien ya trabaja en Suiza",
@@ -134,7 +155,7 @@ export default function ServiciosPremiumPage() {
 
       {/* Servicios Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {SERVICIOS.map((servicio, idx) => (
             <div
               key={servicio.id}
@@ -171,7 +192,7 @@ export default function ServiciosPremiumPage() {
                 {servicio.id === "template" && (
                   <p className="text-sm text-slate-600 mt-1">Pago único</p>
                 )}
-                {servicio.id === "revisor" && (
+                {(servicio.id === "revisor" || servicio.id === "pack") && (
                   <p className="text-sm text-slate-600 mt-1">Pago único</p>
                 )}
                 {servicio.id === "relocation" && (

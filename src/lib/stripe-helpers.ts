@@ -198,12 +198,11 @@ export async function sendTemplateEmail({ to, name, downloadId, product = "templ
 
           <ul>
             ${isSwissPack ? `
-              <li>📚 eBook completo 70+ páginas PDF</li>
-              <li>📝 Plantillas editables en alemán</li>
-              <li>💰 Calculadora de salarios interactiva</li>
-              <li>🔗 Directorio de recursos verificados</li>
-              <li>✅ Actualizaciones gratis hasta 2027</li>
-            ` : `
+              <li>📚 Guía PDF de 39 páginas (18 capítulos, cifras 2027)</li>
+              <li>📝 6 plantillas en Word: CV, cartas y emails en alemán y francés</li>
+              <li>💰 Calculadora de sueldo neto y presupuesto en Excel</li>
+              <li>🔗 Directorio de más de 70 webs útiles</li>
+                          ` : `
               <li>📋 Checklist de 50 pasos organizados</li>
               <li>📚 7 guías completas (1'975 líneas)</li>
               <li>💰 Tracker de gastos con presupuesto</li>
@@ -224,10 +223,10 @@ export async function sendTemplateEmail({ to, name, downloadId, product = "templ
               ${isSwissPack ? `
                 <li>Haz clic en el botón de arriba para descargar</li>
                 <li>Descomprime el archivo ZIP</li>
-                <li>Lee el <strong>README.md</strong> primero</li>
-                <li>Abre el <strong>eBook PDF</strong> para empezar</li>
-                <li>Accede a la <strong>calculadora de salarios</strong> online</li>
-                <li>Usa las <strong>plantillas en alemán</strong> para tu CV</li>
+                <li>Lee el <strong>LEEME.txt</strong> primero</li>
+                <li>Abre la <strong>guía PDF</strong> para empezar</li>
+                <li>Rellena la <strong>calculadora de Excel</strong> con tu oferta</li>
+                <li>Usa las <strong>plantillas</strong> para tu CV y tus cartas</li>
               ` : `
                 <li>Haz clic en el botón de arriba para descargar</li>
                 <li>Descomprime el archivo ZIP (16 archivos)</li>
@@ -238,9 +237,9 @@ export async function sendTemplateEmail({ to, name, downloadId, product = "templ
             </ol>
           </div>
 
-          <div class="guarantee">
-            <strong>✅ Garantía 30 días:</strong> Si ${isSwissPack ? "el pack" : "el template"} no cumple tus expectativas, reembolso completo sin preguntas. Escríbenos a hispanosensuiza@gmail.com
-          </div>
+          ${isSwissPack ? "" : `<div class="guarantee">
+            <strong>✅ Garantía 30 días:</strong> Si el template no cumple tus expectativas, reembolso completo sin preguntas. Escríbenos a hispanosensuiza@gmail.com
+          </div>`}
 
           <p><strong>Acceso de por vida:</strong> Este link de descarga es válido permanentemente. Guárdalo en un lugar seguro.</p>
 
@@ -321,7 +320,7 @@ Equipo HispanosEnSuiza.ch
 /**
  * Verifica si un downloadId es válido
  */
-export async function verifyDownloadId(downloadId: string): Promise<boolean> {
+export async function verifyDownloadId(downloadId: string, product?: string): Promise<boolean> {
   const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
   const GIST_ID = process.env.TEMPLATE_PURCHASES_GIST_ID;
 
@@ -345,7 +344,11 @@ export async function verifyDownloadId(downloadId: string): Promise<boolean> {
     const content = gist.files["purchases.json"]?.content || "[]";
     const purchases = JSON.parse(content);
 
-    return purchases.some((p: Purchase) => p.id === downloadId);
+    return purchases.some((p: Purchase) =>
+      p.id === downloadId &&
+      // Sin producto indicado vale cualquier compra; las compras antiguas sin campo product son de la plantilla
+      (!product || p.product === product || (!p.product && product === "template-emigrar-suiza"))
+    );
   } catch (error) {
     console.error("Error verificando downloadId:", error);
     return false;

@@ -11,6 +11,14 @@ const PRODUCTS = {
     successUrl: "/productos/template-emigrar-suiza/compra-exitosa",
     cancelUrl: "/productos/template-emigrar-suiza",
   },
+  "swiss-starter-pack": {
+    name: "Swiss Starter Pack: guía completa para trabajar en Suiza (2027)",
+    description: "Guía PDF de 39 páginas, 6 plantillas de candidatura en alemán y francés y calculadora de sueldo neto en Excel",
+    image: "https://hispanosensuiza.ch/productos/swiss-pack-portada.jpg",
+    price: 6700, // CHF 67.00 en centavos
+    successUrl: "/productos/swiss-starter-pack/compra-exitosa",
+    cancelUrl: "/productos/swiss-starter-pack",
+  },
 };
 
 export async function POST(req: NextRequest) {

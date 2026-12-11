@@ -64,6 +64,9 @@ export default function Footer() {
                 <Link href="/herramientas/revisor-nominas" className="hover:text-white transition-colors" style={{ color: "#C8102E" }}>Revisor de nóminas</Link>
               </li>
               <li>
+                <Link href="/productos/swiss-starter-pack" className="hover:text-white transition-colors">Swiss Starter Pack</Link>
+              </li>
+              <li>
                 <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
               </li>
               <li>

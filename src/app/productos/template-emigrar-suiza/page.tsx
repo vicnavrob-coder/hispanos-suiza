@@ -266,9 +266,6 @@ export default function TemplateEmigrarPage() {
                   >
                     CHF 19
                   </span>
-                  <span style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif", color: "#6B7280", fontSize: "0.9rem" }}>
-                    <span style={{ textDecoration: "line-through" }}>CHF 49</span> -61% descuento
-                  </span>
                 </div>
                 <p style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif", color: "#9CA3AF", fontSize: "0.85rem" }}>
                   Pago único · Acceso inmediato · Sin suscripción
@@ -617,12 +614,9 @@ export default function TemplateEmigrarPage() {
               >
                 CHF 19
               </span>
-              <span style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif", color: "#6B7280", fontSize: "1rem" }}>
-                <span style={{ textDecoration: "line-through" }}>CHF 49</span>
-              </span>
             </div>
             <p className="text-sm mb-6" style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif", color: "#9CA3AF" }}>
-              Descuento 61% · Pago único
+              Pago único · Acceso inmediato
             </p>
 
             <StripeCheckoutButton

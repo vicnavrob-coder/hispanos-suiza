@@ -187,7 +187,21 @@ export default async function PostPage({ params }: Props) {
           ) : null}
 
           {/* CTA final según el tema del artículo */}
-          {/(baja|accidente|nomina|n\u00f3mina|salario|sueldo|horas|despido|paro|finiquito|vacaciones|jubilacion|ahv|pension|pensi\u00f3n|suva|contrato)/i.test(post.slug) || post.categoria === "trabajo" ? (
+          {post.categoria === "emigrar" || /(emigrar|trabajar|buscar-trabajo|encontrar-trabajo|permiso|curriculum|-cv|entrevista|mudanza|llegar|primeros)/i.test(post.slug) ? (
+            <div style={{ background: "linear-gradient(135deg, #0A0A0A, #1F1F1F)" }} className="text-white rounded-2xl p-6 mt-10">
+              <h3 className="font-bold text-lg mb-2" style={{ color: "#ffffff" }}>¿Quieres trabajar en Suiza?</h3>
+              <p className="text-gray-300 text-sm mb-4">
+                Swiss Starter Pack: guía de 39 páginas en español, CV suizo y cartas de motivación en alemán y francés, y calculadora de sueldo neto. 67 CHF, descarga inmediata.
+              </p>
+              <Link
+                href="/productos/swiss-starter-pack"
+                className="inline-block font-bold px-5 py-2.5 rounded-full transition-opacity hover:opacity-90 text-sm"
+                style={{ background: "#C8102E", color: "#ffffff" }}
+              >
+                Ver el pack →
+              </Link>
+            </div>
+          ) : /(baja|accidente|nomina|n\u00f3mina|salario|sueldo|horas|despido|paro|finiquito|vacaciones|jubilacion|ahv|pension|pensi\u00f3n|suva|contrato)/i.test(post.slug) || post.categoria === "trabajo" ? (
             <div style={{ background: "linear-gradient(135deg, #C8102E, #A00D24)" }} className="text-white rounded-2xl p-6 mt-10">
               <h3 className="font-bold text-lg mb-2" style={{ color: "#ffffff" }}>¿Te han pagado bien la nómina, la baja o el accidente?</h3>
               <p className="text-red-100 text-sm mb-4">
