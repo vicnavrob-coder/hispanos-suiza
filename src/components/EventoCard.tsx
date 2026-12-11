@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import CreditoFoto from './CreditoFoto';
 import { Calendar, MapPin, ExternalLink, Tag, Ticket } from 'lucide-react';
 import type { Evento } from '@/lib/eventos';
 
@@ -58,6 +59,7 @@ export default function EventoCard({ evento }: EventoCardProps) {
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
+          <CreditoFoto src={evento.imagen} enlace={false} />
           {/* Overlay gradient */}
           <div
             className="absolute inset-0"

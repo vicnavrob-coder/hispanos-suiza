@@ -16,11 +16,22 @@
   --fondo: #F8F6F3;
   --blanco: #ffffff;
   --gris-claro: #EFEFEF;
+  /* DM Sans no se carga (comentada en layout.tsx): la variable apunta a Inter + banderas */
+  --font-dm-sans: "Twemoji Country Flags", var(--font-inter), system-ui, sans-serif;
+}
+
+/* Banderas emoji (🇨🇭, 🇪🇸, 🇵🇪…): Windows no las tiene y las pinta como letras («CH»).
+   Esta fuente solo se usa para esos caracteres (unicode-range). */
+@font-face {
+  font-family: "Twemoji Country Flags";
+  unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
+  src: url("/fonts/TwemojiCountryFlags.woff2") format("woff2");
+  font-display: swap;
 }
 
 @theme inline {
   --color-rojo: var(--rojo);
-  --font-sans: var(--font-inter);
+  --font-sans: "Twemoji Country Flags", var(--font-inter);
 }
 
 * { box-sizing: border-box; }
@@ -29,7 +40,7 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--fondo);
   color: var(--texto);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: "Twemoji Country Flags", var(--font-inter), system-ui, sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }

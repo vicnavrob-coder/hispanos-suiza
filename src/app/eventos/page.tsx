@@ -243,7 +243,7 @@ export default function EventosPage() {
               }}
             >
               <Sparkles className="h-4 w-4" />
-              <span>Actualizado diariamente</span>
+              <span>Las grandes citas del año</span>
             </div>
 
             {/* Título */}
@@ -288,7 +288,7 @@ export default function EventosPage() {
                       color: '#ffffff'
                     }}
                   >
-                    {eventos.length}+
+                    {eventos.length}
                   </div>
                   <div
                     className="text-xs"
@@ -297,7 +297,7 @@ export default function EventosPage() {
                       color: '#9CA3AF'
                     }}
                   >
-                    Eventos activos
+                    Eventos destacados
                   </div>
                 </div>
               </div>
@@ -346,7 +346,7 @@ export default function EventosPage() {
                       color: '#ffffff'
                     }}
                   >
-                    100%
+                    Fechas
                   </div>
                   <div
                     className="text-xs"
@@ -355,7 +355,7 @@ export default function EventosPage() {
                       color: '#9CA3AF'
                     }}
                   >
-                    En español
+                    con enlace oficial
                   </div>
                 </div>
               </div>

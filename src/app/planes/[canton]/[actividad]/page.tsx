@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import CreditoFoto from "@/components/CreditoFoto";
 import { cantones } from "@/lib/planes";
 import { BASE_URL, buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo";
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${a.nombre} — ${c.nombre}, Suiza`,
     description: a.descripcion,
     path: `/planes/${canton}/${actividad}`,
-    ogImage: a.imagen,
+    ogImage: a.imagen.startsWith("/") ? `https://hispanosensuiza.ch${a.imagen}` : a.imagen,
     ogType: "article",
     keywords: a.keywords,
   });
@@ -105,7 +106,7 @@ export default async function ActividadPage({ params }: Props) {
       name: a.nombre,
       description: a.descripcion,
       url: `${BASE_URL}/planes/${canton}/${actividad}`,
-      image: { "@type": "ImageObject", url: a.imagen, width: 1200, height: 630 },
+      image: { "@type": "ImageObject", url: a.imagen.startsWith("/") ? `https://hispanosensuiza.ch${a.imagen}` : a.imagen, width: 1200, height: 630 },
       touristType: TIPO_LABEL[a.tipo],
       availableLanguage: "Spanish",
       containedInPlace: { "@type": "State", name: c.nombre },
@@ -153,6 +154,7 @@ export default async function ActividadPage({ params }: Props) {
           {/* Hero image */}
           <div className="relative rounded-2xl overflow-hidden mb-6 h-72 md:h-96">
             <Image src={a.imagen} alt={a.nombre} fill className="object-cover" priority />
+            <CreditoFoto src={a.imagen} />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
             <div className="absolute top-4 left-4 flex gap-2 flex-wrap">
               <span className="text-xs font-bold bg-red-700 text-white px-3 py-1 rounded-full">

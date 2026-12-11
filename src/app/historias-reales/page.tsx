@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { buildMetadata, BASE_URL, breadcrumbSchema } from "@/lib/seo";
 import { getHistorias } from "@/lib/historias-comunidad";
 import HistoriasFeed from "@/components/HistoriasFeed";
-import HistoriaCard from "@/components/HistoriaCard";
 import SocialCommentsSidebar from "@/components/SocialCommentsSidebar";
 
 export const metadata: Metadata = buildMetadata({
@@ -15,29 +14,6 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-// Historias destacadas (ejemplos)
-const historiasDestacadas = [
-  {
-    nombre: "Carlos G.",
-    origen: "Valencia, España",
-    ciudad: "Zúrich",
-    trabajo: "Ingeniero de software",
-    anio: "2024",
-    resumen: "Llegué sin hablar alemán, con un contrato de trabajo y €2.000 en el bolsillo.",
-    extracto: "El mayor error fue no contratar el seguro médico la primera semana. Pensé que tenía 3 meses, pero si tienes cualquier problema de salud, la aseguradora aplica retroactividad.",
-    tags: ["seguro médico", "Zúrich"],
-  },
-  {
-    nombre: "María F.",
-    origen: "Bogotá, Colombia",
-    ciudad: "Ginebra",
-    trabajo: "Traductora freelance",
-    anio: "2023",
-    resumen: "Vine con visa de turista, conseguí trabajo en 6 semanas y regularicé mi situación.",
-    extracto: "Muchos me decían que era imposible regularizarse una vez dentro. No es verdad, pero hay que hacerlo muy bien.",
-    tags: ["latinoamericana", "Ginebra", "visado"],
-  },
-];
 
 export default async function HistoriasRealesPage() {
   const historiasComunidad = await getHistorias() ?? [];
@@ -66,19 +42,6 @@ export default async function HistoriasRealesPage() {
           {/* Feed principal - Muro tipo Facebook */}
           <HistoriasFeed initialHistorias={historiasComunidad} />
 
-          {/* Separador */}
-          <div className="my-8 sm:my-10 flex items-center gap-3 sm:gap-4">
-            <div className="flex-1 h-px bg-gray-200"></div>
-            <span className="text-xs sm:text-sm text-gray-400 whitespace-nowrap">Historias destacadas</span>
-            <div className="flex-1 h-px bg-gray-200"></div>
-          </div>
-
-          {/* Historias destacadas (ejemplos) */}
-          <div className="space-y-3 sm:space-y-4">
-            {historiasDestacadas.map((historia, i) => (
-              <HistoriaCard key={`destacada-${i}`} historia={historia} variant="compact" />
-            ))}
-          </div>
         </div>
         <SocialCommentsSidebar historiasComunidad={historiasComunidad} />
       </div>

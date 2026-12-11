@@ -99,7 +99,7 @@ export default function MapaPlanes({ actividades }: { actividades: Actividad[] }
 
         const popup = `
           <div style="min-width:200px;font-family:system-ui,sans-serif;">
-            <img src="${a.imagen}?w=300&q=70&auto=format&fit=crop" alt="${a.nombre}"
+            <img src="${a.imagen.startsWith("/") ? a.imagen.replace(".webp", "-800.webp") : a.imagen + "?w=300&q=70&auto=format&fit=crop"}" alt="${a.nombre}"
               style="width:100%;height:100px;object-fit:cover;border-radius:8px;margin-bottom:8px;"/>
             <div style="font-weight:700;font-size:14px;margin-bottom:4px;color:#1a1a2e;">${a.nombre}</div>
             <div style="font-size:11px;color:#666;margin-bottom:6px;">${emoji} ${a.tipo} · ${a.cantonNombre}</div>

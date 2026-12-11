@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buildMetadata, BASE_URL, breadcrumbSchema, webAppSchema, faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Buscar trabajo en Suiza 2026 | 8 fuentes + 13 ETTs | HispanosEnSuiza",
+  title: "Buscar trabajo en Suiza: ofertas por sector y ciudad",
   description:
     "Buscador de empleo en Suiza para hispanohablantes. Ofertas en tiempo real de jobs.ch, LinkedIn, JobScout24, Jobup, RAV job-room, Adzuna y agencias ETT. Sectores: construcción, hostelería, electricidad, limpieza, logística y más.",
   path: "/trabajo",
@@ -32,7 +32,7 @@ export default function TrabajoLayout({
     ]),
     webAppSchema({
       name: "Buscador de trabajo en Suiza",
-      description: "Buscador con ofertas de jobs.ch, LinkedIn, JobScout24, Jobup y agencias ETT. 8 fuentes en tiempo real.",
+      description: "Buscador con ofertas de jobs.ch, Jobup, LinkedIn y otros portales, más agencias de trabajo temporal.",
       path: "/trabajo",
       applicationCategory: "BusinessApplication",
     }),

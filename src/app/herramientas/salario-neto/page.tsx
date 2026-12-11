@@ -71,12 +71,16 @@ export default function SalarioNetoPage() {
     // ── Retenciones del empleado en Suiza ──────────────────────────────────
     // 1. AVS/AHV (pensión 1er pilar) + AI/IV (invalidez) + APG/EO = 5.30%
     const avs      = salarioBruto * 0.053;
-    // 2. Seguro de desempleo ALV = 1.10%
-    const desempleo = salarioBruto * 0.011;
+    // 2. Seguro de desempleo ALV = 1.10% hasta 148.200 CHF/año (12.350 CHF/mes)
+    const desempleo = Math.min(salarioBruto, 148200 / 12) * 0.011;
     // 3. SUVA – accidentes no profesionales ≈ 1.0% (varía por empresa/sector)
     const accidente = salarioBruto * 0.010;
-    // 4. BVG/LPP (pensión 2º pilar) ≈ 7% empleado (varía por edad y plan)
-    const bvg       = salarioBruto * 0.070;
+    // 4. BVG/LPP (2º pilar): solo desde 22.680 CHF/año y sobre el salario coordinado
+    //    (anual hasta 90.720 menos 26.460, mínimo 3.780; cifras 2026). La parte del empleado ronda
+    //    la mitad del ahorro según edad (7–18 %) más el riesgo: usamos ~4,5 % del salario coordinado (25–34 años).
+    const anual     = salarioBruto * 12;
+    const coordinado = anual < 22680 ? 0 : Math.max(Math.min(anual, 90720) - 26460, 3780);
+    const bvg       = (coordinado * 0.045) / 12;
     // 5. Impuesto a la fuente – sobre base ya reducida por cotizaciones
     const baseImponible = salarioBruto - avs - desempleo - accidente - bvg;
     const impuesto      = baseImponible * cantonData.tasa;
@@ -323,9 +327,9 @@ export default function SalarioNetoPage() {
                   },
                   {
                     label: "BVG / LPP (2º pilar)",
-                    pct: "≈7.0%",
+                    pct: `≈${resultado.bruto ? ((resultado.bvg / resultado.bruto) * 100).toFixed(1) : "0"}%`,
                     valor: resultado.bvg,
-                    desc: "Pensión empresa — varía con la edad y el plan",
+                    desc: "Pensión de empresa sobre el salario coordinado; sube con la edad y depende del plan",
                   },
                   {
                     label: `Impuesto a la fuente (${(resultado.tasaCanton * 100).toFixed(1)}%)`,

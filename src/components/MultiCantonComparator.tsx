@@ -27,9 +27,12 @@ export default function MultiCantonComparator({ salarioBruto }: ComparadorProps)
   const resultados: ResultadoCanton[] = CANTONES.map((canton) => {
     // Mismos cálculos que en la calculadora individual
     const avs = salarioBruto * 0.053;
-    const desempleo = salarioBruto * 0.011;
+    const desempleo = Math.min(salarioBruto, 148200 / 12) * 0.011;
     const accidente = salarioBruto * 0.010;
-    const bvg = salarioBruto * 0.070;
+    // BVG sobre el salario coordinado (cifras 2026), parte del empleado ~4,5 %
+    const anual = salarioBruto * 12;
+    const coordinado = anual < 22680 ? 0 : Math.max(Math.min(anual, 90720) - 26460, 3780);
+    const bvg = (coordinado * 0.045) / 12;
     const baseImponible = salarioBruto - avs - desempleo - accidente - bvg;
     const impuesto = baseImponible * canton.tasa;
     const totalDescuentos = avs + desempleo + accidente + bvg + impuesto;

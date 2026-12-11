@@ -136,13 +136,13 @@ export default function TrabajoPage() {
                 Buscador de trabajo en Suiza
               </h1>
               <p className="text-gray-500 text-sm max-w-xl">
-                Ofertas en tiempo real de 8 fuentes: jobs.ch, JobScout24, Jobup.ch, RAV job-room, LinkedIn, Adzuna, Tempservice y tempoX. Más 13 agencias ETT directas.
+                Ofertas actuales de los portales suizos (jobs.ch, Jobup, LinkedIn y otros) en una sola búsqueda, más el directorio de 13 agencias de trabajo temporal.
               </p>
             </div>
             <div className="flex gap-5 text-center flex-shrink-0">
               {[
                 { n: "11", l: "sectores" },
-                { n: "8",  l: "fuentes live" },
+                { n: "53", l: "ciudades" },
                 { n: "13", l: "ETTs listadas" },
               ].map((s) => (
                 <div key={s.l} className="text-center">
@@ -337,7 +337,7 @@ export default function TrabajoPage() {
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
                 </svg>
-                <span>Buscando en 8 fuentes: jobs.ch, LinkedIn, JobScout24, jobup, RAV, Adzuna, ETTs…</span>
+                <span>Buscando en jobs.ch, Jobup, LinkedIn y otros portales…</span>
               </>
             ) : (categoria || customTerm.trim()) && !user ? (
               <>
@@ -467,7 +467,7 @@ export default function TrabajoPage() {
               <section>
                 <div className="flex items-center gap-3 mb-4 flex-wrap">
                   <div className="w-1 h-6 rounded-full" style={{ background: ACCENT }} />
-                  <h2 className="text-lg font-bold text-gray-800">Ofertas en tiempo real</h2>
+                  <h2 className="text-lg font-bold text-gray-800">Ofertas actuales</h2>
                   <span className="text-xs bg-green-100 text-green-700 font-semibold px-2 py-0.5 rounded-full">
                     {filteredJobs.length} ofertas
                   </span>

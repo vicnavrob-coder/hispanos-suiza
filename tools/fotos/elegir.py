@@ -43,16 +43,24 @@ def main():
         clave, num = ref.split(":")
         cand = json.load(open(os.path.join(AQUI, "candidatas", clave + ".json"), encoding="utf-8"))[int(num)]
         nombre = nombre or clave
-        url = cand["thumb"].replace("/800px-", "/2000px-") if "/800px-" in cand["thumb"] else cand["original"]
+        if nombre in el and os.path.exists(os.path.join(PUB, nombre + "-800.webp")):
+            continue  # ya descargada
+        # Wikimedia solo sirve miniaturas en tamaños estándar (p. ej. 1920 o 1280 px); otros dan 429
+        urls = [cand["thumb"].replace("/800px-", f"/{w}px-") for w in (1920, 1280)] if "/800px-" in cand["thumb"] else []
+        urls.append(cand["thumb"])
         datos = None
-        for intento in range(6):
-            try:
-                datos = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()
+        for url in urls:
+            for intento in range(2):
+                try:
+                    datos = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code == 429:
+                        time.sleep(20)
+                        continue
+                    break
+            if datos:
                 break
-            except urllib.error.HTTPError as e:
-                if e.code != 429:
-                    url = cand["original"]
-                time.sleep(15 * (intento + 1))
         if datos is None:
             print("NO", nombre, "(Commons no deja descargar ahora)"); continue
         im = Image.open(BytesIO(datos)).convert("RGB")

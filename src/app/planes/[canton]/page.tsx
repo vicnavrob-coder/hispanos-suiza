@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import CreditoFoto from "@/components/CreditoFoto";
 import { cantones, type Actividad } from "@/lib/planes";
 import { BASE_URL, buildMetadata, breadcrumbSchema, itemListSchema } from "@/lib/seo";
 
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `Planes y excursiones en ${c.nombre} — Qué hacer y ver`,
     description: `${c.actividades.length} planes en ${c.nombre}: ${tiposUnicos.slice(0, 4).join(", ")} y más. Guía completa para hispanohablantes con precios, rutas y cómo llegar en transporte público.`,
     path: `/planes/${canton}`,
-    ogImage: c.imagen,
+    ogImage: c.imagen.startsWith("/") ? `https://hispanosensuiza.ch${c.imagen}` : c.imagen,
     keywords: dynamicKeywords,
   });
 }
@@ -111,6 +112,7 @@ export default async function CantonPlanesPage({ params }: Props) {
       {/* Hero */}
       <div className="relative rounded-2xl overflow-hidden mb-8 h-64 md:h-80">
         <Image src={c.imagen} alt={`Planes en ${c.nombre}, Suiza`} fill className="object-cover" priority />
+        <CreditoFoto src={c.imagen} enlace={false} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         <div className="absolute bottom-0 left-0 p-6 text-white">
           <div className="text-sm text-gray-300 mb-1">{REGION_LABEL[c.region]}</div>
@@ -216,6 +218,7 @@ function ActividadCard({ a, cantonSlug }: { a: Actividad; cantonSlug: string }) 
       className="group bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
       <div className="relative h-44">
         <Image src={a.imagen} alt={a.nombre} fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
+        <CreditoFoto src={a.imagen} enlace={false} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
         {a.dificultad && (
           <div className="absolute top-3 left-3">
@@ -252,6 +255,7 @@ function CompactCard({ a, cantonSlug }: { a: Actividad; cantonSlug: string }) {
       className="group flex gap-3 bg-white border border-gray-100 rounded-xl p-3 hover:border-red-200 hover:shadow-sm transition-all">
       <div className="relative w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden">
         <Image src={a.imagen} alt={a.nombre} fill className="object-cover" />
+        <CreditoFoto src={a.imagen} enlace={false} />
       </div>
       <div className="flex-1 min-w-0">
         <div className="font-semibold text-gray-800 text-sm group-hover:text-red-700 leading-snug mb-1">{a.nombre}</div>

@@ -174,19 +174,19 @@ export default function GuiasPage() {
               ¿Tienes una situación concreta?
             </h2>
             <p className="text-white/70 text-sm mb-5 max-w-lg mx-auto">
-              Nuestro equipo de asesores en español puede ayudarte con trámites, permisos, seguros
-              médicos y más. Sin listas de espera, sin burocracia.
+              Para el seguro médico tienes una consulta gratuita con un asesor que habla español. Si es un problema
+              con tu sueldo o tu contrato, el revisor de nóminas te dice si te deben dinero.
             </p>
             <div className="flex gap-3 justify-center flex-wrap">
-              <Link href="/planes"
+              <Link href="/seguros/asesoria"
                 className="inline-block px-6 py-2.5 rounded-full text-white font-bold text-sm hover:opacity-90 transition-opacity"
                 style={{ background: ACCENT }}>
-                Ver planes →
+                Consulta de seguros gratis →
               </Link>
-              <Link href="/sobre-nosotros"
+              <Link href="/herramientas/revisor-nominas"
                 className="inline-block px-6 py-2.5 rounded-full font-semibold text-sm hover:bg-white/10 transition-colors"
                 style={{ border: "1px solid rgba(255,255,255,0.25)", color: "white" }}>
-                Quiénes somos
+                Revisar mis nóminas
               </Link>
             </div>
           </div>
