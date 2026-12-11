@@ -386,13 +386,6 @@ export function localBusinessSchema(opts?: {
       availableLanguage: ["Spanish", "English"],
       email: CORREO_PROYECTO,
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "142",
-      bestRating: "5",
-      worstRating: "1",
-    },
     knowsAbout: [
       "Emigrar a Suiza",
       "Trabajar en Suiza",

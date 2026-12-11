@@ -64,7 +64,7 @@ const postsManual: Post[] = [
   <li>Abre una cuenta <strong>Wise o Revolut</strong> antes de llegar — los bancos suizos tardan semanas en activarse.</li>
 </ul>
 
-<blockquote>"Llegué con €2.000 en efectivo pensando que en dos semanas tendría cuenta bancaria. Tardé un mes. Wise me salvó la vida." — Carlos, Valencia → Zúrich</blockquote>
+
 
 <h2>Los permisos de residencia: L, B y C explicados</h2>
 <p>El sistema de permisos es lo que más confunde al llegar:</p>
@@ -139,7 +139,7 @@ const postsManual: Post[] = [
   <li><strong>Carta de presentación personal</strong> — en Suiza esto es serio, no opcional. Una carta de 1 página presentándote, explicando por qué quieres ese piso y mostrando que eres un inquilino responsable.</li>
   <li><strong>Referencias del anterior casero</strong> — si vienes de fuera, sustituye esto por referencias de tu empleador.</li>
 </ul>
-<blockquote>"Me rechazaron 6 pisos antes de entender que la carta de presentación marcaba la diferencia. La séptima candidatura incluía una carta de 2 páginas en alemán y me la dieron." — Alejandra, Bogotá → Basilea</blockquote>
+
 
 <h2>Precios reales por ciudad en 2026</h2>
 <p>Los precios varían enormemente según la ciudad y el barrio. Usa nuestro <a href="/herramientas/comparador-ciudades">comparador de ciudades</a> para ver el coste de vida completo. Como referencia para un apartamento de 1 habitación en zona no céntrica:</p>
@@ -232,7 +232,7 @@ const postsManual: Post[] = [
   <li>Funciona antes de llegar a Suiza — ábrela desde España o Latinoamérica</li>
   <li>Gratuita para abrir, pequeñas comisiones en transferencias</li>
 </ul>
-<blockquote>"Abro Wise desde España semanas antes de llegar. Ya tenía IBAN suizo cuando aterricé, y pude cobrar mi primer salario sin problemas." — Miriam, Sevilla → <a href="/blog/vivir-en-lausana-guia-hispanohablantes">Lausana</a></blockquote>
+
 
 <h2>Opción 4: UBS o Raiffeisen — para cuando llevas tiempo</h2>
 <p>Los grandes bancos tradicionales suizos son más exigentes de entrada pero ofrecen servicios completos: hipotecas, inversiones, seguros integrados y banca privada. Son la opción a considerar una vez que llevas 6-12 meses con historial suizo.</p>
@@ -993,7 +993,7 @@ const postsManual: Post[] = [
   <li><strong>Hochdeutsch (alemán estándar):</strong> Es el alemán escrito, el de los textos oficiales, el correo del trabajo, las facturas, los contratos, los libros. Lo usan los medios de comunicación y en contextos formales. Es lo que estudias en academias de idiomas y lo que te enseña Duolingo o la DW. <em>Este es el alemán que necesitas para trabajar.</em></li>
   <li><strong>Schweizerdeutsch (dialecto suizo):</strong> Es el alemán hablado en la calle, en casa, entre amigos, en la TV local, en el supermercado. No tiene forma escrita estándar — cada cantón tiene su variante (Züritüütsch, Berndüütsch, Baseldüütsch...). Los suizos lo usan para todo lo informal. <em>No lo aprenderás en ningún curso: solo por inmersión.</em></li>
 </ul>
-<blockquote>"Después de 2 años en Suiza y un B2 de alemán, aún hay días que no entiendo nada de lo que dicen en el tren. Pero en el <a href="/trabajo">trabajo</a> me comunico perfectamente." — Rodrigo, Lima → <a href="/blog/vivir-en-zurich-espanoles-hispanohablantes">Zúrich</a></blockquote>
+
 
 <h2>¿Qué nivel necesitas según tu situación?</h2>
 <ul>
@@ -1105,7 +1105,7 @@ const postsManual: Post[] = [
   <li>Después de 12 meses con permiso B puedes solicitar cambio de cantón</li>
   <li>Da derecho a reagrupación familiar</li>
 </ul>
-<blockquote>"Lo que más me sorprendió es que mi empresa hizo todo el papeleo. Yo solo tuve que aparecer en la Gemeinde con mi pasaporte el primer día." — Laura, Madrid → Basilea</blockquote>
+
 
 <h3>Permiso C — Residencia permanente</h3>
 <p>El permiso C es el equivalente suizo a la residencia permanente. No tiene fecha de caducidad y da prácticamente los mismos derechos que la ciudadanía, excepto el voto:</p>
@@ -2555,7 +2555,7 @@ const postsManual: Post[] = [
 <h2>La puntualidad suiza: llega 10 minutos antes</h2>
 <p>En Suiza, llegar puntual significa llegar 5-10 minutos antes. Llegar justo a la hora se considera casi tarde. Y llegar tarde sin aviso previo prácticamente descarta tu candidatura.</p>
 <p>Si vas a llegar tarde por cualquier motivo (tren retrasado, accidente), llama inmediatamente para avisar. Los suizos entienden los imprevistos del transporte público, pero no entienden no ser avisados.</p>
-<blockquote>"Llegué 3 minutos tarde a mi primera entrevista en Zúrich. El entrevistador empezó diciéndome 'en Suiza valoramos mucho la puntualidad'. Conseguí el trabajo, pero esa frase me persigue." — Ana, Madrid → Zúrich</blockquote>
+
 
 <h2>Estructura típica de una entrevista en Suiza</h2>
 <p>El proceso suele incluir varias rondas:</p>
@@ -2837,9 +2837,9 @@ Un cordial saludo,<br>
 </ul>
 
 <h2>Qué dicen quienes lo usan</h2>
-<blockquote>"Llegué a Suiza con este template y no me perdí ningún deadline crítico. El registro en la comuna lo hice a tiempo y evité la multa. Las guías son increíblemente detalladas." — María G., Valencia → Zúrich</blockquote>
-<blockquote>"La guía del seguro médico me ahorró literalmente CHF 2'000 al año. Comparé todas las opciones y elegí la franquicia óptima para mi perfil. Ya se pagó solo 100 veces." — Roberto P., Buenos Aires → Ginebra</blockquote>
-<blockquote>"El dosier perfecto de la guía de vivienda funcionó. Envié 15 solicitudes y conseguí 3 visitas. Firmé contrato en Zúrich en solo 2 semanas. Sin esto habría sido imposible." — Laura M., Madrid → Basilea</blockquote>
+
+
+
 
 <h2>Precio y garantía</h2>
 <p>El template cuesta <strong>CHF 19</strong> (precio de lanzamiento, -61% descuento del precio normal CHF 49).</p>

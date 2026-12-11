@@ -403,50 +403,23 @@ export default function UniaPage() {
         </div>
       </section>
 
-      {/* ── Testimonios ── */}
+      {/* ── Casos típicos ── */}
       <section className="mb-10">
-        <h2 className="text-2xl font-black text-gray-900 mb-6">Lo que dicen otros hispanohablantes</h2>
+        <h2 className="text-2xl font-black text-gray-900 mb-6">Casos típicos en los que ayuda un sindicato</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {[
-            {
-              texto: "Llevaba 6 meses sin cobrar horas extra. UNIA habló con mi empleador y en 2 semanas tenía los CHF 1.800 que me debían en mi cuenta.",
-              nombre: "Jorge L.",
-              ubicacion: "Construcción · Zúrich",
-              emoji: "🇪🇸",
-            },
-            {
-              texto: "Me despidieron sin preaviso. UNIA revisó mi caso y conseguimos que me pagaran los 2 meses de preaviso más una compensación.",
-              nombre: "María C.",
-              ubicacion: "Hostelería · Ginebra",
-              emoji: "🇨🇴",
-            },
-            {
-              texto: "No sabía que mi contrato estaba mal. Un asesor de UNIA lo revisó y me dijo que me estaban pagando CHF 400 menos del mínimo del CCT.",
-              nombre: "Roberto S.",
-              ubicacion: "Logística · Basilea",
-              emoji: "🇲🇽",
-            },
-            {
-              texto: "Tuve un accidente laboral y SUVA no quería pagar. UNIA se encargó del papeleo y conseguí la indemnización completa.",
-              nombre: "Ana P.",
-              ubicacion: "Industria · Lucerna",
-              emoji: "🇦🇷",
-            },
+            { titulo: "Horas extra sin pagar", texto: "Reclamar por escrito al empleador las horas extra acumuladas, con el cálculo según tu contrato o el convenio (CCT) de tu sector." },
+            { titulo: "Despido sin respetar el preaviso", texto: "Comprobar si el despido respeta el preaviso legal o del contrato y reclamar los salarios de ese periodo si no se respetó." },
+            { titulo: "Salario por debajo del convenio", texto: "Revisar tu contrato con el salario mínimo del CCT de tu sector y cantón, y reclamar la diferencia." },
+            { titulo: "Problemas con el seguro de accidentes", texto: "Ayudarte con los trámites y recursos si el seguro de accidentes (SUVA u otro) rechaza o reduce una prestación." },
           ].map((t) => (
-            <div key={t.nombre} className="bg-white rounded-2xl p-5 border border-gray-100">
-              <p className="text-gray-600 text-sm mb-4 leading-relaxed italic">
-                &ldquo;{t.texto}&rdquo;
-              </p>
-              <div className="flex items-center gap-3">
-                <span className="text-2xl">{t.emoji}</span>
-                <div>
-                  <p className="font-semibold text-gray-800 text-sm">{t.nombre}</p>
-                  <p className="text-xs text-gray-400">{t.ubicacion}</p>
-                </div>
-              </div>
+            <div key={t.titulo} className="bg-white rounded-2xl p-5 border border-gray-100">
+              <h3 className="font-bold text-gray-900 mb-2">{t.titulo}</h3>
+              <p className="text-gray-600 text-sm leading-relaxed">{t.texto}</p>
             </div>
           ))}
         </div>
+        <p className="text-xs text-gray-400 mt-3">Cada caso depende del contrato y del convenio aplicable; el sindicato valora si hay base para reclamar.</p>
       </section>
 
       {/* ── FAQ ── */}
