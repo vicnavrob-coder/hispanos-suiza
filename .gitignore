@@ -60,3 +60,4 @@ tools/dashboard/secretos/
 tools/dashboard/data/
 dashboard-ejecutivo.html
 __pycache__/
+.credenciales/
