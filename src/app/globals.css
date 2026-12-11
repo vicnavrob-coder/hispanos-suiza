@@ -34,14 +34,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-playfair), Georgia, serif;
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--texto);
-}
-
 @layer base {
+  /* En la capa base para que las clases de Tailwind (text-white, etc.) puedan cambiar el color de los títulos.
+     Antes estaba fuera de capa y ganaba siempre: títulos negros sobre fotos y fondos oscuros. */
+  h1, h2, h3, h4 {
+    font-family: var(--font-playfair), Georgia, serif;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--texto);
+  }
+  /* Dentro de zonas oscuras (text-white) el título hereda el color de su contenedor más cercano */
+  .text-white h1, .text-white h2, .text-white h3, .text-white h4 { color: inherit; }
   a { color: var(--rojo); text-decoration: none; }
   a:hover { color: var(--rojo-oscuro); }
 }
