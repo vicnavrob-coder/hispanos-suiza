@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import GuiaHerramienta from "@/components/GuiaHerramienta";
+import { GUIAS } from "@/lib/guias-herramientas";
 import { buildMetadata, BASE_URL, breadcrumbSchema, webAppSchema, faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -21,6 +23,8 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
+const G = GUIAS["impuesto-fuente"];
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   const schemas = [
     breadcrumbSchema([
@@ -34,11 +38,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       path: "/herramientas/impuesto-fuente",
       applicationCategory: "FinanceApplication",
     }),
-    faqSchema([
-      { pregunta: "¿Qué es el Quellensteuer o impuesto a la fuente?", respuesta: "El Quellensteuer es un impuesto que se retiene directamente del salario de trabajadores extranjeros sin permiso C en Suiza. Lo descuenta el empleador y varía según el cantón, estado civil y número de hijos." },
-      { pregunta: "¿Quién paga el impuesto a la fuente en Suiza?", respuesta: "Pagan el impuesto a la fuente los trabajadores extranjeros con permiso B, L o G que no tienen el permiso de establecimiento (permiso C). Una vez obtienes el permiso C, pasas a declarar impuestos como los suizos." },
-      { pregunta: "¿Cómo puedo recuperar parte del Quellensteuer?", respuesta: "Puedes solicitar una corrección del impuesto a la fuente si tienes gastos deducibles como el tercer pilar (3a), gastos de formación, o contribuciones a la pensión. Debes solicitarlo antes del 31 de marzo del año siguiente." },
-    ]),
+    faqSchema(G.faqs),
   ];
 
   return (
@@ -47,6 +47,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}
       {children}
+      <GuiaHerramienta {...G} />
     </>
   );
 }

@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import CreditoFoto from "@/components/CreditoFoto";
+import Oferta from "@/components/Oferta";
+import NewsletterForm from "@/components/NewsletterForm";
 import { ciudades, getCiudad, corto } from "@/lib/ciudades";
 import { allPosts } from "@/lib/posts";
 import { BASE_URL, buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo";
@@ -279,6 +281,7 @@ export default async function CiudadPage({ params }: Props) {
                 </>
               )}
               <Link href="/herramientas/salario-neto" className="inline-block mt-4 text-sm font-semibold">Calcula cuánto te queda neto →</Link>
+              <Oferta tipo="plantilla" className="mt-6" />
             </Seccion>
           )}
 
@@ -309,6 +312,7 @@ export default async function CiudadPage({ params }: Props) {
                 </div>
               ) : null}
               <Link href="/trabajo" className="inline-block mt-4 text-sm font-semibold">Buscar ofertas en {c.nombre} →</Link>
+              <Oferta tipo="pack" className="mt-6" />
             </Seccion>
           )}
 
@@ -361,6 +365,7 @@ export default async function CiudadPage({ params }: Props) {
                 </div>
               )}
             </div>
+            <Oferta tipo="seguro" className="mt-4" />
           </Seccion>
 
           {hayComunidad && com && (
@@ -471,6 +476,12 @@ export default async function CiudadPage({ params }: Props) {
               </div>
             </section>
           )}
+
+          <section className="bg-gray-900 text-white rounded-2xl p-6 mb-10">
+            <p className="font-bold text-lg mb-1">¿Te mudas a {c.nombre}?</p>
+            <p className="text-sm text-gray-300 mb-4">Cada jueves, lo más útil para vivir y trabajar en Suiza: cambios de precios, trámites y ofertas. Gratis.</p>
+            <NewsletterForm />
+          </section>
 
           {d.fuentes?.length ? (
             <details className="text-xs text-gray-500 mb-8">

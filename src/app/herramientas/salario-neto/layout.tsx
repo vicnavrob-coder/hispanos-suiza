@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import GuiaHerramienta from "@/components/GuiaHerramienta";
+import { GUIAS } from "@/lib/guias-herramientas";
 import { buildMetadata, BASE_URL, softwareAppSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -47,6 +49,8 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
+const G = GUIAS["salario-neto"];
+
 export default function SalarioNetoLayout({
   children,
 }: {
@@ -64,11 +68,7 @@ export default function SalarioNetoLayout({
       path: "/herramientas/salario-neto",
       applicationCategory: "FinanceApplication",
     }),
-    faqSchema([
-      { pregunta: "¿Cuánto se descuenta del salario bruto en Suiza?", respuesta: "En Suiza se descuenta aproximadamente entre 12% y 18% del salario bruto, dependiendo del cantón. Incluye AVS (5.3%), seguro de desempleo (1.1%), accidentes (~1%), BVG/pensión (~7%) e impuesto a la fuente (variable por cantón)." },
-      { pregunta: "¿Qué es el AVS en Suiza?", respuesta: "El AVS (AHV en alemán) es el sistema de pensiones del primer pilar en Suiza. Se descuenta el 5.3% del salario bruto y proporciona una pensión básica al jubilarse." },
-      { pregunta: "¿Cuál es el cantón con menos impuestos en Suiza?", respuesta: "Zug es el cantón con la tasa impositiva más baja de Suiza (alrededor del 8.8%), seguido de Schwyz y Nidwalden. Los cantones más caros son Ginebra y Vaud con tasas superiores al 13%." },
-    ]),
+    faqSchema(G.faqs),
   ];
 
   return (
@@ -77,6 +77,7 @@ export default function SalarioNetoLayout({
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}
       {children}
+      <GuiaHerramienta {...G} />
     </>
   );
 }
