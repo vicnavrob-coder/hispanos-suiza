@@ -274,7 +274,7 @@ def alertas(d):
         out.append(("error", "No se ha podido leer el perfil de <b>TikTok</b>: %s" % e(tt.get("error"))))
     yt = rr.get("youtube") or {}
     if yt.get("ok") and not yt.get("num_videos"):
-        out.append(("aviso", "<b>YouTube @HispanosEnSuiza</b> está vacío: 0 vídeos%s. Los reels de Instagram se pueden subir como Shorts." % (" y sin descripción" if not yt.get("descripcion") else "")))
+        out.append(("aviso", "<b>YouTube @hispanosensuizach</b> está vacío: 0 vídeos%s. Los reels de Instagram se pueden subir como Shorts." % (" y sin descripción" if not yt.get("descripcion") else "")))
     if rr and not ((rr.get("instagram") or {}).get("permiso_vistas") or (rr.get("facebook") or {}).get("permiso_vistas")):
         out.append(("info", "Las <b>visualizaciones y el alcance</b> de publicaciones y vídeos no se pueden leer: al token de Meta le faltan los permisos <code>instagram_manage_insights</code> y <code>read_insights</code>."))
     bd = d.get("bd") or {}
@@ -658,7 +658,7 @@ def sec_redes(d):
         kpi("📘 Facebook", n(fb.get("seguidores")), 'seguidores · <a href="https://www.facebook.com/1264239076783291" target="_blank">abrir ↗</a>', C["facebook"]),
         kpi("📸 Instagram", n(ig.get("seguidores")), 'seguidores · %s posts · <a href="https://www.instagram.com/hispanosensuiza" target="_blank">abrir ↗</a>' % n(ig.get("total")), C["instagram"]),
         kpi("🎵 TikTok", n(tt.get("seguidores")), 'seguidores · %s vídeos · <a href="https://www.tiktok.com/@hispanosensuiza" target="_blank">abrir ↗</a>' % n(tt.get("videos")), C["tiktok"]),
-        kpi("▶️ YouTube", n(yt.get("suscriptores") or 0), 'suscriptores · %s vídeos · <a href="%s" target="_blank">abrir ↗</a>' % (n(yt.get("num_videos")), e(yt.get("url") or "https://www.youtube.com/@HispanosEnSuiza")), C["youtube"]),
+        kpi("▶️ YouTube", n(yt.get("suscriptores") or 0), 'suscriptores · %s vídeos · <a href="%s" target="_blank">abrir ↗</a>' % (n(yt.get("num_videos")), e(yt.get("url") or "https://www.youtube.com/@hispanosensuizach")), C["youtube"]),
     ])
     reparto = donut([("Facebook", fb.get("seguidores") or 0, C["facebook"]), ("Instagram", ig.get("seguidores") or 0, C["instagram"]), ("TikTok", tt.get("seguidores") or 0, C["tiktok"]), ("YouTube", yt.get("suscriptores") or 0, C["youtube"])], "%s en total" % n(total))
     tt_web = "hispanosensuiza.ch" in ((tt.get("enlace") or "") + (tt.get("bio") or "")).lower()
@@ -677,7 +677,7 @@ def sec_redes(d):
     tt_graf = tarjeta("📈 Seguidores de TikTok", grafica_linea([("Seguidores", [hist[f]["seguidores"]["tiktok"] for f in fechas_tt], C["tiktok"])], [f[8:10] + "/" + f[5:7] for f in fechas_tt], alto=200, ancho=560, leyenda="ultimo")
                        if len(fechas_tt) >= 2 else vacio("La evolución se dibuja con una foto diaria cada vez que se abre el dashboard."))
     tt_html = _perfil_por_empezar("tiktok", tt, tt_pasos, tt_info, tt_graf)
-    yt_info = ('<div class="stat"><span>Canal</span><b>%s · @HispanosEnSuiza</b></div><div class="stat"><span>Suscriptores</span><b>%s</b></div><div class="stat"><span>Vídeos</span><b>%s</b></div>'
+    yt_info = ('<div class="stat"><span>Canal</span><b>%s · @hispanosensuizach</b></div><div class="stat"><span>Suscriptores</span><b>%s</b></div><div class="stat"><span>Vídeos</span><b>%s</b></div>'
                '<div class="stat"><span>Descripción</span><b>%s</b></div><p class="sub">Datos del canal público y de su feed. Cuando haya vídeos aparecerán aquí y en la sección Vídeos con sus visualizaciones y me gusta.</p>') % (
         e(yt.get("nombre") or "Hispanos en Suiza"), n(yt.get("suscriptores")) if yt.get("suscriptores") is not None else "oculto o 0", n(yt.get("num_videos")), e(yt.get("descripcion")) or "❌ vacía")
     yt_html = _perfil_por_empezar("youtube", yt, [(bool(yt.get("descripcion")), "Descripción del canal con el enlace a la web"), (bool(yt.get("num_videos")), "Primer vídeo o Short publicado (los reels sirven como Shorts)"), ((yt.get("num_videos") or 0) >= 10, "10 vídeos publicados"), (False, "Permiso de YouTube en el token de Google para estadísticas completas")], yt_info)
