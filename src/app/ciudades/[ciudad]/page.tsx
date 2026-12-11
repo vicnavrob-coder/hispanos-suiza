@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import CreditoFoto from "@/components/CreditoFoto";
 import { ciudades, getCiudad } from "@/lib/ciudades";
 import { allPosts } from "@/lib/posts";
 import { BASE_URL, buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo";
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `Vivir en ${c.nombre} ${new Date().getFullYear()}: guía real para hispanohablantes — barrios, trabajo y coste`,
     description: c.seoDescription ?? `${c.descripcion} Barrios, alquiler, mercado laboral y comunidad hispanohablante. Guía actualizada ${new Date().getFullYear()}.`,
     path: `/ciudades/${ciudad}`,
-    ogImage: c.imagen,
+    ogImage: c.imagen.startsWith("/") ? `https://hispanosensuiza.ch${c.imagen}` : c.imagen,
     keywords: c.keywords,
   });
 }
@@ -112,6 +113,7 @@ export default async function CiudadPage({ params }: Props) {
           className="object-cover"
           priority
         />
+        <CreditoFoto src={c.imagen} posicion="arriba-derecha" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         <div className="absolute bottom-0 left-0 p-6 text-white">
           <div className="flex items-center gap-2 mb-1">

@@ -1,0 +1,80 @@
+{
+ "zurich": {
+  "titulo": "File:Grossmunster Zurich (Ank Kumar, Infosys) 05.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Grossmunster_Zurich_%28Ank_Kumar%2C_Infosys%29_05.jpg/960px-Grossmunster_Zurich_%28Ank_Kumar%2C_Infosys%29_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/5/56/Grossmunster_Zurich_%28Ank_Kumar%2C_Infosys%29_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "ancho": 4032,
+  "alto": 3024,
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Ank kumar",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Grossmunster_Zurich_(Ank_Kumar,_Infosys)_05.jpg",
+  "ancho_final": 1600,
+  "alto_final": 1200,
+  "alt": "Zúrich: el río Limmat y el Grossmünster"
+ },
+ "ginebra": {
+  "titulo": "File:Jet d'Eau and steam boat.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Jet_d%27Eau_and_steam_boat.jpg/960px-Jet_d%27Eau_and_steam_boat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/4/47/Jet_d%27Eau_and_steam_boat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "ancho": 4676,
+  "alto": 3114,
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Andrei Kazarov",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Jet_d%27Eau_and_steam_boat.jpg",
+  "ancho_final": 1600,
+  "alto_final": 1066,
+  "alt": "Ginebra: el Jet d'eau en el lago Lemán"
+ },
+ "basilea": {
+  "titulo": "File:Basel-Muenster-06-gje.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Basel-Muenster-06-gje.jpg/960px-Basel-Muenster-06-gje.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/3/37/Basel-Muenster-06-gje.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "ancho": 5184,
+  "alto": 3456,
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Gerd Eichmann",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Basel-Muenster-06-gje.jpg",
+  "ancho_final": 1600,
+  "alto_final": 1067,
+  "alt": "Basilea: la catedral (Münster) sobre el Rin"
+ },
+ "berna": {
+  "titulo": "File:The Swiss Capital.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/The_Swiss_Capital.jpg/960px-The_Swiss_Capital.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/1/1f/The_Swiss_Capital.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "ancho": 2048,
+  "alto": 1536,
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Dghosal",
+  "pagina": "https://commons.wikimedia.org/wiki/File:The_Swiss_Capital.jpg",
+  "ancho_final": 1600,
+  "alto_final": 1200,
+  "alt": "Berna: tejados del casco antiguo y la catedral"
+ },
+ "lugano": {
+  "titulo": "File:Lake Lugano in Lugano city 16.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Lake_Lugano_in_Lugano_city_16.jpg/960px-Lake_Lugano_in_Lugano_city_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/3/36/Lake_Lugano_in_Lugano_city_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "ancho": 4608,
+  "alto": 3456,
+  "licencia": "CC BY-SA 4.0",
+  "autor": "Visem",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Lake_Lugano_in_Lugano_city_16.jpg",
+  "ancho_final": 1600,
+  "alto_final": 1200,
+  "alt": "Lugano: el paseo del lago con barcas"
+ },
+ "lausana": {
+  "titulo": "File:Ouchy vu du lac.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Ouchy_vu_du_lac.jpg/960px-Ouchy_vu_du_lac.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Ouchy_vu_du_lac.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "ancho": 3872,
+  "alto": 2592,
+  "licencia": "CC BY 2.0",
+  "autor": "Raphaël Thiémard",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ouchy_vu_du_lac.jpg",
+  "ancho_final": 1600,
+  "alto_final": 1071,
+  "alt": "Lausana: el castillo de Ouchy a orillas del lago Lemán"
+ }
+}

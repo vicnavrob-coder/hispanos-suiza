@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import CreditoFoto from "@/components/CreditoFoto";
 import { ciudades } from "@/lib/ciudades";
 import { BASE_URL, buildMetadata, breadcrumbSchema, itemListSchema } from "@/lib/seo";
 
@@ -71,6 +72,7 @@ export default function CiudadesPage() {
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-300"
               />
+              <CreditoFoto src={c.imagen} posicion="arriba-derecha" enlace={false} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               <div className="absolute bottom-3 left-4 text-white">
                 <div className="flex items-center gap-2">
