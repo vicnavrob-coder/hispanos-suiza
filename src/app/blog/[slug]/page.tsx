@@ -189,7 +189,7 @@ export default async function PostPage({ params }: Props) {
           {/* CTA final según el tema del artículo */}
           {/(baja|accidente|nomina|n\u00f3mina|salario|sueldo|horas|despido|paro|finiquito|vacaciones|jubilacion|ahv|pension|pensi\u00f3n|suva|contrato)/i.test(post.slug) || post.categoria === "trabajo" ? (
             <div style={{ background: "linear-gradient(135deg, #C8102E, #A00D24)" }} className="text-white rounded-2xl p-6 mt-10">
-              <h3 className="font-bold text-lg mb-2">¿Te han pagado bien la nómina, la baja o el accidente?</h3>
+              <h3 className="font-bold text-lg mb-2 text-white">¿Te han pagado bien la nómina, la baja o el accidente?</h3>
               <p className="text-red-100 text-sm mb-4">
                 Sube tus nóminas y el revisor las compara con la ley suiza: horas extra, vacaciones, 13.º sueldo, bajas y Suva. Te dice cuánto puedes reclamar y te prepara la carta en alemán.
               </p>
@@ -202,7 +202,7 @@ export default async function PostPage({ params }: Props) {
             </div>
           ) : (
             <div style={{ background: "linear-gradient(135deg, #C8102E, #A00D24)" }} className="text-white rounded-2xl p-6 mt-10">
-              <h3 className="font-bold text-lg mb-2">¿Pagas demasiado de seguro médico?</h3>
+              <h3 className="font-bold text-lg mb-2 text-white">¿Pagas demasiado de seguro médico?</h3>
               <p className="text-red-100 text-sm mb-4">
                 José, asesor de seguros que habla español, revisa tu caso gratis: seguro médico, franquicia y seguros complementarios.
               </p>
@@ -220,7 +220,7 @@ export default async function PostPage({ params }: Props) {
         <aside className="w-full lg:w-72 flex-shrink-0">
           {/* Newsletter */}
           <div className="bg-gray-900 text-white rounded-2xl p-5 mb-6">
-            <h3 className="font-bold mb-1">Newsletter semanal</h3>
+            <h3 className="font-bold mb-1 text-white">Newsletter semanal</h3>
             <p className="text-gray-400 text-xs mb-3">Lo más útil sobre vivir en Suiza, cada semana.</p>
             <NewsletterForm />
           </div>

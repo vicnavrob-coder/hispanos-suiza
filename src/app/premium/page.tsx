@@ -96,7 +96,7 @@ export default function ServiciosPremiumPage() {
             <span className="text-sm font-semibold">Servicios Exclusivos</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight text-white">
             Emigra a Suiza con
             <br />
             <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-red-400 bg-clip-text text-transparent">
@@ -151,7 +151,7 @@ export default function ServiciosPremiumPage() {
 
               {/* Header */}
               <div className={`bg-gradient-to-r ${servicio.color} text-white p-8 pb-12`}>
-                <h2 className="text-2xl font-bold mb-2">{servicio.nombre}</h2>
+                <h2 className="text-2xl font-bold mb-2 text-white">{servicio.nombre}</h2>
                 <p className="text-sm opacity-90">{servicio.subtitulo}</p>
               </div>
 
@@ -282,9 +282,9 @@ export default function ServiciosPremiumPage() {
       {/* CTA Final */}
       <section className="bg-gradient-to-r from-blue-600 to-blue-700 text-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-4">¿No estás seguro cuál elegir?</h2>
+          <h2 className="text-3xl font-bold mb-4 text-white">¿No estás seguro cuál elegir?</h2>
           <p className="text-xl text-blue-100 mb-8">
-            Todos nuestros servicios tienen garantía de satisfacción. Si no estás contento, te devolvemos tu dinero.
+            Escríbenos con tu situación y te decimos qué te conviene, sin compromiso.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
