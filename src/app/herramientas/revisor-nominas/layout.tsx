@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import GuiaHerramienta from "@/components/GuiaHerramienta";
+import { GUIAS } from "@/lib/guias-herramientas";
 import { buildMetadata, BASE_URL, breadcrumbSchema, webAppSchema, faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -20,6 +22,23 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
+const FAQS = [
+      {
+        pregunta: "¿Qué documentos necesito para revisar mis nóminas?",
+        respuesta: "Las nóminas (Lohnabrechnung) es lo único imprescindible. Con el contrato, los ingresos del banco, los certificados médicos y los documentos de la Suva o del seguro de accidentes, la revisión es mucho más completa.",
+      },
+      {
+        pregunta: "¿Guardáis mis documentos?",
+        respuesta: "No. Los documentos se leen y se descartan en el momento. El resultado viaja cifrado y solo se guarda en tu navegador, que lo borra a los 30 días. Nosotros solo guardamos un registro anónimo, sin nombres ni datos de salud.",
+      },
+      {
+        pregunta: "¿En qué se basa la revisión?",
+        respuesta: "En tus propios documentos y en la ley suiza vigente: cada punto está fundamentado y contrastado con bases legales (Código de Obligaciones, ley del seguro de accidentes UVG, ATSG...).",
+      },
+    ];
+
+const G = GUIAS["revisor-nominas"];
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   const schemas = [
     breadcrumbSchema([
@@ -33,20 +52,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       path: "/herramientas/revisor-nominas",
       applicationCategory: "FinanceApplication",
     }),
-    faqSchema([
-      {
-        pregunta: "¿Qué documentos necesito para revisar mis nóminas?",
-        respuesta: "Las nóminas (Lohnabrechnung) es lo único imprescindible. Con el contrato, los ingresos del banco, los certificados médicos y los documentos de la Suva o del seguro de accidentes, la revisión es mucho más completa.",
-      },
-      {
-        pregunta: "¿Guardáis mis documentos?",
-        respuesta: "No. Los documentos se leen y se descartan en el momento. El resultado viaja cifrado y solo se guarda en tu navegador, que lo borra a los 30 días. Nosotros solo guardamos un registro anónimo, sin nombres ni datos de salud.",
-      },
-      {
-        pregunta: "¿En qué se basa la revisión?",
-        respuesta: "En tus propios documentos y en la ley suiza vigente: cada punto está fundamentado y contrastado con bases legales (Código de Obligaciones, ley del seguro de accidentes UVG, ATSG...).",
-      },
-    ]),
+    faqSchema(FAQS),
   ];
 
   return (
@@ -55,6 +61,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}
       {children}
+      <GuiaHerramienta {...G} faqs={FAQS} />
     </>
   );
 }

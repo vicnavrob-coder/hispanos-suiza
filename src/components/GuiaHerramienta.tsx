@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { faqSchema } from "@/lib/seo";
 import type { ReactNode } from "react";
 
 export type Faq = { pregunta: string; respuesta: string };
@@ -12,14 +13,20 @@ export default function GuiaHerramienta({
   secciones,
   faqs,
   relacionados = [],
+  conSchema = false,
 }: {
   titulo: string;
   secciones: { h: string; c: ReactNode }[];
   faqs: Faq[];
   relacionados?: { href: string; t: string }[];
+  /** Añadir aquí los datos estructurados de las FAQs (si la página no los pone ya) */
+  conSchema?: boolean;
 }) {
   return (
     <section className="max-w-3xl mx-auto px-4 pb-16 pt-4">
+      {conSchema && faqs.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
+      )}
       <h2 className="text-2xl md:text-3xl font-bold mb-6">{titulo}</h2>
       <div className="space-y-8">
         {secciones.map((s) => (

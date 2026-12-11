@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import CVGeneratorClient from "./client";
+import GuiaHerramienta from "@/components/GuiaHerramienta";
+import { GUIAS } from "@/lib/guias-herramientas";
 
 export const metadata: Metadata = buildMetadata({
   title: "Generador de CV suizo con foto",
@@ -10,5 +12,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function CVGeneratorPage() {
-  return <CVGeneratorClient />;
+  return (
+    <>
+      <CVGeneratorClient />
+      <GuiaHerramienta {...GUIAS["generador-cv"]} conSchema />
+    </>
+  );
 }

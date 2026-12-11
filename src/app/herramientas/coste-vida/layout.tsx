@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import GuiaHerramienta from "@/components/GuiaHerramienta";
+import { GUIAS } from "@/lib/guias-herramientas";
 
 export const metadata: Metadata = {
   title: { absolute: "Calculadora de coste de vida en Suiza (2026)" },
@@ -38,10 +40,17 @@ export const metadata: Metadata = {
   },
 };
 
+const G = GUIAS["coste-vida"];
+
 export default function CosteVidaLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      <GuiaHerramienta {...G} conSchema />
+    </>
+  );
 }

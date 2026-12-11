@@ -173,4 +173,241 @@ export const GUIAS: Record<string, Guia> = {
       { href: "/herramientas/salario-neto", t: "Calcular el salario neto" },
     ],
   },
+
+  "permiso-trabajo": {
+    titulo: "Qué permiso te corresponde en Suiza",
+    secciones: [
+      {
+        h: "Si tienes pasaporte de la UE (España incluida)",
+        c: (
+          <>
+            <p>Gracias al acuerdo de libre circulación, con un contrato de trabajo el permiso es casi un trámite:</p>
+            <ul>
+              <li><strong>Contrato de hasta 3 meses:</strong> no necesitas permiso. La empresa te da de alta en el procedimiento de notificación (hasta 90 días de trabajo al año).</li>
+              <li><strong>Contrato de 3 a 12 meses:</strong> permiso L, por la duración del contrato.</li>
+              <li><strong>Contrato de un año o indefinido:</strong> permiso B, válido 5 años.</li>
+              <li><strong>Vives en un país vecino y vuelves a casa cada semana:</strong> permiso G (fronterizo).</li>
+              <li><strong>Permiso C:</strong> los españoles pueden pedirlo tras 5 años seguidos de residencia, por un acuerdo entre Suiza y España.</li>
+            </ul>
+            <p>También puedes venir a buscar trabajo: los primeros 3 meses no necesitas permiso, solo registrarte si te alojas en un piso.</p>
+          </>
+        ),
+      },
+      {
+        h: "Si eres de un país latinoamericano sin pasaporte europeo",
+        c: (
+          <>
+            <p>Es mucho más difícil. Suiza solo da permisos de trabajo a personas de fuera de la UE si:</p>
+            <ul>
+              <li>son <strong>personal cualificado</strong> (normalmente con título universitario y varios años de experiencia),</li>
+              <li>la empresa demuestra que no encontró a nadie adecuado en Suiza ni en la UE,</li>
+              <li>el sueldo y las condiciones son los habituales del sector, y</li>
+              <li>queda cupo: cada año hay un número limitado de permisos.</li>
+            </ul>
+            <p>
+              El permiso lo pide la empresa, no tú. El B para no europeos se renueva cada año y el C suele llegar a los 10 años (antes con buena
+              integración). Si tienes un abuelo español o italiano, mira si puedes conseguir esa nacionalidad: cambia por completo tus opciones.
+            </p>
+          </>
+        ),
+      },
+    ],
+    faqs: [
+      { pregunta: "¿Necesito permiso para trabajar en Suiza siendo español?", respuesta: "Sí, salvo contratos de hasta 3 meses (basta con la notificación de la empresa). Con contrato de 3 a 12 meses te dan el permiso L, y con contrato de un año o indefinido el B, que dura 5 años." },
+      { pregunta: "¿Cuántos años hacen falta para el permiso C?", respuesta: "Los españoles pueden pedirlo tras 5 años de residencia por un acuerdo bilateral. Para la mayoría de personas de fuera de la UE son 10 años, aunque se puede pedir antes con buena integración." },
+      { pregunta: "¿Puede un latinoamericano trabajar en Suiza?", respuesta: "Sí, pero solo si es personal cualificado, la empresa demuestra que no encontró a nadie en Suiza ni en la UE y queda cupo. Con pasaporte español o italiano se aplican las reglas de la UE." },
+      { pregunta: "¿Puedo ir a Suiza a buscar trabajo?", respuesta: "Con pasaporte de la UE, sí: los primeros 3 meses no necesitas permiso. Sin pasaporte europeo solo puedes entrar como turista y no puedes trabajar sin un permiso que pida la empresa." },
+    ],
+    relacionados: [
+      { href: "/blog/permiso-residencia-suiza-tipos-tramites", t: "Guía de permisos L, B, C y G" },
+      { href: "/latinoamericanos", t: "Emigrar desde Latinoamérica" },
+      { href: "/trabajo", t: "Buscar trabajo" },
+    ],
+  },
+
+  "comparador-salarios": {
+    titulo: "Cómo leer los salarios suizos",
+    secciones: [
+      {
+        h: "Bruto anual y mediana",
+        c: (
+          <p>
+            En Suiza los sueldos se hablan en bruto anual. La mediana del país es de unos 7.000 CHF brutos al mes a jornada completa
+            (Oficina Federal de Estadística, 2024): la mitad de la gente gana más y la otra mitad menos. Los sueldos más altos están en
+            finanzas, farmacia y tecnología; los más bajos, en hostelería, comercio y limpieza.
+          </p>
+        ),
+      },
+      {
+        h: "Convenios y salarios mínimos",
+        c: (
+          <p>
+            Muchos sectores tienen convenio colectivo (CCT/GAV) con sueldos mínimos obligatorios: construcción, hostelería, limpieza, trabajo
+            temporal… Además, cinco cantones tienen salario mínimo por ley (Ginebra, Neuchâtel, Jura, Tesino y Basilea-Ciudad). Si cobras menos
+            de lo que marca tu convenio, puedes reclamar la diferencia.
+          </p>
+        ),
+      },
+      {
+        h: "Para negociar",
+        c: (
+          <p>
+            Compara tu oferta con la calculadora oficial de salarios de la Confederación (Salarium) y con estas cifras. Ten en cuenta la
+            experiencia, el cantón y si el sueldo es en 12 o 13 pagas.
+          </p>
+        ),
+      },
+    ],
+    faqs: [
+      { pregunta: "¿Cuál es el salario medio en Suiza?", respuesta: "La mediana es de unos 7.000 CHF brutos al mes a jornada completa (2024). Varía mucho por sector, cantón y experiencia." },
+      { pregunta: "¿Hay salario mínimo en Suiza?", respuesta: "No a nivel nacional. Cinco cantones tienen salario mínimo por ley (Ginebra, Neuchâtel, Jura, Tesino y Basilea-Ciudad) y muchos sectores tienen mínimos obligatorios por convenio colectivo." },
+      { pregunta: "¿Cuánto gana un trabajador sin estudios en Suiza?", respuesta: "Depende del sector: en los que tienen convenio colectivo, como hostelería, limpieza o construcción, hay sueldos mínimos obligatorios que cambian según el cantón, la formación y la experiencia. Consulta el convenio de tu sector antes de firmar." },
+    ],
+    relacionados: [
+      { href: "/herramientas/salario-neto", t: "Pasar de bruto a neto" },
+      { href: "/herramientas/revisor-nominas", t: "¿Te pagan lo que toca?" },
+      { href: "/blog/salarios-por-sector-suiza-2026", t: "Salarios por sector" },
+    ],
+  },
+
+  "coste-vida": {
+    titulo: "En qué se va el dinero en Suiza",
+    secciones: [
+      {
+        h: "Los tres gastos grandes",
+        c: (
+          <ul>
+            <li><strong>Alquiler:</strong> suele ser un 25–35 % del sueldo. Un piso de 3,5 habitaciones va de unos 1.400 CHF en ciudades medianas a más de 3.000 en Zúrich o Ginebra.</li>
+            <li><strong>Seguro médico:</strong> obligatorio y por persona, también por cada hijo. De media, de 430 a 760 CHF al mes por adulto según el cantón (2027).</li>
+            <li><strong>Impuestos:</strong> si no tienes permiso C te los descuentan de la nómina; si lo tienes, guarda dinero para pagarlos.</li>
+          </ul>
+        ),
+      },
+      {
+        h: "Gastos que sorprenden al llegar",
+        c: (
+          <ul>
+            <li>Fianza del piso: hasta 3 meses de alquiler, en una cuenta bloqueada.</li>
+            <li>Canon de radio y televisión (Serafe): algo más de 300 CHF al año por hogar.</li>
+            <li>Seguro de responsabilidad civil y de hogar: casi todos los caseros lo piden.</li>
+            <li>Guardería: puede pasar de 2.000 CHF al mes por niño a jornada completa si no tienes ayudas.</li>
+          </ul>
+        ),
+      },
+    ],
+    faqs: [
+      { pregunta: "¿Cuánto dinero necesito para vivir en Suiza?", respuesta: "Una persona sola necesita unos 3.000–4.200 CHF al mes según la ciudad, contando alquiler, seguro médico, transporte y comida. Una familia de cuatro, entre 5.000 y 7.500 CHF sin guardería." },
+      { pregunta: "¿Cuánto dinero llevar para el primer mes?", respuesta: "Cuenta con la fianza del piso (hasta 3 meses de alquiler), el primer alquiler, el seguro médico y unos gastos de instalación: fácilmente entre 6.000 y 10.000 CHF." },
+      { pregunta: "¿Qué ciudad suiza es más barata?", respuesta: "Entre las ciudades grandes, Biel/Bienne, San Galo, Friburgo y Thun tienen alquileres claramente más bajos que Zúrich, Ginebra o Zug." },
+    ],
+    relacionados: [
+      { href: "/ciudades", t: "Coste por ciudad" },
+      { href: "/blog/presupuesto-primer-mes-suiza-2026", t: "Presupuesto del primer mes" },
+    ],
+  },
+
+  "seguros-medicos": {
+    titulo: "Cómo funciona el seguro médico en Suiza",
+    secciones: [
+      {
+        h: "Lo básico",
+        c: (
+          <ul>
+            <li>Es <strong>obligatorio</strong> para todo el que vive en Suiza. Tienes 3 meses desde que llegas para contratarlo, y cubre desde el día de llegada.</li>
+            <li>El seguro básico (LAMal/KVG) cubre lo mismo en todas las aseguradoras; solo cambia el precio y el servicio.</li>
+            <li>No sale de la nómina: lo pagas tú cada mes.</li>
+          </ul>
+        ),
+      },
+      {
+        h: "Cómo pagar menos",
+        c: (
+          <ul>
+            <li><strong>Franquicia:</strong> va de 300 a 2.500 CHF al año. Cuanto más alta, más barata la cuota, pero pagas tú las primeras facturas. Si casi no vas al médico, la de 2.500 sale a cuenta.</li>
+            <li><strong>Modelo:</strong> médico de familia, HMO o telemedicina son más baratos que el modelo libre, a cambio de llamar o ir primero a tu médico.</li>
+            <li><strong>Accidentes:</strong> si trabajas 8 horas o más por semana, ya te cubre el seguro de accidentes de la empresa: quítalo del seguro médico.</li>
+            <li><strong>Ayudas:</strong> con ingresos bajos el cantón paga parte de la cuota (reducción de primas).</li>
+          </ul>
+        ),
+      },
+      {
+        h: "Cambiar de aseguradora",
+        c: <p>Puedes cambiar cada año: la carta de baja tiene que llegar antes del 30 de noviembre. Las nuevas primas se publican a finales de septiembre.</p>,
+      },
+    ],
+    faqs: [
+      { pregunta: "¿Cuánto cuesta el seguro médico en Suiza?", respuesta: "Depende del cantón, la edad, la franquicia y el modelo. En 2027 la prima media de un adulto va de unos 430 CHF al mes en Zug a unos 760 en Ginebra. Con franquicia alta y modelo alternativo se paga bastante menos." },
+      { pregunta: "¿Qué franquicia elijo?", respuesta: "Si vas poco al médico, la de 2.500 CHF suele salir más barata en total. Si tienes una enfermedad crónica o gastos médicos seguros, la de 300 CHF." },
+      { pregunta: "¿Cuándo puedo cambiar de seguro médico?", respuesta: "Cada año, para el 1 de enero. La baja tiene que llegar a tu aseguradora antes del 30 de noviembre." },
+      { pregunta: "¿El seguro complementario es obligatorio?", respuesta: "No. Solo el básico es obligatorio. El complementario (dentista, gafas, habitación privada…) es voluntario y la aseguradora puede rechazarte." },
+    ],
+    relacionados: [
+      { href: "/seguros/asesoria", t: "Asesoría gratis en español" },
+      { href: "/blog/sistema-salud-suiza-como-funciona-extranjeros", t: "Cómo funciona la sanidad" },
+    ],
+  },
+
+  "generador-cv": {
+    titulo: "Cómo es un CV suizo",
+    secciones: [
+      {
+        h: "Lo que esperan las empresas suizas",
+        c: (
+          <ul>
+            <li><strong>Foto profesional:</strong> sigue siendo lo habitual.</li>
+            <li><strong>Datos personales:</strong> fecha de nacimiento, nacionalidad y tipo de permiso (o «ciudadano UE»).</li>
+            <li><strong>Dos páginas como máximo,</strong> empezando por lo más reciente.</li>
+            <li><strong>Idiomas con nivel europeo</strong> (A1–C2): es lo primero que miran.</li>
+            <li><strong>Certificados de trabajo (Arbeitszeugnis):</strong> en Suiza se adjuntan los certificados de empresas anteriores y los títulos.</li>
+          </ul>
+        ),
+      },
+      {
+        h: "El dosier completo",
+        c: (
+          <p>
+            Una candidatura suiza es un dosier en un solo PDF: carta de motivación, CV, certificados de trabajo y títulos. La carta va en el
+            idioma de la oferta (alemán, francés o italiano). El <Link href="/productos/swiss-starter-pack">Swiss Starter Pack</Link> incluye
+            plantillas de carta en alemán y francés.
+          </p>
+        ),
+      },
+    ],
+    faqs: [
+      { pregunta: "¿El CV suizo lleva foto?", respuesta: "Sí, es lo habitual: una foto profesional, de frente y con fondo neutro." },
+      { pregunta: "¿Qué datos personales pongo en un CV suizo?", respuesta: "Nombre, contacto, fecha de nacimiento, nacionalidad y permiso de trabajo. El estado civil es opcional." },
+      { pregunta: "¿Cuánto debe ocupar?", respuesta: "Dos páginas como máximo. Los detalles van en los certificados de trabajo, que se adjuntan aparte." },
+    ],
+    relacionados: [
+      { href: "/blog/cv-suizo-como-adaptar-curriculum-espanol", t: "Adaptar tu CV paso a paso" },
+      { href: "/blog/carta-motivacion-suiza-ejemplos-como-escribir", t: "Carta de motivación" },
+      { href: "/productos/swiss-starter-pack", t: "Swiss Starter Pack" },
+    ],
+  },
+
+  "revisor-nominas": {
+    titulo: "Qué revisa el revisor de nóminas",
+    secciones: [
+      {
+        h: "Lo que comprueba",
+        c: (
+          <ul>
+            <li>Que te descuenten bien AHV, paro, accidentes y caja de pensiones.</li>
+            <li>Horas extra: si te las pagan con el recargo del 25 % que marca la ley, o si tu contrato lo excluye.</li>
+            <li>Vacaciones: mínimo 4 semanas (5 si tienes menos de 20 años), y que no te las metan en el sueldo por hora si trabajas de forma regular.</li>
+            <li>13.º sueldo, bajas por enfermedad y accidente, días de fiesta y salario mínimo del convenio o del cantón.</li>
+          </ul>
+        ),
+      },
+      {
+        h: "Cuánto tiempo tienes para reclamar",
+        c: <p>Las deudas de salario prescriben a los 5 años. Si te deben dinero, puedes reclamarlo aunque ya no trabajes en la empresa.</p>,
+      },
+    ],
+    faqs: [],
+    relacionados: [
+      { href: "/trabajo/unia", t: "Sindicato UNIA en español" },
+      { href: "/herramientas/salario-neto", t: "Calcular el salario neto" },
+    ],
+  },
 };

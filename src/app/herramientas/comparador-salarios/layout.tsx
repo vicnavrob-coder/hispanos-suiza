@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import GuiaHerramienta from "@/components/GuiaHerramienta";
+import { GUIAS } from "@/lib/guias-herramientas";
 import { buildMetadata, BASE_URL, webAppSchema, breadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -13,6 +15,8 @@ export const metadata: Metadata = buildMetadata({
     "comparador salarios suiza ciudad",
   ],
 });
+
+const G = GUIAS["comparador-salarios"];
 
 export default function ComparadorSalariosLayout({ children }: { children: React.ReactNode }) {
   const schemas = [
@@ -35,6 +39,7 @@ export default function ComparadorSalariosLayout({ children }: { children: React
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}
       {children}
+      <GuiaHerramienta {...G} conSchema />
     </>
   );
 }
