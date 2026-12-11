@@ -208,7 +208,7 @@ export const EMAIL_TEMPLATES: Record<number, { subject: string; html: (nombre?: 
       p("Tres cosas que necesitas saber:"),
       `<ol style="margin:0 0 14px;padding-left:20px;font-size:15px;line-height:1.8;color:#374151">
         <li><strong>El Quellensteuer</strong> — si llegas con permiso B, te retienen impuestos directamente del sueldo. Muchos pagan de más sin saberlo. <a href="${SITE}/blog/quellensteuer-impuesto-fuente-suiza-guia" style="color:${BRAND_COLOR}">Guía completa →</a></li>
-        <li><strong>El Pilar 3a</strong> — el vehículo de ahorro fiscal más potente en Suiza. Puedes deducir hasta 7.056 CHF/año de impuestos. <a href="${SITE}/blog/pilar-3a-suiza-guia-hispanohablantes" style="color:${BRAND_COLOR}">Cómo funciona →</a></li>
+        <li><strong>El Pilar 3a</strong> — el vehículo de ahorro fiscal más potente en Suiza. Puedes deducir hasta 7.258 CHF al año (7.373 en 2027) de tus impuestos. <a href="${SITE}/blog/pilar-3a-suiza-guia-hispanohablantes" style="color:${BRAND_COLOR}">Cómo funciona →</a></li>
         <li><strong>Suiza vs España en impuestos</strong> — la diferencia real, con números. <a href="${SITE}/blog/impuestos-suiza-vs-espana-comparativa-2026" style="color:${BRAND_COLOR}">Comparativa →</a></li>
       </ol>`,
       cta("Usar la calculadora de impuesto fuente →", `${SITE}/herramientas/impuesto-fuente`),

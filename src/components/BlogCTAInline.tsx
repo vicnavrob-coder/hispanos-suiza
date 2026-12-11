@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import BanderaSuiza from "./BanderaSuiza";
 
 type State = "idle" | "loading" | "ok" | "error";
 
@@ -114,7 +115,7 @@ export default function BlogCTAInline({
   return (
     <div className="my-8 bg-gradient-to-br from-red-50 to-orange-50 border border-red-100 rounded-xl p-6">
       <div className="flex items-start gap-4">
-        <div className="text-4xl flex-shrink-0">🇨🇭</div>
+        <div className="flex-shrink-0 pt-1"><BanderaSuiza size={36} /></div>
         <div className="flex-1">
           <h3 className="font-bold text-gray-800 mb-1 text-lg">
             ¿Te está siendo útil esta guía?

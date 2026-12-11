@@ -502,7 +502,7 @@ const postsManual: Post[] = [
 <ul>
   <li><strong>Comer fuera es carísimo:</strong> un menú de mediodía cuesta entre 18 y 30 CHF. Muchos suizos llevan tupper o comen en el comedor de empresa.</li>
   <li><strong>El supermercado también:</strong> Migros y Coop son los más económicos. Un ticket de compra semanal para una persona ronda los 80-120 CHF.</li>
-  <li><strong>El transporte público es excelente y caro:</strong> el abono nacional GA cuesta 3.860 CHF/año. Los abonos zonales son más económicos.</li>
+  <li><strong>El transporte público es excelente y caro:</strong> el abono nacional GA cuesta 4.095 CHF/año. Los abonos zonales son más económicos.</li>
   <li><strong>Alcohol en supermercados:</strong> una botella de vino decente cuesta 8-15 CHF. Una cerveza en bar, 6-9 CHF.</li>
   <li><strong>Coche = lujo:</strong> el seguro, el impuesto cantonal y el parking en ciudad hacen que el coche sea un gasto muy elevado. En ciudades como Zúrich, el transporte público es más eficiente.</li>
 </ul>
@@ -582,11 +582,11 @@ const postsManual: Post[] = [
 <ul>
   <li><strong>Gastos de desplazamiento al trabajo</strong> (hasta cierto límite por cantón)</li>
   <li><strong>Prima del seguro médico</strong> (deducción parcial)</li>
-  <li><strong>Cotizaciones al Pilar 3a</strong> (plan de pensiones privado suizo): hasta 7.056 CHF/año si eres empleado. Esta deducción es de las más potentes del sistema.</li>
+  <li><strong>Cotizaciones al Pilar 3a</strong> (plan de pensiones privado suizo): hasta 7.258 CHF/año en 2026 (7.373 en 2027) si eres empleado con caja de pensiones. Esta deducción es de las más potentes del sistema.</li>
   <li><strong>Gastos de formación profesional</strong> relacionados con tu trabajo</li>
   <li><strong>Intereses de préstamos</strong></li>
 </ul>
-<p>El Pilar 3a merece atención especial: si aportas el máximo cada año (7.056 CHF en 2026), reduces tu base imponible en esa cantidad, lo que puede suponer un ahorro fiscal de 700-1.500 CHF según tu cantón y nivel de ingresos.</p>
+<p>El Pilar 3a merece atención especial: si aportas el máximo cada año (7.258 CHF en 2026), reduces tu base imponible en esa cantidad, lo que puede suponer un ahorro fiscal de 700-1.500 CHF según tu cantón y nivel de ingresos.</p>
 
 <h2>Herramienta: calcula tu salario neto en Suiza</h2>
 <p>Para saber exactamente cuánto te quedará en mano después de impuestos y cotizaciones sociales según tu cantón, usa nuestra <a href="/herramientas/salario-neto">calculadora de salario neto suizo</a>. Incluye el impuesto a la fuente estimado, AVS, seguro de desempleo y te da el neto mensual real.</p>
@@ -1067,7 +1067,7 @@ const postsManual: Post[] = [
       },
       {
         pregunta: "¿Cuándo puedo pedir el permiso C (residencia permanente) en Suiza?",
-        respuesta: "Los ciudadanos de la UE/EEE pueden solicitar el permiso C tras 5 años de residencia continuada en Suiza. Para latinoamericanos y otros países terceros el plazo es de 10 años. En ambos casos debes demostrar integración (idioma, trabajo, sin deudas ni condenas).",
+        respuesta: "Los ciudadanos de España y de la mayoría de países de Europa occidental pueden pedir el permiso C tras 5 años de residencia continuada en Suiza (para otras nacionalidades suele ser a los 10 años). Para latinoamericanos y otros países terceros el plazo es de 10 años. En ambos casos debes demostrar integración (idioma, trabajo, sin deudas ni condenas).",
       },
       {
         pregunta: "¿Qué es el permiso G y para quién es?",
@@ -1385,8 +1385,8 @@ const postsManual: Post[] = [
 <p>En este caso se aplica el <strong>artículo 324a del Código de Obligaciones suizo</strong>, que es la red de seguridad mínima legal. La cobertura mínima legal es:</p>
 <ul>
   <li>Año 1 de servicio: 3 semanas de salario completo</li>
-  <li>Año 2-3 de servicio: 8 semanas (escala de Berna) o entre 8 y 12 semanas según cantón</li>
-  <li>A partir del año 4: la protección aumenta progresivamente</li>
+  <li>Año 2 de servicio: 1 mes de salario (escala de Berna; otras escalas cantonales dan algo más)</li>
+  <li>Años 3 y 4: 2 meses; del 5.º al 9.º año: 3 meses; y sigue aumentando con la antigüedad</li>
 </ul>
 <p>Esta cobertura es mucho más limitada. Si trabajas en una empresa pequeña, revisa explícitamente en tu contrato si tienen Krankentaggeld.</p>
 
@@ -1403,9 +1403,8 @@ const postsManual: Post[] = [
 <h2>¿Y si el accidente ocurre en el trabajo?</h2>
 <p>Los accidentes laborales están cubiertos por el <strong>seguro de accidentes (SUVA o equivalente privado)</strong>, que es obligatorio y lo paga el empleador. En este caso:</p>
 <ul>
-  <li>Cobras el <strong>80% del salario desde el primer día</strong> del accidente</li>
+  <li>El seguro de accidentes paga el <strong>80% del salario a partir del tercer día</strong>; el día del accidente y los dos siguientes los cubre la empresa (al menos el 80%)</li>
   <li>La SUVA cubre tratamiento médico, rehabilitación y pensión de invalidez si hay secuelas</li>
-  <li>No hay período de carencia</li>
 </ul>
 <p>Por eso en la nómina suiza ves un descuento de aproximadamente el 1% para el seguro de accidentes no laborales (los laborales los paga íntegro el empleador).</p>
 
@@ -2317,7 +2316,7 @@ const postsManual: Post[] = [
 <p><strong>Solución:</strong> Usa nuestra <a href="/herramientas/seguros-medicos">calculadora de seguros</a> antes de contratar. Compara modelos y franquicias.</p>
 
 <h3>7. No comprar el Halbtax (abono de medio precio)</h3>
-<p>El transporte público en Suiza es excelente pero caro. El abono Halbtax cuesta 185 CHF/año y te da <strong>50% de descuento en todos los trenes y transportes públicos</strong>. Se amortiza en 2-3 viajes entre ciudades.</p>
+<p>El transporte público en Suiza es excelente pero caro. El abono Halbtax cuesta 195 CHF/año (precio desde el 13 de diciembre de 2026) y te da <strong>50% de descuento en todos los trenes y transportes públicos</strong>. Se amortiza en 2-3 viajes entre ciudades.</p>
 <p><strong>Solución:</strong> Compra el Halbtax en cualquier estación SBB o en sbb.ch el primer mes que llegues.</p>
 
 <h3>8. Comprar solo en Coop y Migros premium</h3>
@@ -2426,7 +2425,7 @@ const postsManual: Post[] = [
 
 <h3>4. Transporte (abono mensual + Halbtax)</h3>
 <ul>
-  <li><strong>Halbtax (anual):</strong> 185 CHF — imprescindible, te ahorra cientos de francos al año</li>
+  <li><strong>Halbtax (anual):</strong> 195 CHF — imprescindible, te ahorra cientos de francos al año</li>
   <li><strong>Abono mensual Zúrich (zona 110):</strong> 89 CHF</li>
   <li><strong>Abono mensual Ginebra:</strong> 70 CHF</li>
 </ul>
@@ -3538,8 +3537,8 @@ Un cordial saludo,<br>
 <ul>
   <li><strong>Abono mensual Zúrich (zona 110):</strong> 85 CHF/mes</li>
   <li><strong>Abono anual Zúrich:</strong> 925 CHF/año (~77 CHF/mes)</li>
-  <li><strong>Abono GA (tren/bus todo Suiza):</strong> 3.860 CHF/año (~322 CHF/mes)</li>
-  <li><strong>Half-Fare Card (50% descuento trenes):</strong> 185 CHF/año (~15 CHF/mes)</li>
+  <li><strong>Abono GA (tren/bus todo Suiza):</strong> 4.095 CHF/año (~341 CHF/mes)</li>
+  <li><strong>Half-Fare Card (50% descuento trenes):</strong> 195 CHF/año (~16 CHF/mes)</li>
   <li><strong>Bicicleta:</strong> Gratis (infraestructura excelente en Zúrich)</li>
 </ul>
 
@@ -3707,8 +3706,8 @@ Un cordial saludo,<br>
 
 <h3>🚆 Opciones de abonos:</h3>
 <ul>
-  <li><strong>Abono GA (General Abonnement):</strong> 3.860 CHF/año (~322 CHF/mes) — viajes ilimitados en tren, bus, tranvía, barco en toda Suiza. Ideal si viajas frecuentemente.</li>
-  <li><strong>Half-Fare Card:</strong> 185 CHF/año (~15 CHF/mes) — 50% descuento en todos los billetes. Ideal si no viajas tanto.</li>
+  <li><strong>Abono GA (General Abonnement):</strong> 4.095 CHF/año (~341 CHF/mes) — viajes ilimitados en tren, bus, tranvía, barco en toda Suiza. Ideal si viajas frecuentemente.</li>
+  <li><strong>Half-Fare Card:</strong> 195 CHF/año (~16 CHF/mes) — 50% descuento en todos los billetes. Ideal si no viajas tanto.</li>
   <li><strong>Abonos locales (zona):</strong> 70 - 120 CHF/mes según ciudad. Cubre transporte dentro de la ciudad.</li>
 </ul>
 
