@@ -1,0 +1,412 @@
+{
+ "slug": "berna",
+ "nombre": "Berna",
+ "canton": "Berna (BE)",
+ "idioma": "Alemán (dialecto bernés, Bärndütsch, en la calle). El cantón es bilingüe alemán-francés, pero la ciudad funciona en alemán.",
+ "poblacion": {
+  "valor": 146867,
+  "año": 2025,
+  "fuente": "https://www.bern.ch/themen/stadt-recht-und-politik/bern-in-zahlen/publikationen/2026-2030/download-2026-2030/2026-01-27-bev-2025-mm.pdf"
+ },
+ "extranjerosPct": {
+  "valor": 25.2,
+  "año": 2025,
+  "fuente": "https://www.bern.ch/themen/stadt-recht-und-politik/bern-in-zahlen/publikationen/2026-2030/download-2026-2030/2026-01-27-bev-2025-mm.pdf"
+ },
+ "hispanos": {
+  "texto": "En la ciudad de Berna viven 1.937 españoles y 915 personas con nacionalidad de un país hispanohablante de América (los grupos mayores: 182 colombianos, 116 mexicanos, 91 cubanos, 87 dominicanos, 84 chilenos, 71 peruanos y 65 venezolanos). En todo el cantón son 8.063 españoles y 3.024 latinoamericanos hispanohablantes (población residente permanente, finales de 2025, BFS). Cuenta solo nacionalidad: quien ya tiene el pasaporte suizo no aparece.",
+  "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_104/-/px-x-0102010000_104.px/"
+ },
+ "resumen": "Capital federal con 146.867 habitantes y ritmo tranquilo. El empleo lo marcan la administración pública, la sanidad (Inselspital) y las sedes de Correos, SBB, la Mobiliar y BKW. Alquilar es difícil: solo el 0,44 % de los pisos estaba vacío en junio de 2026.",
+ "descripcionLarga": "Berna es la ciudad federal de Suiza: aquí están el Parlamento, gran parte de la administración federal y casi todas las embajadas. Eso se nota en el empleo: muchos puestos públicos o semipúblicos, con sueldos estables, y grandes sedes como Correos (Wankdorf), SBB, la aseguradora Mobiliar, la eléctrica BKW y el hospital universitario Inselspital.\n\nEl casco antiguo, con sus soportales de piedra, es Patrimonio de la Humanidad, y el río Aare rodea la ciudad. En verano, bañarse en el Aare y salir en las piscinas gratuitas del Marzili o del Lorraine es lo normal después del trabajo. Desde la estación central llegas en tren a Zúrich o Basilea en unos 56 minutos y a Lausana en algo más de una hora.\n\nEs buena para familias y para quien busca calidad de vida sin el precio de Zúrich o Ginebra. Hay una comunidad hispana pequeña pero organizada: 1.937 españoles en la ciudad, consulado general de España, misión católica en español y clases ALCE para niños. Casi todos los países latinoamericanos tienen aquí su embajada con sección consular.\n\nLo difícil es la vivienda. La tasa de pisos vacíos lleva dos años en 0,44 % y los anuncios nuevos cuestan bastante más que la media de los contratos antiguos. El idioma de la calle es el bernés, un dialecto suizo-alemán muy marcado; en el trabajo se usa el alemán estándar, pero entender el dialecto te abre muchas puertas.",
+ "alquiler": {
+  "2.5hab": "1.670–2.100 CHF/mes (mediana 1.840)",
+  "3.5hab": "1.900–2.340 CHF/mes (mediana 2.190)",
+  "4.5hab": "2.230–3.130 CHF/mes (mediana 2.805)",
+  "habitacionCompartida": "700–1.050 CHF/mes (mediana 795)",
+  "notas": "Rangos = cuartil inferior y superior de los anuncios de flatfox.ch en la ciudad de Berna (códigos postales 3000-3030) el 11-dic-2026, alquiler bruto con gastos (Nebenkosten) incluidos; 2,5 hab. n=31, 3,5 hab. n=63, 4,5 hab. n=14, habitaciones n=56. Tasa de pisos vacíos: 0,44 % (351 pisos) a 1-jun-2026, igual que en 2025. Ojo: la estadística oficial de contratos ya existentes da medias netas mucho más bajas (noviembre 2025: 1.125 CHF 2 hab., 1.338 CHF 3 hab., 1.666 CHF 4 hab.), pero eso no es lo que pagarás al entrar en un piso nuevo.",
+  "fuente": "https://flatfox.ch/de/suche/?east=7.50&west=7.33&north=46.99&south=46.91"
+ },
+ "barrios": [
+  {
+   "nombre": "Länggasse-Felsenau",
+   "perfil": "Barrio de la Universidad, con muchos estudiantes, cafés y vida de barrio. Media oficial de los contratos de 3 habitaciones: 1.433 CHF netos (nov. 2025).",
+   "paraQuien": "Estudiantes, investigadores, parejas jóvenes",
+   "alquiler3_5": "1.990–2.250 CHF (anuncios 3–3,5 hab., CP 3012, n=7)",
+   "transporte": "4 min en bus a la estación (parada Bierhübeli)"
+  },
+  {
+   "nombre": "Breitenrain-Lorraine",
+   "perfil": "Barrios con ambiente joven y familiar, comercio de barrio y el estadio Wankdorf cerca. Es el distrito con menos pisos vacíos (0,27 % en 2026). Media oficial 3 hab.: 1.410 CHF netos.",
+   "paraQuien": "Familias jóvenes, gente que quiere vida de barrio",
+   "alquiler3_5": "1.800–2.600 CHF (anuncios CP 3013 y 3014, n=16)",
+   "transporte": "5–7 min en tranvía/bus a la estación"
+  },
+  {
+   "nombre": "Kirchenfeld-Schosshalde",
+   "perfil": "Zona residencial y acomodada al otro lado del Aare, con museos, villas y varias embajadas. Muchos pisos grandes. Media oficial 3 hab.: 1.372 CHF netos, pero el total del distrito es de los más caros.",
+   "paraQuien": "Familias con presupuesto alto, diplomáticos",
+   "alquiler3_5": "2.000–2.900 CHF (anuncios CP 3005 y 3006, n=22)",
+   "transporte": "7–8 min en tranvía a la estación (parada Thunplatz)"
+  },
+  {
+   "nombre": "Mattenhof-Weissenbühl",
+   "perfil": "Barrio céntrico y mixto al sur de la estación, cerca del Inselspital. Media oficial 3 hab.: 1.385 CHF netos.",
+   "paraQuien": "Personal sanitario, parejas, quien quiere ir andando a todo",
+   "alquiler3_5": "1.950–2.300 CHF (anuncios CP 3007 y 3008, n=20)",
+   "transporte": "5 min en tranvía a la estación (parada Eigerplatz)"
+  },
+  {
+   "nombre": "Bümpliz-Bethlehem (Bümpliz-Oberbottigen)",
+   "perfil": "Zona oeste, con grandes bloques de los años 60-70 y mucha población extranjera. Es el distrito más barato de la ciudad (media oficial 3 hab.: 1.120 CHF netos) y el que más pisos vacíos tiene (92 en 2026).",
+   "paraQuien": "Presupuesto ajustado, familias",
+   "alquiler3_5": "1.550–2.000 CHF (anuncios CP 3018 y 3027, n=18)",
+   "transporte": "7 min en tren S-Bahn desde Bümpliz Nord; 15 min en tranvía desde Bethlehem Säge"
+  },
+  {
+   "nombre": "Innere Stadt (casco antiguo)",
+   "perfil": "Pisos en edificios históricos con soportales; poco espacio, mucho turismo y los alquileres medios más altos (media oficial 3 hab.: 1.766 CHF netos).",
+   "paraQuien": "Personas solas o parejas sin coche",
+   "alquiler3_5": "2.390–2.520 CHF (pocos anuncios, n=4)",
+   "transporte": "Andando a la estación"
+  },
+  {
+   "nombre": "Ostermundigen (municipio vecino)",
+   "perfil": "Municipio pegado a Berna por el este, más asequible. Allí está la sede de la Misión Católica de Lengua Española. Coeficiente municipal más alto que Berna (1,69 frente a 1,54).",
+   "paraQuien": "Familias que buscan precio",
+   "alquiler3_5": "1.535–1.730 CHF (anuncios CP 3072, n=15)",
+   "transporte": "7 min en tren a Bern"
+  },
+  {
+   "nombre": "Köniz / Wabern (municipio vecino)",
+   "perfil": "Gran municipio al sur con zonas verdes y el Gurten al lado. Coeficiente municipal 1,58.",
+   "paraQuien": "Familias que quieren verde",
+   "alquiler3_5": "1.860–2.300 CHF (anuncios Wabern CP 3084, n=10)",
+   "transporte": "10–17 min a la estación de Berna"
+  }
+ ],
+ "registro": {
+  "oficina": "Einwohnerdienste, Migration und Fremdenpolizei (servicio de habitantes, migración y policía de extranjería), del Polizeiinspektorat de la ciudad",
+  "direccion": "Predigergasse 5, 3011 Bern (tel. 031 321 53 00, einwohnerdienste@bern.ch)",
+  "web": "https://www.bern.ch/themen/umzug/downloads/anmeldung-zuzug-ausland-euefta-form-abg.pdf",
+  "plazo": "14 días desde la llegada: envías el formulario con los anexos y después te citan en persona",
+  "documentos": [
+   "Formulario 'Anmeldung Zuzug Ausland für EU/EFTA-Staatsangehörige' rellenado (hay otro para países no UE)",
+   "Contrato de trabajo o certificado del empleador de menos de 1 mes, con porcentaje de jornada, duración y salario",
+   "Copia en color, legible, del pasaporte o DNI en vigor",
+   "Si estás casado/a o con pareja registrada: copia del libro de familia",
+   "Copia del contrato de alquiler (recomendado; te lo pueden pedir)",
+   "Estudiantes: solicitud de permiso por formación y prueba de medios económicos"
+  ],
+  "coste": null
+ },
+ "transporte": {
+  "red": "Libero (BERNMOBIL en la ciudad: tranvía y bus)",
+  "abonoMensual": "82 CHF en 2ª clase, zonas 100/101 (toda la ciudad de Berna). Precio que aparece también en el folleto Libero 2027, válido desde el 13-dic-2026",
+  "abonoJoven": "62 CHF (hasta los 25 años; también mujeres desde 64 y hombres desde 65)",
+  "fuente": "https://www.mylibero.ch/de/libero-abo/bern",
+  "notas": "El abono anual (738 CHF) cuesta lo mismo que 9 meses. En tren desde Berna: Zúrich 56 min, Basilea 56 min, Lucerna 1 h 01, Lausana 1 h 09–1 h 16, Ginebra 1 h 51–2 h 01 (horario de diciembre 2026). Thun está a 20 min."
+ },
+ "seguroMedico": {
+  "regionPrimas": "Región de primas 1 del cantón de Berna (la más cara del cantón; incluye Berna, Köniz, Ostermundigen, Biel)",
+  "primaAdulto": "687,60 CHF/mes, adulto desde 26 años, franquicia 300, con accidentes (media regional 2027)",
+  "primaMasBarataAprox": "568,70 CHF con un modelo de médico de cabecera; 653,70 CHF con el modelo estándar de libre elección (franquicia 300, 2027)",
+  "fuente": "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf"
+ },
+ "impuestos": {
+  "coeficienteMunicipal": "1,54 (Steueranlage 2026; se multiplica por el impuesto cantonal simple). El cantón aplica 2,93 en 2027.",
+  "comparacion": "Dentro del cantón, Berna (1,54) paga menos que Thun (1,66), Köniz (1,58) u Ostermundigen (1,69), y más que Ittigen (1,33) o Zollikofen (1,35). No se puede comparar directamente con el Steuerfuss de Zúrich u otros cantones: cada cantón tiene su propia escala.",
+  "fuente": "https://www.sv.fin.be.ch/content/dam/sv_fin/dokumente/de/gemeindeanlagen_de_fr.xlsx"
+ },
+ "trabajo": {
+  "sectores": [
+   "Administración pública federal, cantonal y municipal",
+   "Sanidad",
+   "Transporte y logística",
+   "Seguros",
+   "Energía",
+   "Universidad e investigación"
+  ],
+  "empleadores": [
+   {
+    "nombre": "Insel Gruppe (Inselspital, hospital universitario)",
+    "sector": "Sanidad"
+   },
+   {
+    "nombre": "Die Schweizerische Post AG (sede en Wankdorfallee 4)",
+    "sector": "Correos y logística"
+   },
+   {
+    "nombre": "SBB CFF FFS (ferrocarriles, sede en Berna)",
+    "sector": "Transporte"
+   },
+   {
+    "nombre": "Schweizerische Mobiliar (sede en Bundesgasse 35)",
+    "sector": "Seguros"
+   },
+   {
+    "nombre": "BKW (sede en Viktoriaplatz 2)",
+    "sector": "Energía"
+   }
+  ],
+  "paro": {
+   "valor": "2,7 %",
+   "fecha": "noviembre 2026",
+   "ambito": "ciudad de Berna (cantón: 2,3 %; Suiza: 3,1 %)",
+   "fuente": "https://www.bern.ch/themen/stadt-recht-und-politik/bern-in-zahlen/katost/03arberw/aktuell/t-03-03-510i.pdf/download"
+  },
+  "salarioMediano": {
+   "valor": "6.964 CHF/mes brutos",
+   "ambito": "Gran región Espace Mittelland (BE, FR, SO, NE, JU)",
+   "año": 2024,
+   "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0304010000_204/-/px-x-0304010000_204.px/"
+  },
+  "consejos": [
+   "En la ciudad el paro de los extranjeros (4,8 % en noviembre de 2026) es más del doble que el de los suizos (1,9 %). A nivel suizo, el de los españoles era del 6,5 %. Prepárate bien antes de venir.",
+   "El sector público pesa mucho: busca también en el portal de empleo del cantón (jobs.sites.be.ch) y en las webs de empleo de la administración federal, Post, SBB e Insel Gruppe.",
+   "En la ciudad se trabaja en alemán. Para tener opciones fuera de la hostelería y la limpieza, apunta al nivel B2 de alemán.",
+   "Si vives en Berna u Ostermundigen puedes pedir el DeutschBon: un vale de 400 CHF para un curso de alemán en grupo. Se sortean 600 (más 100 para Ostermundigen) y la inscripción vuelve a abrir en otoño de 2027.",
+   "Si te quedas sin trabajo, inscríbete en la oficina regional de empleo (RAV) del cantón cuanto antes."
+  ]
+ },
+ "comunidad": {
+  "consuladoEspana": {
+   "nombre": "Consulado General de España en Berna",
+   "direccion": "Marienstrasse 12, 3005 Berna (tel. 031 356 22 20, cog.berna@maec.es)",
+   "web": "https://www.exteriores.gob.es/Consulados/berna/es/Paginas/index.aspx",
+   "nota": "Cubre los cantones de Berna, Basilea-Ciudad, Basilea-Campiña, Friburgo, Jura, Neuchâtel y Soleura. Cita previa por la sede electrónica del Ministerio."
+  },
+  "consuladosLatam": [
+   {
+    "pais": "Argentina",
+    "tipo": "embajada con sección consular (toda Suiza)",
+    "ciudad": "Berna (Jungfraustrasse 1)",
+    "web": null
+   },
+   {
+    "pais": "Chile",
+    "tipo": "embajada con sección consular",
+    "ciudad": "Berna (Eigerplatz 5)",
+    "web": null
+   },
+   {
+    "pais": "Colombia",
+    "tipo": "embajada con sección consular (toda Suiza)",
+    "ciudad": "Berna (Zieglerstrasse 29)",
+    "web": "http://berna.consulado.gov.co"
+   },
+   {
+    "pais": "México",
+    "tipo": "embajada con sección consular",
+    "ciudad": "Berna (Weltpoststrasse 20)",
+    "web": "http://embamex.sre.gob.mx/suiza/"
+   },
+   {
+    "pais": "Perú",
+    "tipo": "embajada; sección consular en Dählhölzliweg 1",
+    "ciudad": "Berna",
+    "web": "http://www.embaperu.ch"
+   },
+   {
+    "pais": "Ecuador",
+    "tipo": "embajada con sección consular",
+    "ciudad": "Berna (Kramgasse 54)",
+    "web": "https://www.cancilleria.gob.ec/suiza/"
+   },
+   {
+    "pais": "República Dominicana",
+    "tipo": "embajada con sección consular",
+    "ciudad": "Berna (Weltpoststrasse 4)",
+    "web": null
+   },
+   {
+    "pais": "Uruguay",
+    "tipo": "embajada con sección consular (toda Suiza)",
+    "ciudad": "Berna (Kramgasse 63)",
+    "web": null
+   },
+   {
+    "pais": "Venezuela",
+    "tipo": "embajada con sección consular",
+    "ciudad": "Liebefeld/Köniz (Waldeggstrasse 47)",
+    "web": null
+   }
+  ],
+  "misionCatolicaEspanol": {
+   "nombre": "Misión Católica de Lengua Española Berna",
+   "direccion": "Sophiestrasse 5, 3072 Ostermundigen (tel. 031 932 16 06)",
+   "web": "https://www.kathbern.ch/region-bern/mision-catolica-de-lengua-espanola-berna"
+  },
+  "alce": "Sí. La Agrupación ALCE de Berna tiene su sede en Bürglenstrasse 51 y dos aulas en la ciudad (curso 2026-2027): Schulhaus Lorraine (Lorrainestrasse 33, lunes y martes por la tarde) y Schulhaus Munzinger (Munzingerstrasse 11, lunes, martes y viernes por la tarde). Fuente: https://www.educacionfpydeportes.gob.es/suiza/alce-berna/quienes-somos/sedes-secundarias/canton-berna/ciudad-de-berna.html",
+  "asociaciones": [
+   {
+    "nombre": "isa Bern – Fachstelle für Migration",
+    "web": "https://www.isabern.ch",
+    "que": "Servicio de migración de la región de Berna (Speichergasse 29): cursos de alemán, test fide, asesoramiento y punto de contacto contra el racismo. No es hispano, pero es útil al llegar."
+   }
+  ],
+  "tiendas": [
+   {
+    "nombre": "Casa de Vinos Argentinos",
+    "direccion": null,
+    "web": "https://www.vinos-argentinos.ch",
+    "que": "Vinos argentinos (Malbec y otros) con envío a domicilio; la web se presenta como 'Bern Breitenrain' pero no publica dirección"
+   },
+   {
+    "nombre": "Volver BarTapasCafé",
+    "direccion": "Rathausplatz 8, 3011 Bern",
+    "web": "https://barvolver.ch",
+    "que": "Bar de tapas, vino y cerveza españoles; no admite reservas"
+   },
+   {
+    "nombre": "El Mexicano",
+    "direccion": "Spitalgasse 26, 3011 Bern",
+    "web": "https://bern.elmexicano.ch/",
+    "que": "Restaurante mexicano"
+   },
+   {
+    "nombre": "Bigote Verde",
+    "direccion": "Laupenstrasse 57, 3008 Bern",
+    "web": "https://www.bigoteverde.com",
+    "que": "Tacos, tequila y mezcal"
+   }
+  ]
+ },
+ "colegios": {
+  "publico": "Escuela pública gratuita en alemán. El Kindergarten es obligatorio y dura normalmente 2 años: entran los niños que cumplen 4 años antes del 31 de julio. Para guardería (Kita, desde los 3 meses) puedes pedir Betreuungsgutscheine (vales) a través de kiBon: desde el 1-ago-2026 la ayuda máxima por día es de 157,50 CHF para bebés de hasta 18 meses y 105 CHF hasta el Kindergarten, con ingresos determinantes de hasta 170.000 CHF. La ciudad añade un suplemento para rentas bajas. Hay además una escuela pública en francés (ECLF), solo para ciertos perfiles (funcionarios francófonos, embajadas, organizaciones internacionales).",
+  "internacionales": [
+   {
+    "nombre": "International School of Berne (Gümligen)",
+    "web": "https://www.isberne.ch"
+   },
+   {
+    "nombre": "École cantonale de langue française (ECLF, pública, acceso restringido)",
+    "web": "https://www.eclf.ch"
+   }
+  ]
+ },
+ "costeMensual": {
+  "personaSola": {
+   "alquiler": 1840,
+   "seguroMedico": 569,
+   "transporte": 82,
+   "comida": 500,
+   "otros": 400,
+   "total": 3391
+  },
+  "familia4": {
+   "alquiler": 2805,
+   "seguroMedico": 1395,
+   "transporte": 164,
+   "comida": 1200,
+   "guarderia": null,
+   "otros": 600,
+   "total": 6164
+  },
+  "notas": "Alquiler: mediana de los anuncios de 2,5 hab. (persona sola) y 4,5 hab. (familia) en flatfox.ch el 11-dic-2026, gastos incluidos. Seguro: prima más barata 2027 en la región 1 con modelo de médico de cabecera y franquicia 300 (568,70 CHF por adulto; 128,65 CHF el niño más barato), datos abiertos del BAG; con el modelo estándar sube a 653,70 CHF por adulto. Transporte: abono Libero zonas 100/101 (82 CHF por adulto). Comida y otros (luz, internet, móvil, seguro de responsabilidad civil y hogar, algo de ocio): estimación propia aproximada para compra en Migros/Coop, no es un dato oficial. Guardería: sin dato; cada Kita fija su tarifa y los vales de kiBon reducen el precio según ingresos. El total de la familia no incluye guardería."
+ },
+ "clima": "Inviernos fríos y veranos templados: media de 0,2 °C en enero y 18,8 °C en julio, con 1.023 mm de lluvia al año (estación Berna-Zollikofen, 1991-2020, MeteoSuiza).",
+ "ocio": [
+  "Bañarte en el Aare y en las piscinas al aire libre gratuitas: Marzili, Lorraine, Weyermannshaus y Wylerbad. Solo el Ka-We-De (piscina de olas) es de pago.",
+  "Visitar el BärenPark, el parque de los osos junto al Aare: entrada gratuita.",
+  "Subir al Gurten, la montaña de la ciudad, en funicular (Gurtenbahn) en unos 5 minutos.",
+  "Zibelemärit, el mercado de la cebolla: cuarto lunes de noviembre.",
+  "Bärner Fasnacht (carnaval): 11–13 de febrero de 2027. Museumsnacht: 19 de marzo de 2027, de 18:00 a 02:00.",
+  "Gurtenfestival (14–18 de julio de 2027) y Buskers Bern, festival de música callejera (12–14 de agosto de 2027).",
+  "Visitas guiadas gratuitas al Rathauskanal (canal bajo el casco antiguo) y a los puentes, organizadas por la ciudad."
+ ],
+ "erroresTipicos": [
+  "Pensar que la media oficial de alquileres (1.338 CHF por 3 hab. en 2025) es lo que vas a pagar: es la media de contratos antiguos y sin gastos. Los anuncios nuevos de 3,5 hab. rondan 1.900–2.340 CHF con gastos.",
+  "Dejar pasar los 14 días para registrarte. En Berna mandas primero el formulario con los documentos y después te citan; si falta algún documento te cobran una tasa extra por reclamarlo.",
+  "Meterte en el Aare sin conocer la corriente. Solo para buenos nadadores, y sal en los puntos señalizados.",
+  "No pedir a tiempo los vales de guardería (kiBon) ni el DeutschBon: los dos tienen plazos y el DeutschBon va por sorteo.",
+  "Pagar más seguro médico del necesario: en la región 1 la diferencia entre la prima media (687,60 CHF) y la más barata con modelo de médico de cabecera (568,70 CHF) supera los 100 CHF al mes por adulto."
+ ],
+ "pros": [
+  "Empleo estable: sector público, sanidad y grandes sedes (Post, SBB, Mobiliar, BKW).",
+  "Céntrica: 56 min a Zúrich y a Basilea, 20 min a Thun y los Alpes cerca.",
+  "El Aare y cuatro piscinas al aire libre gratis en plena ciudad.",
+  "Paro bajo: 2,7 % en la ciudad (noviembre 2026), por debajo del 3,1 % suizo.",
+  "Consulado de España, misión católica, clases ALCE y casi todas las embajadas latinoamericanas en la ciudad."
+ ],
+ "contras": [
+  "Muy pocos pisos libres (0,44 %) y anuncios caros frente a los contratos antiguos.",
+  "Prima media del seguro médico más alta que en el resto del cantón (región 1: 687,60 CHF).",
+  "El dialecto bernés cuesta entenderlo al principio, incluso si hablas alemán.",
+  "Ciudad tranquila: poca vida nocturna comparada con Zúrich."
+ ],
+ "faqs": [
+  {
+   "q": "¿Cuánto cuesta alquilar un piso de 3,5 habitaciones en Berna?",
+   "a": "En los anuncios de diciembre de 2026 la mitad central estaba entre 1.900 y 2.340 CHF al mes con gastos incluidos (mediana 2.190 CHF). En Bümpliz u Ostermundigen encuentras más cerca de 1.500–2.000 CHF."
+  },
+  {
+   "q": "¿Dónde está el consulado de España?",
+   "a": "En Marienstrasse 12, 3005 Berna. Atiende a los españoles de los cantones de Berna, Basilea-Ciudad, Basilea-Campiña, Friburgo, Jura, Neuchâtel y Soleura. La cita se pide por la sede electrónica del Ministerio."
+  },
+  {
+   "q": "¿Qué abono de transporte necesito para moverme por la ciudad?",
+   "a": "El abono Libero de las zonas 100/101 cubre toda la ciudad: 82 CHF al mes o 738 CHF al año. Si tienes menos de 25 años pagas 62 CHF al mes."
+  },
+  {
+   "q": "¿Hay clases de español para mis hijos?",
+   "a": "Sí. La ALCE de Berna da clases de lengua y cultura españolas en el Schulhaus Lorraine y el Schulhaus Munzinger, por las tardes entre semana."
+  },
+  {
+   "q": "¿Cuánto pagaré de seguro médico?",
+   "a": "En 2027 la prima media de un adulto con franquicia 300 en la región de Berna es de 687,60 CHF al mes. Con un modelo de médico de cabecera puedes bajar a unos 569 CHF. Compara en priminfo.admin.ch."
+  },
+  {
+   "q": "¿Hay ayudas para aprender alemán?",
+   "a": "La ciudad sortea el DeutschBon, un vale de 400 CHF para cursos de alemán en grupo. La próxima inscripción abre en otoño de 2027. isa Bern también ofrece cursos de alemán."
+  }
+ ],
+ "fuentes": [
+  "https://www.bern.ch/themen/stadt-recht-und-politik/bern-in-zahlen/publikationen/2026-2030/download-2026-2030/2026-01-27-bev-2025-mm.pdf",
+  "https://www.bern.ch/themen/stadt-recht-und-politik/bern-in-zahlen/katost/01bev/jahresdaten/t-01-05-010-auslandische-wohnbevolkerung-nach.pdf",
+  "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_104/-/px-x-0102010000_104.px/",
+  "https://www.bern.ch/themen/stadt-recht-und-politik/bern-in-zahlen/publikationen/2026-2030/download-2026-2030/2026-08-11-leerwohnungszaehlung-2026-mm.pdf",
+  "https://www.bern.ch/mediencenter/medienmitteilungen/aktuell_sta/mietpreise-sind-gegenueber-dem-vorjahr-um-1-4-prozent-gestiegen/dokumente/2026-02-17-mietpreiserhebung-2025-b.pdf/download",
+  "https://flatfox.ch/de/suche/?east=7.50&west=7.33&north=46.99&south=46.91",
+  "https://www.bern.ch/themen/umzug/downloads/anmeldung-zuzug-ausland-euefta-form-abg.pdf",
+  "https://www.mylibero.ch/de/libero-abo/bern",
+  "https://www.mylibero.ch/sites/default/files/2026-11/Libero-Prospekt-2027.pdf",
+  "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf",
+  "https://opendata.swiss/de/dataset/health-insurance-premiums",
+  "https://www.sv.fin.be.ch/content/dam/sv_fin/dokumente/de/gemeindeanlagen_de_fr.xlsx",
+  "https://www.sv.fin.be.ch/de/start/themen/steuern-berechnen/steueranlagen.html",
+  "https://www.bern.ch/themen/stadt-recht-und-politik/bern-in-zahlen/katost/03arberw/aktuell/t-03-03-510i.pdf/download",
+  "https://www.admin.ch/de/newnsb/lq0JQQiEl1l5",
+  "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/12/04/45f0a220-e54b-40c9-81d3-220e2c236f52.pdf",
+  "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/12/04/97fdf2bb-921c-42d6-807a-c0a517a2bcea.pdf",
+  "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0304010000_204/-/px-x-0304010000_204.px/",
+  "https://www.exteriores.gob.es/Consulados/berna/es/Paginas/index.aspx",
+  "https://www.exteriores.gob.es/Consulados/berna/es/Consulado/Paginas/Demarcacion.aspx",
+  "https://www.eda.admin.ch/dam/de/sd-web/SliJacSmVgQb/liste-cd.pdf",
+  "https://www.kathbern.ch/region-bern/mision-catolica-de-lengua-espanola-berna",
+  "https://www.educacionfpydeportes.gob.es/suiza/alce-berna/quienes-somos/sedes-secundarias/canton-berna/ciudad-de-berna.html",
+  "https://www.educacionfpydeportes.gob.es/suiza/alce-berna/quienes-somos/sedes-secundarias/canton-berna/ciudad-de-berna/sede-lorraine.html",
+  "https://www.educacionfpydeportes.gob.es/suiza/alce-berna/quienes-somos/sedes-secundarias/canton-berna/ciudad-de-berna/sede-munzinger.html",
+  "https://www.isabern.ch",
+  "https://www.bern.ch/themen/freizeit-und-sport/sport/sportanlagen/schwimmbaeder",
+  "https://tierpark-bern.ch/baerenpark/",
+  "https://www.gurtenpark.ch",
+  "https://www.bern.ch/themen/freizeit-und-sport/veranstaltungen/grosse-events",
+  "https://www.bern.ch/themen/freizeit-und-sport/freizeit-und-kultur-gunstig-oder-gratis",
+  "https://www.bern.ch/themen/auslanderinnen-und-auslander/deutsch-lernen/deutschbon",
+  "https://www.bern.ch/themen/kinder-jugendliche-und-familie/kinderbetreuung/betreuungsgutscheine",
+  "https://www.eclf.ch",
+  "https://www.isberne.ch",
+  "https://www.post.ch/de/pages/footer/impressum",
+  "https://de.wikipedia.org/wiki/Schweizerische_Bundesbahnen",
+  "https://www.mobiliar.ch/impressum",
+  "https://www.bkw.ch/de/impressum",
+  "https://www.insel.ch/de/impressum",
+  "https://barvolver.ch",
+  "https://bern.elmexicano.ch/",
+  "https://www.bigoteverde.com",
+  "https://www.vinos-argentinos.ch",
+  "https://transport.opendata.ch",
+  "https://de.wikipedia.org/wiki/Bern"
+ ]
+}

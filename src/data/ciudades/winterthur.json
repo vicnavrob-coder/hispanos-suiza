@@ -1,0 +1,361 @@
+{
+ "slug": "winterthur",
+ "nombre": "Winterthur",
+ "canton": "Zúrich (ZH)",
+ "idioma": "Alemán (suizo-alemán en la calle)",
+ "poblacion": {
+  "valor": 122758,
+  "año": 2025,
+  "fuente": "https://daten.statistik.zh.ch/ogd/daten/ressourcen/KTZH_00002563_00005253.csv"
+ },
+ "extranjerosPct": {
+  "valor": 27.1,
+  "año": 2025,
+  "fuente": "https://daten.statistik.zh.ch/ogd/daten/ressourcen/KTZH_00002563_00005253.csv"
+ },
+ "hispanos": {
+  "texto": "En Winterthur viven 1.034 personas con nacionalidad española (finales de 2025). La estadística municipal agrupa a todo el continente americano: 981 personas, sin desglose por países. En todo el cantón de Zúrich, España es el 4 % de los 455.800 extranjeros con residencia permanente (unas 18.000 personas, 31-12-2025).",
+  "fuente": "https://daten.statistik.zh.ch/ogd/daten/ressourcen/KTZH_00002564_00005254.csv"
+ },
+ "resumen": "La sexta ciudad de Suiza y la segunda del cantón de Zúrich, con 122.758 habitantes. Está a 21-28 minutos en tren de Zúrich, con alquileres más bajos y seguro médico más barato (región 2). Es ciudad de industria, seguros y universidad (ZHAW).",
+ "descripcionLarga": "Winterthur es la opción de quien trabaja en la zona de Zúrich pero no quiere o no puede pagar los alquileres de la gran ciudad. El tren a Zürich HB tarda 21-28 minutos, el aeropuerto queda a 13-14 minutos y en el mismo abono de 1-2 zonas tienes toda la ciudad. Las primas del seguro médico son más bajas que en Zúrich: 613,70 CHF de media por adulto en 2027, frente a 671,50 CHF.\n\nNo es solo una ciudad dormitorio. Hay unos 82.000 puestos de trabajo (septiembre 2026), el 85 % en servicios. AXA Schweiz y la aseguradora médica Swica tienen aquí su sede, igual que empresas industriales con historia como Rieter, Sulzer o Burckhardt Compression. La ZHAW, la mayor escuela universitaria de ciencias aplicadas del cantón, tiene en Winterthur cinco de sus ocho departamentos.\n\nEl casco antiguo es peatonal y tiene vida de ciudad. Los barrios (Kreise) van de lo urbano a lo casi rural, con mucho bosque cerca. Es buena para familias y parejas jóvenes, y para estudiantes de la ZHAW. La vivienda también escasea (0,20 % de pisos vacíos en 2026), pero la competencia es algo menor que en Zúrich.\n\nLa comunidad hispana es pequeña (1.034 españoles), pero la Misión Católica de Lengua Española tiene oficina en la ciudad y misa cada domingo, y hay aula de ALCE. Para el consulado y casi todo lo demás vas a Zúrich. El coeficiente municipal de impuestos es más alto que en Zúrich (125 % frente a 119 %).",
+ "alquiler": {
+  "2.5hab": "1.900–2.470 CHF/mes con gastos (anuncios de 2,5 hab. en Flatfox, dic-2026, cuartil 25–75 %; mediana 2.130 CHF). La estadística municipal da una media de 1.400 CHF netos sin gastos para 2 habitaciones en los anuncios de 2021-2023.",
+  "3.5hab": "2.300–2.790 CHF/mes con gastos (anuncios de 3,5 hab. en Flatfox, dic-2026; mediana 2.550 CHF). Estadística municipal: 1.680 CHF netos para 3 habitaciones (anuncios 2021-2023).",
+  "4.5hab": "2.450–2.910 CHF/mes con gastos (anuncios de 4,5 hab. en Flatfox, dic-2026; mediana 2.750 CHF). Estadística municipal: 1.950 CHF netos para 4 habitaciones (anuncios 2021-2023).",
+  "habitacionCompartida": "740–1.000 CHF/mes (mediana 900 CHF; 79 anuncios de habitaciones en Flatfox, dic-2026)",
+  "notas": "Tasa de pisos vacíos: 0,20 % el 1 de junio de 2026 (0,18 % en 2025); en todo el cantón, 0,52 %. Es menos grave que en Zúrich (0,11 %), pero sigue siendo un mercado muy ajustado. Las cifras municipales son medias de alquiler neto (sin gastos) de los anuncios de 2021-2023; los anuncios actuales con gastos son más altos. En Suiza los 'Zimmer' cuentan el salón como habitación.",
+  "fuente": "https://daten.statistik.zh.ch/ogd/daten/ressourcen/KTZH_00003156_00006770.csv"
+ },
+ "barrios": [
+  {
+   "nombre": "Stadt (Kreis 1, centro)",
+   "perfil": "Casco antiguo peatonal, estación y zona de la antigua Sulzer junto a las vías. El barrio más caro.",
+   "paraQuien": "Gente sin coche, parejas, estudiantes de la ZHAW",
+   "alquiler3_5": "≈1.910 CHF netos (media de anuncios de 3 hab., 2021-2023)",
+   "transporte": "A pie hasta la estación"
+  },
+  {
+   "nombre": "Oberwinterthur (Kreis 2)",
+   "perfil": "El distrito más grande, al este, con estaciones propias de S-Bahn (Oberwinterthur, Hegi).",
+   "paraQuien": "Familias, presupuesto medio",
+   "alquiler3_5": "≈1.640 CHF netos (3 hab., 2021-2023)",
+   "transporte": "4-5 min en tren desde Oberwinterthur a la estación central; unos 8 min desde Hegi"
+  },
+  {
+   "nombre": "Seen (Kreis 3)",
+   "perfil": "Residencial y verde, en el sureste, cerca del bosque.",
+   "paraQuien": "Familias",
+   "alquiler3_5": "≈1.640 CHF netos (3 hab., 2021-2023)",
+   "transporte": "6-8 min en tren desde Winterthur Seen; unos 14-17 min en autobús"
+  },
+  {
+   "nombre": "Töss (Kreis 4)",
+   "perfil": "Antiguo barrio obrero al suroeste. Aquí está la sede de Rieter.",
+   "paraQuien": "Presupuesto ajustado, gente que trabaja en la zona",
+   "alquiler3_5": "≈1.540 CHF netos (3 hab., 2021-2023)",
+   "transporte": "7-9 min en autobús a la estación (Zentrum Töss)"
+  },
+  {
+   "nombre": "Veltheim (Kreis 5)",
+   "perfil": "Residencial, al norte del centro, en ladera.",
+   "paraQuien": "Familias, parejas",
+   "alquiler3_5": "≈1.640 CHF netos (3 hab., 2021-2023)",
+   "transporte": "10-13 min en autobús a la estación (Rosenberg)"
+  },
+  {
+   "nombre": "Wülflingen (Kreis 6)",
+   "perfil": "Distrito grande al noroeste, con estación propia.",
+   "paraQuien": "Familias, presupuesto medio",
+   "alquiler3_5": "≈1.580 CHF netos (3 hab., 2021-2023)",
+   "transporte": "7 min en tren desde Winterthur Wülflingen; 11-12 min en autobús"
+  },
+  {
+   "nombre": "Mattenbach (Kreis 7)",
+   "perfil": "Residencial, al sur del centro.",
+   "paraQuien": "Presupuesto ajustado, familias",
+   "alquiler3_5": "≈1.540 CHF netos (3 hab., 2021-2023)",
+   "transporte": "7 min en autobús a la estación (Deutweg)"
+  }
+ ],
+ "registro": {
+  "oficina": "Einwohnerkontrolle Winterthur (oficina de registro de habitantes, en el edificio Superblock)",
+  "direccion": "Pionierstrasse 7, 8400 Winterthur",
+  "web": "https://stadt.winterthur.ch/themen/leben-in-winterthur/wohnen-und-umzug/adressaenderung/neu-in-winterthur",
+  "plazo": "14 días desde la llegada. Antes te das de baja en tu municipio anterior. Si vienes del extranjero, vas en persona y solo en las franjas horarias reservadas para personas que llegan del extranjero (están en un PDF de la web)",
+  "documentos": [
+   "Pasaporte o DNI en vigor (original)",
+   "Contrato de alquiler o subarriendo, contrato de compra, certificado de vivienda o confirmación de entrada (Einzugsbestätigung)",
+   "Certificado de matrimonio original, si estás casado",
+   "Contrato de trabajo indefinido o de más de 3 meses, si trabajas",
+   "Certificado de estudios, si estudias",
+   "Partida de nacimiento original de los hijos, y prueba de custodia o consentimiento si los padres están separados, divorciados o no casados",
+   "Visado o permiso Schengen, si lo necesitas"
+  ],
+  "coste": "40 CHF por adulto, más las tasas de la oficina de migración del cantón de Zúrich"
+ },
+ "transporte": {
+  "red": "ZVV (Zürcher Verkehrsverbund); en la ciudad, autobuses de Stadtbus Winterthur y S-Bahn",
+  "abonoMensual": "91 CHF/mes: NetzPass personal de 1-2 zonas, que cubre toda la ciudad (la zona 120 hay que pagarla como dos zonas). Precio desde el 13-dic-2026. Si trabajas en Zúrich necesitas más zonas: el abono de todas las zonas del cantón cuesta 256 CHF.",
+  "abonoJoven": "66 CHF/mes (NetzPass Kind/Jugend, de 6 a 24 años, 1-2 zonas)",
+  "fuente": "https://www.zvv.ch/content/dam/markt/tarif-und-fahrausweiskontrolle/verbundtarif/2027/Preise%20ab%2013.12.2026.pdf",
+  "notas": "Tren desde Winterthur: aeropuerto de Zúrich 13-14 min, Zürich HB 21-28 min, Berna 1 h 28 min, Ginebra unas 3 h 20 min (horarios de dic-2026). Desde el 13-dic-2026 los billetes de varios viajes ya no tienen descuento."
+ },
+ "seguroMedico": {
+  "regionPrimas": "Región 2 del cantón de Zúrich (códigos postales 8400-8409 de la ciudad)",
+  "primaAdulto": "613,70 CHF/mes de media: adulto (26 años o más), franquicia 300, con accidentes (2027). Son unos 58 CHF menos que en la ciudad de Zúrich.",
+  "primaMasBarataAprox": "557 CHF con el modelo estándar (Krankenkasse Wädenswil). Con modelos alternativos (telemedicina, HMO) desde unos 493-496 CHF. Precios de 2027, franquicia 300, con accidentes",
+  "fuente": "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf"
+ },
+ "impuestos": {
+  "coeficienteMunicipal": "125 % (Steuerfuss municipal 2026; el gobierno municipal propone mantenerlo en 2027, presupuesto del 22-sep-2026)",
+  "comparacion": "Más alto que en la ciudad de Zúrich (119 %): con el mismo sueldo pagas algo más de impuesto municipal. El impuesto cantonal es el mismo en todo el cantón, así que solo cambia la parte municipal. Con permiso B pagas impuesto en la fuente (Quellensteuer), que ya incluye el municipal.",
+  "fuente": "https://stadt.winterthur.ch/download/media/9970/Budget%202027%20Medienmitteilung.pdf"
+ },
+ "trabajo": {
+  "sectores": [
+   "Seguros (AXA Schweiz, Swica)",
+   "Industria y maquinaria",
+   "Tecnología médica",
+   "Educación superior (ZHAW)",
+   "Sanidad",
+   "Servicios (85 % de los empleos de la ciudad)"
+  ],
+  "empleadores": [
+   {
+    "nombre": "AXA Schweiz (sede central)",
+    "sector": "Seguros"
+   },
+   {
+    "nombre": "Swica",
+    "sector": "Seguro médico"
+   },
+   {
+    "nombre": "Rieter",
+    "sector": "Maquinaria textil"
+   },
+   {
+    "nombre": "Burckhardt Compression",
+    "sector": "Compresores industriales"
+   },
+   {
+    "nombre": "Sulzer",
+    "sector": "Industria (bombas y equipos)"
+   },
+   {
+    "nombre": "Zimmer Biomet (sede para Europa, Asia y Australia)",
+    "sector": "Tecnología médica"
+   },
+   {
+    "nombre": "ZHAW (Zürcher Hochschule für Angewandte Wissenschaften)",
+    "sector": "Educación superior"
+   },
+   {
+    "nombre": "Kantonsspital Winterthur",
+    "sector": "Sanidad"
+   }
+  ],
+  "paro": {
+   "valor": "2,9 %",
+   "fecha": "noviembre 2026",
+   "ambito": "cantón de Zúrich (Suiza: 3,1 %)",
+   "fuente": "https://www.zh.ch/de/news-uebersicht/medienmitteilungen/2026/12/arbeitslosenquote-liegt-weiterhin-bei-2-9-prozent.html"
+  },
+  "salarioMediano": {
+   "valor": "7.500 CHF/mes brutos (a jornada completa)",
+   "ambito": "cantón de Zúrich",
+   "año": 2024,
+   "fuente": "https://www.zh.ch/de/news-uebersicht/mitteilungen/2026/politik-staat/statistik/gruende-fuer-das-hohe-lohnniveau-im-kanton-zuerich-.html"
+  },
+  "consejos": [
+   "Busca trabajo en Winterthur y en Zúrich a la vez: con 21-28 minutos de tren, mucha gente vive aquí y trabaja allí.",
+   "En la industria (Rieter, Sulzer, Burckhardt) y en la sanidad piden alemán. En los puestos técnicos o de investigación de empresas internacionales a veces basta con inglés.",
+   "La ZHAW tiene en Winterthur cinco de sus ocho departamentos: si quieres estudiar o reciclarte (ingeniería, gestión, sanidad), es la opción más cercana.",
+   "Si te quedas sin trabajo, inscríbete cuanto antes en la oficina de empleo RAV del cantón.",
+   "Con contrato de hasta 3 meses (ciudadanos UE/AELC) no te inscribes en el registro: la empresa hace el procedimiento de notificación (Meldeverfahren)."
+  ]
+ },
+ "comunidad": {
+  "consuladoEspana": {
+   "nombre": "Consulado General de España en Zúrich",
+   "direccion": "Riedtlistrasse 17, 8006 Zürich. Lunes a viernes, 8:00-13:30",
+   "web": "https://www.exteriores.gob.es/Consulados/zurich/es/Consulado/Paginas/Horario%2C-Localizacion-y-Contacto.aspx",
+   "nota": "En Winterthur no hay consulado. Te corresponde el de Zúrich, que atiende a todo el cantón de Zúrich y a gran parte de la Suiza alemana e italiana."
+  },
+  "consuladosLatam": [
+   {
+    "pais": "Perú",
+    "tipo": "consulado general (no hay consulado en Zúrich ni en Winterthur)",
+    "ciudad": "Ginebra",
+    "web": "https://www.ipcc.ch/site/assets/uploads/2025/09/Peru-Directory-Consulates-and-Consular-Sections.pdf"
+   }
+  ],
+  "misionCatolicaEspanol": {
+   "nombre": "Misión Católica de Lengua Española (oficina de Winterthur)",
+   "direccion": "Laboratoriumstrasse 5, 8400 Winterthur. Misa los domingos a las 16:00 en St. Peter & Paul (Tellstrasse 7), y el tercer viernes de cada mes a las 19:00 en su cripta",
+   "web": "https://www.misioncatolica.ch/horarios-de-misas"
+  },
+  "alce": "Sí. La ALCE de Zúrich tiene aula en Winterthur (curso 2025-2026). Son clases gratuitas para alumnos de 7 a 18 años con nacionalidad española o hijos de españoles: hora y media presencial y hora y media en línea por semana. La inscripción va del 15 de febrero al 31 de marzo. Contacto: alce.zurich@educacion.gob.es.",
+  "asociaciones": [
+   {
+    "nombre": "Animación Comunitaria Winterthur (Misión Católica)",
+    "web": "https://www.misioncatolica.ch/sobre-nosotros/grupos",
+    "que": "Organiza las actividades de la comunidad hispana en Winterthur desde 2007-2008. Sus miembros son de distintos países"
+   },
+   {
+    "nombre": "Mayores Winterthur y Adoración Winterthur (Misión Católica)",
+    "web": "https://www.misioncatolica.ch/sobre-nosotros/grupos",
+    "que": "Grupos de mayores y de oración en español en la ciudad"
+   }
+  ],
+  "tiendas": [
+   {
+    "nombre": "Latinoshop",
+    "direccion": "Tienda online con almacén en Rapperswil (envía a toda Suiza)",
+    "web": "https://www.latinoshop.ch",
+    "que": "Comida y bebida latinoamericana"
+   },
+   {
+    "nombre": "Bodega Española (en Zúrich)",
+    "direccion": "Münstergasse 15, 8001 Zürich",
+    "web": "https://www.bodega-espanola.ch",
+    "que": "Restaurante de tapas con tienda de productos y vinos españoles; no hemos encontrado una tienda española comprobada en Winterthur"
+   }
+  ]
+ },
+ "colegios": {
+  "publico": "La escuela pública (Volksschule) es gratuita y se da en alemán. Dura 11 años: 2 de Kindergarten obligatorio, primaria y secundaria. Entran al Kindergarten los niños que tienen 4 años el 31 de julio, y el curso empieza a mediados de agosto. Hay apoyo de alemán como segunda lengua (DaZ). Guardería (Kita): el precio depende de los días y de los ingresos. La ciudad paga parte si los ingresos imponibles de los padres más el 10 % del patrimonio no pasan de 105.745 CHF y trabajáis o estudiáis. La ayuda se pide a través de la Kita, como mínimo dos semanas antes de empezar.",
+  "internacionales": [
+   {
+    "nombre": "Zurich International School (campus de Adliswil y Wädenswil)",
+    "web": "https://www.zis.ch"
+   },
+   {
+    "nombre": "Inter-Community School Zurich (Zumikon)",
+    "web": "https://www.icsz.ch"
+   },
+   {
+    "nombre": "SIS Swiss International School (bilingüe; sedes de Zürich y Männedorf)",
+    "web": "https://www.swissinternationalschool.ch"
+   }
+  ]
+ },
+ "costeMensual": {
+  "personaSola": {
+   "alquiler": 2130,
+   "seguroMedico": 614,
+   "transporte": 91,
+   "comida": 500,
+   "otros": 400,
+   "total": 3735
+  },
+  "familia4": {
+   "alquiler": 2750,
+   "seguroMedico": 1523,
+   "transporte": 182,
+   "comida": 1200,
+   "guarderia": null,
+   "otros": 700,
+   "total": 6355
+  },
+  "notas": "Alquiler: mediana de los anuncios de Flatfox (dic-2026) con gastos, 2,5 hab. para una persona y 4,5 hab. para la familia. Seguro: prima media de 2027 en la región 2 (613,70 CHF por adulto y 147,80 CHF por niño, franquicia 300); con un modelo alternativo pagas menos. Transporte: NetzPass de 1-2 zonas a 91 CHF por adulto (solo la ciudad; si trabajas en Zúrich, el abono cuesta más). Los menores de 6 años viajan gratis. Comida y otros (teléfono, internet, seguro de hogar y responsabilidad civil, canon Serafe, ocio básico): estimación propia según precios de supermercado (Migros/Coop), no es una estadística oficial. Guardería: sin dato; depende de los días y de los ingresos (la ciudad tiene una calculadora, Beitragsrechner). El total de la familia no incluye la guardería."
+ },
+ "clima": "Clima parecido al de Zúrich, porque está a solo 20 km. En la estación de Winterthur-Seen caen unos 1.039 mm de lluvia al año. Winterthur no tiene estación de temperatura propia: en la de Kloten, la más cercana, julio ronda los 19 °C de media. En otoño e invierno hay muchos días grises de niebla alta.",
+ "ocio": [
+  "Albanifest: la mayor fiesta de Winterthur, del 25 al 27 de junio de 2027 en el casco antiguo, con unas 70 asociaciones locales, conciertos gratis y feria.",
+  "Musikfestwochen: del 11 al 22 de agosto de 2027. Del 11 al 19 de agosto todos los conciertos son gratis (con colecta); solo el último fin de semana en la Steinberggasse es de pago.",
+  "Swiss Science Center Technorama: el museo más visitado de la ciudad, con experimentos para tocar. Ideal con niños.",
+  "Museos de arte: Kunst Museum Winterthur, la colección Oskar Reinhart «Am Römerholz» y el Fotomuseum.",
+  "Misa y comunidad en español los domingos a las 16:00 en St. Peter & Paul (Tellstrasse 7)."
+ ],
+ "erroresTipicos": [
+  "Ir al registro a cualquier hora: si vienes del extranjero, solo te atienden en las franjas horarias para personas del extranjero (están en la web de la ciudad).",
+  "Comprar el abono de 1 zona: la zona 120 de la ciudad hay que pagarla como 1-2 zonas.",
+  "Pensar que el abono de la ciudad sirve para ir a trabajar a Zúrich: necesitas un abono de más zonas.",
+  "No pedir a tiempo la ayuda de la ciudad para la guardería: hay que pedirla al menos dos semanas antes de empezar y no se paga con efecto retroactivo.",
+  "Buscar seguro médico con precios de Zúrich: Winterthur está en la región 2 y pagas unos 58 CHF menos al mes por adulto."
+ ],
+ "pros": [
+  "A 21-28 minutos de Zürich HB y a 13-14 del aeropuerto",
+  "Alquileres más bajos y algo menos de competencia que en Zúrich (0,20 % de pisos vacíos frente a 0,11 %)",
+  "Seguro médico más barato que en Zúrich (región 2: 613,70 CHF de media en 2027)",
+  "Trabajo propio en seguros, industria, tecnología médica y en la ZHAW",
+  "Casco antiguo peatonal, mucha vida cultural y fiestas gratis en verano"
+ ],
+ "contras": [
+  "Coeficiente municipal de impuestos más alto que en Zúrich (125 % frente a 119 %)",
+  "Comunidad hispana pequeña: el consulado y la mayoría de servicios están en Zúrich",
+  "La vivienda sigue escaseando: 0,20 % de pisos vacíos (2026)",
+  "No hemos encontrado ningún colegio internacional en la propia ciudad: los que hemos comprobado están en la zona de Zúrich"
+ ],
+ "faqs": [
+  {
+   "q": "¿Cuánto se tarda de Winterthur a Zúrich?",
+   "a": "Entre 21 y 28 minutos en tren hasta Zürich HB, y 13-14 minutos hasta el aeropuerto. Hay trenes cada pocos minutos."
+  },
+  {
+   "q": "¿Es más barato vivir en Winterthur que en Zúrich?",
+   "a": "Sí, en alquiler y en seguro. Un 3,5 habitaciones anunciado cuesta de mediana 2.550 CHF con gastos, frente a 3.020 CHF en Zúrich (Flatfox, dic-2026). El seguro médico cuesta unos 58 CHF menos al mes por adulto. En cambio, el impuesto municipal es algo más alto (125 % frente a 119 %)."
+  },
+  {
+   "q": "¿Dónde me registro al llegar?",
+   "a": "En la Einwohnerkontrolle, Pionierstrasse 7, en los 14 días siguientes a tu llegada. Si vienes del extranjero, vas en persona en las franjas horarias reservadas para ello. Cuesta 40 CHF por adulto más las tasas de migración."
+  },
+  {
+   "q": "¿Hay misa en español en Winterthur?",
+   "a": "Sí. La Misión Católica de Lengua Española celebra misa cada domingo a las 16:00 en St. Peter & Paul (Tellstrasse 7) y tiene oficina en la Laboratoriumstrasse 5."
+  },
+  {
+   "q": "¿Qué consulado de España me corresponde?",
+   "a": "El Consulado General de España en Zúrich, en la Riedtlistrasse 17. Abre de lunes a viernes de 8:00 a 13:30."
+  },
+  {
+   "q": "¿Mis hijos pueden aprender español en Winterthur?",
+   "a": "Sí. La ALCE de Zúrich tiene un aula en Winterthur, con clases gratuitas de 7 a 18 años para hijos de españoles. La inscripción va del 15 de febrero al 31 de marzo."
+  }
+ ],
+ "fuentes": [
+  "https://daten.statistik.zh.ch/ogd/daten/ressourcen/KTZH_00001823_00003360.csv",
+  "https://daten.statistik.zh.ch/ogd/daten/ressourcen/KTZH_00002563_00005253.csv",
+  "https://daten.statistik.zh.ch/ogd/daten/ressourcen/KTZH_00002564_00005254.csv",
+  "https://daten.statistik.zh.ch/ogd/daten/ressourcen/KTZH_00003156_00006770.csv",
+  "https://de.wikipedia.org/wiki/Winterthur",
+  "https://exteriores.gob.es/Consulados/zurich/es/Consulado/Paginas/Consulado.aspx",
+  "https://flatfox.ch",
+  "https://hingehen.albanifest.ch/",
+  "https://parlament.winterthur.ch/_doc/6122695",
+  "https://stadt.winterthur.ch/download/media/9970/Budget%202027%20Medienmitteilung.pdf",
+  "https://stadt.winterthur.ch/services/staedtischer-beitrag-fuer-die-kinderbetreuung-kitas-und-tagesfamilien-beantragen",
+  "https://stadt.winterthur.ch/themen/leben-in-winterthur/wohnen-und-umzug/adressaenderung/neu-in-winterthur",
+  "https://stadt.winterthur.ch/themen/schule-familie/kinderbetreuung-unterstuetzung/kita-tagesfamilie",
+  "https://transport.opendata.ch",
+  "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf",
+  "https://www.bodega-espanola.ch",
+  "https://www.burckhardtcompression.com/contact/",
+  "https://www.educacionfpydeportes.gob.es/suiza/ca/dam/jcr:6c1b44fc-c43f-4ac9-b210-ad5e61c484be/profesorado-2025-2026.pdf",
+  "https://www.exteriores.gob.es/Consulados/zurich/es/Consulado/Paginas/Horario%2C-Localizacion-y-Contacto.aspx",
+  "https://www.icsz.ch",
+  "https://www.ipcc.ch/site/assets/uploads/2025/09/Peru-Directory-Consulates-and-Consular-Sections.pdf",
+  "https://www.latinoshop.ch",
+  "https://www.misioncatolica.ch",
+  "https://www.misioncatolica.ch/horarios-de-misas",
+  "https://www.misioncatolica.ch/sobre-nosotros/grupos",
+  "https://www.musikfestwochen.ch/infos/festivalalinfos/",
+  "https://www.priminfo.admin.ch/de/praemien",
+  "https://www.priminfo.admin.ch/downloads/wegweiser_ZH-2027.pdf",
+  "https://www.rieter.com/contact",
+  "https://www.stadt-zuerich.ch/de/aktuell/medienmitteilungen/2026/09/stadtrat-investiert-weiter-in-lebensqualitaet-und-sichert-langfristige-finanzielle-handlungsfaehigkeit-der-stadt.html",
+  "https://www.suedostschweiz.ch/schweiz-und-welt/bevoelkerung-in-winterthur-waechst-wegen-hausabbruechen-weniger-stark-1524993",
+  "https://www.swissinternationalschool.ch",
+  "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/organisation/sicherheitsdirektion/migrationsamt/zahlen_und_fakten_2025.pdf",
+  "https://www.zh.ch/de/bildung/schulen/volksschule.html",
+  "https://www.zh.ch/de/bildung/schulen/volksschule/kindergarten.html",
+  "https://www.zh.ch/de/news-uebersicht/medienmitteilungen/2026/08/leerwohnungsziffer-bleibt-tief.html",
+  "https://www.zh.ch/de/news-uebersicht/medienmitteilungen/2026/12/arbeitslosenquote-liegt-weiterhin-bei-2-9-prozent.html",
+  "https://www.zh.ch/de/news-uebersicht/mitteilungen/2026/politik-staat/statistik/gruende-fuer-das-hohe-lohnniveau-im-kanton-zuerich-.html",
+  "https://www.zhaw.ch/de/ueber-uns/",
+  "https://www.zis.ch",
+  "https://www.zvv.ch/content/dam/markt/tarif-und-fahrausweiskontrolle/verbundtarif/2027/Preise%20ab%2013.12.2026.pdf",
+  "https://www.zvv.ch/zvv/de/abos-und-tickets/abos/netzpass.html"
+ ]
+}

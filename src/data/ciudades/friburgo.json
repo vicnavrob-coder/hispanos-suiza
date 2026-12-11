@@ -1,0 +1,337 @@
+{
+ "slug": "friburgo",
+ "nombre": "Friburgo (Fribourg / Freiburg)",
+ "canton": "Friburgo (FR)",
+ "idioma": "Francés y alemán (ciudad bilingüe; en la calle domina el francés)",
+ "poblacion": {
+  "valor": 42715,
+  "año": 2025,
+  "fuente": "https://www.ville-fribourg.ch/sites/default/files/inline-files/Rapport%20de%20gestion%202025_F.pdf"
+ },
+ "extranjerosPct": {
+  "valor": 41.1,
+  "año": 2025,
+  "fuente": "https://www.ville-fribourg.ch/sites/default/files/inline-files/Rapport%20de%20gestion%202025_F_Compl%C3%A9ments.pdf"
+ },
+ "hispanos": {
+  "texto": "En la ciudad, el 1,86 % de los residentes tiene nacionalidad española (unas 795 personas a finales de 2025) y el 3,69 % tiene el español como lengua materna. La ciudad no publica cifras de latinoamericanos por país.",
+  "fuente": "https://www.ville-fribourg.ch/sites/default/files/inline-files/Rapport%20de%20gestion%202025_F_Compl%C3%A9ments.pdf"
+ },
+ "resumen": "Ciudad universitaria y bilingüe sobre el río Sarine, a 23–32 minutos de Berna y menos de una hora de Lausana en tren. Alquileres claramente más bajos que en el Lemán y paro cantonal bajo (2,6 %), con un casco medieval donde se vive de verdad.",
+ "descripcionLarga": "Friburgo es la capital del cantón del mismo nombre, en la frontera entre la Suiza francesa y la alemana. La ciudad es oficialmente bilingüe: el 47,7 % de los vecinos tiene el francés como lengua materna y el 11,3 % el alemán, y la ciudad está reforzando sus clases en alemán (2026). Para un hispanohablante, esto significa que puedes empezar con francés y tener el alemán como segunda baza.\n\nEs una ciudad de estudiantes: la Universidad de Friburgo, la escuela de ingeniería HEIA-FR y otras escuelas superiores llenan el barrio de Pérolles. El 35 % de las viviendas de la ciudad tiene 1 o 2 piezas, una proporción propia de ciudades mucho más grandes. Los grandes empleadores son el sector público, el hospital (HFR), la universidad, la banca cantonal, los transportes TPF y la industria alimentaria de la aglomeración (Cremo, en Villars-sur-Glâne).\n\nVa bien a quien trabaja en Berna o Lausana y quiere pagar menos alquiler: con el tren a Berna en poco más de 20 minutos, mucha gente vive aquí y trabaja allí. También a familias que buscan una ciudad tranquila con escuela en francés o alemán. A cambio, la oferta de ocio es la de una ciudad de 43.000 habitantes y el impuesto municipal podría subir en 2027.\n\nLa comunidad hispana es pequeña pero tiene puntos de encuentro: la Misión Católica de Lengua Española celebra misa cada domingo en la iglesia de Saint-Pierre y la ALCE da clases los miércoles en el Collège Gambach. Para los trámites consulares españoles se va a Berna, no a Ginebra.",
+ "alquiler": {
+  "2.5hab": "1.420–1.640 CHF/mes (mediana 1.520)",
+  "3.5hab": "1.630–1.920 CHF/mes (mediana 1.730)",
+  "4.5hab": "1.850–2.310 CHF/mes (mediana 2.010)",
+  "habitacionCompartida": "600–800 CHF/mes (mediana 680)",
+  "notas": "Rangos = cuartil 25–75 de los anuncios activos en Flatfox en la ciudad de Friburgo el 11-dic-2026, alquiler bruto con gastos, sin pisos amueblados ni temporales (muestras: 42 pisos de 2,5 piezas, 83 de 3,5, 37 de 4,5 y 21 habitaciones). El mercado está tenso pero menos que en el Lemán: la tasa de vacantes de alquiler en la ciudad era del 1,02 % en junio de 2025 (datos de la ciudad), y en el cantón los alquileres de oferta subieron un 2,9 % en un año (1T 2026, BCF). Las habitaciones para estudiantes se alquilan de media por 491 CHF (Immolab, 2024).",
+  "fuente": "https://flatfox.ch/api/v1/public-listing/"
+ },
+ "barrios": [
+  {
+   "nombre": "Bourg (casco antiguo)",
+   "perfil": "El centro histórico alrededor de la catedral de Saint-Nicolas. Edificios antiguos, calles empedradas y poca oferta.",
+   "paraQuien": "Quien quiere vivir en el centro y sin coche",
+   "alquiler3_5": null,
+   "transporte": "Tilleul/Cathédrale–estación: 6–7 min en bus"
+  },
+  {
+   "nombre": "Auge y Neuveville (Basse-Ville)",
+   "perfil": "La ciudad baja, junto al río Sarine. Barrios medievales con mucha vida de barrio. La Neuveville se une a la ciudad alta por el funicular.",
+   "paraQuien": "Parejas y gente sin coche",
+   "alquiler3_5": null,
+   "transporte": "Auge–estación: 10–13 min en bus"
+  },
+  {
+   "nombre": "Pérolles",
+   "perfil": "Gran avenida al sur de la estación, con la universidad (Pérolles), la HEIA-FR y la oficina de la Misión española (Bd de Pérolles 38). Muchos estudios y pisos compartidos.",
+   "paraQuien": "Estudiantes y jóvenes",
+   "alquiler3_5": null,
+   "transporte": "Charmettes–estación: 6 min; Université–estación: 8–10 min"
+  },
+  {
+   "nombre": "Beauregard / Vignettaz",
+   "perfil": "Barrios residenciales al oeste de la estación, con escuelas como la de la Vignettaz.",
+   "paraQuien": "Familias",
+   "alquiler3_5": null,
+   "transporte": "Beauregard–estación: 7–11 min en bus"
+  },
+  {
+   "nombre": "Schoenberg",
+   "perfil": "Barrio grande en la otra orilla del Sarine, conectado por el puente de la Poya. Barrio muy poblado y diverso.",
+   "paraQuien": "Presupuesto ajustado y familias",
+   "alquiler3_5": null,
+   "transporte": "Schoenberg Dunant–estación: 14 min en bus"
+  },
+  {
+   "nombre": "Jura / Torry",
+   "perfil": "Barrios del norte de la ciudad, residenciales y tranquilos.",
+   "paraQuien": "Familias",
+   "alquiler3_5": null,
+   "transporte": "Jura Chassotte–estación: 10–13 min"
+  },
+  {
+   "nombre": "Villars-sur-Glâne",
+   "perfil": "Municipio pegado al oeste de la ciudad. Allí está la sede de Cremo.",
+   "paraQuien": "Familias",
+   "alquiler3_5": "1.640–1.860 CHF (3–4 piezas)",
+   "transporte": "Moncor–estación de Friburgo: 11–12 min"
+  },
+  {
+   "nombre": "Marly",
+   "perfil": "Municipio residencial al sur de la ciudad.",
+   "paraQuien": "Familias",
+   "alquiler3_5": "1.535–2.135 CHF (3–4 piezas)",
+   "transporte": "Marly Gérine–estación: 15–16 min"
+  }
+ ],
+ "registro": {
+  "oficina": "Contrôle des habitants de la Ville de Fribourg (registro de habitantes)",
+  "direccion": "Rue Saint-Pierre 10, 1700 Fribourg. Tel. 026 351 71 31. Antes, si no eres suizo, tienes que pasar por el SPOMI (Service de la population et des migrants), Route d'Englisberg 11, 1763 Granges-Paccot",
+  "web": "https://www.ville-fribourg.ch/controle-habitants",
+  "plazo": "14 días desde la llegada",
+  "documentos": [
+   "Pasaporte o documento de identidad",
+   "Permiso de residencia o formulario de declaración de llegada del SPOMI",
+   "Tarjeta del seguro médico",
+   "Libro de familia o partidas de nacimiento de los hijos",
+   "Contrato de alquiler o formulario de colocation (piso compartido)",
+   "Para trabajadores, el SPOMI pide además un certificado del empleador con la fecha de inicio, la duración del contrato y el porcentaje de jornada"
+  ],
+  "coste": "20 CHF por adulto (tasa municipal). El permiso de residencia del SPOMI se cobra aparte."
+ },
+ "transporte": {
+  "red": "Frimobil (comunidad tarifaria de Friburgo, buses TPF). La ciudad es la zona 10.",
+  "abonoMensual": "74 CHF en 2ª clase para adultos, 1 zona (desde el 13-dic-2026; antes 71 CHF). La zona 10 cubre la ciudad de Friburgo.",
+  "abonoJoven": "54 CHF al mes (junior, 1 zona)",
+  "fuente": "https://www.bls.ch/fr/fahren/fahrausweise/abonnemente/frimobil",
+  "notas": "Tiempos de tren desde Friburgo (horario del 15-dic-2026): Berna 23–32 min, Lausana 46–68 min, Zúrich 1 h 25, Ginebra 1 h 28–1 h 38, aeropuerto de Ginebra 1 h 40–1 h 48. Hay un funicular entre la Neuveville y Saint-Pierre. El desnivel entre la ciudad alta y la baja también aquí es fuerte."
+ },
+ "seguroMedico": {
+  "regionPrimas": "Región I (distrito de la Sarine, donde está la ciudad)",
+  "primaAdulto": "640,30 CHF/mes: prima media de un adulto en la región 1 de Friburgo, franquicia de 300 CHF y con accidentes (2027). La media del cantón (todas las edades) sube un 5,2 %.",
+  "primaMasBarataAprox": "593,30 CHF/mes (la prima estándar más baja de la región I, adulto, franquicia de 300 CHF y con accidentes, 2027; la más cara es de 699,70 CHF)",
+  "fuente": "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf"
+ },
+ "impuestos": {
+  "coeficienteMunicipal": "80 % (2025–2026). El 9-dic-2026 el ejecutivo municipal propuso subirlo al 82 % para 2027; a esa fecha el Conseil général (pleno municipal) aún no lo había votado.",
+  "comparacion": "Está en la media del cantón: el municipio medio está en el 79,4 % y Friburgo ocupa el puesto 53 de 119 (2025). Villars-sur-Glâne, Marly o Givisiez tienen coeficientes propios: compáralos antes de elegir dónde vivir. No es comparable directamente con el 78,5 % de Lausana, porque cada cantón calcula sobre una base distinta.",
+  "fuente": "https://www.raiffeisen.ch/rch/fr/clients-prives/logement-et-hypotheques/informations-commune.fribourg.html"
+ },
+ "trabajo": {
+  "sectores": [
+   "Administración pública cantonal",
+   "Enseñanza superior (universidad, HES-SO)",
+   "Sanidad",
+   "Industria alimentaria y láctea",
+   "Transporte",
+   "Banca"
+  ],
+  "empleadores": [
+   {
+    "nombre": "Estado de Friburgo (administración cantonal)",
+    "sector": "Administración pública"
+   },
+   {
+    "nombre": "HFR – hôpital fribourgeois",
+    "sector": "Sanidad"
+   },
+   {
+    "nombre": "Universidad de Friburgo",
+    "sector": "Enseñanza e investigación"
+   },
+   {
+    "nombre": "HEIA-FR (escuela de ingeniería y arquitectura, HES-SO)",
+    "sector": "Enseñanza superior"
+   },
+   {
+    "nombre": "TPF – Transports publics fribourgeois (Givisiez)",
+    "sector": "Transporte"
+   },
+   {
+    "nombre": "Banque Cantonale de Fribourg (BCF)",
+    "sector": "Banca"
+   },
+   {
+    "nombre": "Cremo (Villars-sur-Glâne)",
+    "sector": "Industria láctea"
+   }
+  ],
+  "paro": {
+   "valor": "2,6 %",
+   "fecha": "noviembre 2026",
+   "ambito": "cantón de Friburgo (en el distrito de la Sarine, 3,5 %)",
+   "fuente": "https://www.fr.ch/deef/spe/actualites/chomage-en-hausse-dans-le-canton-de-fribourg-en-novembre-2026-a-26"
+  },
+  "salarioMediano": {
+   "valor": null,
+   "ambito": null,
+   "año": null,
+   "fuente": null
+  },
+  "consejos": [
+   "Si hablas francés y alemán, tienes ventaja: la administración, el hospital y la universidad valoran mucho el bilingüismo.",
+   "Busca también en Berna: está a 23–32 minutos en tren y tiene un mercado laboral mucho mayor (en alemán).",
+   "La universidad y las escuelas superiores contratan personal de investigación y administración. Mira sus páginas de empleo.",
+   "Si estás en paro, inscríbete en el Service public de l'emploi (SPE) del cantón."
+  ]
+ },
+ "comunidad": {
+  "consuladoEspana": {
+   "nombre": "Consulado General de España en Berna",
+   "direccion": "Marienstrasse 12, 3005 Berna. Tel. 031 356 22 20",
+   "web": "https://exteriores.gob.es/Consulados/berna/es/Consulado/Paginas/Horario,-Localizacion-y-Contacto.aspx",
+   "nota": "Friburgo depende del consulado de Berna, no del de Ginebra. Atiende de lunes a viernes de 8:30 a 13:30 y dos sábados al mes con cita."
+  },
+  "consuladosLatam": [
+   {
+    "pais": "Colombia",
+    "tipo": "consulado (en la sede de la embajada)",
+    "ciudad": "Berna",
+    "web": "https://berna.consulado.gov.co/"
+   },
+   {
+    "pais": "Chile",
+    "tipo": "consulado",
+    "ciudad": "Berna",
+    "web": "https://www.chile.gob.cl/berna"
+   },
+   {
+    "pais": "Perú",
+    "tipo": "consulado general",
+    "ciudad": "Ginebra",
+    "web": "https://www.gob.pe/consulado-del-peru-en-ginebra"
+   }
+  ],
+  "misionCatolicaEspanol": {
+   "nombre": "Misión Católica de Lengua Española de Friburgo",
+   "direccion": "Oficina: Boulevard de Pérolles 38, 1700 Fribourg (tel. 026 426 34 80). Misa en español los domingos y festivos a las 11:00 en la iglesia de Saint-Pierre, Avenue Jean-Gambach 6",
+   "web": "https://www.cath-fr.ch/region-diocesaine/mission-catholique-de-langue-espagnole/"
+  },
+  "alce": "Sí. La ALCE de Berna da clases en Friburgo en el curso 2026-2027, en el Collège Gambach (Avenue Louis-Weck-Reynold 9). Son los miércoles: niveles A1–B1.1 de 16:00 a 17:30, B1.2–B2.2 de 17:30 a 19:00 y C1 de 19:00 a 20:30. Fuente: https://www.educacionfpydeportes.gob.es/suiza/alce-berna/quienes-somos/sedes-secundarias/canton-friburgo/friburgo.html",
+  "asociaciones": [],
+  "tiendas": []
+ },
+ "colegios": {
+  "publico": "La escuela pública es gratuita y en la ciudad la hay en francés y en alemán; en 2026 se están reforzando las clases en alemán. La primaria va de 1H a 8H (empieza a los 4 años, según el sistema HarmoS) y sigue el ciclo de orientación (CO), por ejemplo en el CO du Belluard y el CO de Jolimont. La ciudad tiene accueil extrascolaire (AES) para escolares y servicio de accueil extrafamilial (guarderías) desde el nacimiento hasta los 12 años.",
+  "internacionales": [
+   {
+    "nombre": "International School of Berne (Gümligen, cerca de Berna; no hay colegio internacional verificado en Friburgo)",
+    "web": "https://www.isberne.ch"
+   }
+  ]
+ },
+ "costeMensual": {
+  "personaSola": {
+   "alquiler": 1520,
+   "seguroMedico": 640,
+   "transporte": 74,
+   "comida": 600,
+   "otros": 400,
+   "total": 3234
+  },
+  "familia4": {
+   "alquiler": 2010,
+   "seguroMedico": 1585,
+   "transporte": 148,
+   "comida": 1300,
+   "guarderia": null,
+   "otros": 700,
+   "total": 5743
+  },
+  "notas": "Alquiler: mediana de Flatfox de un 2,5 piezas (persona sola) y de un 4,5 piezas (familia). Seguro: primas medias de 2027 en la región 1 de Friburgo (adulto 640,30; niño 152,20). Familia = 2 adultos y 2 niños. Transporte: abono Frimobil de la zona 10 para adulto (74 CHF), uno por adulto. Comida (600 y 1.300) y otros (400 y 700: teléfono, internet, canon Serafe, ocio) son estimaciones propias para hacer la compra en Migros o Coop, no cifras oficiales. Guardería: sin dato, porque la tarifa depende de los ingresos; el total de la familia no la incluye. No se incluyen los impuestos. Si trabajas en Berna, suma un abono de tren."
+ },
+ "clima": "Más frío que el Lemán. En la estación de MeteoSwiss de Grangeneuve (Posieux), junto a la ciudad, la media de enero es de 0,5 °C y la de julio de 18,6 °C (1991–2020), con unos 990 mm de lluvia al año. En invierno son frecuentes los días grises de niebla alta sobre la meseta.",
+ "ocio": [
+  "La Saint-Nicolas, la fiesta grande de la ciudad, a principios de diciembre (en 2026, del 4 al 6), con desfile por el casco antiguo",
+  "Festival Les Georges, de música, del 12 al 17 de julio de 2027 en el centro",
+  "Belluard Bollwerk, festival de artes escénicas en la fortaleza del Belluard",
+  "Conciertos en la sala Fri-Son",
+  "Subir en el funicular de la Neuveville y pasear por la Basse-Ville y las orillas del Sarine",
+  "Subir a la torre de la catedral de Saint-Nicolas para ver la ciudad"
+ ],
+ "erroresTipicos": [
+  "Ir directo al Contrôle des habitants. Si no eres suizo, primero tienes que pasar por el SPOMI, en Granges-Paccot, y luego por el registro municipal.",
+  "Buscar el consulado español en Ginebra. A Friburgo le corresponde el de Berna (Marienstrasse 12).",
+  "Pensar que basta con el francés para todo. Muchas ofertas de la ciudad y casi todas las de Berna piden alemán.",
+  "Calcular los impuestos con el coeficiente actual: la ciudad propone subirlo del 80 % al 82 % en 2027.",
+  "Olvidar que la ciudad tiene cuestas fuertes entre la ciudad alta y la Basse-Ville."
+ ],
+ "pros": [
+  "Alquileres claramente más bajos que en Lausana o Ginebra",
+  "Paro cantonal bajo (2,6 %)",
+  "Berna a 23–32 minutos y Lausana a menos de una hora en tren",
+  "Ciudad bilingüe: ocasión de aprender francés y alemán",
+  "Ambiente universitario y casco medieval habitado"
+ ],
+ "contras": [
+  "Comunidad hispana pequeña y casi sin asociaciones propias",
+  "Inviernos más fríos y grises que en el Lemán",
+  "Ocio limitado al de una ciudad de 43.000 habitantes",
+  "Posible subida del impuesto municipal en 2027",
+  "Pocas opciones de colegio internacional en la ciudad"
+ ],
+ "faqs": [
+  {
+   "q": "¿Friburgo es francófona o germanófona?",
+   "a": "Las dos cosas: es oficialmente bilingüe. El 47,7 % de los vecinos tiene el francés como lengua materna y el 11,3 % el alemán. Hay escuelas públicas en ambos idiomas."
+  },
+  {
+   "q": "¿Qué consulado español me corresponde?",
+   "a": "El Consulado General de España en Berna (Marienstrasse 12, 3005 Berna), que cubre Berna, Basilea, Friburgo, Jura, Neuchâtel y Soleura."
+  },
+  {
+   "q": "¿Cómo me registro al llegar?",
+   "a": "Si no eres suizo, primero pasas por el SPOMI (Route d'Englisberg 11, Granges-Paccot) y después, en un plazo de 14 días, por el Contrôle des habitants (Rue Saint-Pierre 10). La tasa municipal es de 20 CHF por adulto."
+  },
+  {
+   "q": "¿Puedo vivir en Friburgo y trabajar en Berna?",
+   "a": "Sí, es muy habitual. El tren tarda entre 23 y 32 minutos. Ten en cuenta que el abono Frimobil de la zona 10 solo cubre la ciudad: para ir a Berna necesitas un abono de tren aparte."
+  },
+  {
+   "q": "¿Cuánto cuesta un piso de 3,5 piezas?",
+   "a": "En diciembre de 2026, la mitad de los anuncios de Flatfox en la ciudad estaba entre 1.630 y 1.920 CHF al mes con gastos (mediana: 1.730 CHF)."
+  },
+  {
+   "q": "¿Hay misa y clases de español?",
+   "a": "Sí. Hay misa en español los domingos a las 11:00 en Saint-Pierre (Misión Católica de Lengua Española) y clases ALCE para niños los miércoles en el Collège Gambach."
+  }
+ ],
+ "fuentes": [
+  "https://www.ville-fribourg.ch/sites/default/files/inline-files/Rapport%20de%20gestion%202025_F.pdf",
+  "https://www.ville-fribourg.ch/sites/default/files/inline-files/Rapport%20de%20gestion%202025_F_Compl%C3%A9ments.pdf",
+  "https://flatfox.ch/api/v1/public-listing/",
+  "https://www.bcf.ch/sites/default/files/medias/documents/perspectives-fribourg-2026.pdf",
+  "https://www.ville-fribourg.ch/sites/default/files/inline-files/Postulat162_Rapportfinal_Besoins%20logements%20estudiantins.pdf",
+  "https://www.ville-fribourg.ch/controle-habitants",
+  "https://www.unifr.ch/welcomecenter/fr/a-votre-arrivee/canton-commune/eu/aele.html",
+  "https://www.bls.ch/fr/fahren/fahrausweise/abonnemente/frimobil",
+  "https://community.sbb.ch/d/8651-abonnement-de-parcours-couple-a-un-abonnement-communautaire",
+  "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf",
+  "https://www.fr.ch/dsas/actualites/malgre-une-hausse-de-52-la-prime-moyenne-fribourgeoise-reste-inferieure-a-la-moyenne-suisse",
+  "https://www.raiffeisen.ch/rch/fr/clients-prives/logement-et-hypotheques/informations-commune.fribourg.html",
+  "https://latele.ch/articles/vers-une-hausse-du-coefficient-d-impot-en-ville-de-fribourg",
+  "https://www.fr.ch/deef/spe/actualites/chomage-en-hausse-dans-le-canton-de-fribourg-en-novembre-2026-a-26",
+  "https://exteriores.gob.es/Consulados/berna/es/Consulado/Paginas/Demarcacion.aspx",
+  "https://exteriores.gob.es/Consulados/berna/es/Consulado/Paginas/Horario,-Localizacion-y-Contacto.aspx",
+  "https://berna.consulado.gov.co/",
+  "https://www.chile.gob.cl/berna",
+  "https://www.gob.pe/consulado-del-peru-en-ginebra",
+  "https://www.cath-fr.ch/region-diocesaine/mission-catholique-de-langue-espagnole/",
+  "https://www.educacionfpydeportes.gob.es/suiza/alce-berna/quienes-somos/sedes-secundarias/canton-friburgo/friburgo.html",
+  "https://www.ville-fribourg.ch/eecs",
+  "https://www.isberne.ch",
+  "https://www.h-fr.ch/",
+  "https://www.unifr.ch",
+  "https://www.heia-fr.ch",
+  "https://www.tpf.ch",
+  "https://www.bcf.ch/fr",
+  "https://www.cremo.ch/fr",
+  "https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/gra/ogd-smn_gra_m.csv",
+  "https://transport.opendata.ch/v1/connections",
+  "https://st-nicolas.ch/fr/",
+  "https://www.lesgeorges.ch/fr",
+  "https://belluard.ch/fr",
+  "https://www.fri-son.ch/fr"
+ ]
+}

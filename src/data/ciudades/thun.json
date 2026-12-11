@@ -1,0 +1,354 @@
+{
+ "slug": "thun",
+ "nombre": "Thun",
+ "canton": "Berna (BE)",
+ "idioma": "Alemán (dialecto bernés del Oberland en la calle)",
+ "poblacion": {
+  "valor": 44163,
+  "año": 2025,
+  "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/-/px-x-0102010000_101.px/"
+ },
+ "extranjerosPct": {
+  "valor": 17.1,
+  "año": 2025,
+  "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/-/px-x-0102010000_101.px/"
+ },
+ "hispanos": {
+  "texto": "En Thun viven 187 españoles y 75 personas con nacionalidad de un país hispanohablante de América (20 dominicanos, 12 colombianos, 9 mexicanos, 6 argentinos, 6 peruanos y otros). En todo el cantón de Berna son 8.063 españoles y 3.024 latinoamericanos hispanohablantes (población residente permanente, finales de 2025, BFS). Cuenta solo nacionalidad.",
+  "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_104/-/px-x-0102010000_104.px/"
+ },
+ "resumen": "Ciudad de 44.163 habitantes donde el Aare sale del lago de Thun, a 20 minutos en tren de Berna. Es la mayor plaza militar del ejército suizo y la puerta del Oberland bernés. La comunidad hispana es pequeña: 187 españoles y 75 latinoamericanos.",
+ "descripcionLarga": "Thun está donde el río Aare sale del lago de Thun (Thunersee), con el castillo en lo alto del casco antiguo y los Alpes del Oberland enfrente. Es la ciudad de guarnición más grande del ejército suizo y tiene su mayor plaza de armas. Además del ejército pesan el turismo, la construcción de maquinaria y la sanidad, con el Spital Thun.\n\nPara quien trabaja en Berna, Thun es una alternativa clara: el tren tarda entre 20 y 22 minutos y los alquileres son más bajos. Interlaken está a 35 minutos y Zúrich a 1 h 24. La zona norte de la ciudad (ESP Thun Nord, 62 hectáreas que deja libres el ejército) es el gran proyecto económico hasta 2040, con Empa como primer inquilino del campus.\n\nEs una ciudad buena para familias y para quien quiere lago y montaña a mano. La vida es tranquila y muy local: alrededor del 96 % de las 4.700 empresas son pymes de menos de 50 empleados. Hay clases ALCE de español para niños en la propia ciudad, pero el consulado, las embajadas y la misión católica en español están en Berna u Ostermundigen.\n\nEl idioma de la calle es el dialecto bernés. Con 187 españoles en la ciudad, necesitarás el alemán para casi todo, también para encontrar trabajo fuera del turismo.",
+ "alquiler": {
+  "2.5hab": "1.430–1.580 CHF/mes (mediana 1.470; pocos anuncios)",
+  "3.5hab": "1.525–1.860 CHF/mes (mediana 1.820)",
+  "4.5hab": "1.760–2.550 CHF/mes (mediana 2.050)",
+  "habitacionCompartida": "580–1.000 CHF/mes (habitaciones en piso compartido en Thun y alrededores)",
+  "notas": "Rangos = cuartil inferior y superior de los anuncios de flatfox.ch en Thun (CP 3600-3609) el 11-dic-2026, alquiler bruto con gastos incluidos. Muestra pequeña: 2,5 hab. n=5, 3,5 hab. n=10, 4,5 hab. n=7; tómalo como orientación. No hemos encontrado la tasa oficial de pisos vacíos de Thun para 2026; la media suiza fue 0,93 % el 1-jun-2026 (BFS) y en la ciudad de Berna 0,44 %.",
+  "fuente": "https://flatfox.ch/de/suche/?east=7.68&west=7.58&north=46.79&south=46.72"
+ },
+ "barrios": [
+  {
+   "nombre": "Innenstadt (casco antiguo y Bälliz)",
+   "perfil": "Centro histórico bajo el castillo, con la isla peatonal del Bälliz entre dos brazos del Aare. Tiendas, restaurantes y pisos antiguos.",
+   "paraQuien": "Personas solas y parejas sin coche",
+   "alquiler3_5": "1.550–2.150 CHF (mín.–máx. de 7 anuncios de 3–3,5 hab., CP 3600)",
+   "transporte": "Andando a la estación"
+  },
+  {
+   "nombre": "Dürrenast / Neufeld (zona suroeste, CP 3604)",
+   "perfil": "Barrios residenciales entre el centro y el lago, con calles tranquilas y bloques de pisos.",
+   "paraQuien": "Familias",
+   "alquiler3_5": "1.415–1.860 CHF (mín.–máx. de 6 anuncios de 3,5 hab., CP 3604)",
+   "transporte": "8–11 min en bus a la estación (parada Dürrenast)"
+  },
+  {
+   "nombre": "Lerchenfeld",
+   "perfil": "Barrio residencial al oeste del centro, hacia la zona militar y Thun Nord.",
+   "paraQuien": "Familias y presupuesto medio",
+   "alquiler3_5": null,
+   "transporte": "10 min en bus a la estación"
+  },
+  {
+   "nombre": "Goldiwil",
+   "perfil": "Pueblo en la colina sobre Thun, parte del municipio, con vistas al lago y a los Alpes.",
+   "paraQuien": "Familias que quieren tranquilidad y naturaleza",
+   "alquiler3_5": null,
+   "transporte": "17–18 min en bus a la estación"
+  },
+  {
+   "nombre": "Steffisburg (municipio vecino)",
+   "perfil": "Municipio grande pegado a Thun por el norte, más asequible que el centro.",
+   "paraQuien": "Familias y presupuesto ajustado",
+   "alquiler3_5": "1.510–1.790 CHF (anuncios 3–3,5 hab., CP 3612 y 3613, n=12)",
+   "transporte": "4–15 min a la estación de Thun"
+  },
+  {
+   "nombre": "Hilterfingen / Oberhofen (orilla norte del lago)",
+   "perfil": "Pueblos a orillas del lago, con villas y vistas. Hilterfingen tiene un coeficiente municipal bajo (1,55).",
+   "paraQuien": "Presupuesto alto, amantes del lago",
+   "alquiler3_5": "1.900–2.170 CHF (muy pocos anuncios, n=2)",
+   "transporte": "10–16 min en bus a la estación de Thun"
+  },
+  {
+   "nombre": "Spiez (municipio vecino)",
+   "perfil": "Pueblo a orillas del lago con nudo ferroviario hacia Interlaken, el Valais y el Simmental. Coeficiente municipal 1,60.",
+   "paraQuien": "Quien trabaja en el Oberland o en el Valais",
+   "alquiler3_5": "1.800–2.000 CHF (muy pocos anuncios, n=2)",
+   "transporte": "9–11 min en tren a Thun"
+  },
+  {
+   "nombre": "Uetendorf (municipio vecino)",
+   "perfil": "Municipio al oeste de Thun con el coeficiente municipal más bajo de la zona (1,48).",
+   "paraQuien": "Familias que priorizan impuestos y precio",
+   "alquiler3_5": null,
+   "transporte": "8 min en tren a Thun"
+  }
+ ],
+ "registro": {
+  "oficina": "Einwohnerdienste (servicio de habitantes) de la Stadt Thun",
+  "direccion": "Hofstettenstrasse 14, 3600 Thun (tel. 033 225 82 49, einwohnerdienste@thun.ch)",
+  "web": "https://www.thun.ch/_rtr/thema2_53678",
+  "plazo": "14 días desde la llegada, en persona en el mostrador (o por eUmzugCH si vienes de otro municipio suizo)",
+  "documentos": [
+   "Pasaporte en vigor (países no UE) o DNI/pasaporte en vigor (UE/AELC)",
+   "Garantía de permiso de residencia o autorización de visado si llegas del extranjero",
+   "Permiso de extranjero (Ausländerausweis), si ya lo tienes",
+   "Certificado de baja del municipio suizo anterior, si vienes de otro municipio"
+  ],
+  "coste": "20 CHF de tasa de registro; para extranjeros se añaden las tasas de la tarifa cantonal"
+ },
+ "transporte": {
+  "red": "Libero (buses urbanos de Thun, zonas 700/701)",
+  "abonoMensual": "78 CHF en 2ª clase, zonas 700/701 (Thun y alrededores)",
+  "abonoJoven": "59 CHF (hasta los 25 años; también mujeres desde 64 y hombres desde 65)",
+  "fuente": "https://www.mylibero.ch/de/libero-abo/thun",
+  "notas": "El abono anual cuesta 702 CHF (9 meses). Tren: Berna 20–22 min, Interlaken Ost 34–35 min, Zúrich 1 h 24, Ginebra 2 h 21 con un transbordo (horario dic-2026). El abono de Thun no cubre el trayecto a Berna: para ir a diario necesitas más zonas o un abono de recorrido."
+ },
+ "seguroMedico": {
+  "regionPrimas": "Región de primas 2 del cantón de Berna (Thun, Steffisburg, Uetendorf...)",
+  "primaAdulto": "629,20 CHF/mes, adulto desde 26 años, franquicia 300, con accidentes (media regional 2027)",
+  "primaMasBarataAprox": "519,20 CHF con un modelo de médico de cabecera/HMO; 590 CHF con el modelo estándar (franquicia 300, 2027)",
+  "fuente": "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf"
+ },
+ "impuestos": {
+  "coeficienteMunicipal": "1,66 (Steueranlage vigente desde 2025 y también en 2026; de 2012 a 2024 era 1,72). Se multiplica por el impuesto cantonal simple; el cantón aplica 2,93 en 2027.",
+  "comparacion": "Más alto que en la ciudad de Berna (1,54) y que en varios vecinos: Uetendorf 1,48, Hilterfingen 1,55, Spiez y Heimberg 1,60. Vivir en el municipio de al lado puede salir más barato en impuestos.",
+  "fuente": "https://www.sv.fin.be.ch/content/dam/sv_fin/dokumente/de/gemeindeanlagen_de_fr.xlsx"
+ },
+ "trabajo": {
+  "sectores": [
+   "Ejército y administración militar",
+   "Sanidad",
+   "Turismo",
+   "Construcción de maquinaria y aparatos",
+   "Construcción",
+   "Investigación y tecnología (Empa en ESP Thun Nord)"
+  ],
+  "empleadores": [
+   {
+    "nombre": "Spital Thun (Spital STS AG)",
+    "sector": "Sanidad"
+   },
+   {
+    "nombre": "Ejército suizo – plaza de armas de Thun (la mayor del país)",
+    "sector": "Defensa"
+   },
+   {
+    "nombre": "RUAG",
+    "sector": "Maquinaria / defensa"
+   },
+   {
+    "nombre": "Empa (nuevo campus en ESP Thun Nord)",
+    "sector": "Investigación"
+   },
+   {
+    "nombre": "Frutiger AG",
+    "sector": "Construcción"
+   }
+  ],
+  "paro": {
+   "valor": "2,3 %",
+   "fecha": "noviembre 2026",
+   "ambito": "cantón de Berna (Suiza: 3,1 %)",
+   "fuente": "https://www.admin.ch/de/newnsb/lq0JQQiEl1l5"
+  },
+  "salarioMediano": {
+   "valor": "6.964 CHF/mes brutos",
+   "ambito": "Gran región Espace Mittelland (BE, FR, SO, NE, JU)",
+   "año": 2024,
+   "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0304010000_204/-/px-x-0304010000_204.px/"
+  },
+  "consejos": [
+   "Mira también en Berna: con 20 minutos de tren, mucha gente de Thun trabaja allí.",
+   "El 96 % de las empresas de Thun tiene menos de 50 empleados. Muchas ofertas no salen en los grandes portales: usa el directorio de empresas del Wirtschaftsraum Thun y presenta candidaturas directas.",
+   "El turismo del lago y del Oberland da trabajo, sobre todo en temporada, pero para empleos estables te pedirán alemán.",
+   "El Kompetenzzentrum Integration Thun-Oberland (KIO, Uttigenstrasse 3) tiene grupos de práctica de alemán gratis o baratos (mitSprache, Deutschtreff) y un curso A2.",
+   "A nivel suizo, el paro de los españoles era del 6,5 % en noviembre de 2026, el doble de la media: llega con el alemán preparado."
+  ]
+ },
+ "comunidad": {
+  "consuladoEspana": {
+   "nombre": "Consulado General de España en Berna",
+   "direccion": "Marienstrasse 12, 3005 Berna (tel. 031 356 22 20, cog.berna@maec.es)",
+   "web": "https://www.exteriores.gob.es/Consulados/berna/es/Paginas/index.aspx",
+   "nota": "Thun depende del consulado de Berna, que cubre todo el cantón de Berna (y Basilea-Ciudad, Basilea-Campiña, Friburgo, Jura, Neuchâtel y Soleura). Desde Thun: 20–22 min de tren hasta Berna más el trayecto urbano."
+  },
+  "consuladosLatam": [
+   {
+    "pais": "Argentina",
+    "tipo": "embajada con sección consular (toda Suiza)",
+    "ciudad": "Berna",
+    "web": null
+   },
+   {
+    "pais": "Chile",
+    "tipo": "embajada con sección consular",
+    "ciudad": "Berna",
+    "web": null
+   },
+   {
+    "pais": "Colombia",
+    "tipo": "embajada con sección consular (toda Suiza)",
+    "ciudad": "Berna",
+    "web": "http://berna.consulado.gov.co"
+   },
+   {
+    "pais": "México",
+    "tipo": "embajada con sección consular",
+    "ciudad": "Berna",
+    "web": "http://embamex.sre.gob.mx/suiza/"
+   },
+   {
+    "pais": "Perú",
+    "tipo": "embajada con sección consular",
+    "ciudad": "Berna",
+    "web": "http://www.embaperu.ch"
+   },
+   {
+    "pais": "Ecuador",
+    "tipo": "embajada con sección consular",
+    "ciudad": "Berna",
+    "web": "https://www.cancilleria.gob.ec/suiza/"
+   },
+   {
+    "pais": "República Dominicana",
+    "tipo": "embajada con sección consular",
+    "ciudad": "Berna",
+    "web": null
+   }
+  ],
+  "misionCatolicaEspanol": {
+   "nombre": "Misión Católica de Lengua Española Berna (atiende la región germanófona del cantón de Berna)",
+   "direccion": "Sophiestrasse 5, 3072 Ostermundigen (tel. 031 932 16 06)",
+   "web": "https://www.kathbern.ch/region-bern/mision-catolica-de-lengua-espanola-berna"
+  },
+  "alce": "Sí. La ALCE de Berna tiene un aula en Thun: Progymatte Thun, Jungfraustrasse 2, los miércoles de 16:30 a 18:30. Fuente: https://www.educacionfpydeportes.gob.es/suiza/alce-berna/quienes-somos/sedes-secundarias/canton-berna/thun.html",
+  "asociaciones": [
+   {
+    "nombre": "Kompetenzzentrum Integration Thun-Oberland (KIO)",
+    "web": "https://www.thun.ch/kompetenzzentrumito",
+    "que": "Servicio público de integración (Uttigenstrasse 3, Thun): punto de contacto para personas migrantes, asesoramiento y grupos de alemán. No es una asociación hispana."
+   }
+  ],
+  "tiendas": []
+ },
+ "colegios": {
+  "publico": "Escuela pública gratuita en alemán. El Kindergarten forma parte de la escuela obligatoria: entra en agosto todo niño que cumple 4 años antes del 31 de julio y dura normalmente 2 años. Los recién llegados inscriben al niño directamente en la escuela de su barrio. Las guarderías (Kita) fijan sus propias tarifas; la ciudad da Betreuungsgutscheine (vales) para Kitas y familias de día según los ingresos. Hay Tagesschule (atención fuera del horario escolar), de pago.",
+  "internacionales": [
+   {
+    "nombre": "International School of Berne (Gümligen, cerca de Berna; no hay colegio internacional en Thun)",
+    "web": "https://www.isberne.ch"
+   }
+  ]
+ },
+ "costeMensual": {
+  "personaSola": {
+   "alquiler": 1470,
+   "seguroMedico": 519,
+   "transporte": 78,
+   "comida": 500,
+   "otros": 400,
+   "total": 2967
+  },
+  "familia4": {
+   "alquiler": 2050,
+   "seguroMedico": 1267,
+   "transporte": 156,
+   "comida": 1200,
+   "guarderia": null,
+   "otros": 600,
+   "total": 5273
+  },
+  "notas": "Alquiler: mediana de los anuncios de 2,5 hab. y 4,5 hab. en flatfox.ch el 11-dic-2026, gastos incluidos (muestras pequeñas). Seguro: prima más barata 2027 en la región 2 con modelo HMO/médico de cabecera y franquicia 300 (519,20 CHF por adulto; 114,30 CHF el niño más barato), datos abiertos del BAG. Transporte: abono Libero zonas 700/701 (78 CHF por adulto); si trabajas en Berna, el abono será bastante más caro. Comida y otros (luz, internet, móvil, seguros de responsabilidad civil y hogar, algo de ocio): estimación propia aproximada para compra en Migros/Coop, no es un dato oficial. Guardería: sin dato; cada Kita fija su tarifa. El total de la familia no incluye guardería."
+ },
+ "clima": "No hemos encontrado la tabla oficial de Thun. La estación de referencia más cercana con datos publicados, Berna-Zollikofen (a unos 25 km), da 0,2 °C de media en enero y 18,8 °C en julio (1991-2020, MeteoSuiza).",
+ "ocio": [
+  "Strandbad Thun, la piscina junto al lago con vaso de 50 m y trampolín de 10 m: 7 CHF la entrada de adulto; temporada desde el 1 de mayo de 2027.",
+  "Flussbad Schwäbis, baño fluvial histórico de 1884 en el Aare: 5 CHF adulto; abre el 15 de mayo de 2027.",
+  "Bajar el Aare nadando o en balsa: hay ruta recomendada con puntos de entrada y salida en el mapa del Aare de la ciudad.",
+  "Castillo de Thun (Schloss Thun), con museo; la torre del homenaje es de hacia 1190.",
+  "Ausschiesset, la fiesta mayor: del último domingo de septiembre al martes siguiente, con el tiro de los cadetes y el personaje del Fulehung.",
+  "Sportsfinder Thun (sportsfinder-thun.ch): la web de la ciudad que te sugiere clubes y actividades deportivas según tus respuestas.",
+  "Pasear por el Bälliz, la isla peatonal entre los dos brazos del Aare."
+ ],
+ "erroresTipicos": [
+  "Dar por hecho que las piscinas son gratis como en Berna: en Thun el Strandbad cuesta 7 CHF y el Flussbad Schwäbis 5 CHF.",
+  "Bajar el Aare en balsa sin chaleco: entre Thun y Berna es obligatorio. Y fíjate en la última salida antes de la presa de las Aarewerke.",
+  "Comprar el abono Libero de Thun (zonas 700/701) para ir a trabajar a Berna: no cubre ese trayecto.",
+  "Fijarte solo en el alquiler: el coeficiente municipal de Thun (1,66) es más alto que el de Berna (1,54) y que el de Uetendorf (1,48) o Hilterfingen (1,55).",
+  "Esperar un colegio internacional en la ciudad: el más cercano está en Gümligen, junto a Berna."
+ ],
+ "pros": [
+  "Lago, río y Alpes a la puerta de casa.",
+  "20–22 min en tren a Berna y 35 min a Interlaken.",
+  "Alquileres más bajos que en Berna (3,5 hab.: mediana 1.820 CHF frente a 2.190 CHF en los anuncios de dic-2026).",
+  "Seguro médico más barato que en Berna: región 2, media de 629,20 CHF frente a 687,60 CHF (adulto, 2027).",
+  "Clases ALCE de español para niños en la propia ciudad."
+ ],
+ "contras": [
+  "Comunidad hispana muy pequeña: 187 españoles y 75 latinoamericanos.",
+  "Mercado laboral local pequeño, de pymes; mucha gente trabaja en Berna.",
+  "Consulado, embajadas y misión católica en español fuera de la ciudad (Berna, Ostermundigen).",
+  "Coeficiente municipal (1,66) más alto que el de Berna y varios pueblos vecinos."
+ ],
+ "faqs": [
+  {
+   "q": "¿Compensa vivir en Thun y trabajar en Berna?",
+   "a": "Para muchos sí: el tren tarda 20–22 minutos y los alquileres de 3,5 habitaciones rondan una mediana de 1.820 CHF frente a 2.190 CHF en Berna (anuncios de dic-2026). Ten en cuenta el abono de transporte, que será más caro que el de solo Thun, y que el coeficiente municipal de Thun es más alto."
+  },
+  {
+   "q": "¿Qué consulado me corresponde?",
+   "a": "El Consulado General de España en Berna (Marienstrasse 12), que cubre todo el cantón de Berna."
+  },
+  {
+   "q": "¿Cómo me registro al llegar?",
+   "a": "En persona en los Einwohnerdienste (Hofstettenstrasse 14) en los 14 días siguientes a la llegada. La tasa es de 20 CHF, más las tasas cantonales del permiso para extranjeros. Lleva pasaporte o DNI y la garantía del permiso o la autorización de visado."
+  },
+  {
+   "q": "¿Hay clases de español para niños?",
+   "a": "Sí. La ALCE de Berna tiene aula en Thun, en el Progymatte (Jungfraustrasse 2), los miércoles de 16:30 a 18:30."
+  },
+  {
+   "q": "¿Cuánto cuesta el seguro médico en Thun?",
+   "a": "Thun está en la región de primas 2 del cantón. En 2027 la media de un adulto con franquicia 300 es de 629,20 CHF; con un modelo HMO o de médico de cabecera puedes bajar a unos 519 CHF."
+  }
+ ],
+ "fuentes": [
+  "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/-/px-x-0102010000_101.px/",
+  "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_104/-/px-x-0102010000_104.px/",
+  "https://flatfox.ch/de/suche/?east=7.68&west=7.58&north=46.79&south=46.72",
+  "https://www.bfs.admin.ch/de/newnsb/kgvqAd91MYZr",
+  "https://www.thun.ch/_rtr/thema2_53678",
+  "https://www.thun.ch/neuinderstadt",
+  "https://www.mylibero.ch/de/libero-abo/thun",
+  "https://www.mylibero.ch/sites/default/files/2026-11/Libero-Prospekt-2027.pdf",
+  "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf",
+  "https://opendata.swiss/de/dataset/health-insurance-premiums",
+  "https://www.asv.dij.be.ch/content/dam/asv_dij/dokumente/de/prämienverbilligung--informationen/Berechnungsschema 2026_de.pdf",
+  "https://www.thun.ch/steuern",
+  "https://www.sv.fin.be.ch/content/dam/sv_fin/dokumente/de/gemeindeanlagen_de_fr.xlsx",
+  "https://www.admin.ch/de/newnsb/lq0JQQiEl1l5",
+  "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/12/04/45f0a220-e54b-40c9-81d3-220e2c236f52.pdf",
+  "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/12/04/97fdf2bb-921c-42d6-807a-c0a517a2bcea.pdf",
+  "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0304010000_204/-/px-x-0304010000_204.px/",
+  "https://www.thun.ch/wirtschaft",
+  "https://de.wikipedia.org/wiki/Thun",
+  "https://www.spitalstsag.ch/impressum",
+  "https://www.exteriores.gob.es/Consulados/berna/es/Paginas/index.aspx",
+  "https://www.exteriores.gob.es/Consulados/berna/es/Consulado/Paginas/Demarcacion.aspx",
+  "https://www.eda.admin.ch/dam/de/sd-web/SliJacSmVgQb/liste-cd.pdf",
+  "https://www.kathbern.ch/region-bern/mision-catolica-de-lengua-espanola-berna",
+  "https://www.educacionfpydeportes.gob.es/suiza/alce-berna/quienes-somos/sedes-secundarias/canton-berna/thun.html",
+  "https://www.thun.ch/_rtr/thema2_53045",
+  "https://www.thun.ch/kindergarten",
+  "https://www.thun.ch/betreuungsangebote",
+  "https://www.thun.ch/sport/53411",
+  "https://www.thun.ch/sport/53414",
+  "https://www.thun.ch/sport/98743",
+  "https://www.sportsfinder-thun.ch/",
+  "https://www.isberne.ch",
+  "https://transport.opendata.ch",
+  "https://de.wikipedia.org/wiki/Bern"
+ ]
+}

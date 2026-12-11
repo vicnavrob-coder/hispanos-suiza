@@ -1,0 +1,340 @@
+{
+ "slug": "lugano",
+ "nombre": "Lugano",
+ "canton": "Tesino (TI)",
+ "idioma": "Italiano (en la calle se oye también dialecto ticinés)",
+ "poblacion": {
+  "valor": 63691,
+  "año": 2025,
+  "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/px-x-0102010000_101/px-x-0102010000_101.px"
+ },
+ "extranjerosPct": {
+  "valor": 40.9,
+  "año": 2025,
+  "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/px-x-0102010000_101/px-x-0102010000_101.px"
+ },
+ "hispanos": {
+  "texto": "En todo el cantón del Tesino viven 1.871 españoles y unos 1.630 latinoamericanos de países hispanohablantes (los grupos mayores: dominicanos 569, colombianos 258, argentinos 118, cubanos 118, chilenos 116 y peruanos 108), más 985 brasileños (población residente permanente, 2025). En la ciudad, las nacionalidades extranjeras más numerosas son la italiana (17.395), la portuguesa (1.013) y la alemana (925).",
+  "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0103010000_101/px-x-0103010000_101/px-x-0103010000_101.px"
+ },
+ "resumen": "Es la ciudad más grande de la Suiza italiana y la tercera plaza financiera del país, a orillas del lago de Lugano y a 1 h 14 min de Milán en tren. Cuatro de cada diez vecinos son extranjeros, sobre todo italianos. Los sueldos son los más bajos de Suiza y las primas del seguro médico, las más altas.",
+ "descripcionLarga": "Lugano funciona en italiano y mira tanto a Milán como a Zúrich. Con el túnel de base del Gotardo, Zúrich queda a menos de 2 horas en tren directo y Milán Centrale a 1 h 14 min. La ciudad, tras varias fusiones, abarca desde el centro junto al lago hasta pueblos de montaña como Sonvico, Carona o Val Colla. Por eso tiene 141 nacionalidades y barrios muy distintos entre sí.\n\nLa economía se apoya en la banca y las finanzas, el comercio, el turismo y un polo universitario que crece: la USI (Università della Svizzera italiana), la SUPSI y centros de investigación como el IDSIA (inteligencia artificial) o el Centro Svizzero di Calcolo Scientifico. Hay mucho trabajador fronterizo que llega cada día desde Italia, y eso presiona los sueldos a la baja: la mediana del Tesino (5.708 CHF brutos al mes en 2024) es la más baja de las grandes regiones suizas.\n\nEs buena opción si hablas italiano o lo vas a aprender rápido (para un hispanohablante es el idioma suizo más fácil), si trabajas en finanzas, salud, investigación o turismo, o si buscas clima suave y lago. Es peor opción si cobras un sueldo medio local y tienes familia: el seguro médico más caro de Suiza y unos alquileres que no son baratos se comen buena parte del salario.\n\nEl día a día es tranquilo, con mucha vida al aire libre de abril a octubre: lidos públicos, paseo por el lago y subidas al Monte Brè o al San Salvatore. En invierno hay menos ambiente y bastante gente se va a Milán para salir. La comunidad hispana es pequeña, pero hay consulado honorario de España en la ciudad y clases de español para niños (ALCE) en Viganello.",
+ "alquiler": {
+  "2.5hab": "1.350–1.950 CHF/mes (bruto, gastos incluidos; mediana 1.580)",
+  "3.5hab": "1.660–2.190 CHF/mes (mediana 1.860)",
+  "4.5hab": "2.060–3.500 CHF/mes (mediana 2.300)",
+  "habitacionCompartida": "650–900 CHF/mes (habitación en piso compartido o habitación suelta)",
+  "notas": "Rangos = cuartil 25–75 de los anuncios de alquiler sin amueblar publicados en flatfox.ch para Lugano y alrededores (consulta del 11-dic-2026; 92 anuncios de 2,5 hab., 92 de 3,5 y 45 de 4,5). Son precios de oferta, no de contratos en vigor. Tasa de vivienda vacía en Lugano: 2,08 % (1-jun-2025, Ustat), por encima de la media suiza (0,93 % en 2026); hay oferta, pero los alquileres nuevos subieron un 6,3 % en 2025 según el índice Homegate, la mayor subida de las ciudades analizadas.",
+  "fuente": "https://flatfox.ch/it/ ; https://www3.ti.ch/DFE/DR/USTAT/allegati/news/254739ns_2025-29.pdf ; https://www.bluewin.ch/it/attualita/borsa-economia/nuovi-affitti-sempre-in-netta-crescita-a-lugano-aumento-maggiore-li.3051517"
+ },
+ "barrios": [
+  {
+   "nombre": "Centro y Besso",
+   "perfil": "Casco urbano junto al lago y la estación (Besso está justo encima de la estación). Comercios, oficinas y edificios antiguos mezclados con obra nueva.",
+   "paraQuien": "Personas solas y parejas sin coche que quieren hacerlo todo a pie",
+   "alquiler3_5": "1.500–2.200 CHF (anuncios de 3–4 hab. con CP 6900; muy disperso, hay pisos de lujo de más de 4.000)",
+   "transporte": "A pie del centro y de la estación de Lugano"
+  },
+  {
+   "nombre": "Molino Nuovo y Cassarate",
+   "perfil": "Barrios llanos y densos al norte y al este del centro, entre el río Cassarate y el lago. Más populares que el centro.",
+   "paraQuien": "Estudiantes, jóvenes y presupuestos ajustados",
+   "alquiler3_5": null,
+   "transporte": "Bus urbano TPL frecuente; el centro queda a un paseo"
+  },
+  {
+   "nombre": "Viganello",
+   "perfil": "Antiguo municipio, hoy barrio residencial al este. Aquí están la oficina de Controllo abitanti y el aula de ALCE (Scuola Media de Via Boscioro).",
+   "paraQuien": "Familias y quien busca precio algo más bajo que en el centro",
+   "alquiler3_5": "1.700–1.950 CHF (9 anuncios de 3–4 hab.)",
+   "transporte": "Bus urbano TPL al centro"
+  },
+  {
+   "nombre": "Pregassona",
+   "perfil": "Barrio grande y residencial al norte de Viganello, con bloques de pisos y servicios de barrio. La zona creció en población en 2025.",
+   "paraQuien": "Familias",
+   "alquiler3_5": "1.800–2.200 CHF (14 anuncios de 3–4 hab.)",
+   "transporte": "Bus urbano TPL al centro"
+  },
+  {
+   "nombre": "Paradiso",
+   "perfil": "Municipio independiente pegado al sur del centro, en la orilla del lago y al pie del San Salvatore. Edificios altos con vistas al lago.",
+   "paraQuien": "Parejas y profesionales con presupuesto medio-alto",
+   "alquiler3_5": "1.900–3.000 CHF (10 anuncios de 3–4 hab.)",
+   "transporte": "Estación propia (Lugano-Paradiso) y bus; el centro se alcanza a pie por el lago"
+  },
+  {
+   "nombre": "Massagno",
+   "perfil": "Municipio independiente en la colina, encima de la estación. Muy residencial y con buenos servicios.",
+   "paraQuien": "Familias que trabajan en el centro",
+   "alquiler3_5": null,
+   "transporte": "Cerca de la estación de Lugano; bus urbano"
+  },
+  {
+   "nombre": "Breganzona",
+   "perfil": "Barrio en ladera al oeste, tranquilo, de casas y edificios bajos. Perdió algo de población en 2025.",
+   "paraQuien": "Familias con coche o que no les importa el bus",
+   "alquiler3_5": "1.200–1.940 CHF (11 anuncios de 3–4 hab.)",
+   "transporte": "Bus urbano TPL"
+  },
+  {
+   "nombre": "Castagnola y Gandria",
+   "perfil": "Zona de laderas al este, sobre el lago, con villas y el Sentiero dell'olivo hasta el pueblo de Gandria.",
+   "paraQuien": "Quien prioriza vistas y calma y tiene presupuesto alto",
+   "alquiler3_5": null,
+   "transporte": "Bus urbano; Gandria también en barco"
+  }
+ ],
+ "registro": {
+  "oficina": "Puntocittà (ventanilla única de la ciudad; el registro lo lleva el Ufficio controllo abitanti)",
+  "direccion": "Via della Posta 8, 6900 Lugano",
+  "web": "https://egov.lugano.ch/it/services/8/annuncio-arrivo",
+  "plazo": "8 días desde la llegada (en otros cantones suelen ser 14)",
+  "documentos": [
+   "Pasaporte o documento de identidad válido",
+   "Contrato de alquiler (si vives en casa de otro: carta de no oposición del propietario o la administración, firmada también por el inquilino)",
+   "Permiso de residencia; si aún no lo tienes, la 'dichiarazione sostitutiva del permesso in corso' del Ufficio della migrazione o al menos copia de la solicitud",
+   "Póliza del seguro médico suizo (LAMal) o la exención del cantón (se puede entregar después)",
+   "Documentos de estado civil si los tienes (matrimonio, nacimiento, divorcio)"
+  ],
+  "coste": null
+ },
+ "transporte": {
+  "red": "Comunità tariffale Arcobaleno (Tesino y Moesano); buses urbanos TPL",
+  "abonoMensual": "53 CHF/mes para 1 zona, 2.ª clase, adultos desde 25 años (tarifa desde el 13-dic-2026). El centro de Lugano es la zona 10; algunos barrios están en las zonas 11 y 12 (2 zonas: 79 CHF). Anual 1 zona: 504 CHF.",
+  "abonoJoven": "38 CHF/mes 1 zona (6–24 años); 57 CHF/mes 2 zonas",
+  "fuente": "https://arcobaleno.ch/en/tariffe27",
+  "notas": "La ciudad subvenciona el 50 % del abono anual Arcobaleno de 2.ª clase en zonas 10, 11 y 12 a menores de 20, estudiantes menores de 27 y jubilados; a los demás adultos les paga la mitad de la diferencia entre zonas. Tren directo: Zúrich HB 1 h 53 min, Milán Centrale 1 h 14 min, Bellinzona 14 min, Berna unas 2 h 56 min con 1 transbordo, Ginebra unas 4 h 53 min. El FLP (tren a Agno y Ponte Tresa) pasa cada 15 minutos."
+ },
+ "seguroMedico": {
+  "regionPrimas": "Región 1 del Tesino (Lugano sigue en región 1 en 2027)",
+  "primaAdulto": "603,60 CHF/mes: media cantonal de adultos (26+), todas las franquicias y modelos, 2027. Es la más alta de Suiza (media suiza de adultos: 487,60). No hemos encontrado la media publicada solo para franquicia 300.",
+  "primaMasBarataAprox": null,
+  "fuente": "https://www.rsi.ch/s/4120939 ; https://www.bag.admin.ch/fr/newnsb/BfuGvedj0OOX ; https://www.bag.admin.ch/dam/fr/sd-web/x8IbM-bv0Ptd/Verordnung%20des%20EDI%20%C3%BCber%20die%20Pr%C3%A4mienregionen%20FR_mit%20Kopfzeile.pdf"
+ },
+ "impuestos": {
+  "coeficienteMunicipal": "Moltiplicatore comunale 80 % para personas físicas en 2026 (subió 3 puntos desde el 77 % de 2025); el Municipio propone mantenerlo en 80 % en 2027",
+  "comparacion": "En 2025, con el 77 %, Lugano estaba por debajo de la media del cantón (82,1 %), en el puesto 32 de 100 municipios comparados. Ojo: el multiplicador tesinés se aplica sobre el impuesto cantonal y no se puede comparar directamente con el Steuerfuss de Zúrich o el coeficiente de Valais.",
+  "fuente": "https://www.tio.ch/ticino/cronaca/1956967/preventivo-2027-in-rosso-ma-moltiplicatori-invariati ; https://www.raiffeisen.ch/rch/it/clientela-privata/abitazione-e-ipoteche/informazioni-comune.lugano.html"
+ },
+ "trabajo": {
+  "sectores": [
+   "Banca, gestión de patrimonios y fiduciarias",
+   "Comercio",
+   "Turismo y hostelería",
+   "Salud",
+   "Universidad e investigación (IA, supercomputación)",
+   "Medios de comunicación",
+   "Farmacéutica"
+  ],
+  "empleadores": [
+   {
+    "nombre": "EOC – Ente Ospedaliero Cantonale (Ospedale Regionale di Lugano)",
+    "sector": "Salud"
+   },
+   {
+    "nombre": "USI – Università della Svizzera italiana",
+    "sector": "Universidad e investigación"
+   },
+   {
+    "nombre": "SUPSI",
+    "sector": "Universidad de ciencias aplicadas"
+   },
+   {
+    "nombre": "Cornèr Banca",
+    "sector": "Banca"
+   },
+   {
+    "nombre": "IBSA Institut Biochimique",
+    "sector": "Farmacéutica"
+   },
+   {
+    "nombre": "RSI – Radiotelevisione svizzera (sede en Comano, junto a Lugano)",
+    "sector": "Medios"
+   },
+   {
+    "nombre": "Città di Lugano",
+    "sector": "Administración pública"
+   }
+  ],
+  "paro": {
+   "valor": "3,3 %",
+   "fecha": "noviembre 2026",
+   "ambito": "cantón del Tesino (SECO)",
+   "fuente": "https://www.rsi.ch/s/4298155"
+  },
+  "salarioMediano": {
+   "valor": "5.708 CHF brutos/mes (tiempo completo)",
+   "ambito": "gran región Tesino",
+   "año": 2024,
+   "fuente": "https://www.admin.ch/fr/newnsb/CzozNgBTCJOrNyvwsItyp"
+  },
+  "consejos": [
+   "El italiano es imprescindible para casi cualquier puesto local; el inglés solo basta en algunas empresas de finanzas, en la universidad y en investigación.",
+   "Compites con muchos trabajadores fronterizos italianos que aceptan sueldos más bajos: negocia con la mediana suiza del sector en la mano, no con la italiana.",
+   "Si te quedas en paro, te inscribes en el URC (Ufficio regionale di collocamento) de Lugano; en noviembre de 2026 había 5.412 parados registrados en el cantón.",
+   "Si tu empresa tiene convenio 'Arcobaleno aziendale', el abono anual te sale bastante más barato: pregunta en recursos humanos."
+  ]
+ },
+ "comunidad": {
+  "consuladoEspana": {
+   "nombre": "Consulado General de España en Zúrich (Lugano tiene además un consulado honorario)",
+   "direccion": "Riedtlistrasse 17, 8006 Zúrich. Consulado honorario en el Tesino: Via Madonnetta 17, 6900 Lugano (consuladohonorarioticino@gmail.com)",
+   "web": "https://www.exteriores.gob.es/Consulados/zurich/es/Consulado/Paginas/Horario%2C-Localizacion-y-Contacto.aspx",
+   "nota": "El Tesino depende del Consulado General de Zúrich para pasaportes, altas y bajas (cita previa en citaconsular.es). La oficina consular honoraria de Lugano se creó en 2018 (BOE-A-2018-6766) y aparece en la lista de cónsules honorarios del Tesino de septiembre de 2025."
+  },
+  "consuladosLatam": [
+   {
+    "pais": "México",
+    "tipo": "consulado honorario",
+    "ciudad": "Lugano (Via Dogana Vecchia 2)",
+    "web": "https://conslugano.esteri.it/wp-content/uploads/2025/09/CONSOLI-ONORARI-IN-TICINO-agg.-al-3.09.2025.pdf"
+   },
+   {
+    "pais": "Paraguay",
+    "tipo": "consulado honorario",
+    "ciudad": "Lugano (Via Domenico Fontana 14)",
+    "web": "https://conslugano.esteri.it/wp-content/uploads/2025/09/CONSOLI-ONORARI-IN-TICINO-agg.-al-3.09.2025.pdf"
+   }
+  ],
+  "misionCatolicaEspanol": {
+   "nombre": null,
+   "direccion": null,
+   "web": null
+  },
+  "alce": "Sí. La ALCE de Zúrich tiene aula en Lugano para el curso 2026-2027: Scuola Media de Viganello, Via Boscioro 7, los lunes (16:45–18:15 niveles A1-A2; 18:15–20:15 B1, B2 y C1). Hay también aulas en Bellinzona y Locarno. Fuente: https://www.educacionfpydeportes.gob.es/suiza/dam/jcr:f6d9ab1f-8e36-4501-8bda-e0e3c1f7c905/horarios-definitivos-aulas-alce-z-rich-2026-2027-vers--7-septiembre-2026.pdf",
+  "asociaciones": [
+   {
+    "nombre": "Casa Cultura Capilla Aledón",
+    "web": "https://www.casacultura.ch/",
+    "que": "Escuela de español y centro cultural en Via Madonnetta 17: cursos, centro examinador DELE (A1–C2), biblioteca, revista trimestral y actividades culturales"
+   }
+  ],
+  "tiendas": []
+ },
+ "colegios": {
+  "publico": "Escuela pública en italiano y gratuita. Scuola dell'infanzia desde los 3 años (obligatoria desde los 4), scuola elementare de 5 cursos y scuola media de 4 cursos (de 11 a 15 años). Después: liceo, escuela profesional o aprendizaje. Para menores de 3 años hay guarderías (nidi d'infanzia) públicas y privadas, de pago.",
+  "internacionales": [
+   {
+    "nombre": "TASIS The American School in Switzerland (Montagnola, Collina d'Oro)",
+    "web": "https://www.tasis.ch/"
+   }
+  ]
+ },
+ "costeMensual": {
+  "personaSola": {
+   "alquiler": 1580,
+   "seguroMedico": 604,
+   "transporte": 53,
+   "comida": 450,
+   "otros": 300,
+   "total": 2987
+  },
+  "familia4": {
+   "alquiler": 2300,
+   "seguroMedico": 1514,
+   "transporte": 106,
+   "comida": 1100,
+   "guarderia": null,
+   "otros": 500,
+   "total": 5520
+  },
+  "notas": "Alquiler: mediana de anuncios flatfox (2,5 hab. para una persona, 4,5 hab. para la familia), gastos incluidos. Seguro: medias cantonales 2027 (adulto 603,60; menor 153,20 CHF); familia = 2 adultos + 2 menores. Transporte: abono Arcobaleno 1 zona a 53 CHF por adulto (los niños no se cuentan). Comida y otros (teléfono, internet, electricidad, seguro del hogar, ocio básico) son estimaciones nuestras con precios de supermercado tipo Migros/Coop, no una estadística oficial. Guardería: sin dato, no hemos encontrado tarifas públicas comprobadas de Lugano; el total de la familia NO la incluye."
+ },
+ "clima": "Clima de tipo insúbrico, el más suave de la Suiza grande: media de 3,8 °C en enero y 22,6 °C en julio, unas 2.120 horas de sol al año (normales 1991–2020). Llueve mucho (unos 1.567 mm al año), sobre todo en tormentas de verano y otoño.",
+ "ocio": [
+  "Bañarse en el lago: el Lido di Lugano y otros lidos como Riva Caccia (plataforma flotante junto al centro) y San Domenico; hay unas 50 zonas de baño en la orilla suiza del lago.",
+  "LongLake Festival en julio y agosto: festival urbano con la mayoría de actos gratuitos; incluye Estival Jazz en la Piazza della Riforma.",
+  "Blues to Bop, de finales de agosto a principios de septiembre, con conciertos gratis al aire libre.",
+  "MASI Lugano: el museo de arte de la Suiza italiana, con sede en el LAC (Lugano Arte e Cultura), junto al lago.",
+  "Iglesia de Santa Maria degli Angeli, con los frescos de Bernardino Luini.",
+  "Subir al Monte Brè o al San Salvatore en funicular, o caminar hasta Gandria por el Sentiero dell'olivo.",
+  "Excursiones de montaña al Monte Tamaro y al Monte Lema."
+ ],
+ "erroresTipicos": [
+  "Registrarte tarde: en Lugano el plazo es de 8 días, no de 14 como en otros cantones.",
+  "Calcular el presupuesto con la prima media suiza: en el Tesino el adulto paga de media 603,60 CHF al mes en 2027, más de 100 CHF por encima de la media del país.",
+  "Comparar sueldos con Zúrich: la mediana del Tesino es casi 1.800 CHF al mes más baja, y los alquileres no bajan en la misma proporción.",
+  "Comprar un abono de una sola zona sin mirar el mapa: parte de la ciudad (zonas 11 y 12) queda fuera de la zona 10 del centro.",
+  "Dar por hecho que con inglés basta: fuera de la banca internacional y la universidad, se trabaja en italiano."
+ ],
+ "pros": [
+  "El clima más suave y soleado de las grandes ciudades suizas, con lago y montaña a mano.",
+  "Italiano: el idioma suizo que antes aprende un hispanohablante.",
+  "Milán a 1 h 14 min y Zúrich a menos de 2 horas en tren directo.",
+  "Más pisos vacíos que la media suiza (2,08 % frente a menos del 1 %): encontrar casa es menos agotador que en Zúrich o Ginebra.",
+  "Consulado honorario de España y clases ALCE en la propia ciudad."
+ ],
+ "contras": [
+  "Las primas del seguro médico más altas de Suiza.",
+  "Los sueldos más bajos de las grandes regiones suizas, con competencia de trabajadores fronterizos.",
+  "El paro del cantón (3,3 %) está por encima de la media suiza (3,1 %).",
+  "Ambiente tranquilo, a veces demasiado fuera de temporada.",
+  "La comunidad hispana es pequeña: no hay misión católica en español ni tiendas latinas que hayamos podido comprobar."
+ ],
+ "faqs": [
+  {
+   "q": "¿Necesito hablar italiano para vivir en Lugano?",
+   "a": "Para trabajar, casi siempre sí. El ayuntamiento, la escuela y la mayoría de empresas funcionan en italiano. Con inglés solo te arreglas en parte de la banca, la universidad (USI) y la investigación."
+  },
+  {
+   "q": "¿Dónde me registro al llegar?",
+   "a": "En Puntocittà, Via della Posta 8, en el centro. Tienes 8 días desde la llegada. Lleva pasaporte, contrato de alquiler y el permiso o, si aún no lo tienes, la solicitud. El seguro médico lo puedes entregar después."
+  },
+  {
+   "q": "¿Cuánto cuesta el seguro médico en Lugano?",
+   "a": "En 2027 un adulto paga de media 603,60 CHF al mes en el Tesino, la cifra más alta de Suiza. Elegir franquicia alta y un modelo médico de familia o telemedicina baja mucho la prima; compara en priminfo.admin.ch."
+  },
+  {
+   "q": "¿Cuánto cuesta el transporte público?",
+   "a": "Desde el 13-dic-2026, el abono mensual Arcobaleno de 1 zona cuesta 53 CHF (38 CHF de 6 a 24 años). Si eres residente, la ciudad te paga parte del abono anual."
+  },
+  {
+   "q": "¿Dónde está el consulado de España?",
+   "a": "El consulado de carrera es el de Zúrich (Riedtlistrasse 17). En Lugano hay un consulado honorario en Via Madonnetta 17 que puede orientarte, pero pasaportes y altas consulares se tramitan con cita en Zúrich."
+  },
+  {
+   "q": "¿Hay clases de español para mis hijos?",
+   "a": "Sí. La ALCE da clases los lunes por la tarde en la Scuola Media de Viganello (Via Boscioro 7) en el curso 2026-2027. La inscripción se hace a través de la ALCE de Zúrich."
+  }
+ ],
+ "fuentes": [
+  "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/px-x-0102010000_101/px-x-0102010000_101.px",
+  "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0103010000_101/px-x-0103010000_101/px-x-0103010000_101.px",
+  "https://www.lugano.ch/dam/jcr:d57d8e2b-b40b-4bf5-b2fb-45e7daa1eea4/20260129-dati-statistici-citta-lugano-2025-comunicato.pdf",
+  "https://flatfox.ch/it/",
+  "https://www3.ti.ch/DFE/DR/USTAT/allegati/news/254739ns_2025-29.pdf",
+  "https://www.bfs.admin.ch/fr/newnsb/kgvqAd91MYZr",
+  "https://www.bluewin.ch/it/attualita/borsa-economia/nuovi-affitti-sempre-in-netta-crescita-a-lugano-aumento-maggiore-li.3051517",
+  "https://egov.lugano.ch/it/services/8/annuncio-arrivo",
+  "https://www.lugano.ch/en/temi-servizi/salute-sicurezza/polizia/controllo-abitanti.html",
+  "https://arcobaleno.ch/en/tariffe27",
+  "https://arcobaleno.ch/dam/jcr:405e9c00-e8f3-4dc5-b7f6-9324f06e0e5e/ARC_flyer_aziendale_WEB.pdf",
+  "https://www.lugano.ch/en/vivere-lugano/muoversi-lugano/biglietti-offerte/arcobaleno/",
+  "https://transport.opendata.ch/",
+  "https://www.rsi.ch/s/4120939",
+  "https://www.bag.admin.ch/fr/newnsb/BfuGvedj0OOX",
+  "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/09/29/b8752eb8-9587-4fc9-b347-8b705f3ecc73.pdf",
+  "https://www.bag.admin.ch/dam/fr/sd-web/x8IbM-bv0Ptd/Verordnung%20des%20EDI%20%C3%BCber%20die%20Pr%C3%A4mienregionen%20FR_mit%20Kopfzeile.pdf",
+  "https://www.tio.ch/ticino/cronaca/1956967/preventivo-2027-in-rosso-ma-moltiplicatori-invariati",
+  "https://www.raiffeisen.ch/rch/it/clientela-privata/abitazione-e-ipoteche/informazioni-comune.lugano.html",
+  "https://www.rsi.ch/s/4298155",
+  "https://www.admin.ch/fr/newnsb/CzozNgBTCJOrNyvwsItyp",
+  "https://www.eoc.ch/",
+  "https://www.usi.ch/",
+  "https://www.supsi.ch/",
+  "https://www.corner.ch/",
+  "https://www.ibsaswitzerland.ch/",
+  "https://www.rsi.ch/",
+  "https://exteriores.gob.es/Consulados/zurich/es/Consulado/Paginas/Demarcacion.aspx",
+  "https://www.exteriores.gob.es/Consulados/zurich/es/Consulado/Paginas/Horario%2C-Localizacion-y-Contacto.aspx",
+  "https://boe.es/boe/dias/2018/05/22/pdfs/BOE-A-2018-6766.pdf",
+  "https://conslugano.esteri.it/wp-content/uploads/2025/09/CONSOLI-ONORARI-IN-TICINO-agg.-al-3.09.2025.pdf",
+  "https://catolicosensuiza.ch/",
+  "https://www.educacionfpydeportes.gob.es/suiza/dam/jcr:f6d9ab1f-8e36-4501-8bda-e0e3c1f7c905/horarios-definitivos-aulas-alce-z-rich-2026-2027-vers--7-septiembre-2026.pdf",
+  "https://www.casacultura.ch/",
+  "https://en.wikipedia.org/wiki/Lugano",
+  "https://www.longlake.ch/",
+  "https://www.luganoregion.com/"
+ ]
+}

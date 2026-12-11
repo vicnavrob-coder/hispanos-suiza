@@ -188,7 +188,7 @@ export default function Home() {
           <h2 className="font-bold text-2xl sm:text-3xl mb-2" style={{ fontFamily: SERIF }}>¿En qué ciudad vivir?</h2>
           <p className="mb-6 sm:mb-8" style={{ fontFamily: F, color: "#6B7280" }}>Alquileres, sueldos, idioma y barrios de cada ciudad.</p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
-            {ciudades.map((c) => (
+            {ciudades.slice(0, 6).map((c) => (
               <Link key={c.slug} href={`/ciudades/${c.slug}`} className="group relative block rounded-xl overflow-hidden" style={{ aspectRatio: "4 / 3" }}>
                 <Image src={c.imagen} alt={`${c.nombre}, Suiza`} fill sizes="(max-width: 768px) 50vw, 33vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />
                 <span className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0) 55%)" }} />
@@ -200,6 +200,7 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <Link href="/ciudades" className="inline-block mt-5 font-semibold text-sm" style={{ fontFamily: F }}>Ver las {ciudades.length} ciudades →</Link>
         </div>
       </section>
 

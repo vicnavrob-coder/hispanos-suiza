@@ -1,0 +1,323 @@
+{
+ "slug": "basilea",
+ "nombre": "Basilea",
+ "canton": "Basilea-Ciudad (BS)",
+ "idioma": "Alemán (suizo-alemán de Basilea, 'Baseldytsch', en la calle). En las farmacéuticas se trabaja mucho en inglés.",
+ "poblacion": {
+  "valor": 186332,
+  "año": 2025,
+  "fuente": "https://data.bs.ch/explore/dataset/100126/"
+ },
+ "extranjerosPct": {
+  "valor": 40.4,
+  "año": 2025,
+  "fuente": "https://data.bs.ch/explore/dataset/100126/"
+ },
+ "hispanos": {
+  "texto": "A 31-12-2025 vivían en la ciudad de Basilea 4.515 personas con nacionalidad española (4.699 en todo el cantón). España es la quinta nacionalidad extranjera de la ciudad, tras Alemania, Italia y Turquía, pero también por debajo de los suizos. De países hispanohablantes de América Latina hay unas 1.200 personas; los grupos más grandes son República Dominicana (243), Colombia (208) y México (165). Se cuenta solo a quien no tiene pasaporte suizo: con doble nacionalidad cuentas como suizo.",
+  "fuente": "https://data.bs.ch/explore/dataset/100126/"
+ },
+ "resumen": "Ciudad fronteriza con Alemania y Francia, sede de Roche y Novartis y con la vivienda más fácil de encontrar de las grandes ciudades suizas (0,8 % de pisos vacíos en 2026). En cambio, el paro cantonal (4,5 %) y el seguro médico están entre los más altos del país. En la ciudad no hay impuesto municipal: solo pagas el cantonal.",
+ "descripcionLarga": "Basilea es una ciudad-cantón: el cantón de Basilea-Ciudad lo forman solo Basilea, Riehen y Bettingen. El cantón gestiona también los asuntos de la ciudad, por eso en Basilea no existe un impuesto municipal aparte. Está pegada a Alemania (Weil am Rhein, Lörrach) y a Francia (Saint-Louis). En 2024 entraban a diario 34.820 trabajadores transfronterizos.\n\nLa economía gira alrededor de la farmacia y la química. Según el cantón, hay unas 700 empresas de ciencias de la vida con unos 33.000 empleos. Roche, Novartis y Syngenta tienen aquí su sede mundial, igual que Coop y el Banco de Pagos Internacionales (BIS). Si vienes de ciencias, farmacia, química o IT, Basilea es de los mejores sitios de Europa. Fuera de ese mundo cuesta más: el paro del cantón fue del 4,5 % en noviembre de 2026, frente al 3,1 % de media suiza.\n\nPara vivir, Basilea es más asequible que Zúrich o Ginebra. En 2025 la mediana del alquiler neto de los pisos vacíos fue de 23 CHF por m² al mes; en Zúrich ciudad, 38 CHF (2024). Encontrar piso es posible: en junio de 2026 la tasa de vacantes de la ciudad era del 0,8 %, la más alta de las grandes ciudades suizas. El seguro médico, en cambio, es caro: 724 CHF al mes de media para un adulto en 2027 (franquicia 300), uno de los tres más caros de Suiza.\n\nEs una ciudad muy internacional: el 40,4 % de sus vecinos no tiene pasaporte suizo, y en barrios de Kleinbasel como Rosental o Klybeck pasan del 55 %. Para los niños, la Agrupación de Lengua y Cultura Españolas (ALCE) de Berna da clases de español en la ciudad, y hay misa en español todas las semanas. En verano el Rin se convierte en la piscina de la ciudad.",
+ "alquiler": {
+  "2.5hab": "1.000–2.000 CHF netos (mediana 1.250–1.500 CHF), más gastos de comunidad",
+  "3.5hab": "1.250–2.000 CHF netos (mediana 1.500–1.750 CHF), más gastos de comunidad",
+  "4.5hab": "1.750–2.750 CHF netos (mediana 2.000–2.250 CHF), más gastos de comunidad",
+  "habitacionCompartida": null,
+  "notas": "Los rangos son el 50 % central del alquiler neto de los pisos vacíos de la ciudad el 1-6-2026, según el Statistisches Amt. Un piso de '2' incluye los de 2 y 2,5 habitaciones, y así con el resto. A esto se suman los gastos de comunidad (Nebenkosten), que no están en la estadística. La tasa de pisos vacíos fue del 0,8 % el 1-6-2026 (912 pisos en el cantón), frente al 0,9 % de 2025. Es la más alta de las grandes ciudades suizas: Berna y Ginebra estaban en el 0,4 % y Zúrich en el 0,1 % (2025). La mediana del alquiler neto de los pisos vacíos fue de 23 CHF/m² al mes en 2025.",
+  "fuente": "https://data.bs.ch/explore/dataset/100010/"
+ },
+ "barrios": [
+  {
+   "nombre": "St. Johann",
+   "perfil": "Barrio grande al noroeste, junto al Rin y al campus de Novartis. Tiene muchos pisos antiguos y obra nueva en la zona de Volta. El 43 % de sus vecinos es extranjero (2025).",
+   "paraQuien": "Gente que trabaja en Novartis, parejas jóvenes, familias",
+   "alquiler3_5": "1.250–2.000 CHF netos (mediana 1.500–1.750)",
+   "transporte": "Tranvía 11 hasta la estación SBB. La estación de St. Johann, en el mismo barrio, tiene trenes regionales hacia Francia."
+  },
+  {
+   "nombre": "Gundeldingen ('Gundeli')",
+   "perfil": "Barrio denso justo al sur de la estación SBB, con muchos comercios y bares. El 43 % de sus vecinos es extranjero (2025).",
+   "paraQuien": "Quien va a hacer trayectos en tren a diario, jóvenes, presupuestos medios",
+   "alquiler3_5": "1.250–2.000 CHF netos (mediana 1.500–1.750)",
+   "transporte": "Se va a pie a la estación SBB (salida sur, por la pasarela de la estación)."
+  },
+  {
+   "nombre": "Matthäus, Rosental y Klybeck (Kleinbasel)",
+   "perfil": "La orilla derecha del Rin. Son los barrios más mezclados de la ciudad: entre el 51 % y el 57 % de extranjeros (2025). Hay mucho comercio de inmigrantes, la orilla del Rin para bañarse y la zona del recinto ferial (Messe). En Klybeck se está transformando una antigua zona industrial.",
+   "paraQuien": "Presupuesto ajustado, jóvenes, gente que quiere vida de barrio",
+   "alquiler3_5": "Matthäus 1.250–2.000; Rosental 1.250–2.250; Klybeck 1.250–2.000 CHF netos",
+   "transporte": "Tranvías y la estación Badischer Bahnhof (trenes hacia Alemania)."
+  },
+  {
+   "nombre": "Iselin y Breite",
+   "perfil": "Barrios residenciales tranquilos, de bloques de pisos. Iselin está al oeste, junto a Allschwil. Breite está en el este, junto al Rin, con piscina fluvial. Son de los más baratos según la estadística de pisos vacíos.",
+   "paraQuien": "Familias y quien busca precio",
+   "alquiler3_5": "1.250–1.750 CHF netos (mediana 1.250–1.500)",
+   "transporte": "Red de tranvías y autobuses de la BVB"
+  },
+  {
+   "nombre": "Bachletten y Gotthelf",
+   "perfil": "Barrios residenciales al suroeste del centro (en Bachletten está el Zoo de Basilea), con más casas y zonas verdes. Bachletten es el barrio con menos extranjeros (24 %, 2025) y con muy pocos pisos vacíos (0,3 % en 2026).",
+   "paraQuien": "Familias con algo más de presupuesto",
+   "alquiler3_5": "Bachletten 1.250–2.250; Gotthelf 1.250–1.750 CHF netos",
+   "transporte": "Tranvía al centro y a la estación SBB"
+  },
+  {
+   "nombre": "Am Ring y Vorstädte",
+   "perfil": "Barrios céntricos en Grossbasel, entre el casco antiguo y la universidad. Son caros. Vorstädte tenía en 2026 el mayor porcentaje de pisos vacíos de la ciudad (2,4 %).",
+   "paraQuien": "Estudiantes con presupuesto, profesionales sin coche",
+   "alquiler3_5": "1.500–2.250 CHF netos (mediana 1.750–2.000)",
+   "transporte": "Céntricos: casi todo se hace a pie o en tranvía"
+  },
+  {
+   "nombre": "Riehen (municipio aparte)",
+   "perfil": "Municipio del cantón con aspecto de pueblo grande, junto a Alemania. Allí está la Fondation Beyeler. Tiene impuesto municipal propio, pero según el cantón la carga sobre la renta puede ser hasta un 10 % menor que en la ciudad. El 30 % de sus vecinos es extranjero (2025).",
+   "paraQuien": "Familias",
+   "alquiler3_5": "1.250–1.750 CHF netos (mediana 1.500–1.750)",
+   "transporte": "Tranvía 6 hacia el centro de Basilea y tren regional S6"
+  }
+ ],
+ "registro": {
+  "oficina": "Einwohneramt (oficina de registro de habitantes), dentro del Bevölkerungsamt Basel-Stadt",
+  "direccion": "Sede habitual: Spiegelgasse 6, 4001 Basel. Por obras, la atención en ventanilla está desde noviembre de 2026 en un local provisional en la Schwarzwaldallee, frente a la entrada principal de la estación Badischer Bahnhof (edificio 1008), 4058 Basel.",
+  "web": "https://www.bs.ch/themen/persoenliches-und-wohnen/zuzug-und-aufenthalt/zuzug-den-kanton-basel-stadt",
+  "plazo": "14 días desde la llegada. Cuenta la fecha en que reservas la cita por internet, no la de la visita.",
+  "documentos": [
+   "Formulario de alta por internet: te dice qué papeles necesitas en tu caso",
+   "Pasaporte o documento de identidad",
+   "Contrato de alquiler o justificante de vivienda",
+   "Para los niños: libro de familia o partida de nacimiento",
+   "Ciudadanos de fuera de la UE: visado o permiso de entrada; estudiantes, matrícula",
+   "Documentos en alemán. Las partidas de nacimiento, matrimonio, etc. también valen en francés, italiano o inglés, o en formato plurilingüe CIEC. En otro idioma (también en español) necesitan traducción oficial."
+  ],
+  "coste": "25 CHF por persona. El permiso de residencia (Ausländerausweis) lo cobra aparte el Migrationsamt."
+ },
+ "transporte": {
+  "red": "TNW (Tarifverbund Nordwestschweiz); en la ciudad, tranvías y autobuses de la BVB",
+  "abonoMensual": "88 CHF al mes (2.ª clase) si vives en la zona TNW; 113 CHF si no vives en ella. Es el U-Abo y vale en toda la red TNW, en las zonas 1-3 de RVL (Alemania) y en la red Distribus (Francia), sin incluir trenes TER/SNCF. Precios desde el 13-12-2026.",
+  "abonoJoven": "Menores de 25 con domicilio en Basilea-Ciudad: solo hay abono anual, por 365 CHF (sale a unos 30 CHF al mes). En el resto de la zona TNW, 58 CHF al mes.",
+  "fuente": "https://www.tnw.ch/en/tickets-preise/abonnemente/das-u-abo",
+  "notas": "La ciudad es llana y muy de bici. En tren directo estás a algo menos de una hora de Zúrich y de Berna. Hay tres estaciones: SBB (suiza, con trenes también hacia Francia), Badischer Bahnhof (trenes alemanes) y St. Johann. El aeropuerto EuroAirport está en suelo francés."
+ },
+ "seguroMedico": {
+  "regionPrimas": "Basilea-Ciudad tiene una sola región de primas",
+  "primaAdulto": "724,0 CHF/mes de media para un adulto (26+), franquicia 300, con cobertura de accidentes (2027). Jóvenes de 19-25: 525,6 CHF. Niños: 180,3 CHF. Es la tercera prima media más alta de Suiza, tras Tesino (764,7) y Ginebra (759,8).",
+  "primaMasBarataAprox": null,
+  "fuente": "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf"
+ },
+ "impuestos": {
+  "coeficienteMunicipal": "No hay. La ciudad de Basilea no cobra impuesto municipal: sus vecinos pagan solo el impuesto cantonal sobre la renta y la fortuna (100 % del cantonal), además del federal. Riehen y Bettingen sí tienen impuesto municipal propio.",
+  "comparacion": "Según el cantón, en Riehen y Bettingen la carga sobre la renta puede ser hasta un 10 % menor que en la ciudad. No hay un coeficiente comparable con el de Zúrich o Schaffhausen, porque aquí no hay parte municipal: compara con el simulador de impuestos del cantón.",
+  "fuente": null
+ },
+ "trabajo": {
+  "sectores": [
+   "Farmacia y biotecnología (ciencias de la vida)",
+   "Química y agroquímica",
+   "Logística y transporte (puerto del Rin, aeropuerto, ferrocarril)",
+   "Banca y seguros",
+   "Sanidad e investigación (hospital universitario, universidad)",
+   "Comercio (sede de Coop)",
+   "Ferias (Art Basel)"
+  ],
+  "empleadores": [
+   {
+    "nombre": "Roche",
+    "sector": "Farmacia"
+   },
+   {
+    "nombre": "Novartis",
+    "sector": "Farmacia"
+   },
+   {
+    "nombre": "Syngenta",
+    "sector": "Agroquímica"
+   },
+   {
+    "nombre": "Universitätsspital Basel",
+    "sector": "Sanidad"
+   },
+   {
+    "nombre": "Coop (sede central)",
+    "sector": "Comercio minorista"
+   },
+   {
+    "nombre": "Helvetia Baloise (fusión de Helvetia y Baloise)",
+    "sector": "Seguros"
+   },
+   {
+    "nombre": "Banco de Pagos Internacionales (BIS)",
+    "sector": "Banca internacional"
+   }
+  ],
+  "paro": {
+   "valor": "4,5 %",
+   "fecha": "noviembre 2026",
+   "ambito": "cantón de Basilea-Ciudad (media suiza: 3,1 %)",
+   "fuente": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/12/04/45f0a220-e54b-40c9-81d3-220e2c236f52.pdf"
+  },
+  "salarioMediano": {
+   "valor": "7.156 CHF brutos/mes (jornada completa)",
+   "ambito": "región del Noroeste de Suiza (BS, BL, AG)",
+   "año": 2024,
+   "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36195854/master"
+  },
+  "consejos": [
+   "En farmacia, biotecnología e investigación se trabaja mucho en inglés. En sanidad, comercio, hostelería y administración piden alemán (nivel B1-B2 o más).",
+   "Si buscas fuera de las farmacéuticas, ten en cuenta que el paro del cantón (4,5 %) está muy por encima de la media suiza. Compites también con trabajadores de Alemania y Francia que cruzan la frontera cada día.",
+   "En las profesiones con un paro del 5 % o más, las empresas tienen que avisar antes de sus vacantes a la oficina de empleo (Stellenmeldepflicht). Si te inscribes en la oficina regional de empleo (RAV) o en job-room.ch, las ves antes que nadie.",
+   "GGG Migration (Eulerstrasse 26) te ayuda a que te reconozcan los títulos extranjeros y da asesoramiento en 17 idiomas."
+  ]
+ },
+ "comunidad": {
+  "consuladoEspana": {
+   "nombre": "Consulado General de España en Berna",
+   "direccion": "Marienstrasse 12, 3005 Berna (tel. 031 356 22 20, cog.berna@maec.es)",
+   "web": "https://exteriores.gob.es/Embajadas/berna/es/Embajada/Paginas/Consulados.aspx",
+   "nota": "Basilea-Ciudad depende del consulado de Berna. Hubo un consulado en Basilea que en 1993 pasó a ser agencia consular. La lista oficial de consulados de Exteriores ya no incluye ninguna oficina en Basilea."
+  },
+  "consuladosLatam": [],
+  "misionCatolicaEspanol": {
+   "nombre": "Misión Católica de Lengua Española de Basilea",
+   "direccion": "Bruderholzallee 140, 4059 Basel (misa principal del domingo en la iglesia Bruder Klaus). Tel. 061 311 83 56.",
+   "web": "https://www.misiondebasilea.ch/"
+  },
+  "alce": "Sí. La ALCE de Berna (del Ministerio de Educación español) tiene aulas en Basilea ciudad: sede St. Johann, PS Gotthelf, Allgemeine Gewerbeschule Basel (AGS) y Erlenmatt. En Basilea-Campiña hay aulas en Liestal, Bottmingen, Reinach, Pratteln y Laufen. Es para alumnos con nacionalidad española o con padre o madre españoles. Fuente: https://www.educacionfpydeportes.gob.es/suiza/alce-berna.html",
+  "asociaciones": [
+   {
+    "nombre": "GGG Migration",
+    "web": "https://www.ggg-migration.ch/",
+    "que": "Servicio de integración de Basilea (Eulerstrasse 26): asesoramiento en 17 idiomas, reconocimiento de títulos extranjeros, ayuda con la declaración de la renta y el proyecto 'Willkommen in Basel'."
+   }
+  ],
+  "tiendas": []
+ },
+ "colegios": {
+  "publico": "La escuela pública es en alemán y gratuita. En Basilea-Ciudad los niños empiezan con 2 años de Kindergarten (desde los 4 años), luego 6 de primaria (Primarschule) y 3 de secundaria (Sekundarschule). Las guarderías (Kitas) para menores de 4 son aparte y de pago. Según el cantón, en 2024 había 150 Kindergärten y 33 escuelas de primaria.",
+  "internacionales": [
+   {
+    "nombre": "International School Basel (ISB)",
+    "web": "https://www.isbasel.ch"
+   },
+   {
+    "nombre": "SIS Swiss International School Basel",
+    "web": "https://www.swissinternationalschool.ch/unsere-schulen/sis-basel/"
+   },
+   {
+    "nombre": "Academia International School (sede de Basilea, junto a la estación SBB)",
+    "web": "https://www.academia-international.ch"
+   }
+  ]
+ },
+ "costeMensual": {
+  "personaSola": {
+   "alquiler": 1400,
+   "seguroMedico": 724,
+   "transporte": 88,
+   "comida": 600,
+   "otros": 400,
+   "total": 3212
+  },
+  "familia4": {
+   "alquiler": 2100,
+   "seguroMedico": 1809,
+   "transporte": 237,
+   "comida": 1400,
+   "guarderia": null,
+   "otros": 800,
+   "total": 6346
+  },
+  "notas": "Alquiler: mediana aproximada del alquiler neto de los pisos vacíos el 1-6-2026, sin gastos de comunidad (2,5 hab. para una persona, 4,5 hab. para la familia). Seguro: primas medias de 2027 con franquicia 300 (2 adultos x 724 + 2 niños x 180,3). Transporte: U-Abo a 88 CHF por adulto y abono joven anual de 365 CHF por niño (unos 30 CHF al mes). Comida y otros (teléfono, internet, tasa Serafe, ocio) son estimaciones orientativas, no salen de una estadística: haz tu propia cuenta con los precios de Migros, Coop, Aldi o Lidl. Muchos basilienses hacen la compra en Alemania. Guardería: no está en el total porque el precio de las Kitas depende de los ingresos y de las ayudas del cantón."
+ },
+ "clima": "Es de las ciudades más cálidas del norte de Suiza. Según MeteoSchweiz (estación de Binningen, 1991-2020), la media es de 2,2 °C en enero y 20,2 °C en julio. Caen unos 843 mm de lluvia al año.",
+ "ocio": [
+  "Bañarse en el Rin en verano: la gente se deja llevar por la corriente con una bolsa impermeable (Wickelfisch) para la ropa y sale por las escaleras de la orilla de Kleinbasel. Es gratis.",
+  "Kunstmuseum Basel: la colección es gratis el primer domingo de cada mes, los miércoles de 17 a 20 h y la última hora (17-18 h) de martes, jueves y viernes. Los menores de 13 entran siempre gratis.",
+  "Basler Fasnacht, el gran carnaval protestante: empieza el lunes 15 de febrero de 2027 con el Morgestraich a las 4 de la mañana y dura tres días.",
+  "Museumsnacht Basel: viernes 22 de enero de 2027, de 18 a 2 h, con 42 museos. Los menores de 26 entran gratis.",
+  "Fondation Beyeler en Riehen, a un trayecto en tranvía del centro.",
+  "Ir de compras o de excursión a Alemania y Francia: el U-Abo cubre parte de la zona fronteriza alemana (RVL) y francesa (Distribus)."
+ ],
+ "erroresTipicos": [
+  "Dejar el alta en el registro para el final: tienes 14 días y para empadronarte desde el extranjero tienes que ir en persona (te toman huellas y foto). Reserva la cita por internet cuanto antes, porque cuenta la fecha de la reserva.",
+  "Ir a la Spiegelgasse: desde noviembre de 2026 la oficina atiende en un local provisional en la Schwarzwaldallee, frente al Badischer Bahnhof.",
+  "Vivir en Alemania o Francia sin hacer números. El U-Abo cuesta 113 CHF en vez de 88 si no vives en la zona TNW, y lo de trabajar en Suiza viviendo al otro lado (permiso G, impuestos, seguro) tiene sus propias reglas.",
+  "Calcular el sueldo neto con primas de otro cantón: en Basilea un adulto paga de media 724 CHF al mes de seguro básico (2027), más que en la región de la ciudad de Zúrich (671,5) y bastante más que en Zug (434,0).",
+  "Dar por hecho que, como hay pisos vacíos, todo es barato: las medianas de alquiler son más bajas que en Zúrich, pero los barrios céntricos (Altstadt Grossbasel, Am Ring, Vorstädte) pasan con facilidad de los 2.000 CHF por un piso de 3 habitaciones."
+ ],
+ "pros": [
+  "Es la gran ciudad suiza donde más fácil resulta encontrar piso (0,8 % de vacantes en 2026) y los alquileres por m² son bastante más bajos que en Zúrich.",
+  "Es el centro mundial de la farmacia (Roche, Novartis): hay muchos empleos cualificados y en inglés.",
+  "No hay impuesto municipal en la ciudad, y en Riehen la carga sobre la renta puede ser hasta un 10 % menor.",
+  "Está en la frontera: haces la compra en Alemania o Francia, con transporte integrado hasta allí.",
+  "Hay comunidad española asentada (4.515 españoles en la ciudad), misa en español y clases ALCE para los niños."
+ ],
+ "contras": [
+  "El seguro médico es de los más caros de Suiza: 724 CHF al mes de media para un adulto en 2027.",
+  "El paro cantonal (4,5 % en noviembre de 2026) está por encima de la media suiza. Fuera de la farmacia hay mucha competencia, también de trabajadores fronterizos.",
+  "El suizo-alemán de Basilea es distinto del alemán estándar y cuesta al principio.",
+  "Fuera de los sectores internacionales, sin alemán es difícil encontrar trabajo."
+ ],
+ "faqs": [
+  {
+   "q": "¿Dónde está el consulado de España para Basilea?",
+   "a": "En Berna, Marienstrasse 12. Basilea-Ciudad y Basilea-Campiña dependen del Consulado General de España en Berna. En la lista oficial de Exteriores no hay ninguna oficina consular en Basilea."
+  },
+  {
+   "q": "¿Cuánto cuesta el abono de transporte?",
+   "a": "El U-Abo cuesta 88 CHF al mes si vives en la zona TNW (113 CHF si no) y vale en toda la red TNW y en parte de Alemania y Francia. Los menores de 25 que viven en Basilea-Ciudad tienen un abono anual de 365 CHF. Precios desde el 13-12-2026."
+  },
+  {
+   "q": "¿Es difícil encontrar piso en Basilea?",
+   "a": "Menos que en otras ciudades grandes. El 1-6-2026 la tasa de vacantes de la ciudad era del 0,8 %, frente al 0,1 % de Zúrich en 2025. Un piso de 3 o 3,5 habitaciones vacío costaba sobre todo entre 1.250 y 2.000 CHF netos al mes, más gastos de comunidad."
+  },
+  {
+   "q": "¿Pago impuesto municipal en Basilea?",
+   "a": "No, si vives en la ciudad: solo pagas el impuesto cantonal y el federal. Riehen y Bettingen sí tienen impuesto municipal, aunque allí la carga total sobre la renta puede ser menor."
+  },
+  {
+   "q": "¿Puedo trabajar en inglés?",
+   "a": "En farmacia, biotecnología, investigación e IT, muchas veces sí. En sanidad, comercio, hostelería o administración necesitas alemán."
+  },
+  {
+   "q": "¿Hay clases de español para mis hijos?",
+   "a": "Sí. La ALCE de Berna da clases en Basilea (St. Johann, PS Gotthelf, AGS y Erlenmatt) a niños con nacionalidad española o con padre o madre españoles. La inscripción se hace por la web de la Consejería de Educación en Suiza."
+  }
+ ],
+ "fuentes": [
+  "https://data.bs.ch/explore/dataset/100126/",
+  "https://data.bs.ch/explore/dataset/100010/",
+  "https://data.bs.ch/explore/dataset/100226/",
+  "https://www.bs.ch/schwerpunkte/portrait/im-herzen-europas/basel-zahlen",
+  "https://statistik.bs.ch/files/berichte-analysen/Leerstandsbericht-2025.pdf",
+  "https://www.bs.ch/medienmitteilungen/pd/2026-weniger-leerstehende-wohnungen-mehr-leerstehende-geschaeftsflaechen",
+  "https://www.bs.ch/themen/persoenliches-und-wohnen/zuzug-und-aufenthalt/zuzug-den-kanton-basel-stadt",
+  "https://www.tnw.ch/en/tickets-preise/abonnemente/das-u-abo",
+  "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf",
+  "https://www.bs.ch/steuerrechner",
+  "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/12/04/45f0a220-e54b-40c9-81d3-220e2c236f52.pdf",
+  "https://www.admin.ch/de/newnsb/lq0JQQiEl1l5",
+  "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36195854/master",
+  "https://exteriores.gob.es/Embajadas/berna/es/Embajada/Paginas/Consulados.aspx",
+  "https://exteriores.gob.es/Consulados/berna/es/Consulado/Paginas/Demarcacion.aspx",
+  "https://www.rkk-bs.ch/pastoralraum/heiliggeist/spanische-mission",
+  "https://www.misiondebasilea.ch/",
+  "https://www.educacionfpydeportes.gob.es/suiza/alce-berna.html",
+  "https://www.ggg-migration.ch/",
+  "https://www.swissinternationalschool.ch/unsere-schulen/sis-basel/",
+  "https://www.academia-international.ch",
+  "https://www.isbasel.ch",
+  "https://www.kunstmuseumbasel.ch/de/besuch",
+  "https://www.fasnachts-comite.ch/",
+  "https://www.museumsnacht.ch/",
+  "https://de.wikipedia.org/wiki/Basel",
+  "https://www.roche.com",
+  "https://www.novartis.com",
+  "https://www.syngenta.com",
+  "https://www.unispital-basel.ch",
+  "https://www.coop.ch",
+  "https://www.helvetia.com",
+  "https://www.bis.org"
+ ]
+}

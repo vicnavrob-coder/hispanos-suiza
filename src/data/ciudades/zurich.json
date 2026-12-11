@@ -1,0 +1,378 @@
+{
+ "slug": "zurich",
+ "nombre": "Zúrich",
+ "canton": "Zúrich (ZH)",
+ "idioma": "Alemán (suizo-alemán en la calle)",
+ "poblacion": {
+  "valor": 452421,
+  "año": 2025,
+  "fuente": "https://www.stadt-zuerich.ch/artikel/de/statistik-und-daten/bevoelkerung-2025-die-geburtenzahlen-haben-sich-stabilisiert.html"
+ },
+ "extranjerosPct": {
+  "valor": 33.9,
+  "año": 2025,
+  "fuente": "https://www.stadt-zuerich.ch/artikel/de/statistik-und-daten/bevoelkerung-2025-die-geburtenzahlen-haben-sich-stabilisiert.html"
+ },
+ "hispanos": {
+  "texto": "En la ciudad viven 8.734 personas con nacionalidad española y unas 2.700 con nacionalidad de algún país latinoamericano de habla hispana (las más numerosas: República Dominicana 573, Colombia 463, México 392, Perú 246, Chile 245). Datos de finales de 2025. Hay además 1.304 brasileños. En todo el cantón, España es el 4 % de los 455.800 extranjeros con residencia permanente (unas 18.000 personas, 31-12-2025). No cuenta a quien ya tiene pasaporte suizo.",
+  "fuente": "https://data.stadt-zuerich.ch/dataset/bev_bestand_jahr_quartier_nationalitaet_od3361"
+ },
+ "resumen": "La ciudad más grande de Suiza y su centro financiero, con 452.421 habitantes y un 33,9 % de extranjeros. Es donde más trabajo hay en finanzas, seguros y tecnología, pero el alquiler es el más difícil del país: solo un 0,11 % de pisos vacíos en 2026.",
+ "descripcionLarga": "Zúrich mezcla dos cosas que no suelen ir juntas: sueldos de los más altos de Europa y una ciudad cómoda a escala humana. El salario mediano del cantón es de 7.500 CHF brutos al mes (2024), unos 600 CHF más que en el resto del país. En 10 minutos de tren estás en el aeropuerto, y en menos de una hora en Berna, Basilea o Lucerna.\n\nEl gran problema es la vivienda. En junio de 2026 solo había un 0,11 % de pisos vacíos. Un piso de 3 habitaciones con contrato firmado en los dos últimos años cuesta de mediana 2.450 CHF al mes con gastos. Quien llega suele empezar en una habitación compartida (WG) o en un piso temporal, y busca piso mientras ya vive aquí. Las cooperativas (Genossenschaften) son mucho más baratas, pero tienen listas de espera largas.\n\nVa bien si trabajas en banca, seguros, tecnología, consultoría, universidad o sanidad, y si tu sueldo aguanta el alquiler. Con un trabajo de sueldo medio-bajo, mucha gente acaba viviendo en las afueras o en Winterthur, a 21-28 minutos en tren. Para hispanohablantes hay base: casi 9.000 españoles en la ciudad, el consulado general de España, misas en español todos los domingos y clases ALCE para los niños.\n\nEn el día a día, el lago y el río Limmat marcan la vida en verano. La ciudad tiene 18 piscinas al aire libre (de río, de lago y municipales) y el agua está limpia para bañarse en pleno centro. En invierno hay muchos días grises de niebla alta (Hochnebel). El trato con la administración es ordenado pero exige citas y papeles en alemán.",
+ "alquiler": {
+  "2.5hab": "1.680–2.470 CHF/mes con gastos (pisos de 2 habitaciones, contratos de los últimos 2 años, cuartil 25–75 %; mediana 2.000 CHF, abril 2026). En anuncios de Flatfox (dic-2026) los 2,5 hab. piden 1.990–2.750 CHF.",
+  "3.5hab": "2.000–3.000 CHF/mes con gastos (3 habitaciones, contratos de los últimos 2 años; mediana 2.450 CHF, abril 2026). En anuncios de Flatfox (dic-2026) los 3,5 hab. piden 2.560–3.570 CHF.",
+  "4.5hab": "2.360–3.720 CHF/mes con gastos (4 habitaciones, contratos de los últimos 2 años; mediana 2.970 CHF, abril 2026). En anuncios de Flatfox (dic-2026) los 4,5 hab. piden 3.470–4.140 CHF.",
+  "habitacionCompartida": "890–1.300 CHF/mes (mediana 1.100 CHF; 144 anuncios de habitaciones en Flatfox, dic-2026)",
+  "notas": "Tasa de pisos vacíos: 0,11 % el 1 de junio de 2026 (0,10 % en 2025); en todo el cantón, 0,52 %. Las cifras oficiales son de la encuesta de alquileres de Statistik Stadt Zürich (abril 2026, mercado privado sin cooperativas). Los pisos de obra nueva son mucho más caros: un 3 habitaciones nuevo cuesta de mediana 3.450 CHF. Los anuncios atraen decenas de solicitudes: lleva el dossier preparado (extracto del registro de deudas Betreibungsauszug, contrato de trabajo, nóminas, permiso). En Suiza los 'Zimmer' cuentan el salón como habitación.",
+  "fuente": "https://data.stadt-zuerich.ch/dataset/bau_whg_mpe_mietpreis_raum_zizahl_gn_jahr_od5161"
+ },
+ "barrios": [
+  {
+   "nombre": "Kreis 4 y 5 (Aussersihl, Langstrasse, Zürich-West)",
+   "perfil": "El más urbano y mezclado. Langstrasse es la zona de bares y vida nocturna. Zürich-West son antiguas zonas industriales con edificios nuevos.",
+   "paraQuien": "Jóvenes, gente sin coche, vida nocturna",
+   "alquiler3_5": "1.700–3.130 CHF (3 hab., todos los contratos, con gastos, 2026)",
+   "transporte": "7-8 min en tranvía a la estación central (Limmatplatz)"
+  },
+  {
+   "nombre": "Kreis 3 (Wiedikon)",
+   "perfil": "Barrio residencial muy demandado, con muchas tiendas y cafés. Junto a la colina del Uetliberg.",
+   "paraQuien": "Parejas, jóvenes profesionales, familias",
+   "alquiler3_5": "1.680–2.710 CHF (3 hab., todos los contratos, con gastos, 2026)",
+   "transporte": "11-16 min a la estación central (Schmiede Wiedikon)"
+  },
+  {
+   "nombre": "Kreis 6 (Unterstrass, Oberstrass)",
+   "perfil": "Tranquilo, cerca de la ETH y la Universidad, en la ladera del Zürichberg.",
+   "paraQuien": "Familias, estudiantes de doctorado, personal universitario",
+   "alquiler3_5": "1.880–3.070 CHF (3 hab., todos los contratos, con gastos, 2026)",
+   "transporte": "17-21 min a la estación central desde la parte alta (Rigiblick); menos desde la parte baja"
+  },
+  {
+   "nombre": "Kreis 10 (Wipkingen, Höngg)",
+   "perfil": "Residencial junto al río Limmat. Wipkingen es urbano; Höngg, más de pueblo y con viñedos.",
+   "paraQuien": "Familias, gente que busca calma sin salir de la ciudad",
+   "alquiler3_5": "1.790–2.430 CHF (3 hab., todos los contratos, con gastos, 2026)",
+   "transporte": "13-14 min a la estación central (Wipkingerplatz)"
+  },
+  {
+   "nombre": "Kreis 11 (Oerlikon, Seebach, Affoltern)",
+   "perfil": "El norte de la ciudad. Oerlikon es un segundo centro con una gran estación. Seebach y Affoltern son más residenciales.",
+   "paraQuien": "Presupuesto medio, familias, gente que trabaja en el aeropuerto o en el norte",
+   "alquiler3_5": "1.690–2.360 CHF (3 hab., todos los contratos, con gastos, 2026)",
+   "transporte": "5 min en tren de Oerlikon a la estación central; 14-16 min desde Affoltern"
+  },
+  {
+   "nombre": "Kreis 12 (Schwamendingen)",
+   "perfil": "El distrito con los alquileres más bajos de la encuesta municipal de 2026, en el noreste de la ciudad.",
+   "paraQuien": "Presupuesto ajustado, familias",
+   "alquiler3_5": "1.570–2.120 CHF (3 hab., todos los contratos, con gastos, 2026)",
+   "transporte": "17-22 min en tranvía a la estación central (Schwamendingerplatz)"
+  },
+  {
+   "nombre": "Kreis 9 (Altstetten, Albisrieden)",
+   "perfil": "Oeste de la ciudad, residencial y bien conectado por la estación de Altstetten.",
+   "paraQuien": "Familias, presupuesto medio",
+   "alquiler3_5": "1.760–2.750 CHF (3 hab., todos los contratos, con gastos, 2026)",
+   "transporte": "5-6 min en tren de Altstetten a la estación central"
+  },
+  {
+   "nombre": "Kreis 7 y 8 (Hottingen, Fluntern, Seefeld)",
+   "perfil": "Los barrios caros: el Zürichberg y la orilla este del lago.",
+   "paraQuien": "Sueldos altos, familias que quieren lago y verde",
+   "alquiler3_5": "1.880–3.360 CHF (3 hab., todos los contratos, con gastos, 2026)",
+   "transporte": "9-10 min a la estación central desde Kreuzplatz"
+  }
+ ],
+ "registro": {
+  "oficina": "Personenmeldeamt Zürich Süd (oficina de registro de habitantes, en el Stadthaus). Si llegas del extranjero, la inscripción es solo aquí.",
+  "direccion": "Stadthaus, Stadthausquai 17, 8001 Zürich",
+  "web": "https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/umziehen-melden/zuzug.html",
+  "plazo": "14 días desde que entras a vivir en el piso. No puedes inscribirte antes de mudarte. Hay que pedir cita: si no hay hueco dentro del plazo, coge la primera cita libre y pide una prórroga con el formulario de contacto.",
+  "documentos": [
+   "Pasaporte o DNI en vigor",
+   "Contrato de alquiler, de subarriendo, certificado de vivienda o aviso de entrada (Einzugsanzeige). El casero también puede confirmar tu entrada por internet",
+   "Contrato de trabajo o certificado de estudios",
+   "Si ya la tienes: garantía de permiso de residencia o autorización de visado",
+   "Certificado de matrimonio original, si os mudáis los dos",
+   "Partidas de nacimiento originales de los hijos que se mudan",
+   "Documentos civiles que no estén en alemán, francés, italiano o inglés: con traducción oficial",
+   "Si se muda un menor con uno solo de los padres: permiso por escrito del otro progenitor y copia de su documento"
+  ],
+  "coste": "40 CHF por adulto, más las tasas de la oficina de migración según el permiso (se pagan allí mismo, mejor con tarjeta)"
+ },
+ "transporte": {
+  "red": "ZVV (Zürcher Verkehrsverbund); dentro de la ciudad, tranvías y autobuses de VBZ y S-Bahn",
+  "abonoMensual": "91 CHF/mes: NetzPass personal de 1-2 zonas, que cubre toda la ciudad (la zona 110 cuenta como dos). Precio desde el 13-dic-2026. El de todas las zonas del cantón cuesta 256 CHF.",
+  "abonoJoven": "66 CHF/mes (NetzPass Kind/Jugend, de 6 a 24 años, 1-2 zonas)",
+  "fuente": "https://www.zvv.ch/content/dam/markt/tarif-und-fahrausweiskontrolle/verbundtarif/2027/Preise%20ab%2013.12.2026.pdf",
+  "notas": "Tren desde Zürich HB: aeropuerto 9-10 min, Winterthur 21-28 min, Lucerna 41 min, Basilea 52-53 min, Berna 56 min, Ginebra unas 2 h 51 min (horarios de dic-2026). Desde el 13-dic-2026 los billetes de varios viajes ya no tienen descuento."
+ },
+ "seguroMedico": {
+  "regionPrimas": "Región 1 del cantón de Zúrich (todos los códigos postales de la ciudad). Es la región más cara del cantón.",
+  "primaAdulto": "671,50 CHF/mes de media: adulto (26 años o más), franquicia 300, con accidentes (2027)",
+  "primaMasBarataAprox": "633 CHF con el modelo estándar (SLKK). Con modelos alternativos (médico de familia, HMO o telemedicina) desde unos 535-541 CHF. Precios de 2027, franquicia 300, con accidentes",
+  "fuente": "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf"
+ },
+ "impuestos": {
+  "coeficienteMunicipal": "119 % (Steuerfuss municipal 2026; el gobierno municipal propone mantenerlo en 2027. El parlamento municipal decide el presupuesto en diciembre)",
+  "comparacion": "Más bajo que en Winterthur (125 % en 2026, y 125 % propuesto para 2027). Solo es comparable con otros municipios del mismo cantón: el impuesto cantonal es igual en todo el cantón de Zúrich y el municipal se calcula como porcentaje de él. Con permiso B pagas impuesto en la fuente (Quellensteuer), que ya incluye el municipal.",
+  "fuente": "https://www.stadt-zuerich.ch/de/aktuell/medienmitteilungen/2026/09/stadtrat-investiert-weiter-in-lebensqualitaet-und-sichert-langfristige-finanzielle-handlungsfaehigkeit-der-stadt.html"
+ },
+ "trabajo": {
+  "sectores": [
+   "Banca y finanzas",
+   "Seguros y reaseguros",
+   "Informática y telecomunicaciones",
+   "Consultoría y servicios a empresas",
+   "Universidades e investigación",
+   "Sanidad"
+  ],
+  "empleadores": [
+   {
+    "nombre": "UBS",
+    "sector": "Banca"
+   },
+   {
+    "nombre": "Zurich Insurance Group",
+    "sector": "Seguros"
+   },
+   {
+    "nombre": "Swiss Re",
+    "sector": "Reaseguros"
+   },
+   {
+    "nombre": "Zürcher Kantonalbank",
+    "sector": "Banca"
+   },
+   {
+    "nombre": "Google (centro de ingeniería de Zúrich)",
+    "sector": "Tecnología"
+   },
+   {
+    "nombre": "ETH Zürich",
+    "sector": "Universidad e investigación"
+   },
+   {
+    "nombre": "Universität Zürich",
+    "sector": "Universidad"
+   },
+   {
+    "nombre": "Universitätsspital Zürich",
+    "sector": "Sanidad"
+   },
+   {
+    "nombre": "Stadt Zürich (ayuntamiento)",
+    "sector": "Administración pública"
+   }
+  ],
+  "paro": {
+   "valor": "2,9 %",
+   "fecha": "noviembre 2026",
+   "ambito": "cantón de Zúrich (Suiza: 3,1 %)",
+   "fuente": "https://www.zh.ch/de/news-uebersicht/medienmitteilungen/2026/12/arbeitslosenquote-liegt-weiterhin-bei-2-9-prozent.html"
+  },
+  "salarioMediano": {
+   "valor": "7.500 CHF/mes brutos (a jornada completa)",
+   "ambito": "cantón de Zúrich",
+   "año": 2024,
+   "fuente": "https://www.zh.ch/de/news-uebersicht/mitteilungen/2026/politik-staat/statistik/gruende-fuer-das-hohe-lohnniveau-im-kanton-zuerich-.html"
+  },
+  "consejos": [
+   "En banca, seguros, tecnología y universidad muchos equipos trabajan en inglés. En sanidad, comercio, hostelería, administración y oficios piden alemán, normalmente B1-B2 o más.",
+   "Los sueldos altos están en tecnología, finanzas y consultoría: son los sectores que más pesan en Zúrich frente al resto de Suiza.",
+   "Si te quedas sin trabajo, inscríbete cuanto antes en la oficina de empleo RAV del cantón.",
+   "Con contrato de hasta 3 meses (ciudadanos UE/AELC) no te inscribes en el registro: tu empresa hace el procedimiento de notificación (Meldeverfahren).",
+   "Busca piso y trabajo a la vez: sin contrato de trabajo es casi imposible que te alquilen un piso."
+  ]
+ },
+ "comunidad": {
+  "consuladoEspana": {
+   "nombre": "Consulado General de España en Zúrich",
+   "direccion": "Riedtlistrasse 17, 8006 Zürich (tranvía 7, 11, 14 o 15 y autobús 33, parada Schaffhauserplatz). Lunes a viernes, 8:00-13:30",
+   "web": "https://www.exteriores.gob.es/Consulados/zurich/es/Consulado/Paginas/Horario%2C-Localizacion-y-Contacto.aspx",
+   "nota": "Atiende a Zúrich y a casi toda la Suiza de habla alemana e italiana: Appenzell (los dos), Argovia, Glaris, Grisones, Lucerna, Nidwalden, Obwalden, Schaffhausen, Schwyz, San Galo, Tesino, Turgovia, Uri, Zug y Zúrich, más Liechtenstein."
+  },
+  "consuladosLatam": [
+   {
+    "pais": "Perú",
+    "tipo": "consulado general (no hay consulado en Zúrich)",
+    "ciudad": "Ginebra",
+    "web": "https://www.ipcc.ch/site/assets/uploads/2025/09/Peru-Directory-Consulates-and-Consular-Sections.pdf"
+   }
+  ],
+  "misionCatolicaEspanol": {
+   "nombre": "Misión Católica de Lengua Española (MCLE)",
+   "direccion": "Brandschenkestrasse 14, 8001 Zürich. Misas los domingos a las 9:00 (cripta de St. Gallus, Dübendorfstr. 60), 11:00 (St. Peter & Paul, Werdstr. 26) y 19:30 (cripta de St. Anton, Neptunstr. 70)",
+   "web": "https://www.misioncatolica.ch/horarios-de-misas"
+  },
+  "alce": "Sí. La ALCE de Zúrich (Dübendorfstrasse 32, 8051 Zürich) tiene aulas en la ciudad: Zürich-Milchbuck, Zürich-Uto, Zürich-Triemli y Schwamendingen (curso 2025-2026). Son clases gratuitas para alumnos de 7 a 18 años con nacionalidad española o hijos de españoles: hora y media presencial y hora y media en línea por semana. La inscripción va del 15 de febrero al 31 de marzo.",
+  "asociaciones": [
+   {
+    "nombre": "As Xeitosiñas (grupo de la Misión Católica)",
+    "web": "https://www.misioncatolica.ch/sobre-nosotros/grupos",
+    "que": "Bailes y danzas folclóricas españolas, también para niños y jóvenes"
+   },
+   {
+    "nombre": "Colectivo de apoyo a los Sin Papeles (Misión Católica)",
+    "web": "https://www.misioncatolica.ch/sobre-nosotros/grupos",
+    "que": "Apoyo a personas sin papeles y charlas en español; existe desde los años 90"
+   },
+   {
+    "nombre": "Caliente! Latin Music Festival",
+    "web": "https://www.caliente.ch",
+    "que": "El mayor festival latino de Zúrich, en el Kasernenareal. La 30.ª edición será del 2 al 4 de julio de 2027; el domingo en familia es gratis"
+   }
+  ],
+  "tiendas": [
+   {
+    "nombre": "Bodega Española",
+    "direccion": "Münstergasse 15, 8001 Zürich",
+    "web": "https://www.bodega-espanola.ch",
+    "que": "Restaurante y bar de tapas en el casco antiguo, con tienda de productos y vinos españoles"
+   },
+   {
+    "nombre": "Latinoshop",
+    "direccion": "Tienda online con almacén en Rapperswil (envía a toda Suiza)",
+    "web": "https://www.latinoshop.ch",
+    "que": "Comida y bebida latinoamericana (por ejemplo pão de queijo, mezcla para pandebono, ají panca)"
+   }
+  ]
+ },
+ "colegios": {
+  "publico": "La escuela pública (Volksschule) es gratuita y se da en alemán. Dura 11 años: 2 de Kindergarten obligatorio, primaria y secundaria. Entran al Kindergarten todos los niños que tienen 4 años el 31 de julio, y el curso empieza a mediados de agosto. Hay apoyo de alemán como segunda lengua (DaZ). La guardería (Kita, de 0 a 4 años) es privada o subvencionada: la ciudad subvenciona según ingresos y patrimonio en las Kitas con plazas subvencionadas.",
+  "internacionales": [
+   {
+    "nombre": "Zurich International School (campus de Adliswil y Wädenswil)",
+    "web": "https://www.zis.ch"
+   },
+   {
+    "nombre": "Inter-Community School Zurich (Zumikon)",
+    "web": "https://www.icsz.ch"
+   },
+   {
+    "nombre": "SIS Swiss International School (bilingüe alemán-inglés; sedes SIS Zürich y Zürich-Wollishofen)",
+    "web": "https://www.swissinternationalschool.ch"
+   }
+  ]
+ },
+ "costeMensual": {
+  "personaSola": {
+   "alquiler": 2450,
+   "seguroMedico": 672,
+   "transporte": 91,
+   "comida": 500,
+   "otros": 400,
+   "total": 4113
+  },
+  "familia4": {
+   "alquiler": 3725,
+   "seguroMedico": 1668,
+   "transporte": 182,
+   "comida": 1200,
+   "guarderia": null,
+   "otros": 700,
+   "total": 7475
+  },
+  "notas": "Alquiler: mediana de los anuncios de Flatfox (dic-2026) con gastos, 2,5 hab. para una persona y 4,5 hab. para la familia. Es lo que piden hoy a quien llega; los contratos firmados en los dos últimos años salen algo más baratos (mediana 2.000 CHF para 2 hab. y 2.970 CHF para 4 hab.). Seguro: prima media de 2027 en la región 1 (671,50 CHF por adulto y 162,50 CHF por niño, franquicia 300); con un modelo alternativo pagas bastante menos. Transporte: NetzPass de 1-2 zonas a 91 CHF por adulto; los menores de 6 años viajan gratis. Comida y otros (teléfono, internet, seguro de hogar y responsabilidad civil, canon Serafe, ocio básico): estimación propia según precios de supermercado (Migros/Coop), no es una estadística oficial. Guardería: sin dato. La ciudad subvenciona según ingresos y cada Kita fija su precio sin subvención; pídelo antes de firmar. El total de la familia no incluye la guardería."
+ },
+ "clima": "En la estación de Zürich-Affoltern la media es de 1,0 °C en enero y 19,2 °C en julio, con unos 1.020 mm de lluvia y 1.660 horas de sol al año (normal 1991-2020). En otoño e invierno son frecuentes las semanas grises de niebla alta (Hochnebel).",
+ "ocio": [
+  "Bañarte gratis o casi gratis en el río y el lago: la ciudad tiene 18 piscinas de verano, entre ellas las de río Oberer y Unterer Letten y las de lago de Utoquai, Enge y Mythenquai. Algunas abren también en invierno.",
+  "Kunsthaus Zürich: la colección es gratis los miércoles. Desde el 1 de enero de 2027, solo para quien vive en el cantón de Zúrich.",
+  "Sechseläuten: el 19 de abril de 2027 los gremios desfilan y queman el Böögg, un muñeco de nieve, en la Sechseläutenplatz. El desfile infantil es el 18 de abril.",
+  "Street Parade: el 14 de agosto de 2027, de 13:00 a medianoche, alrededor del lago. Es gratis.",
+  "Caliente!: festival de música latina en el Kasernenareal, del 2 al 4 de julio de 2027.",
+  "Subir al Uetliberg, la montaña de la ciudad, con el S-Bahn desde la estación central.",
+  "Misa y comunidad en español los domingos en St. Peter & Paul (Werdstrasse 26) a las 11:00."
+ ],
+ "erroresTipicos": [
+  "Pensar que puedes inscribirte en el registro cuando quieras: si vienes del extranjero, necesitas cita en el Personenmeldeamt Zürich Süd y tienes 14 días desde que entras al piso.",
+  "Comprar el abono de 1 zona: la zona 110 de la ciudad cuenta doble, así que necesitas el de 1-2 zonas (91 CHF/mes).",
+  "Dar por hecho que la luz y el agua se activan con el registro: la electricidad (ewz) y el agua se contratan aparte.",
+  "Retrasar el seguro médico: tienes 3 meses desde la inscripción para contratarlo, y se cobra con efecto retroactivo.",
+  "Buscar piso solo con anuncios sin tener el dossier listo (extracto de deudas, contrato y nóminas): con un 0,11 % de pisos vacíos, gana quien responde primero y con todo."
+ ],
+ "pros": [
+  "Sueldos altos: mediana de 7.500 CHF brutos al mes en el cantón (2024)",
+  "Mucho trabajo en finanzas, seguros, tecnología e investigación, a menudo en inglés",
+  "Transporte excelente: aeropuerto a 10 min y Berna a 56 min en tren",
+  "Lago y río limpios para bañarse en pleno centro",
+  "Comunidad hispana grande: consulado general, misa en español y clases ALCE"
+ ],
+ "contras": [
+  "El alquiler más difícil de Suiza: 0,11 % de pisos vacíos (2026)",
+  "La prima de seguro más alta del cantón (región 1: 671,50 CHF/mes de media en 2027)",
+  "Coste de vida muy alto: una familia de 4 necesita más de 7.000 CHF al mes sin contar la guardería",
+  "Trámites con cita previa y casi todo en alemán",
+  "Inviernos grises con mucha niebla alta"
+ ],
+ "faqs": [
+  {
+   "q": "¿Cuánto cuesta un piso de 3 habitaciones en Zúrich?",
+   "a": "Si el contrato es reciente, entre 2.000 y 3.000 CHF al mes con gastos (mediana 2.450 CHF, abril 2026). En anuncios nuevos de 3,5 habitaciones piden 2.560-3.570 CHF. En Schwamendingen o Oerlikon es más barato; en Seefeld o el Zürichberg, más caro."
+  },
+  {
+   "q": "¿Dónde me registro al llegar del extranjero?",
+   "a": "En el Personenmeldeamt Zürich Süd, en el Stadthaus, con cita previa y en los 14 días siguientes a entrar en el piso. Cuesta 40 CHF por adulto más las tasas de migración."
+  },
+  {
+   "q": "¿Qué abono de transporte necesito para moverme por la ciudad?",
+   "a": "El NetzPass de 1-2 zonas, porque la zona 110 cuenta doble. Desde el 13 de diciembre de 2026 cuesta 91 CHF al mes, o 66 CHF si tienes menos de 25 años."
+  },
+  {
+   "q": "¿Puedo trabajar en Zúrich solo con inglés?",
+   "a": "En banca, seguros, tecnología y universidad, a menudo sí. En sanidad, comercio, hostelería y administración piden alemán. Para la vida diaria y la búsqueda de piso, el alemán ayuda mucho."
+  },
+  {
+   "q": "¿Dónde está el consulado de España?",
+   "a": "En la Riedtlistrasse 17 (8006 Zürich), cerca de Schaffhauserplatz. Abre de lunes a viernes de 8:00 a 13:30 y atiende a casi toda la Suiza alemana e italiana."
+  },
+  {
+   "q": "¿Cuánto cuesta el seguro médico en Zúrich?",
+   "a": "En 2027 la media para un adulto con franquicia 300 es de 671,50 CHF al mes. El más barato con modelo estándar cuesta 633 CHF, y con un modelo alternativo (HMO, médico de familia o telemedicina) desde unos 535 CHF. Compara en priminfo.admin.ch."
+  }
+ ],
+ "fuentes": [
+  "https://data.stadt-zuerich.ch/dataset/bau_whg_mpe_mietpreis_raum_zizahl_gn_jahr_od5161",
+  "https://data.stadt-zuerich.ch/dataset/bev_bestand_jahr_quartier_nationalitaet_od3361",
+  "https://de.wikipedia.org/wiki/Z%C3%BCrich",
+  "https://exteriores.gob.es/Consulados/zurich/es/Consulado/Paginas/Consulado.aspx",
+  "https://flatfox.ch",
+  "https://stadt.winterthur.ch/download/media/9970/Budget%202027%20Medienmitteilung.pdf",
+  "https://transport.opendata.ch",
+  "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf",
+  "https://www.bodega-espanola.ch",
+  "https://www.caliente.ch",
+  "https://www.educacionfpydeportes.gob.es/suiza/ca/dam/jcr:6c1b44fc-c43f-4ac9-b210-ad5e61c484be/profesorado-2025-2026.pdf",
+  "https://www.exteriores.gob.es/Consulados/zurich/es/Consulado/Paginas/Horario%2C-Localizacion-y-Contacto.aspx",
+  "https://www.icsz.ch",
+  "https://www.ipcc.ch/site/assets/uploads/2025/09/Peru-Directory-Consulates-and-Consular-Sections.pdf",
+  "https://www.kunsthaus.ch/besuch-planen/",
+  "https://www.latinoshop.ch",
+  "https://www.misioncatolica.ch/horarios-de-misas",
+  "https://www.misioncatolica.ch/sobre-nosotros/grupos",
+  "https://www.priminfo.admin.ch/de/praemien",
+  "https://www.priminfo.admin.ch/downloads/wegweiser_ZH-2027.pdf",
+  "https://www.sechselaeuten.ch",
+  "https://www.stadt-zuerich.ch/artikel/de/statistik-und-daten/bevoelkerung-2025-die-geburtenzahlen-haben-sich-stabilisiert.html",
+  "https://www.stadt-zuerich.ch/de/aktuell/medienmitteilungen/2022/08/220830b.html",
+  "https://www.stadt-zuerich.ch/de/aktuell/medienmitteilungen/2026/09/stadtrat-investiert-weiter-in-lebensqualitaet-und-sichert-langfristige-finanzielle-handlungsfaehigkeit-der-stadt.html",
+  "https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/umziehen-melden/zuzug.html",
+  "https://www.stadt-zuerich.ch/de/lebenslagen/jugend-und-familie/fruehe-kindheit/familienergaenzende-kinderbetreuung/betreuungskosten-und-subventionen.html",
+  "https://www.stadt-zuerich.ch/de/lebenslagen/neu-in-zuerich/erste-schritte.html",
+  "https://www.stadt-zuerich.ch/de/stadtleben/sport-und-erholung/sport-und-badeanlagen/sommerbaeder.html",
+  "https://www.streetparade.com",
+  "https://www.swissinternationalschool.ch",
+  "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/organisation/sicherheitsdirektion/migrationsamt/zahlen_und_fakten_2025.pdf",
+  "https://www.zh.ch/de/bildung/schulen/volksschule.html",
+  "https://www.zh.ch/de/bildung/schulen/volksschule/kindergarten.html",
+  "https://www.zh.ch/de/news-uebersicht/medienmitteilungen/2026/08/leerwohnungsziffer-bleibt-tief.html",
+  "https://www.zh.ch/de/news-uebersicht/medienmitteilungen/2026/12/arbeitslosenquote-liegt-weiterhin-bei-2-9-prozent.html",
+  "https://www.zh.ch/de/news-uebersicht/mitteilungen/2026/politik-staat/statistik/gruende-fuer-das-hohe-lohnniveau-im-kanton-zuerich-.html",
+  "https://www.zis.ch",
+  "https://www.zvv.ch/content/dam/markt/tarif-und-fahrausweiskontrolle/verbundtarif/2027/Preise%20ab%2013.12.2026.pdf",
+  "https://www.zvv.ch/zvv/de/abos-und-tickets/abos/netzpass.html"
+ ]
+}

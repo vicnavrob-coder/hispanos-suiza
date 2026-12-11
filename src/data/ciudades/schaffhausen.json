@@ -1,0 +1,313 @@
+{
+ "slug": "schaffhausen",
+ "nombre": "Schaffhausen",
+ "canton": "Schaffhausen (SH)",
+ "idioma": "Alemán (suizo-alemán de Schaffhausen en la calle)",
+ "poblacion": {
+  "valor": 39328,
+  "año": 2025,
+  "fuente": "https://sh.ch/CMS/get/file/db35ff24-08b5-409e-8eb0-1523e8c497c2"
+ },
+ "extranjerosPct": {
+  "valor": 31.2,
+  "año": null,
+  "fuente": "https://www.zkb.ch/sfbaif/files/gemeindeinfo/2939.pdf"
+ },
+ "hispanos": {
+  "texto": "No hay una cifra pública de españoles o latinoamericanos en la ciudad. En el cantón, el 29,6 % de los habitantes era extranjero a finales de 2025. Los grupos más grandes (2024) son alemanes (30,9 % de los extranjeros), italianos (11,1 %), macedonios del norte (6,6 %) y kosovares (5,9 %). España no está entre los primeros.",
+  "fuente": "https://sh.ch/CMS/get/file/c57081e3-3505-4565-88c2-e9e6f2dd5214"
+ },
+ "resumen": "Capital de un cantón pequeño, encajada en la frontera alemana y a unos 40 minutos en tren de Zúrich. Los alquileres son de los más bajos del entorno de Zúrich y el impuesto municipal baja: 83 % en 2026. Los mayores empleadores privados son industriales y farmacéuticos: Cilag (Johnson & Johnson), Georg Fischer, Syntegon e IWC.",
+ "descripcionLarga": "Schaffhausen es la única ciudad suiza de cierto tamaño al norte del Rin, rodeada casi por completo de Alemania. Tiene unos 39.300 habitantes (2025), y con Neuhausen am Rheinfall, pegado a ella, el núcleo urbano pasa de 51.000. El casco antiguo está muy bien conservado, con la fortaleza del Munot encima, y las cataratas del Rin quedan a un paso.\n\nEconómicamente es más industrial de lo que parece. A 1 de enero de 2025, los mayores empleadores del cantón eran la administración cantonal (1.945 puestos a jornada completa), Cilag AG (Johnson & Johnson, 1.539), el Ayuntamiento (1.406), Georg Fischer Piping Systems (1.109), los hospitales (1.117), Syntegon (879) e IWC Schaffhausen (718). También hay multinacionales que han puesto aquí sedes por los impuestos, aunque el Ayuntamiento prevé perder unos 20 millones de francos de impuesto de sociedades en 2027 por el impuesto mínimo de la OCDE.\n\nPara vivir es una opción tranquila y más barata que Zúrich. Según la estadística federal, en 2023 un piso de 3 habitaciones costaba de media 1.189 CHF en el cantón, frente a 1.681 CHF en el cantón de Zúrich. Ojo: la vivienda libre escasea en la ciudad, con un 0,5 % de pisos vacíos (2025). El impuesto municipal bajó al 83 % en 2026.\n\nEs buena para familias, para quien trabaja en la industria local y para quien quiere trabajar en Zúrich o Winterthur pagando menos alquiler. La contrapartida: la comunidad hispana es pequeña, la oferta cultural es la de una ciudad de 40.000 habitantes y sin alemán es difícil integrarse y encontrar trabajo.",
+ "alquiler": {
+  "2.5hab": "1.061–1.189 CHF (media cantonal de pisos de 2 y 3 hab., 2023)",
+  "3.5hab": "1.189–1.400 CHF (media cantonal de pisos de 3 y 4 hab., 2023)",
+  "4.5hab": "1.400–1.840 CHF (media cantonal de pisos de 4 y 5 hab., 2023)",
+  "habitacionCompartida": null,
+  "notas": "Son medias de todos los contratos del cantón, incluidos los antiguos, según la encuesta federal de alquileres de 2023. Un piso que sale ahora al mercado suele costar más. No hay estadística oficial de alquileres de la ciudad sola. Pisos vacíos (2025): 0,5 % en la ciudad y 0,8 % en el cantón, según el informe municipal de la ZKB de marzo de 2026. En 2025 se anunciaron 1.247 pisos de alquiler en la ciudad en homegate.ch.",
+  "fuente": "https://image.shkb.ch/dynamic/noop/72e4679cea167bd9b89a81994bf8b55e14d30aee/2025-kanton-sh-in-zahlen-web.pdf"
+ },
+ "barrios": [
+  {
+   "nombre": "Altstadt (casco antiguo)",
+   "perfil": "Centro peatonal con casas con miradores (Erker), comercios y bares, a los pies del Munot. Hay pocos pisos y suelen ser antiguos.",
+   "paraQuien": "Personas solas y parejas sin coche",
+   "alquiler3_5": null,
+   "transporte": "La estación de Schaffhausen está junto al casco antiguo."
+  },
+  {
+   "nombre": "Breite",
+   "perfil": "Barrio residencial en alto, al oeste del centro, con bloques de pisos y casas.",
+   "paraQuien": "Familias",
+   "alquiler3_5": null,
+   "transporte": "Autobuses urbanos VBSH hasta la estación"
+  },
+  {
+   "nombre": "Emmersberg y Buchthalen",
+   "perfil": "Barrios residenciales en la colina al este del Munot, con vistas al Rin.",
+   "paraQuien": "Familias",
+   "alquiler3_5": null,
+   "transporte": "Autobuses urbanos VBSH hasta la estación"
+  },
+  {
+   "nombre": "Herblingen",
+   "perfil": "Barrio del norte, junto a la zona comercial e industrial del Herblingertal. Tiene parada propia de tren regional.",
+   "paraQuien": "Quien trabaja en la zona industrial, presupuestos ajustados",
+   "alquiler3_5": null,
+   "transporte": "Tren regional y autobús hasta la estación central"
+  },
+  {
+   "nombre": "Neuhausen am Rheinfall (municipio aparte)",
+   "perfil": "Municipio pegado a la ciudad, junto a las cataratas del Rin. Tenía 12.222 habitantes en 2025 y ha crecido un 16,8 % en cinco años. Está en la misma región de primas de seguro que la ciudad.",
+   "paraQuien": "Familias y quien busca más oferta de pisos",
+   "alquiler3_5": null,
+   "transporte": "Estaciones Neuhausen y Neuhausen Rheinfall, y autobuses VBSH a la ciudad"
+  },
+  {
+   "nombre": "Beringen (municipio aparte)",
+   "perfil": "Municipio al oeste de la ciudad, con 5.402 habitantes (2025). Está en la región de primas 2, más barata: 577 CHF de media para un adulto en 2027, frente a 617,5 en la ciudad.",
+   "paraQuien": "Familias",
+   "alquiler3_5": null,
+   "transporte": "Tren regional a Schaffhausen"
+  },
+  {
+   "nombre": "Thayngen (municipio aparte)",
+   "perfil": "Municipio al este, junto a la frontera alemana, con 5.939 habitantes (2025). También está en la región de primas 2.",
+   "paraQuien": "Familias, quien trabaja hacia Singen (Alemania)",
+   "alquiler3_5": null,
+   "transporte": "Tren regional a Schaffhausen"
+  }
+ ],
+ "registro": {
+  "oficina": "Einwohnerkontrolle (oficina de registro de habitantes) de la ciudad de Schaffhausen",
+  "direccion": "Stadthaus, Stadthausgasse 12, 8200 Schaffhausen. Tel. +41 52 632 52 75",
+  "web": "https://www.stadt-schaffhausen.ch/_rte/dienst/100114",
+  "plazo": "14 días desde la llegada (art. 89 de la ley cantonal de municipios). Solo se puede hacer en persona en ventanilla y después de haber entrado en Suiza; no vale el alta por internet (eUmzug).",
+  "documentos": [
+   "Documento de identidad o pasaporte",
+   "Partida de nacimiento, certificado de matrimonio o sentencia firme de divorcio, en original (con traducción a un idioma nacional o al inglés si hace falta)",
+   "Justificante de seguro médico suizo, como tarde 3 meses después de llegar",
+   "Contrato de alquiler o de compra, o confirmación de la administración o del propietario (no se aceptan contratos de subarriendo)",
+   "Si hay hijos menores y los padres no están casados o es familia monoparental: justificante de la custodia",
+   "Después, hay que presentar más documentos en la oficina cantonal de migración (Migrationsamt)"
+  ],
+  "coste": null
+ },
+ "transporte": {
+  "red": "Tarifverbund Ostwind. Autobuses urbanos de VBSH (Verkehrsbetriebe Schaffhausen). La ciudad es la zona 810.",
+  "abonoMensual": "73 CHF al mes por 1 zona y 82 CHF por 2 zonas, adultos, 2.ª clase (precios Ostwind desde el 13-12-2026)",
+  "abonoJoven": "55 CHF al mes por 1 zona y 62 CHF por 2 zonas (niños y jóvenes hasta 24,99 años)",
+  "fuente": "https://www.ostwind.ch/preise2027",
+  "notas": "Zúrich queda a unos 40 minutos en tren directo y hay trenes alemanes hacia Singen y el Alto Rin. El casco antiguo se recorre a pie. Para ir a Neuhausen o a los barrios de la colina se usa el autobús o la bici, pero hay cuestas."
+ },
+ "seguroMedico": {
+  "regionPrimas": "Región 1 del cantón (la ciudad de Schaffhausen y Neuhausen am Rheinfall). El resto del cantón está en la región 2.",
+  "primaAdulto": "617,5 CHF/mes de media para un adulto (26+), franquicia 300, con cobertura de accidentes (2027). Región 2: 577,0 CHF. Niños en la región 1: 144,4 CHF; jóvenes de 19-25: 456,0 CHF.",
+  "primaMasBarataAprox": null,
+  "fuente": "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf"
+ },
+ "impuestos": {
+  "coeficienteMunicipal": "83 % (Steuerfuss municipal para personas físicas, 2026). Para 2027 el Ayuntamiento propone mantenerlo en el 83 %. En 2025 era del 86 %.",
+  "comparacion": "Es de los más bajos del cantón: en 2025, con el 86 %, ya era el sexto de 26 municipios, cuando la media cantonal era del 96,2 %. No se puede comparar directamente con el coeficiente de Zúrich ciudad, porque cada cantón aplica el porcentaje sobre una base distinta: compara con un simulador de impuestos.",
+  "fuente": "https://www.suedostschweiz.ch/schweiz-und-welt/stadt-schaffhausen-budgetiert-fuer-2027-ein-millionen-defizit-2137944"
+ },
+ "trabajo": {
+  "sectores": [
+   "Farmacia y productos sanitarios",
+   "Industria y maquinaria (tuberías, maquinaria de envasado)",
+   "Relojería de lujo",
+   "Sedes de multinacionales y servicios",
+   "Administración pública y sanidad",
+   "Turismo (cataratas del Rin)"
+  ],
+  "empleadores": [
+   {
+    "nombre": "Cilag AG (Johnson & Johnson)",
+    "sector": "Farmacia"
+   },
+   {
+    "nombre": "Georg Fischer Piping Systems",
+    "sector": "Industria (sistemas de tuberías)"
+   },
+   {
+    "nombre": "Spitäler Schaffhausen",
+    "sector": "Sanidad"
+   },
+   {
+    "nombre": "Syntegon Packaging Systems",
+    "sector": "Maquinaria de envasado"
+   },
+   {
+    "nombre": "IWC Schaffhausen",
+    "sector": "Relojería"
+   },
+   {
+    "nombre": "Schaffhauser Kantonalbank",
+    "sector": "Banca"
+   },
+   {
+    "nombre": "Merck & Cie",
+    "sector": "Farmacia"
+   },
+   {
+    "nombre": "IVF Hartmann (Neuhausen)",
+    "sector": "Productos sanitarios"
+   },
+   {
+    "nombre": "Unilever Schweiz",
+    "sector": "Bienes de consumo"
+   }
+  ],
+  "paro": {
+   "valor": "3,2 %",
+   "fecha": "noviembre 2026",
+   "ambito": "cantón de Schaffhausen (media suiza: 3,1 %)",
+   "fuente": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/12/04/45f0a220-e54b-40c9-81d3-220e2c236f52.pdf"
+  },
+  "salarioMediano": {
+   "valor": "6.623 CHF brutos/mes (jornada completa)",
+   "ambito": "región de Suiza Oriental (GL, SH, AR, AI, SG, GR, TG)",
+   "año": 2024,
+   "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36195854/master"
+  },
+  "consejos": [
+   "Casi todo el trabajo local se hace en alemán. En las sedes internacionales y en las farmacéuticas (Cilag, Merck) puede bastar el inglés para algunos puestos.",
+   "Mira también Zúrich y Winterthur: muchos vecinos viven aquí y trabajan allí porque el alquiler es más barato.",
+   "Los mayores empleadores privados (Cilag, Georg Fischer, Syntegon, IWC) publican sus vacantes en sus propias webs. Revísalas directamente.",
+   "En las profesiones con un paro del 5 % o más, las empresas tienen que avisar antes de sus vacantes a la oficina de empleo (Stellenmeldepflicht). Si te inscribes en el RAV o en job-room.ch, las ves antes que nadie."
+  ]
+ },
+ "comunidad": {
+  "consuladoEspana": {
+   "nombre": "Consulado General de España en Zúrich",
+   "direccion": "Riedtlistrasse 17, 8006 Zúrich (tel. 044 368 61 11, cog.zurich@maec.es)",
+   "web": "https://exteriores.gob.es/Embajadas/berna/es/Embajada/Paginas/Consulados.aspx",
+   "nota": "El cantón de Schaffhausen depende del consulado de Zúrich."
+  },
+  "consuladosLatam": [],
+  "misionCatolicaEspanol": {
+   "nombre": "Misión Católica de Lengua Española en Thurgau y Schaffhausen",
+   "direccion": "Freiestrasse 10, 8570 Weinfelden (oficina). Celebra misas en la iglesia St. Maria de Schaffhausen, Promenadenstrasse 23. Tel. 071 626 11 61.",
+   "web": "https://www.mcle-tg-sh.ch/"
+  },
+  "alce": "Sí. La ALCE de Zúrich tiene aula en Schaffhausen en el curso 2026-2027: Bach Schulhaus, Bachstrasse 62, los martes de 16:30 a 18:30 (niveles A1, A2 y B1) y de 18:30 a 20:00 (B2 y C1). Fuente: horarios oficiales de la ALCE de Zúrich, versión del 7-9-2026, https://www.educacionfpydeportes.gob.es/suiza/alce-zurich/horarios.html",
+  "asociaciones": [],
+  "tiendas": []
+ },
+ "colegios": {
+  "publico": "La escuela pública es en alemán y gratuita. Empieza con el Kindergarten, sigue con la primaria y termina con la secundaria obligatoria. Las guarderías para los más pequeños son aparte y de pago.",
+  "internacionales": [
+   {
+    "nombre": "International School of Schaffhausen (ISSH), colegio IB",
+    "web": "https://www.issh.ch"
+   }
+  ]
+ },
+ "costeMensual": {
+  "personaSola": {
+   "alquiler": 1061,
+   "seguroMedico": 618,
+   "transporte": 73,
+   "comida": 600,
+   "otros": 400,
+   "total": 2752
+  },
+  "familia4": {
+   "alquiler": 1400,
+   "seguroMedico": 1524,
+   "transporte": 256,
+   "comida": 1400,
+   "guarderia": null,
+   "otros": 800,
+   "total": 5380
+  },
+  "notas": "Alquiler: media cantonal de 2023 de un piso de 2 habitaciones (persona sola) y de 4 (familia), con todos los contratos. Un piso que sale ahora al mercado suele costar más. Seguro: primas medias de 2027 en la región 1 con franquicia 300 (2 adultos x 617,5 + 2 niños x 144,4). Transporte: Ostwind 1 zona, 73 CHF por adulto y 55 CHF por niño. Comida y otros (teléfono, internet, tasa Serafe, ocio) son estimaciones orientativas, no salen de una estadística: haz tu propia cuenta con los precios de Migros, Coop, Aldi o Lidl. Guardería: no está en el total porque no hemos encontrado una tarifa oficial."
+ },
+ "clima": "Más fresco que Basilea. Según MeteoSchweiz (1991-2020), la media es de 0,7 °C en enero y 19,3 °C en julio, con unos 965 mm de lluvia al año.",
+ "ocio": [
+  "Cataratas del Rin (Rheinfall) en Neuhausen, de 150 m de ancho, a pocos minutos en tren o autobús. En invierno hay 'Winterzauber' (del 13 de noviembre al 3 de enero).",
+  "Subir al Munot, la fortaleza circular sobre el casco antiguo. Abre de 8 a 20 h de mayo a septiembre y de 9 a 17 h de octubre a abril. En verano hay bailes (Munotbälle) con la tradicional cuadrilla.",
+  "Bañarse en el Rin en la Rhybadi, la piscina fluvial de madera de la ciudad: 4 CHF los adultos y 2 CHF los menores de 18. Abre de mayo a septiembre.",
+  "Pasear o ir en bici por la orilla del Rin hasta Stein am Rhein, con su casco antiguo de fachadas pintadas.",
+  "Hacer la compra o salir por Alemania: Singen y Constanza están cerca."
+ ],
+ "erroresTipicos": [
+  "Creer que el alta se hace por internet: en Schaffhausen, si vienes del extranjero, hay que ir en persona a la Einwohnerkontrolle (Stadthausgasse 12) en los 14 días siguientes a la llegada. Después hay que ir también al Migrationsamt cantonal.",
+  "Llevar un contrato de subarriendo para empadronarse: la ciudad no lo acepta como justificante de vivienda.",
+  "No mirar la región de primas: vivir en la ciudad o en Neuhausen (región 1) sale de media 40,5 CHF al mes más caro por adulto que vivir en un pueblo de la región 2 como Beringen o Thayngen (2027).",
+  "Comprar el abono sin mirar las zonas: la ciudad es la zona 810 de Ostwind. Si vas a Neuhausen o a los pueblos, comprueba cuántas zonas necesitas.",
+  "Confundir Büsingen con Suiza: es un enclave alemán rodeado de territorio suizo junto a Schaffhausen. Vivir allí tiene reglas propias de residencia, impuestos y seguros sociales."
+ ],
+ "pros": [
+  "Alquileres por debajo de la media suiza (3 habitaciones: 1.189 CHF de media en el cantón en 2023, frente a 1.410 CHF en Suiza).",
+  "Impuesto municipal bajo (83 % en 2026), de los más bajos del cantón.",
+  "Zúrich a unos 40 minutos en tren: puedes trabajar allí y vivir aquí más barato.",
+  "Ciudad tranquila y manejable, con el Rin, el Munot y las cataratas a mano.",
+  "Paro en la media suiza (3,2 % en noviembre de 2026) y grandes empleadores industriales y farmacéuticos."
+ ],
+ "contras": [
+  "Muy pocos pisos libres en la ciudad (0,5 % en 2025).",
+  "Comunidad hispana pequeña. El consulado está en Zúrich y la misión en español tiene su oficina en Weinfelden (Turgovia).",
+  "Oferta cultural y de ocio de ciudad pequeña.",
+  "Sin alemán es difícil encontrar trabajo local y relacionarse.",
+  "El impuesto de sociedades se está desplomando: el Ayuntamiento prevé un déficit de 9,3 millones en 2027, y eso puede presionar a los impuestos y servicios municipales en el futuro."
+ ],
+ "faqs": [
+  {
+   "q": "¿Qué consulado español me corresponde?",
+   "a": "El Consulado General de España en Zúrich, Riedtlistrasse 17. El cantón de Schaffhausen está en su demarcación."
+  },
+  {
+   "q": "¿Cuánto cuesta el abono de autobús en la ciudad?",
+   "a": "Con Ostwind, desde el 13-12-2026: 73 CHF al mes por 1 zona (la ciudad es la zona 810) y 82 CHF por 2 zonas. Los menores de 25 pagan 55 y 62 CHF."
+  },
+  {
+   "q": "¿Cuánto pagaré de seguro médico?",
+   "a": "La media de 2027 para un adulto con franquicia 300 es de 617,5 CHF al mes en la ciudad y en Neuhausen (región 1), y de 577,0 CHF en el resto del cantón. Con una franquicia más alta o un modelo de médico de familia pagas menos: compara en priminfo.admin.ch."
+  },
+  {
+   "q": "¿Merece la pena vivir en Schaffhausen y trabajar en Zúrich?",
+   "a": "Para muchos, sí. El tren directo tarda unos 40 minutos y los alquileres son bastante más bajos: en 2023, un piso de 3 habitaciones costaba de media 1.189 CHF en el cantón de Schaffhausen y 1.681 CHF en el de Zúrich. Suma el abono de tren a la cuenta."
+  },
+  {
+   "q": "¿Hay clases de español para niños?",
+   "a": "Sí. La ALCE de Zúrich da clase en Schaffhausen los martes por la tarde en el Bach Schulhaus (Bachstrasse 62), para niños con nacionalidad española o con padre o madre españoles."
+  },
+  {
+   "q": "¿Qué necesito para empadronarme?",
+   "a": "Ir en persona a la Einwohnerkontrolle (Stadthausgasse 12) en los 14 días siguientes a la llegada. Lleva pasaporte, partidas de nacimiento y matrimonio en original y el contrato de alquiler (no vale un subarriendo). El justificante de seguro médico suizo puedes presentarlo en los 3 meses siguientes."
+  }
+ ],
+ "fuentes": [
+  "https://sh.ch/CMS/get/file/db35ff24-08b5-409e-8eb0-1523e8c497c2",
+  "https://sh.ch/CMS/get/file/c57081e3-3505-4565-88c2-e9e6f2dd5214",
+  "https://www.suedostschweiz.ch/schweiz-und-welt/die-bevoelkerung-im-kanton-schaffhausen-waechst-langsam-1531278",
+  "https://www.zkb.ch/sfbaif/files/gemeindeinfo/2939.pdf",
+  "https://image.shkb.ch/dynamic/noop/72e4679cea167bd9b89a81994bf8b55e14d30aee/2025-kanton-sh-in-zahlen-web.pdf",
+  "https://www.raiffeisen.ch/rch/de/privatkunden/hypotheken/gemeindeinfo.schaffhausen.html",
+  "https://www.stadt-schaffhausen.ch/einwohnerkontrolle",
+  "https://www.stadt-schaffhausen.ch/_rte/dienst/100114",
+  "https://www.ostwind.ch/preise2027",
+  "https://www.ostwind.ch/de/billette-abos/abos/monats-und-jahresabos/",
+  "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf",
+  "https://www.lexfind.ch/tolv/193406/de",
+  "https://www.suedostschweiz.ch/schweiz-und-welt/stadt-schaffhausen-budgetiert-fuer-2027-ein-millionen-defizit-2137944",
+  "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/12/04/45f0a220-e54b-40c9-81d3-220e2c236f52.pdf",
+  "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36195854/master",
+  "https://exteriores.gob.es/Embajadas/berna/es/Embajada/Paginas/Consulados.aspx",
+  "https://exteriores.gob.es/Consulados/zurich/es/Consulado/Paginas/Consulado.aspx",
+  "https://www.kathschaffhausen.ch/de",
+  "https://www.mcle-tg-sh.ch/",
+  "https://www.educacionfpydeportes.gob.es/suiza/alce-zurich/horarios.html",
+  "https://www.educacionfpydeportes.gob.es/suiza/dam/jcr:f6d9ab1f-8e36-4501-8bda-e0e3c1f7c905/horarios-definitivos-aulas-alce-z-rich-2026-2027-vers--7-septiembre-2026.pdf",
+  "https://www.issh.ch",
+  "https://www.munot.ch/",
+  "https://www.rheinfall.ch/de",
+  "https://www.rhybadi.ch",
+  "https://de.wikipedia.org/wiki/Schaffhausen",
+  "https://www.spitaeler-sh.ch",
+  "https://www.shkb.ch",
+  "https://www.syntegon.com",
+  "https://www.ivf-hartmann.ch"
+ ]
+}

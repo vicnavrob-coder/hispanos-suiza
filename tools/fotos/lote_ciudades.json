@@ -1,0 +1,12 @@
+[
+ {"clave":"winterthur","consulta":"Winterthur Altstadt"},
+ {"clave":"lucerna","consulta":"Luzern Kapellbrücke Altstadt"},
+ {"clave":"san-galo","consulta":"St. Gallen Altstadt Kathedrale"},
+ {"clave":"zug","consulta":"Zug Altstadt Zugersee"},
+ {"clave":"friburgo","consulta":"Fribourg vieille ville Sarine"},
+ {"clave":"neuchatel","consulta":"Neuchâtel ville lac"},
+ {"clave":"biel-bienne","consulta":"Biel Bienne Altstadt"},
+ {"clave":"thun","consulta":"Thun Schloss Aare"},
+ {"clave":"sion","consulta":"Sion Valère Tourbillon"},
+ {"clave":"schaffhausen","consulta":"Schaffhausen Munot Altstadt"}
+]

@@ -1,0 +1,325 @@
+{
+ "slug": "ginebra",
+ "nombre": "Ginebra",
+ "canton": "Ginebra (GE)",
+ "idioma": "Francés",
+ "poblacion": {
+  "valor": 210601,
+  "año": 2025,
+  "fuente": "https://statistique.ge.ch/statistique/communes/apercu.asp?commune=21"
+ },
+ "extranjerosPct": {
+  "valor": 50.1,
+  "año": 2025,
+  "fuente": "https://statistique.ge.ch/tel/domaines/01/01_01/T_01_01_5_01_2025.xlsx"
+ },
+ "hispanos": {
+  "texto": "A 31 de diciembre de 2025 vivían en el cantón 17.255 personas de nacionalidad española y unas 9.540 de países latinoamericanos de habla hispana (las más numerosas: Bolivia 2.000, Colombia 1.707, Perú 1.023, México 716, Ecuador 621). No cuenta a quienes tienen también pasaporte suizo.",
+  "fuente": "https://statistique.ge.ch/tel/domaines/01/01_01/T_01_01_8_05.xlsx"
+ },
+ "resumen": "Ginebra es la ciudad más internacional de Suiza: la mitad de sus 210.601 habitantes es extranjera y aquí tienen sede la ONU, la OMS y cientos de organizaciones. Los sueldos son altos (mediana cantonal de 7.893 CHF al mes), pero también el alquiler, el seguro médico y el paro, el más alto del país (5,3 % en octubre de 2026). Encontrar piso es lo más difícil: solo el 0,37 % de las viviendas de la ciudad estaba vacío en junio de 2026.",
+ "descripcionLarga": "Ginebra es una ciudad pequeña con vida de capital. En 16 km² viven 210.601 personas (fin de 2025) y una de cada dos tiene pasaporte extranjero. Se habla francés en todas partes, pero en el trabajo, sobre todo en organizaciones internacionales, banca y comercio de materias primas, el inglés es habitual. La comunidad española es grande: 17.255 personas en el cantón, a las que se suman unos 9.500 latinoamericanos hispanohablantes.\n\nEl gran problema es la vivienda. La tasa de pisos vacíos del cantón fue del 0,31 % el 1 de junio de 2026, la segunda más baja de Suiza tras Zug. En la ciudad fue del 0,37 %. Las agencias (régies) piden muchos papeles y eligen entre decenas de candidatos. Mucha gente empieza en un piso compartido o en una sublet y busca con calma desde dentro. Otra opción frecuente es vivir en Francia y trabajar en Ginebra como fronterizo, pero eso cambia tus impuestos y tu seguro médico: infórmate antes de firmar.\n\nEs una buena ciudad para perfiles cualificados con francés o inglés: finanzas, organizaciones internacionales, comercio, relojería y salud. Para quien llega sin idioma y sin contrato es más dura: el paro cantonal es el más alto de Suiza (5,3 % en octubre de 2026) y hay mucha competencia de trabajadores que viven en Francia.\n\nA cambio, la calidad de vida es alta. El lago se usa todo el año (los Bains des Pâquis abren a diario, también en invierno), el transporte es denso y los jóvenes residentes de 6 a 24 años pueden tener el abono gratis si cumplen las condiciones. El aeropuerto está a 7 minutos en tren de la estación de Cornavin y en menos de 40 minutos estás en Lausana.",
+ "alquiler": {
+  "2.5hab": "1.620–2.750 CHF/mes (en Ginebra se anuncia como «3 pièces»: la cocina cuenta como habitación). 1.620 = mediana sin gastos de los contratos nuevos del cantón (mayo 2026); 2.105–2.750 = cuartil bajo y alto de los anuncios en la ciudad, con gastos (dic. 2026).",
+  "3.5hab": "2.000–3.680 CHF/mes (anunciado como «4 pièces»). 2.000 = mediana sin gastos de contratos nuevos (cantón, 2026); 2.750–3.680 = cuartiles de anuncios en la ciudad con gastos, mediana 3.109.",
+  "4.5hab": "2.450–5.200 CHF/mes (anunciado como «5 pièces»). 2.450 = mediana sin gastos de contratos nuevos (cantón, 2026); 3.710–5.210 = cuartiles de anuncios en la ciudad con gastos, mediana 4.350.",
+  "habitacionCompartida": "920–1.290 CHF/mes (cuartiles de una muestra pequeña de 7 anuncios de habitación en la ciudad, dic. 2026)",
+  "notas": "Tasa de vacantes: 0,31 % en el cantón y 0,37 % en la ciudad (1 de junio de 2026, OCSTAT), la segunda más baja de Suiza tras Zug. La mediana de todos los alquileres de la ciudad (incluidos contratos antiguos) para un «4 pièces» es de 1.672 CHF sin gastos, pero quien llega paga precio de contrato nuevo: 30,60 CHF/m² de mediana en la ciudad en 2026. Las cifras OCSTAT son sin gastos (charges); los anuncios de flatfox son brutos (con gastos).",
+  "fuente": "https://statistique.ge.ch/tel/domaines/05/05_04/T_05_04_2_06.xlsx ; https://statistique.ge.ch/tel/domaines/05/05_04/T_05_04_2_09.xlsx ; https://statistique.ge.ch/statistique/tel/publications/2026/donnees_generales/bulletin_stat/dg-bs-08-2026.pdf ; https://flatfox.ch/fr/"
+ },
+ "barrios": [
+  {
+   "nombre": "Pâquis - Navigation",
+   "perfil": "Junto a la estación de Cornavin y el lago. Muy mezclado, lleno de restaurantes de todo el mundo, ruidoso de noche. Aquí están los Bains des Pâquis.",
+   "paraQuien": "jóvenes y gente que quiere ir a pie a todo",
+   "alquiler3_5": "1.859 CHF sin gastos (mediana de todos los contratos de un «4 pièces», 2026); un contrato nuevo cuesta más",
+   "transporte": "a pie de la estación de Cornavin"
+  },
+  {
+   "nombre": "Eaux-Vives - Lac",
+   "perfil": "Barrio animado en la orilla izquierda, con tiendas, terrazas y salida directa al lago. Tiene estación del Léman Express (Genève-Eaux-Vives).",
+   "paraQuien": "parejas y profesionales",
+   "alquiler3_5": "1.830 CHF sin gastos (mediana de todos los contratos, «4 pièces», 2026)",
+   "transporte": "Léman Express a Cornavin en pocos minutos; tranvía 12 al centro"
+  },
+  {
+   "nombre": "Jonction - Plainpalais",
+   "perfil": "Barrio universitario, con la explanada de Plainpalais (mercadillo) y la confluencia del Ródano y el Arve. Ambiente joven y cultural.",
+   "paraQuien": "estudiantes y jóvenes",
+   "alquiler3_5": "1.586 CHF sin gastos (mediana de todos los contratos, «4 pièces», 2026)",
+   "transporte": "tranvías y buses al centro; se puede ir a pie al casco antiguo"
+  },
+  {
+   "nombre": "Champel - Roseraie",
+   "perfil": "Residencial y tranquilo, cerca del hospital universitario (HUG). Tiene estación del Léman Express (Champel).",
+   "paraQuien": "familias y personal sanitario",
+   "alquiler3_5": "1.720 CHF sin gastos (mediana de todos los contratos, «4 pièces», 2026)",
+   "transporte": "Léman Express a Cornavin"
+  },
+  {
+   "nombre": "Saint-Jean - Aïre",
+   "perfil": "Barrio residencial de la orilla derecha, más asequible que el centro, con vistas al Ródano.",
+   "paraQuien": "familias con presupuesto ajustado",
+   "alquiler3_5": "1.307 CHF sin gastos (mediana de todos los contratos, «4 pièces», 2026)",
+   "transporte": "bus directo a Cornavin"
+  },
+  {
+   "nombre": "Carouge (municipio vecino)",
+   "perfil": "Pequeña ciudad de estilo sardo con mercado, artesanos y bares, pegada a Ginebra. Impuesto municipal algo más bajo que en la ciudad (40 céntimos frente a 45,49 en 2026).",
+   "paraQuien": "parejas y familias que quieren ambiente de pueblo cerca del centro",
+   "alquiler3_5": "1.650 CHF sin gastos (mediana de todos los contratos, «4 pièces», 2026)",
+   "transporte": "tranvía 12 o 18 al centro"
+  },
+  {
+   "nombre": "Lancy (municipio vecino)",
+   "perfil": "Municipio grande y residencial con la estación Lancy-Pont-Rouge del Léman Express y mucho edificio nuevo. Tasa de vacantes de solo 0,12 % en 2026.",
+   "paraQuien": "familias",
+   "alquiler3_5": "1.490 CHF sin gastos (mediana de todos los contratos, «4 pièces», 2026)",
+   "transporte": "Léman Express a Cornavin en pocos minutos"
+  },
+  {
+   "nombre": "Meyrin y Vernier (municipios vecinos)",
+   "perfil": "Zona de bloques y barrios nuevos cerca del aeropuerto y del CERN (Meyrin). Más barata y con muchas familias extranjeras.",
+   "paraQuien": "familias con presupuesto ajustado y quien trabaja en el aeropuerto o el CERN",
+   "alquiler3_5": "Meyrin 1.500 / Vernier 1.354 CHF sin gastos (mediana de todos los contratos, «4 pièces», 2026)",
+   "transporte": "tranvía 14 o 18 hasta el centro"
+  }
+ ],
+ "registro": {
+  "oficina": "Office cantonal de la population et des migrations, OCPM (oficina cantonal de población y migración). En Ginebra el registro es cantonal, no del ayuntamiento.",
+  "direccion": "Route de Chancy 88, 1213 Onex (ventanillas solo con cita previa)",
+  "web": "https://www.ge.ch/demander-permis-resider-travailler-geneve/activite-salariee-ressortissant-ue/aele",
+  "plazo": "14 días desde la llegada. Si vienes a trabajar con contrato de más de 3 meses, la solicitud de permiso se presenta antes de empezar a trabajar.",
+  "documentos": [
+   "Copia en color del DNI o pasaporte en vigor",
+   "Copia del contrato de alquiler, o certificado del arrendador (formulario AL) con copia del contrato principal y de los documentos de identidad del arrendador y del subarrendado",
+   "Formulario M (solo si envías la solicitud por correo; en línea se rellena en el formulario web con una cuenta e-démarches)",
+   "Para la familia: un formulario M por persona (por correo), su documento de identidad y actas de matrimonio o nacimiento"
+  ],
+  "coste": null
+ },
+ "transporte": {
+  "red": "unireso (tpg, CFF/SBB, Léman Express y barcos Mouettes)",
+  "abonoMensual": "70 CHF adulto, zona 10 «Tout Genève» (todo el cantón), 2ª clase. Anual: 500 CHF.",
+  "abonoJoven": "45 CHF/mes (6 a 24 años). El Estado de Ginebra lo paga al 100 % a residentes de 6 a 17 años, y de 18 a 24 años si estudian en Ginebra o tienen ingresos de hasta 50.000 CHF/año.",
+  "fuente": "http://unireso.com/titres-de-transport/ ; https://www.unireso.com/prise-en-charge-18-24-ans/",
+  "notas": "Tren desde Cornavin: aeropuerto 7 min, Lausana 39 min, Berna 1 h 52 min, Zúrich unas 2 h 50 min, Neuchâtel 1 h 16 min (horario de diciembre 2026). El Léman Express conecta la ciudad con Annemasse y la Alta Saboya francesa. Precios unireso tal como figuraban en su web en diciembre de 2026."
+ },
+ "seguroMedico": {
+  "regionPrimas": "Ginebra tiene una sola región de primas",
+  "primaAdulto": "759,80 CHF/mes: prima media de adulto (26+) con franquicia 300 y accidentes, 2027. Con todas las franquicias y modelos, la media de adulto es 610,60 CHF. Niños: 179,80 CHF.",
+  "primaMasBarataAprox": "568,90 CHF/mes (prima más barata con franquicia 300 en Ginebra según Moneyland, 2027)",
+  "fuente": "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf ; https://www.moneyland.ch/fr/primes-maladies-economies-potentielles-2027"
+ },
+ "impuestos": {
+  "coeficienteMunicipal": "45,49 céntimos adicionales municipales (Ville de Genève, 2026; sin cambios desde 2020)",
+  "comparacion": "En el cantón, el peso del impuesto lo pone sobre todo el cantón; el municipio suma un porcentaje sobre el impuesto cantonal. La ciudad (45,49) está en la parte media: Carouge 40, Meyrin 42, Lancy 47, Onex 50,5 y Cologny 25 (2026). Con permiso B pagas impuesto en la fuente, retenido en la nómina.",
+  "fuente": "https://statistique.ge.ch/tel/domaines/18/18_02/T_18_02_2_06.xlsx"
+ },
+ "trabajo": {
+  "sectores": [
+   "Organizaciones internacionales y ONG (ONU, OMS y otras)",
+   "Banca privada y gestión de patrimonios",
+   "Comercio de materias primas y transporte marítimo",
+   "Relojería de lujo",
+   "Salud (hospital universitario) e investigación (CERN, en Meyrin)",
+   "Hostelería y servicios"
+  ],
+  "empleadores": [
+   {
+    "nombre": "Hôpitaux universitaires de Genève (HUG)",
+    "sector": "salud"
+   },
+   {
+    "nombre": "CERN",
+    "sector": "investigación (Meyrin)"
+   },
+   {
+    "nombre": "Oficina de las Naciones Unidas en Ginebra",
+    "sector": "organizaciones internacionales"
+   },
+   {
+    "nombre": "Pictet",
+    "sector": "banca privada"
+   },
+   {
+    "nombre": "État de Genève (administración cantonal)",
+    "sector": "sector público"
+   }
+  ],
+  "paro": {
+   "valor": "5,3 %",
+   "fecha": "octubre 2026",
+   "ambito": "cantón (el más alto de Suiza; media suiza 3,0 %)",
+   "fuente": "https://www.seco.admin.ch/dam/fr/sd-web/Adw9I97GOT7i/2026-10_Die_Lage_auf_dem_Arbeitsmarkt_FR.pdf"
+  },
+  "salarioMediano": {
+   "valor": "7.893 CHF/mes brutos (tiempo completo)",
+   "ambito": "cantón de Ginebra",
+   "año": 2024,
+   "fuente": "https://statistique.ge.ch/tel/domaines/03/03_04/T_03_04_1_06_2024.xlsx"
+  },
+  "consejos": [
+   "El francés es casi imprescindible fuera de las organizaciones internacionales y de algunas multinacionales. Para empezar barato tienes la Université populaire du canton de Genève (upcge.ch) y la IFAGE (ifage.ch).",
+   "Compites con trabajadores que viven en Francia y cruzan cada día. Destaca lo que aportas tú: idiomas (el español suma en comercio, ONG y turismo) y títulos reconocidos.",
+   "Si trabajas en la ONU u otra organización con estatus diplomático, tu permiso, tus impuestos y tu seguro siguen reglas distintas: pregunta en recursos humanos antes de registrarte.",
+   "La salud es un empleador enorme: el HUG publica sus ofertas en su web (hug.ch). Para enfermería y profesiones sanitarias necesitas el reconocimiento del título por la Cruz Roja Suiza o la MEBEKO.",
+   "Muchas agencias (régies) piden un certificado de no deudas (attestation de non-poursuite) para alquilar: se pide a la Office des poursuites del cantón (ge.ch/opf)."
+  ]
+ },
+ "comunidad": {
+  "consuladoEspana": {
+   "nombre": "Consulado General de España en Ginebra",
+   "direccion": "Avenue Blanc 53, 2º piso, 1202 Ginebra. Tel. +41 22 749 14 60. Lunes a viernes, 8:15-13:30.",
+   "web": "https://exteriores.gob.es/Consulados/ginebra/es/Consulado/Paginas/Horario,-Localizacion-y-Contacto.aspx",
+   "nota": "Cubre los cantones de Ginebra, Vaud y Valais."
+  },
+  "consuladosLatam": [],
+  "misionCatolicaEspanol": {
+   "nombre": "Paroisse catholique de langue espagnole (PCLE), comunidad católica hispanohablante",
+   "direccion": "Rue Général-Dufour 18, 1204 Ginebra. Tel. 022 328 80 60",
+   "web": "https://www.eglisecatholique-ge.ch/messes-paroisses/paroisses/paroisse-catholique-de-langue-espagnole/"
+  },
+  "alce": "Sí. La Agrupación de Lengua y Cultura Españolas de Ginebra tiene su sede en Rue du Beulet 4, 1203 Ginebra (tel. 022 734 37 37, alce.ginebra@educacion.gob.es). Clases gratuitas para hijos de españoles de 7 a 18 años, fuera del horario escolar, en escuelas públicas.",
+  "asociaciones": [
+   {
+    "nombre": "APAFEG - Asociación de Padres de Alumnos y de Familias Españolas de Ginebra",
+    "web": "https://www.apafeg.com/",
+    "que": "Cursos, actividades culturales y ciclo de cine español con la ALCE (28ª edición en 2026-2027). Sede: Square Clair-Matin 30, 1213 Petit-Lancy."
+   }
+  ],
+  "tiendas": []
+ },
+ "colegios": {
+  "publico": "La escuela es obligatoria desde los 4 años cumplidos antes del 31 de julio (1P) y es gratuita. A los 12 años se pasa al cycle d'orientation (CO). Todo es en francés: los niños que no lo hablan van a su clase normal y, a media jornada, a una classe d'accueil para aprenderlo. Para menores de 4 años hay guarderías (crèches) municipales; en la ciudad se pide plaza en el Bureau d'information petite enfance (BIPE) y hay que reactivar la solicitud cada 6 meses. El precio depende de los ingresos: con 150.000 CHF de renta familiar, un día por semana cuesta 282,90 CHF al mes (11 mensualidades), y el máximo es 382,40 CHF por día semanal.",
+  "internacionales": [
+   {
+    "nombre": "Ecolint - International School of Geneva",
+    "web": "https://www.ecolint.ch"
+   },
+   {
+    "nombre": "Institut Florimont",
+    "web": "https://www.florimont.ch"
+   }
+  ]
+ },
+ "costeMensual": {
+  "personaSola": {
+   "alquiler": 2100,
+   "seguroMedico": 760,
+   "transporte": 70,
+   "comida": 500,
+   "otros": 300,
+   "total": 3730
+  },
+  "familia4": {
+   "alquiler": 3700,
+   "seguroMedico": 1879,
+   "transporte": 140,
+   "comida": 1200,
+   "guarderia": 1415,
+   "otros": 500,
+   "total": 8834
+  },
+  "notas": "Alquiler: cuartil bajo de los anuncios en la ciudad con gastos (dic. 2026): «3 pièces» (2,5 hab.) para una persona y «5 pièces» (4,5 hab.) para la familia; con suerte o en un municipio vecino se paga menos. Seguro: primas medias 2027 con franquicia 300 (adulto 759,80; niño 179,80); familia = 2 adultos + 2 niños. Transporte: abono unireso de 70 CHF por adulto; los niños residentes de 6 a 17 años lo tienen gratis. Guardería: un niño 5 días por semana en una crèche de la ciudad con 150.000 CHF de renta familiar (5 × 282,90 CHF, facturado en 11 mensualidades). Comida y otros (teléfono, internet, electricidad, seguro del hogar, ocio básico) son estimaciones nuestras con precios de supermercado tipo Migros/Coop, no una estadística oficial. Sin impuestos."
+ },
+ "clima": "Enero tiene una media de 2,2 °C y julio de 20,7 °C (Ginebra-Cointrin, medias 1991-2020 de MeteoSuiza). Unas 1.930 horas de sol y 922 mm de lluvia al año. En invierno sopla a menudo la bise, un viento frío del noreste que hace que la sensación térmica baje mucho junto al lago.",
+ "ocio": [
+  "Bains des Pâquis: baños públicos en el lago, abiertos todos los días del año; en invierno, sauna y baño para los valientes.",
+  "Musée d'art et d'histoire (Rue Charles-Galland 2): entrada a precio libre, pagas lo que quieras. De martes a domingo, 11-18 h; jueves hasta las 21 h.",
+  "Fête de l'Escalade: la fiesta más ginebrina, con desfile histórico por la ciudad vieja y la marmite de chocolate. En 2026, del 11 al 13 de diciembre.",
+  "Pasear la orilla del lago hasta el Jet d'eau y el Jardin Anglais: gratis.",
+  "CERN (Meyrin): visita el centro de investigación en tranvía; hay jornadas de puertas abiertas el 25 y 26 de septiembre de 2027.",
+  "Escapadas de un día: Lausana a 39 minutos en tren y la montaña francesa (Salève, Alta Saboya) a un paso con el Léman Express."
+ ],
+ "erroresTipicos": [
+  "Contar mal las habitaciones: en Ginebra la cocina cuenta como pieza. Un «4 pièces» ginebrino equivale a un 3,5 habitaciones del resto de Suiza.",
+  "Ir al ayuntamiento a empadronarse: en Ginebra el registro lo lleva el cantón (OCPM, en Onex), en línea o con cita, y el plazo es de 14 días.",
+  "Firmar un piso en Francia sin calcular: como fronterizo pagas impuestos y seguro médico de otra manera, y el trayecto diario puede ser largo.",
+  "Pensar que con inglés basta: sirve en la ONU y en multinacionales, pero para casi todo lo demás (régies, administración, la mayoría de empleos) se necesita francés.",
+  "Creer que el paro bajo de Suiza vale para Ginebra: el cantón tiene el más alto del país (5,3 % en octubre de 2026)."
+ ],
+ "pros": [
+  "Ambiente internacional real: la mitad de la población es extranjera y hay una comunidad española grande (17.255 personas en el cantón).",
+  "Sueldos altos: mediana cantonal de 7.893 CHF brutos al mes (2024).",
+  "Transporte barato para Suiza: 70 CHF al mes por todo el cantón, y gratis para muchos jóvenes residentes.",
+  "Aeropuerto a 7 minutos en tren y el lago en pleno centro.",
+  "Consulado de España, ALCE y parroquia en español en la propia ciudad."
+ ],
+ "contras": [
+  "El mercado de vivienda más difícil de Suiza junto con Zug (0,31 % de pisos vacíos en el cantón en 2026).",
+  "Seguro médico entre los más caros del país: 759,80 CHF de media para un adulto con franquicia 300 en 2027.",
+  "El paro más alto de Suiza (5,3 %) y mucha competencia de trabajadores fronterizos.",
+  "Las guarderías tienen lista de espera y hay que reactivar la solicitud cada 6 meses."
+ ],
+ "faqs": [
+  {
+   "q": "¿Cuánto cuesta alquilar un piso en Ginebra?",
+   "a": "Para un contrato nuevo, la mediana del cantón en 2026 fue de 1.620 CHF sin gastos por un «3 pièces» (2,5 habitaciones) y de 2.000 CHF por un «4 pièces» (3,5 habitaciones). En los anuncios de la ciudad, con gastos, la mediana de un «4 pièces» ronda los 3.100 CHF."
+  },
+  {
+   "q": "¿Dónde me registro al llegar a Ginebra?",
+   "a": "En la OCPM, la oficina cantonal de población (Route de Chancy 88, Onex), en los 14 días siguientes a tu llegada. Si eres de la UE puedes hacerlo en línea con una cuenta e-démarches; si vienes a trabajar, presenta la solicitud antes de empezar."
+  },
+  {
+   "q": "¿Cuánto cuesta el seguro médico en Ginebra en 2027?",
+   "a": "La prima media de un adulto con franquicia 300 es de 759,80 CHF al mes y la de un niño, 179,80 CHF. La más barata con franquicia 300 está en unos 569 CHF. Comparar caja te puede ahorrar cientos de francos al mes."
+  },
+  {
+   "q": "¿Qué consulado español me corresponde?",
+   "a": "El Consulado General de España en Ginebra (Avenue Blanc 53), que cubre Ginebra, Vaud y Valais. Atiende de lunes a viernes de 8:15 a 13:30."
+  },
+  {
+   "q": "¿Mis hijos pueden estudiar español en Ginebra?",
+   "a": "Sí. La ALCE de Ginebra da clases gratuitas de lengua y cultura españolas a hijos de españoles de 7 a 18 años. La escuela pública suiza es en francés y obligatoria desde los 4 años."
+  },
+  {
+   "q": "¿Es mejor vivir en Francia y trabajar en Ginebra?",
+   "a": "El alquiler suele ser más bajo, pero pasas a ser fronterizo: cambian tus impuestos, tu seguro médico y tu permiso (G en lugar de B). Calcula también el tiempo de trayecto y las colas en la frontera antes de decidir."
+  }
+ ],
+ "fuentes": [
+  "https://statistique.ge.ch/statistique/communes/apercu.asp?commune=21",
+  "https://statistique.ge.ch/tel/domaines/01/01_01/T_01_01_5_01_2025.xlsx",
+  "https://statistique.ge.ch/tel/domaines/01/01_01/T_01_01_8_05.xlsx",
+  "https://statistique.ge.ch/tel/domaines/05/05_04/T_05_04_2_02.xlsx",
+  "https://statistique.ge.ch/tel/domaines/05/05_04/T_05_04_2_06.xlsx",
+  "https://statistique.ge.ch/tel/domaines/05/05_04/T_05_04_2_09.xlsx",
+  "https://statistique.ge.ch/statistique/tel/publications/2026/donnees_generales/bulletin_stat/dg-bs-08-2026.pdf",
+  "https://www.bfs.admin.ch/fr/newnsb/kgvqAd91MYZr",
+  "https://flatfox.ch/fr/",
+  "https://statistique.ge.ch/tel/domaines/18/18_02/T_18_02_2_06.xlsx",
+  "https://statistique.ge.ch/tel/domaines/03/03_04/T_03_04_1_06_2024.xlsx",
+  "https://www.seco.admin.ch/dam/fr/sd-web/Adw9I97GOT7i/2026-10_Die_Lage_auf_dem_Arbeitsmarkt_FR.pdf",
+  "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf",
+  "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/09/29/f21880a8-516b-414a-8044-15f6e1c84c18.pdf",
+  "https://www.moneyland.ch/fr/primes-maladies-economies-potentielles-2027",
+  "https://www.ge.ch/annoncer-mon-arrivee-ocpm",
+  "https://www.ge.ch/demander-permis-resider-travailler-geneve/activite-salariee-ressortissant-ue/aele",
+  "https://www.ge.ch/organisation/office-cantonal-population-migrations-ocpm",
+  "https://www.ge.ch/inscrire-mon-enfant-ecole-primaire",
+  "http://unireso.com/titres-de-transport/",
+  "https://www.unireso.com/prise-en-charge-18-24-ans/",
+  "https://transport.opendata.ch/",
+  "https://exteriores.gob.es/Consulados/ginebra/es/Consulado/Paginas/Horario,-Localizacion-y-Contacto.aspx",
+  "https://exteriores.gob.es/Consulados/ginebra/es/Consulado/Paginas/Demarcacion.aspx",
+  "https://www.eglisecatholique-ge.ch/messes-paroisses/paroisses/paroisse-catholique-de-langue-espagnole/",
+  "https://www.educacionfpydeportes.gob.es/suiza/alce-ginebra/contacto.html",
+  "https://www.educacionfpydeportes.gob.es/suiza/agrupaciones1/agrupaciones2.html",
+  "https://www.apafeg.com/",
+  "https://www.geneve.ch/themes/structures-accueil-enfance-activites-extrascolaires/creches-autres-structures-accueil",
+  "https://www.geneve.ch/document/tabelle-tarification-creches-appliquee-aout-2026",
+  "https://www.ecolint.ch",
+  "https://www.florimont.ch",
+  "https://www.hug.ch",
+  "https://home.cern",
+  "https://www.ungeneva.org",
+  "https://www.pictet.com",
+  "https://upcge.ch/fr",
+  "https://www.ifage.ch/",
+  "https://aubp.ch/",
+  "https://www.mahmah.ch/tarifs-billetterie",
+  "https://www.1602.ch/",
+  "https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/gve/ogd-smn_gve_m.csv"
+ ]
+}

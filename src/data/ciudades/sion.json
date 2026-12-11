@@ -1,0 +1,309 @@
+{
+ "slug": "sion",
+ "nombre": "Sion",
+ "canton": "Valais (VS)",
+ "idioma": "Francés (el Alto Valais, a media hora en tren, habla alemán)",
+ "poblacion": {
+  "valor": 37844,
+  "año": 2025,
+  "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/px-x-0102010000_101/px-x-0102010000_101.px"
+ },
+ "extranjerosPct": {
+  "valor": 30.9,
+  "año": 2025,
+  "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/px-x-0102010000_101/px-x-0102010000_101.px"
+ },
+ "hispanos": {
+  "texto": "En el cantón del Valais viven 3.448 españoles y unos 750 latinoamericanos de países hispanohablantes (los grupos mayores: colombianos 177, dominicanos 85, mexicanos 85, chilenos 74, peruanos 62 y venezolanos 60), más 543 brasileños (población residente permanente, 2025). La gran comunidad extranjera del cantón es la portuguesa (29.228).",
+  "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0103010000_101/px-x-0103010000_101/px-x-0103010000_101.px"
+ },
+ "resumen": "Capital del Valais, en pleno valle del Ródano, entre viñedos y con las estaciones de esquí a media hora. Vive de la administración cantonal, el hospital, la HES-SO y el vino. Es una de las ciudades más secas y soleadas de Suiza, y en 2027 sigue teniendo primas de seguro por debajo de la media suiza.",
+ "descripcionLarga": "Sion es una capital pequeña (unos 38.000 habitantes) con vida de ciudad media: casco antiguo con dos colinas coronadas por la basílica de Valère y las ruinas de Tourbillon, mercado los viernes y montaña en todas direcciones. Tras las fusiones con Bramois (1968), Salins (2013) y Les Agettes (2017), el municipio sube desde el fondo del valle hasta los Mayens-de-Sion.\n\nEl trabajo gira en torno al sector público y los servicios: la administración, el parlamento y los tribunales del cantón, el Hôpital du Valais, la HES-SO Valais-Wallis, el polo de energía de la EPFL y la banca cantonal. Alrededor hay viñedos, construcción y turismo de montaña. La mediana salarial del cantón (6.434 CHF brutos al mes en 2024) queda por debajo de la suiza, pero los alquileres y las primas también son más bajos.\n\nEs buena opción para familias, para quien trabaja en salud, educación, energía o construcción y para quien quiere esquiar o hacer montaña sin coger el coche dos horas. Lausana queda a algo más de una hora en tren directo y Ginebra a menos de dos. Necesitas francés: es el idioma de la administración, de la escuela y de casi todos los trabajos.\n\nEl mercado de vivienda está tenso: en el Valais solo el 1,18 % de las viviendas estaba vacío. La comunidad hispana es pequeña; no hay misión católica en español ni consulado latinoamericano en la ciudad, pero sí clases de español para niños (ALCE) y un ciclo de cine español organizado por la ALCE de Lausana.",
+ "alquiler": {
+  "2.5hab": "1.250–1.430 CHF/mes (bruto, gastos incluidos; mediana 1.360)",
+  "3.5hab": "1.690–2.120 CHF/mes (mediana 1.840)",
+  "4.5hab": "1.820–2.380 CHF/mes (mediana 2.100)",
+  "habitacionCompartida": "550–900 CHF/mes (habitación en piso compartido o habitación suelta; muestra pequeña)",
+  "notas": "Rangos = cuartil 25–75 de los anuncios de alquiler sin amueblar publicados en flatfox.ch para Sion (consulta del 11-dic-2026). La muestra es pequeña (7–10 anuncios por tamaño), tómalo como orientación. Son precios de oferta. En el Valais la tasa de vivienda vacía es del 1,18 % (cifra presentada en las Journées valaisannes du logement, febrero de 2026): hay competencia por los pisos buenos, sobre todo cerca de la estación.",
+  "fuente": "https://flatfox.ch/fr/ ; https://www.immobilier.ch/fr/actualite/les-valaisans-un-peuple-de-locataires-comme-les-autres-27786"
+ },
+ "barrios": [
+  {
+   "nombre": "Centre y Vieille Ville",
+   "perfil": "Casco antiguo y centro comercial entre la estación y las colinas de Valère y Tourbillon. Mercado cada viernes y edificios antiguos reformados.",
+   "paraQuien": "Personas solas y parejas sin coche",
+   "alquiler3_5": "1.700–2.150 CHF (19 anuncios de 3–4 hab. con CP 1950)",
+   "transporte": "A pie de la estación"
+  },
+  {
+   "nombre": "Gravelone",
+   "perfil": "Ladera residencial al norte del centro, entre viñas, con casas y edificios pequeños.",
+   "paraQuien": "Familias con presupuesto medio-alto",
+   "alquiler3_5": null,
+   "transporte": "Bus Sédunois; el centro queda a un paseo cuesta abajo"
+  },
+  {
+   "nombre": "Champsec y Vissigen",
+   "perfil": "Barrios del este, llanos y con muchos bloques de pisos. Aquí está el Hôpital de Sion.",
+   "paraQuien": "Familias y personal sanitario",
+   "alquiler3_5": null,
+   "transporte": "Bus Sédunois al centro"
+  },
+  {
+   "nombre": "Pont-de-la-Morge y Châteauneuf",
+   "perfil": "Zona oeste del municipio, en el límite con Conthey.",
+   "paraQuien": "Familias con coche y presupuesto ajustado",
+   "alquiler3_5": null,
+   "transporte": "Bus Sédunois; cerca de la autopista"
+  },
+  {
+   "nombre": "Bramois",
+   "perfil": "Antiguo pueblo, unido a Sion desde 1968, al otro lado del Ródano. Ambiente de pueblo con servicios propios.",
+   "paraQuien": "Familias",
+   "alquiler3_5": "1.500–1.630 CHF (2 anuncios)",
+   "transporte": "Bus al centro de Sion"
+  },
+  {
+   "nombre": "Saint-Léonard y Uvrier",
+   "perfil": "Al este del municipio, en el fondo del valle y entre viñedos. Uvrier pertenece a Sion; Saint-Léonard es municipio aparte.",
+   "paraQuien": "Familias que buscan más metros por el mismo precio",
+   "alquiler3_5": "1.650–1.950 CHF (3 anuncios en Saint-Léonard)",
+   "transporte": "Saint-Léonard: 21 min en transporte público, 16 en coche"
+  },
+  {
+   "nombre": "Conthey y Vétroz",
+   "perfil": "Municipios al oeste, con muchas viviendas nuevas, zonas comerciales y viñedos.",
+   "paraQuien": "Familias y presupuesto ajustado",
+   "alquiler3_5": "1.490–1.750 CHF (8 anuncios en Conthey)",
+   "transporte": "Conthey: 41 min en transporte público, 18 en coche; Vétroz: 31 min y 18 min"
+  },
+  {
+   "nombre": "Savièse y Grimisuat",
+   "perfil": "Pueblos en la ladera norte, sobre Sion, con vistas al valle y más tranquilidad.",
+   "paraQuien": "Familias con coche",
+   "alquiler3_5": "1.200–2.350 CHF (4 anuncios en Savièse, muy disperso)",
+   "transporte": "Savièse: 47 min en transporte público, 19 en coche; Grimisuat: 33 min y 17 min"
+  }
+ ],
+ "registro": {
+  "oficina": "Contrôle des habitants (oficina municipal de registro de habitantes)",
+  "direccion": "Espace des Remparts 6, 1950 Sion (correo: case postale 606, 1951 Sion). Sin cita cada mañana de 8:30 a 11:30. Tel. 027 324 15 36, controlehabitants@sion.ch",
+  "web": "https://www.sion.ch/_rtr/thema2_59185",
+  "plazo": "14 días desde la llegada (ley cantonal del Valais)",
+  "documentos": [
+   "Formulario 'Demande d'un titre de séjour' (solicitud de permiso de residencia) rellenado y firmado; para la primera llegada desde el extranjero, consulta antes la hoja 'Informations pour 1ère demande de permis' de tu nacionalidad",
+   "Pasaporte o documento de identidad válido",
+   "Contrato de trabajo o prueba de medios económicos",
+   "Contrato de alquiler o escritura de compra; si no figuras en el contrato, declaración del propietario/inquilino principal con copia de su contrato",
+   "Libro de familia o actas de nacimiento de los hijos menores, y sentencia de divorcio o separación si aplica"
+  ],
+  "coste": "Tasa de llegada 25 CHF. Tasa del permiso: 35 CHF por adulto UE (25 por menor) y 122 CHF por adulto no UE (87 por menor), según la tarifa publicada para llegadas desde otro cantón; para la primera llegada desde el extranjero la web no indica importe."
+ },
+ "transporte": {
+  "red": "Bus Sédunois (CarPostal), zona tarifaria isireso-sion",
+  "abonoMensual": "60 CHF/mes 1 zona (centro de Sion), 74 CHF 2 zonas, 114 CHF 3 zonas; adultos desde 25 años, 2.ª clase. Tarifas del horario 2025-2026: no hemos encontrado aún la tarifa de 2027.",
+  "abonoJoven": "42 CHF/mes 1 zona (6–24 años o titulares de la Carte Verte de la Ville de Sion); 53 CHF 2 zonas, 60 CHF 3 zonas",
+  "fuente": "https://www.postauto.ch/-/media/postauto/fahrplan-und-netz/ortsbus/dokumente/bus-sedunois-tarifs-2026.pdf?vs=4",
+  "notas": "Los buses urbanos son gratis en las 3 zonas desde el viernes a las 17:00 hasta el sábado a medianoche. Los abonos mensuales y anuales no se venden en el bus: se compran en ventanillas CarPostal/CFF, máquinas, cff.ch o la app CFF. Tren directo: Martigny 14 min, Brig 29 min, Lausana 1 h 03–1 h 10, Ginebra 1 h 53; Berna unas 1 h 30 con 1 transbordo y Zúrich unas 2 h 31–2 h 38 con transbordo."
+ },
+ "seguroMedico": {
+  "regionPrimas": "Región 2 del Valais a partir de 2027 (cambio de la ordenanza del DFI de 28-ago-2026)",
+  "primaAdulto": "461 CHF/mes: media cantonal de adultos, todas las franquicias y modelos, 2027 (+5,7 %). Queda 27 CHF por debajo de la media suiza y es la más baja de la Suiza francesa. No hemos encontrado la media publicada solo para franquicia 300.",
+  "primaMasBarataAprox": null,
+  "fuente": "https://www.vs.ch/web/ssp/e/news-ssp/10108/51178038 ; https://www.bag.admin.ch/dam/fr/sd-web/x8IbM-bv0Ptd/Verordnung%20des%20EDI%20%C3%BCber%20die%20Pr%C3%A4mienregionen%20FR_mit%20Kopfzeile.pdf"
+ },
+ "impuestos": {
+  "coeficienteMunicipal": "Coeficiente 1,1 con indexación del 176 % (2025)",
+  "comparacion": "Mejor que la media del Valais (coeficiente 1,2 e indexación 157,6 %): Sion estaba en el puesto 15 de 122 municipios en 2025. En el Valais, un coeficiente más bajo y una indexación más alta significan menos impuesto; el 176 % es el máximo permitido desde 2025. No se puede comparar directamente con el Steuerfuss de Zúrich o el moltiplicatore del Tesino.",
+  "fuente": "https://www.raiffeisen.ch/rch/fr/clients-prives/logement-et-hypotheques/informations-commune.sion.html ; https://www.vs.ch/fr/web/scc/baremes-canton-communes"
+ },
+ "trabajo": {
+  "sectores": [
+   "Administración pública cantonal y municipal",
+   "Salud",
+   "Educación superior e investigación (energía)",
+   "Banca cantonal",
+   "Vino y agricultura",
+   "Construcción",
+   "Turismo de montaña"
+  ],
+  "empleadores": [
+   {
+    "nombre": "État du Valais (administración cantonal)",
+    "sector": "Administración pública"
+   },
+   {
+    "nombre": "Hôpital du Valais (Hôpital de Sion)",
+    "sector": "Salud"
+   },
+   {
+    "nombre": "HES-SO Valais-Wallis",
+    "sector": "Universidad de ciencias aplicadas"
+   },
+   {
+    "nombre": "EPFL Valais Wallis (campus de Sion)",
+    "sector": "Investigación"
+   },
+   {
+    "nombre": "Banque Cantonale du Valais",
+    "sector": "Banca"
+   },
+   {
+    "nombre": "Provins",
+    "sector": "Vino (la mayor bodega de Suiza)"
+   },
+   {
+    "nombre": "Ville de Sion",
+    "sector": "Administración municipal"
+   }
+  ],
+  "paro": {
+   "valor": "3,6 %",
+   "fecha": "noviembre 2026",
+   "ambito": "cantón del Valais",
+   "fuente": "https://www.vs.ch/web/communication/e/com-et-media/10108/53121848"
+  },
+  "salarioMediano": {
+   "valor": "6.434 CHF brutos/mes",
+   "ambito": "cantón del Valais",
+   "año": 2024,
+   "fuente": "https://www.vs.ch/web/communication/e/com-et-media/10108/46707730"
+  },
+  "consejos": [
+   "Sin francés es muy difícil: la administración, el hospital y casi todas las pymes trabajan en francés. Si además hablas alemán, se te abre el Alto Valais.",
+   "El paro sube en invierno por la agricultura y la construcción (noviembre de 2026: +159 parados en construcción y +79 en agricultura en un mes); si buscas en esos sectores, apunta a la primavera.",
+   "Las ofertas de la Suiza francesa salen sobre todo en jobup.ch; las del cantón y del hospital, en sus propias webs (vs.ch, hopitalvs.ch).",
+   "Si te quedas en paro, te inscribes en el ORP (Office régional de placement) del Valais central."
+  ]
+ },
+ "comunidad": {
+  "consuladoEspana": {
+   "nombre": "Consulado General de España en Ginebra",
+   "direccion": "Avenue Blanc 53, 2.º piso, 1202 Ginebra. Lunes a viernes de 8:15 a 13:30. Tel. +41 22 749 14 60, cog.ginebra@maec.es",
+   "web": "https://exteriores.gob.es/Consulados/ginebra/es/Consulado/Paginas/Horario,-Localizacion-y-Contacto.aspx",
+   "nota": "Sion no tiene consulado: el Valais depende del Consulado General de Ginebra (demarcación Ginebra, Vaud y Valais). No hemos encontrado oficina consular honoraria en el Valais."
+  },
+  "consuladosLatam": [],
+  "misionCatolicaEspanol": {
+   "nombre": null,
+   "direccion": null,
+   "web": null
+  },
+  "alce": "Sí. La ALCE de Lausana tiene aula en Sion en el curso 2026-2027 (también en Martigny y Monthey); la web no da la dirección del aula, se pide al inscribirse. La misma ALCE organiza un ciclo de cine español en Sion. Fuente: https://www.educacionfpydeportes.gob.es/suiza/alce-lausana/aulas-y-horarios.html",
+  "asociaciones": [],
+  "tiendas": []
+ },
+ "colegios": {
+  "publico": "Escuela pública en francés y gratuita, según el sistema HarmoS: la escolarización empieza a los 4 años (1H-2H, enseñanza infantil), luego primaria hasta 8H y ciclo de orientación (9CO-11CO) hasta los 15 años. Después, colegio/liceo (por ejemplo el Lycée-Collège des Creusets, que tiene sección de español), escuela profesional o aprendizaje. La ciudad organiza sesiones informativas e inscripción escolar para recién llegados. Para menores de 4 años hay guarderías (crèches) públicas y privadas, de pago.",
+  "internacionales": []
+ },
+ "costeMensual": {
+  "personaSola": {
+   "alquiler": 1360,
+   "seguroMedico": 461,
+   "transporte": 60,
+   "comida": 450,
+   "otros": 300,
+   "total": 2631
+  },
+  "familia4": {
+   "alquiler": 2100,
+   "seguroMedico": 1156,
+   "transporte": 120,
+   "comida": 1100,
+   "guarderia": null,
+   "otros": 500,
+   "total": 4976
+  },
+  "notas": "Alquiler: mediana de anuncios flatfox (2,5 hab. para una persona, 4,5 hab. para la familia), gastos incluidos. Seguro: medias cantonales 2027 (adulto 461, menor 117 CHF); familia = 2 adultos + 2 menores. Transporte: abono Bus Sédunois 1 zona a 60 CHF por adulto. Comida y otros (teléfono, internet, electricidad, seguro del hogar, ocio básico) son estimaciones nuestras con precios de supermercado tipo Migros/Coop, no una estadística oficial. Guardería: sin dato, no hemos encontrado tarifas comprobadas de las crèches de Sion; el total de la familia NO la incluye."
+ },
+ "clima": "Una de las ciudades más secas y soleadas de Suiza: unos 600 mm de lluvia y 2.158 horas de sol al año. Media de 0,5 °C en enero (mínimas de -3 °C) y 20,6 °C en julio, con máximas medias de 27,4 °C (normales 1991–2020).",
+ "ocio": [
+  "Marché de la vieille ville: cada viernes, el mercado semanal más grande de la Suiza francesa.",
+  "Subir a la colina de Valère (basílica y Musée d'histoire du Valais) y a las ruinas del castillo de Tourbillon.",
+  "Domaine des Îles: zona de ocio junto al Ródano con lago, rutas a pie, picnic, rocódromo, jardín de juegos y parque de aventura.",
+  "Los tres museos cantonales están en Sion: arte, historia y naturaleza.",
+  "Gratis: la Balade Découverte por la ciudad (14 paneles) y el GeoTour de geocaching (12 escondites), todo el año.",
+  "Bus urbano gratis desde el viernes a las 17:00 hasta el sábado por la noche: aprovecha para el mercado y para salir.",
+  "Le Grand Jeu de la Porte-Neuve: juego de mesa a tamaño real para niños, abierto todo el año (5 CHF por persona)."
+ ],
+ "erroresTipicos": [
+  "Intentar comprar el abono mensual en el bus: no se vende a bordo, solo en ventanillas, máquinas o la app CFF.",
+  "Pensar que en todo el Valais se habla francés: a media hora en tren, en el Alto Valais (Visp, Brig), se trabaja en alemán.",
+  "Calcular la prima con datos viejos: desde 2027 Sion pasa a la región de primas 2 del Valais; compara de nuevo en priminfo.admin.ch.",
+  "Dejar el registro para más tarde: tienes 14 días desde la llegada y el formulario de permiso se entrega en ese mismo trámite.",
+  "No pedir la Carte Verte de la ciudad: da descuento en los abonos del bus urbano."
+ ],
+ "pros": [
+  "Sol y clima seco casi todo el año, con montaña y esquí muy cerca.",
+  "Primas del seguro médico por debajo de la media suiza y las más bajas de la Suiza francesa.",
+  "Alquileres más bajos que en Lausana o Ginebra, con ambas a menos de dos horas en tren directo.",
+  "Impuestos municipales de los más favorables del cantón (puesto 15 de 122).",
+  "Buses urbanos gratis del viernes por la tarde al sábado."
+ ],
+ "contras": [
+  "Pocos pisos vacíos en el cantón (1,18 %): hay competencia.",
+  "Mercado laboral pequeño y muy ligado al sector público; el paro del cantón (3,6 %) supera la media suiza (3,1 %).",
+  "Zúrich queda lejos (unas 2 h 30 con transbordo).",
+  "Comunidad hispana pequeña: sin misión católica en español ni tiendas latinas que hayamos podido comprobar; el consulado está en Ginebra."
+ ],
+ "faqs": [
+  {
+   "q": "¿Dónde me registro al llegar a Sion?",
+   "a": "En el Contrôle des habitants, Espace des Remparts 6. Sin cita, cada mañana de 8:30 a 11:30. Tienes 14 días desde la llegada y en el mismo trámite entregas la solicitud de permiso de residencia."
+  },
+  {
+   "q": "¿Cuánto cuesta el seguro médico?",
+   "a": "En 2027 la prima media de un adulto en el Valais es de 461 CHF al mes, 27 CHF menos que la media suiza. Sion pasa a la región de primas 2 en 2027, así que compara ofertas en priminfo.admin.ch."
+  },
+  {
+   "q": "¿Cuánto cuesta el bus en Sion?",
+   "a": "El abono mensual de 1 zona cuesta 60 CHF (42 CHF de 6 a 24 años o con la Carte Verte). Desde el viernes a las 17:00 hasta el sábado a medianoche, los buses urbanos son gratis."
+  },
+  {
+   "q": "¿Dónde está el consulado de España?",
+   "a": "En Ginebra (Avenue Blanc 53). Atiende de lunes a viernes de 8:15 a 13:30. El Valais forma parte de su demarcación junto con Ginebra y Vaud."
+  },
+  {
+   "q": "¿Hay clases de español para niños?",
+   "a": "Sí. La ALCE de Lausana tiene aula en Sion en el curso 2026-2027, además de Martigny y Monthey. La inscripción se hace a través de la ALCE de Lausana."
+  },
+  {
+   "q": "¿Puedo vivir en Sion sin hablar francés?",
+   "a": "Para el día a día, con esfuerzo. Para trabajar, casi nunca: la administración, el hospital y la mayoría de empresas funcionan en francés."
+  }
+ ],
+ "fuentes": [
+  "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/px-x-0102010000_101/px-x-0102010000_101.px",
+  "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0103010000_101/px-x-0103010000_101/px-x-0103010000_101.px",
+  "https://flatfox.ch/fr/",
+  "https://www.immobilier.ch/fr/actualite/les-valaisans-un-peuple-de-locataires-comme-les-autres-27786",
+  "https://www.sion.ch/controledeshabitants",
+  "https://www.sion.ch/_rtr/thema2_59185",
+  "https://www.vs.ch/fr/web/spm/permis-de-s%C3%A9jour",
+  "https://www.postauto.ch/-/media/postauto/fahrplan-und-netz/ortsbus/dokumente/bus-sedunois-tarifs-2026.pdf?vs=4",
+  "https://transport.opendata.ch/",
+  "https://www.vs.ch/web/ssp/e/news-ssp/10108/51178038",
+  "https://www.bag.admin.ch/fr/newnsb/BfuGvedj0OOX",
+  "https://www.bag.admin.ch/dam/fr/sd-web/x8IbM-bv0Ptd/Verordnung%20des%20EDI%20%C3%BCber%20die%20Pr%C3%A4mienregionen%20FR_mit%20Kopfzeile.pdf",
+  "https://www.raiffeisen.ch/rch/fr/clients-prives/logement-et-hypotheques/informations-commune.sion.html",
+  "https://www.vs.ch/fr/web/scc/baremes-canton-communes",
+  "https://www.vs.ch/web/communication/e/com-et-media/10108/53121848",
+  "https://www.vs.ch/web/communication/e/com-et-media/10108/46707730",
+  "https://www.admin.ch/fr/newnsb/CzozNgBTCJOrNyvwsItyp",
+  "https://www.rsi.ch/s/4298155",
+  "https://www.hopitalvs.ch/",
+  "https://www.hevs.ch/fr",
+  "https://www.bcvs.ch/",
+  "https://www.provins.ch/fr",
+  "https://www.jobup.ch/",
+  "https://exteriores.gob.es/Consulados/ginebra/es/Consulado/Paginas/Demarcacion.aspx",
+  "https://exteriores.gob.es/Consulados/ginebra/es/Consulado/Paginas/Horario,-Localizacion-y-Contacto.aspx",
+  "https://catolicosensuiza.ch/",
+  "https://www.educacionfpydeportes.gob.es/suiza/alce-lausana/aulas-y-horarios.html",
+  "https://educacionfpydeportes.gob.es/suiza/dam/jcr:9ed6b59d-698c-41b8-99c8-93a287163817/centros-vs-web-n.pdf",
+  "https://en.wikipedia.org/wiki/Sion,_Switzerland",
+  "https://siontourisme.ch/fr/",
+  "https://musees-valais.ch/"
+ ]
+}

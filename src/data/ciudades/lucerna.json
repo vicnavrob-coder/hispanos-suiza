@@ -1,0 +1,310 @@
+{
+ "slug": "lucerna",
+ "nombre": "Lucerna",
+ "canton": "Lucerna (LU)",
+ "idioma": "Alemán (suizo-alemán en la calle)",
+ "poblacion": {
+  "valor": 86699,
+  "año": 2025,
+  "fuente": "https://lustat.ch/files_ftp/daten/gd/1061/w011_001t_gd1061_zz_d_0000.html"
+ },
+ "extranjerosPct": {
+  "valor": 28.2,
+  "año": 2025,
+  "fuente": "https://lustat.ch/files_ftp/daten/gd/1061/w011_001t_gd1061_zz_d_0000.html"
+ },
+ "hispanos": {
+  "texto": "En la ciudad, los españoles son el 3,5 % de los extranjeros: unos 830 vecinos a finales de 2024 (cálculo sobre 86.234 habitantes y un 27,5 % de extranjeros). Lustat no publica una cifra aparte de latinoamericanos para la ciudad.",
+  "fuente": "https://www.lustat.ch/files/lustat/daten/profile/de/2026/gp_1061_gb2026.pdf"
+ },
+ "resumen": "Lucerna es la capital de la Suiza central: unos 86.700 habitantes, lago, casco antiguo y casi tantos empleos como vecinos. Trabaja sobre todo en sanidad, educación, comercio, administración y turismo. Alquilar es más barato que en Zúrich o Zug, pero hay muy pocos pisos libres: solo el 0,85 % en 2026.",
+ "descripcionLarga": "Lucerna no es una ciudad de multinacionales, sino de servicios. Según Lustat, los sectores con más empleo son la sanidad, la educación, el comercio minorista y la administración pública. El Luzerner Kantonsspital, la Universidad, la Hochschule Luzern y la aseguradora de accidentes Suva (Fluhmattstrasse 1) sostienen buena parte de esos puestos. El turismo pesa mucho: el centro se llena de visitantes casi todo el año.\n\nEs buena opción para quien trabaja en sanidad, educación o turismo, para familias que quieren lago y montaña a mano, y para quien trabaja en Zug o Zúrich y busca algo más barato. En tren tienes Zug a unos 20-25 minutos y Zúrich a unos 45. Desde 2010 la ciudad incluye el antiguo municipio de Littau, con barrios más asequibles al oeste.\n\nLo difícil es la vivienda. En 2026 había 408 pisos vacíos en toda la ciudad (0,85 %). La LUKB calcula que cada anuncio recibe de media casi 6 interesados, casi el doble que la media suiza (3,4). Los alquileres de los pisos que salen al mercado suben más rápido que la media suiza (+3,4 % en el cantón en 2025), y lo que pagan los inquilinos antiguos no te sirve de referencia.\n\nEl día a día es tranquilo y muy de barrio. Fuera del sector turístico se habla suizo-alemán, y sin alemán te costará encontrar trabajo fuera de la hostelería. Hay comunidad hispana organizada: la Misión Católica de lengua española (Weystrasse 8) y clases ALCE de español para niños en la escuela Villa Schröder.",
+ "alquiler": {
+  "2.5hab": "≈1.700 CHF (mediana de los anuncios de pisos de 2 habitaciones, 10-dic-2026; el 80 % entre 980 y 3.090)",
+  "3.5hab": "2.000-2.800 CHF en la ciudad, según la zona (LUKB, 2026); mediana de anuncios de 3 hab.: ≈2.430",
+  "4.5hab": "≈3.200 CHF (mediana de los anuncios de 4 habitaciones, 10-dic-2026; el 80 % entre 1.850 y 5.840)",
+  "habitacionCompartida": "≈650-1.500 CHF (anuncios de WG-Zimmer, dic-2026)",
+  "notas": "Tasa de pisos vacíos en la ciudad: 0,85 % (1-jun-2026, 408 pisos), por debajo del 1,01 % de 2025. Según la LUKB, hay casi 6 interesados por anuncio, frente a 3,4 de media en Suiza. Los alquileres de oferta del cantón subieron un 3,4 % en un año (4.º trimestre de 2025). La mediana de lo que pagan los inquilinos actuales es mucho menor (1.410 CHF por un piso de 3 habitaciones, 2023), pero no te sirve para buscar piso.",
+  "fuente": "https://www.lukb.ch/.dam/865280f5-1670-4c60-a905-9872385776bc/LUKB-Immobilienmarkt-2026.pdf"
+ },
+ "barrios": [
+  {
+   "nombre": "Altstadt y Neustadt (centro)",
+   "perfil": "Casco antiguo y ensanche junto a la estación. Hay mucho turismo, tiendas y pisos antiguos, a menudo pequeños.",
+   "paraQuien": "jóvenes y parejas sin coche",
+   "alquiler3_5": null,
+   "transporte": "a pie de la estación (0-10 min)"
+  },
+  {
+   "nombre": "Tribschen / Neustadt-Süd",
+   "perfil": "Junto al lago, al sur de la estación. Barrio residencial y de oficinas; aquí está Fabia, el centro de apoyo a inmigrantes.",
+   "paraQuien": "parejas y profesionales",
+   "alquiler3_5": null,
+   "transporte": "10-15 min a pie o unos minutos en bus hasta la estación"
+  },
+  {
+   "nombre": "Littau / Reussbühl",
+   "perfil": "Antiguo municipio unido a Lucerna en 2010. Es más residencial y tiene más vivienda asequible que el centro.",
+   "paraQuien": "familias y presupuesto ajustado",
+   "alquiler3_5": null,
+   "transporte": "bus o S-Bahn, unos 10-15 min a la estación"
+  },
+  {
+   "nombre": "Kriens (municipio vecino)",
+   "perfil": "Ciudad pegada a Lucerna por el sur. Es residencial y está al pie del Pilatus.",
+   "paraQuien": "familias",
+   "alquiler3_5": null,
+   "transporte": "bus urbano, unos 10-15 min al centro; dentro de la zona 10"
+  },
+  {
+   "nombre": "Emmen / Emmenbrücke (municipio vecino)",
+   "perfil": "Municipio grande al norte de la ciudad, con estación propia (Emmenbrücke).",
+   "paraQuien": "presupuesto ajustado",
+   "alquiler3_5": null,
+   "transporte": "S-Bahn, unos 5 min a Lucerna estación"
+  },
+  {
+   "nombre": "Horw (municipio vecino)",
+   "perfil": "Junto al lago, al sur de la ciudad. Es tranquilo y residencial.",
+   "paraQuien": "familias",
+   "alquiler3_5": null,
+   "transporte": "S-Bahn, unos 5 min a Lucerna estación"
+  },
+  {
+   "nombre": "Ebikon (municipio vecino)",
+   "perfil": "Al noreste. Aquí está la sede operativa de Schindler (ascensores).",
+   "paraQuien": "quien trabaja en Ebikon o va hacia Zug",
+   "alquiler3_5": null,
+   "transporte": "S-Bahn o bus, unos 10 min a Lucerna"
+  }
+ ],
+ "registro": {
+  "oficina": "Einwohnerdienste der Stadt Luzern (servicio de registro de habitantes)",
+  "direccion": "Obergrundstrasse 1, 6002 Luzern",
+  "web": "https://www.stadtluzern.ch/_rtr/onlinedienst_35394",
+  "plazo": "14 días desde que fijas residencia (ley cantonal de establecimiento y residencia, NG SRL 5)",
+  "documentos": [
+   "Pasaporte o DNI de cada miembro de la familia",
+   "Contrato de alquiler",
+   "Contrato de trabajo",
+   "Los extranjeros se presentan en persona en la ventanilla, con toda la familia"
+  ],
+  "coste": "40 CHF por persona sola o por familia (se paga online con MasterCard, VISA o TWINT)"
+ },
+ "transporte": {
+  "red": "Tarifverbund Passepartout (autobuses VBL, S-Bahn y barcos en Lucerna, Obwalden y Nidwalden)",
+  "abonoMensual": "86 CHF al mes en 2.ª clase para la zona 10 (ciudad y aglomeración de Lucerna), precio desde el 13-dic-2026 (antes 83 CHF)",
+  "abonoJoven": "63 CHF al mes, zona 10 (jóvenes), desde el 13-dic-2026",
+  "fuente": "https://passepartout.ch/wp-content/uploads/2026/08/Preise-im-Tarifverbund-Passepartout-per-13.-Dezember-2026.pdf",
+  "notas": "Si combinas la zona 10 con otras, cuenta doble. En tren: Zug a unos 20-25 min, Zúrich a unos 45 min, Berna a 1 h y Ginebra a unas 3 h. El abono anual de la zona 10 cuesta 774 CHF, lo mismo que 9 meses."
+ },
+ "seguroMedico": {
+  "regionPrimas": "Cantón de Lucerna, región de primas 1 (la de la ciudad); el cantón tiene 3 regiones",
+  "primaAdulto": "582,00 CHF al mes de media (adulto de 26 años o más, franquicia 300, con accidente, 2027). Media del cantón: 556,30 CHF",
+  "primaMasBarataAprox": null,
+  "fuente": "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf"
+ },
+ "impuestos": {
+  "coeficienteMunicipal": "1,45 unidades en 2026 (bajó de 1,55 en 2025; cuarta bajada seguida). Aprobado en votación el 14-dic-2025",
+  "comparacion": "Cuesta más que Zug: la ciudad de Zug cobra el 52 % del impuesto simple y el cantón de Zug, el 78 % (2026). Los dos sistemas no se comparan directamente (Lucerna usa 'unidades' y Zug porcentajes). Para saber tu caso, usa el calculador fiscal de la Administración Federal de Contribuciones.",
+  "fuente": "https://www.swissinfo.ch/ger/in-der-stadt-luzern-sinkt-der-steuerfuss-zum-vierten-mal-in-folge/90635581"
+ },
+ "trabajo": {
+  "sectores": [
+   "Sanidad",
+   "Educación (universidad, HSLU, escuela de hostelería SHL)",
+   "Comercio minorista",
+   "Administración pública y seguros sociales",
+   "Turismo y hostelería",
+   "Seguros"
+  ],
+  "empleadores": [
+   {
+    "nombre": "Luzerner Kantonsspital (LUKS)",
+    "sector": "Sanidad"
+   },
+   {
+    "nombre": "Hirslanden Klinik St. Anna",
+    "sector": "Sanidad privada"
+   },
+   {
+    "nombre": "Hochschule Luzern y Universität Luzern",
+    "sector": "Educación superior"
+   },
+   {
+    "nombre": "Suva",
+    "sector": "Seguro de accidentes (sede en Fluhmattstrasse 1)"
+   },
+   {
+    "nombre": "Emmi AG",
+    "sector": "Industria láctea (sede en Landenbergstrasse 1)"
+   },
+   {
+    "nombre": "Schindler Aufzüge AG",
+    "sector": "Ascensores (sede operativa en Ebikon, municipio vecino)"
+   }
+  ],
+  "paro": {
+   "valor": "2,0 %",
+   "fecha": "noviembre 2026",
+   "ambito": "cantón",
+   "fuente": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/12/04/45f0a220-e54b-40c9-81d3-220e2c236f52.pdf"
+  },
+  "salarioMediano": {
+   "valor": "7.092 CHF brutos al mes (jornada completa)",
+   "ambito": "Suiza central (LU, UR, SZ, OW, NW, ZG)",
+   "año": 2024,
+   "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36195854/master"
+  },
+  "consejos": [
+   "Fuera de la hostelería y el turismo se pide alemán. En sanidad y educación, normalmente un nivel B2-C1.",
+   "La hostelería es una puerta de entrada real: Lucerna vive del turismo y aquí está la escuela de hostelería SHL.",
+   "Fabia (Tribschenstrasse 78) ofrece cursos de alemán, cursos gratuitos y una consulta abierta los miércoles de 15:00 a 16:30 para quien vive en el cantón. Tiene un folleto en español.",
+   "Mucha gente vive en Lucerna y trabaja en Zug o Zúrich: con salario de Zug y alquiler de Lucerna sale a cuenta."
+  ]
+ },
+ "comunidad": {
+  "consuladoEspana": {
+   "nombre": "Consulado General de España en Zúrich",
+   "direccion": "Riedtlistrasse 17, 8006 Zúrich",
+   "web": "https://exteriores.gob.es/Consulados/zurich/es/Consulado/Paginas/Demarcacion.aspx",
+   "nota": "Lucerna no tiene consulado propio: depende del de Zúrich."
+  },
+  "consuladosLatam": [],
+  "misionCatolicaEspanol": {
+   "nombre": "Misión Católica Hispanohablante de Lucerna",
+   "direccion": "Weystrasse 8, 6006 Luzern (tel. 041 268 24 70)",
+   "web": "https://spaniermission.bplaced.net/"
+  },
+  "alce": "Sí. ALCE de Zúrich, aula de Lucerna en la Schulanlage Villa Schröder (Richard Wagner Weg 11, 6005 Luzern). Curso 2026-2027: martes, jueves y viernes desde las 16:45, por niveles (A1 a C1). Cada semana hay 1,5 h presenciales y 1,5 h online.",
+  "asociaciones": [
+   {
+    "nombre": "Fabia – Kompetenzzentrum Migration",
+    "web": "https://fabialuzern.ch/",
+    "que": "Asesoría a inmigrantes (integración, permisos, escuela, discriminación) y cursos de alemán. Tiene un folleto en español."
+   }
+  ],
+  "tiendas": []
+ },
+ "colegios": {
+  "publico": "Escuela pública (Volksschule) en alemán y gratuita. Cada municipio elige si ofrece Kindergarten o 'Basisstufe' (infantil y primeros cursos juntos). Después vienen la primaria y la secundaria I (Sekundarschule o Gymnasium largo). El cantón tiene información para padres en 13 idiomas.",
+  "internacionales": [
+   {
+    "nombre": "International School of Zug and Luzern (ISZL) – campus en Baar y Hünenberg (cantón de Zug)",
+    "web": "https://www.iszl.ch/"
+   },
+   {
+    "nombre": "SIS Swiss International School Rotkreuz-Zug",
+    "web": "https://www.swissinternationalschool.ch/"
+   }
+  ]
+ },
+ "costeMensual": {
+  "personaSola": {
+   "alquiler": 1700,
+   "seguroMedico": 582,
+   "transporte": 86,
+   "comida": 500,
+   "otros": 300,
+   "total": 3168
+  },
+  "familia4": {
+   "alquiler": 3200,
+   "seguroMedico": 1436,
+   "transporte": 172,
+   "comida": 1200,
+   "guarderia": null,
+   "otros": 500,
+   "total": 6508
+  },
+  "notas": "Alquiler: medianas de anuncios de 2 y 4 habitaciones (dic-2026). Seguro: primas medias de 2027 de la región 1, franquicia 300: un adulto 582 CHF; familia: 2 adultos (582 cada uno) y 2 niños (135,90 cada uno). Transporte: abono de la zona 10 a 86 CHF (desde dic-2026), dos en la familia. La comida y 'otros' son estimaciones redondas: no hemos comprobado una cesta Migros/Coop. Guardería sin dato comprobado y no incluida en el total. Sin impuestos."
+ },
+ "clima": "Media de 1,1 °C en enero y 19,5 °C en julio (MeteoSchweiz, 1991-2020, estación a 454 m). Llueve bastante: 1.292 mm al año. En enero hay de media 1,6 h de sol al día.",
+ "ocio": [
+  "Luzerner Fasnacht (carnaval): de Schmutziger Donnerstag a Güdisdienstag. En 2027, del 4 al 9 de febrero.",
+  "Lucerne Festival de música clásica en el KKL, de mediados de agosto a mediados de septiembre.",
+  "Määs (feria de otoño): 16 días en octubre en el Inseli, junto a la estación.",
+  "Stadtfest en junio, Luzern Live en julio y Luzerner Stadtlauf (carrera popular) a finales de abril o principios de mayo.",
+  "Verkehrshaus der Schweiz (Museo Suizo del Transporte). Otros museos: Kunstmuseum, Sammlung Rosengart, Bourbaki-Panorama y Gletschergarten.",
+  "Pasear gratis por el puente de la Capilla, el casco antiguo y la orilla del lago. En verano, bañarse en el lago."
+ ],
+ "erroresTipicos": [
+  "Fiarse de la 'mediana de alquiler' de las estadísticas (1.410 CHF por 3 habitaciones): es lo que pagan los inquilinos antiguos. Lo que se anuncia hoy está entre 2.000 y 2.800 CHF.",
+  "Ir al registro sin el contrato de trabajo o sin toda la familia: los extranjeros deben presentarse en persona con todos.",
+  "Pensar que el registro se paga en efectivo en la ventanilla: los 40 CHF se pagan online con tarjeta o TWINT.",
+  "Comprar un abono de 2 zonas sin saber que la zona 10 cuenta doble al combinarla con otras.",
+  "Dejar el seguro médico para más tarde: hay que contratarlo en los 3 meses siguientes a instalarte."
+ ],
+ "pros": [
+  "Alquiler más barato que en Zúrich o Zug, con trenes rápidos a ambas",
+  "Paro bajo: 2,0 % en el cantón (nov-2026)",
+  "Lago, montaña (Pilatus) y casco antiguo a pie",
+  "Comunidad hispana organizada: Misión Católica y aula ALCE en la ciudad",
+  "Impuesto municipal a la baja: 1,45 unidades en 2026"
+ ],
+ "contras": [
+  "Muy pocos pisos libres (0,85 % en 2026) y unos 6 interesados por anuncio",
+  "Seguro médico más caro que en Zug: 582 CHF frente a 434 CHF (adulto, 2027)",
+  "Mucho turismo en el centro durante casi todo el año",
+  "Sin alemán, el mercado laboral se reduce mucho"
+ ],
+ "faqs": [
+  {
+   "q": "¿Cuánto cuesta alquilar un piso en Lucerna?",
+   "a": "Un piso de 3-3,5 habitaciones en la ciudad cuesta entre 2.000 y 2.800 CHF al mes, según la zona (LUKB, 2026). La mediana de los anuncios de 2 habitaciones ronda los 1.700 CHF y la de 4 habitaciones, los 3.200 CHF (dic-2026)."
+  },
+  {
+   "q": "¿Dónde me registro al llegar?",
+   "a": "En los Einwohnerdienste de la ciudad, en Obergrundstrasse 1. Tienes 14 días. Si eres extranjero, ve en persona con toda la familia y lleva el pasaporte, el contrato de alquiler y el de trabajo. Cuesta 40 CHF."
+  },
+  {
+   "q": "¿Qué consulado español me corresponde?",
+   "a": "El Consulado General de España en Zúrich (Riedtlistrasse 17). Lucerna está en su demarcación."
+  },
+  {
+   "q": "¿Hay clases de español para mis hijos?",
+   "a": "Sí. La ALCE de Zúrich tiene un aula en la escuela Villa Schröder (Richard Wagner Weg 11). En el curso 2026-2027 hay clases martes, jueves y viernes por la tarde."
+  },
+  {
+   "q": "¿Cuánto cuesta el seguro médico?",
+   "a": "La prima media de 2027 para un adulto con franquicia de 300 CHF es de 582 CHF al mes en la región de la ciudad. Con franquicias más altas o modelos de médico de cabecera/telemedicina pagas bastante menos."
+  },
+  {
+   "q": "¿Me compensa vivir en Lucerna y trabajar en Zug o Zúrich?",
+   "a": "A menudo sí. Zug está a unos 20-25 min y Zúrich a unos 45 min en tren. Pero el abono entre redes cuesta más que el de la zona 10."
+  }
+ ],
+ "fuentes": [
+  "https://lustat.ch/files_ftp/daten/gd/1061/w011_001t_gd1061_zz_d_0000.html",
+  "https://www.lustat.ch/files/lustat/daten/profile/de/2026/gp_1061_gb2026.pdf",
+  "https://lustat.ch/files_ftp/daten/gd/1061/w092_019t_gd1061_zz_d_0000.html",
+  "https://www.lustat.ch/files/lustat/analysen/e-dossier/statistikportal%20stadt%20luzern/statistik_panorama_stadt_luzern_2026.pdf",
+  "https://www.lukb.ch/.dam/865280f5-1670-4c60-a905-9872385776bc/LUKB-Immobilienmarkt-2026.pdf",
+  "https://realadvisor.ch/de/mieten/stadt-luzern/wohnung/2-zimmer",
+  "https://realadvisor.ch/de/mieten/stadt-luzern/wohnung/3-zimmer",
+  "https://realadvisor.ch/de/mieten/stadt-luzern/wohnung/4-zimmer",
+  "https://realadvisor.ch/de/mieten/stadt-luzern/wg-zimmer",
+  "https://www.stadtluzern.ch/_rtr/onlinedienst_35394",
+  "https://www.stadtluzern.ch/_doc/5648227",
+  "https://srl.lu.ch/app/de/texts_of_law/5",
+  "https://passepartout.ch/wp-content/uploads/2026/08/Preise-im-Tarifverbund-Passepartout-per-13.-Dezember-2026.pdf",
+  "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf",
+  "https://www.swissinfo.ch/ger/in-der-stadt-luzern-sinkt-der-steuerfuss-zum-vierten-mal-in-folge/90635581",
+  "https://cdn.zg.ch/dam/jcr:24fb8832-3383-4718-9a48-9461bc7501fc/Steuerf%C3%BCsse%202026_effektiv%2021.1.26.pdf",
+  "https://www.admin.ch/de/newnsb/lq0JQQiEl1l5",
+  "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/12/04/45f0a220-e54b-40c9-81d3-220e2c236f52.pdf",
+  "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36195854/master",
+  "https://www.suva.ch/de-ch",
+  "https://www.emmi.com/de/kontakt",
+  "https://de.wikipedia.org/wiki/Schindler_Holding",
+  "https://exteriores.gob.es/Consulados/zurich/es/Consulado/Paginas/Demarcacion.aspx",
+  "https://spaniermission.bplaced.net/",
+  "https://www.educacionfpydeportes.gob.es/suiza/alce-zurich/horarios.html",
+  "https://www.educacionfpydeportes.gob.es/suiza/dam/jcr:f6d9ab1f-8e36-4501-8bda-e0e3c1f7c905/horarios-definitivos-aulas-alce-z-rich-2026-2027-vers--7-septiembre-2026.pdf",
+  "https://fabialuzern.ch/",
+  "https://volksschulbildung.lu.ch/syst_schulen/ss_schulsystem",
+  "https://www.iszl.ch/",
+  "https://www.swissinternationalschool.ch/",
+  "https://de.wikipedia.org/wiki/Luzern"
+ ]
+}

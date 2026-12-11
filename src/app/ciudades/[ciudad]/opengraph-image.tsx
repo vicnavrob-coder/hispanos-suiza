@@ -5,11 +5,6 @@ export const runtime = "nodejs";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const COSTE_LABEL: Record<string, string> = {
-  "muy-alto": "Coste muy alto",
-  "alto": "Coste alto",
-  "moderado": "Coste moderado",
-};
 
 export default async function OgImage({ params }: { params: Promise<{ ciudad: string }> }) {
   const { ciudad } = await params;
@@ -49,7 +44,7 @@ export default async function OgImage({ params }: { params: Promise<{ ciudad: st
           Guía de ciudad
         </div>
         <span style={{ display: "flex", color: "#6B7280", fontSize: 14, fontFamily: "system-ui, sans-serif" }}>
-          {`${c.idioma} · ${COSTE_LABEL[c.costeVida]}`}
+          {c.idioma}
         </span>
       </div>
 
@@ -64,9 +59,9 @@ export default async function OgImage({ params }: { params: Promise<{ ciudad: st
       {/* Stats row */}
       <div style={{ display: "flex", gap: 20, marginBottom: 40 }}>
         {[
-          { label: "Alquiler estudio", value: c.alquilerEstudio },
-          { label: "Salario medio", value: c.salarioMedio },
-          { label: "Hispanohablantes", value: c.hispanohablantes },
+          { label: "Piso 3,5 hab.", value: c.alquiler3hab ?? "—" },
+          { label: "Habitantes", value: c.detalle.poblacion ? new Intl.NumberFormat("de-CH").format(c.detalle.poblacion.valor) : "—" },
+          { label: "Cantón", value: c.canton },
         ].map((stat) => (
           <div key={stat.label} style={{
             background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)",

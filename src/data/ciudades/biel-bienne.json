@@ -1,0 +1,340 @@
+{
+ "slug": "biel-bienne",
+ "nombre": "Biel/Bienne",
+ "canton": "Berna (BE)",
+ "idioma": "Bilingüe alemán y francés (suizo-alemán y francés en la calle). En 2024, el 44,4 % de los habitantes eligió el francés para tratar con el ayuntamiento.",
+ "poblacion": {
+  "valor": 57462,
+  "año": 2025,
+  "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/"
+ },
+ "extranjerosPct": {
+  "valor": 35.2,
+  "año": 2025,
+  "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/"
+ },
+ "hispanos": {
+  "texto": "En todo el cantón de Berna vivían 8.063 españoles, unos 3.000 latinoamericanos de países hispanohablantes (los grupos más grandes: Colombia 542, República Dominicana 494 y México 333) y 1.797 brasileños (2025). No hay cifra oficial publicada solo para Biel. No cuenta a quien tiene pasaporte suizo o de otro país de la UE.",
+  "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0103010000_101/"
+ },
+ "resumen": "La ciudad bilingüe más grande de Suiza: 57.462 habitantes, un 35,2 % de extranjeros y casi la mitad de la gente francófona. Es la capital del reloj (sede de Swatch Group) y está junto al lago de Biel, a 26–36 minutos de Berna en tren. Alquiler moderado, pero impuestos y seguro médico caros.",
+ "descripcionLarga": "Biel (en alemán) o Bienne (en francés) está en la punta norte del lago de Biel, al pie del Jura. Es oficialmente bilingüe: las calles tienen dos nombres, el ayuntamiento atiende en los dos idiomas y cada familia elige si sus hijos van a la escuela en alemán o en francés. En 2024, el 44,4 % de los habitantes eligió el francés como idioma de contacto con el ayuntamiento.\n\nLa economía gira alrededor de la relojería y la microtécnica. Aquí tiene la sede Swatch Group, y hay mucha industria de precisión y subcontratistas. También están en la ciudad la Oficina Federal de Comunicaciones (BAKOM), el Spitalzentrum Biel y la Berner Fachhochschule; en Magglingen, encima de la ciudad, la Oficina Federal del Deporte (BASPO). El paro del cantón de Berna estaba en 2,3 % en noviembre de 2026. La mediana salarial del Espace Mittelland es de 6.964 CHF brutos al mes (2024).\n\nEs buena para quien habla o quiere aprender francés y alemán, para técnicos y para quien trabaja en Berna, Soleura o Neuchâtel y busca alquiler más barato. En diciembre de 2026 un 3,5 habitaciones se anunciaba por unos 1.650 CHF con gastos y había un 1,42 % de pisos vacíos. A cambio, la ciudad sube el impuesto municipal en 2027 (de 1,63 a 1,73) y está en la región de primas más cara del cantón.\n\nEs una ciudad obrera y muy mezclada, con más de un tercio de extranjeros y ambiente menos formal que Berna. En verano se vive mirando al lago: baño, barcos a la isla de St. Petersinsel y los viñedos de la orilla norte. Hay misión católica en español con misa cada domingo, clases ALCE para niños y algún restaurante español y mexicano.",
+ "alquiler": {
+  "2.5hab": "1.170–1.540 CHF/mes con gastos (mediana 1.310 CHF; 52 anuncios en Flatfox, dic-2026, cuartil 25–75 %)",
+  "3.5hab": "1.420–1.970 CHF/mes con gastos (mediana 1.650 CHF; 83 anuncios en Flatfox, dic-2026)",
+  "4.5hab": "1.830–2.470 CHF/mes con gastos (mediana 2.115 CHF; 38 anuncios en Flatfox, dic-2026; muchos son de obra nueva)",
+  "habitacionCompartida": "480–750 CHF/mes (mediana 600 CHF; solo 11 anuncios en Flatfox, dic-2026)",
+  "notas": "Tasa de pisos vacíos: 1,42 % el 1 de junio de 2026 (464 pisos vacíos de 32.583). Es más alta que la media suiza (0,93 %) y que la de Berna ciudad. Encontrar piso es posible, sobre todo en edificios antiguos de Madretsch, Mett o Bözingen. Los precios son de anuncios (lo que piden hoy a quien llega), cálculo propio con la API pública de Flatfox el 11-dic-2026, con gastos; no hay estadística oficial de alquileres de la ciudad. En Suiza los 'Zimmer' cuentan el salón como habitación.",
+  "fuente": "https://flatfox.ch/de/search/?query=Biel%2FBienne"
+ },
+ "barrios": [
+  {
+   "nombre": "Casco antiguo y centro (Altstadt / Vieille Ville, CP 2502)",
+   "perfil": "Casco antiguo pequeño y centro comercial entre la estación y la colina. Tiendas, bares y edificios del siglo XIX y XX.",
+   "paraQuien": "Jóvenes, parejas sin coche",
+   "alquiler3_5": "1.465–2.170 CHF (mediana 1.655–1.715 CHF; unos 39 anuncios en Flatfox, dic-2026)",
+   "transporte": "A pie hasta la estación (5–15 min)"
+  },
+  {
+   "nombre": "Madretsch (CP 2503)",
+   "perfil": "Barrio residencial y popular al sur de las vías, con muchos bloques de pisos y comercio de barrio.",
+   "paraQuien": "Presupuesto ajustado, familias",
+   "alquiler3_5": "1.335–1.925 CHF (mediana 1.460–1.590 CHF; 25 anuncios en Flatfox, dic-2026)",
+   "transporte": "10–15 min en bus a la estación"
+  },
+  {
+   "nombre": "Mett y Bözingen / Boujean (este, CP 2504)",
+   "perfil": "Este de la ciudad: barrios residenciales y la zona industrial de Bözingenfeld, con el estadio Tissot Arena. Cerca de la garganta de Taubenloch.",
+   "paraQuien": "Familias, gente que trabaja en la industria del este",
+   "alquiler3_5": "1.220–2.050 CHF (mediana unos 1.730 CHF; 16 anuncios en Flatfox, dic-2026)",
+   "transporte": "13 min en tren desde Biel Mett; 13–14 min en bus desde Bözingen"
+  },
+  {
+   "nombre": "Vingelz / Vigneules",
+   "perfil": "Franja junto al lago al oeste, bajo los viñedos. Pocas viviendas y muy buscadas.",
+   "paraQuien": "Quien prioriza el lago y la tranquilidad",
+   "alquiler3_5": null,
+   "transporte": "7 min en bus a la estación"
+  },
+  {
+   "nombre": "Nidau (municipio vecino)",
+   "perfil": "Pequeña ciudad pegada a Biel, a orillas del lago, con castillo y casco antiguo. Está en la región 2 de primas, unos 58 CHF al mes más barata por adulto que Biel. Impuesto municipal 1,70 en 2026.",
+   "paraQuien": "Familias, quien quiere ahorrar en seguro médico",
+   "alquiler3_5": "1.480–1.920 CHF (mediana 1.530 CHF; 10 anuncios en Flatfox, dic-2026)",
+   "transporte": "4–6 min en tren o bus a la estación de Biel"
+  },
+  {
+   "nombre": "Evilard / Leubringen (municipio vecino)",
+   "perfil": "Pueblo en la ladera del Jura, sobre la ciudad, unido a Biel por el funicular Leubringenbahn. Más verde y con vistas al lago. Impuesto municipal más bajo (1,52 en 2026). Misma región de primas que Biel.",
+   "paraQuien": "Familias con presupuesto medio-alto",
+   "alquiler3_5": null,
+   "transporte": "13–23 min en funicular o bus hasta la estación"
+  },
+  {
+   "nombre": "Brügg, Ipsach y Port (municipios vecinos)",
+   "perfil": "Municipios de la aglomeración, más tranquilos y con más casas. Están en la región 2 de primas, más barata que Biel. Impuesto municipal 2026: Brügg 1,69, Ipsach 1,59, Port 1,69.",
+   "paraQuien": "Familias",
+   "alquiler3_5": "1.275–1.500 CHF en Brügg (5 anuncios en Flatfox, dic-2026: pocos datos)",
+   "transporte": "5 min en tren desde Brügg, 7 min desde Ipsach, 13 min en bus desde Port"
+  }
+ ],
+ "registro": {
+  "oficina": "Einwohnerkontrolle / Contrôle des habitants (registro de habitantes). Si vienes del extranjero: Dienststelle Migration (oficina de migración) de la ciudad de Biel",
+  "direccion": "Neuengasse 28 / Rue Neuve 28, 2501 Biel. Tel. 032 326 12 25",
+  "web": "https://www.biel-bienne.ch/de/zuzug-von-eu-efta-staatsagehoerigen.html/735",
+  "plazo": "14 días desde la llegada",
+  "documentos": [
+   "Formulario de alta para extranjeros (Anmeldeformular für ausländische Staatsangehörige)",
+   "Los documentos de la lista de anexos (Beilagenverzeichnis) de tu caso: por ejemplo, contrato de trabajo",
+   "Si no trabajas: formulario sobre medios económicos suficientes («Ermittlung der ausreichenden finanziellen Mittel»)",
+   "Si te mudas con hijos menores: formulario de consentimiento («Zustimmung zum Umzug für minderjährige Kinder»)"
+  ],
+  "coste": null
+ },
+ "transporte": {
+  "red": "Libero (comunidad tarifaria de Berna-Soleura); en la ciudad, autobuses de Verkehrsbetriebe Biel (VB/TPB) y los funiculares a Evilard y Magglingen",
+  "abonoMensual": "78 CHF/mes: abono Libero de las zonas 300/301, que cubre Biel y la aglomeración (2.ª clase)",
+  "abonoJoven": "59 CHF/mes (zonas 300/301, hasta los 25 años)",
+  "fuente": "https://www.mylibero.ch/de/libero-abo/biel",
+  "notas": "Tren desde Biel (horario dic-2026): Neuchâtel 19–30 min, Berna 26–36 min, Zúrich HB 1 h 11–1 h 14 min sin transbordo, Ginebra 1 h 37 min. El centro es llano y se mueve bien en bici. Con el abono Libero no se aplica el descuento del medio billete (Halbtax)."
+ },
+ "seguroMedico": {
+  "regionPrimas": "Región 1 del cantón de Berna (la ciudad de Biel y Evilard). Es la región más cara del cantón. Los municipios vecinos Nidau, Brügg, Ipsach o Port están en la región 2, más barata.",
+  "primaAdulto": "687,60 CHF/mes de media: adulto (26 años o más), franquicia 300, con accidentes (2027). Jóvenes de 19 a 25 años: 487,80 CHF; niños: 160,50 CHF. En la región 2 (Nidau, Brügg...) el adulto paga 629,20 CHF de media.",
+  "primaMasBarataAprox": "Unos 654 CHF con el modelo estándar (Sanitas). Con modelos alternativos (médico de familia, HMO o telemedicina) desde unos 569–575 CHF (Sanitas Hausarztmodell, Visana, Atupri, CSS). Precios de 2027, adulto, franquicia 300, con accidentes.",
+  "fuente": "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf"
+ },
+ "impuestos": {
+  "coeficienteMunicipal": "1,63 en 2026 (Steueranlage, multiplicador del impuesto simple). Sube a 1,73 en 2027: los votantes aprobaron el presupuesto el 29-nov-2026 por solo 61 votos (5.832 a 5.771).",
+  "comparacion": "En 2026 Biel (1,63) estaba por debajo de la media de los municipios del cantón (170,8 en 2025) pero por encima de Berna ciudad (1,54) y Evilard (1,52). Con 1,73 en 2027 queda por encima de Nidau (1,70) y de Brügg y Port (1,69). Con permiso B pagas impuesto en la fuente (Quellensteuer), que ya incluye el municipal.",
+  "fuente": "https://www.plattformj.ch/artikel/249001/"
+ },
+ "trabajo": {
+  "sectores": [
+   "Relojería y microtécnica",
+   "Industria de precisión y máquinas",
+   "Administración federal",
+   "Sanidad",
+   "Educación superior",
+   "Comercio y servicios"
+  ],
+  "empleadores": [
+   {
+    "nombre": "Swatch Group (sede central, Nicolas G. Hayek Strasse 2)",
+    "sector": "Relojería"
+   },
+   {
+    "nombre": "Oficina Federal de Comunicaciones (BAKOM / OFCOM)",
+    "sector": "Administración federal"
+   },
+   {
+    "nombre": "Spitalzentrum Biel",
+    "sector": "Sanidad"
+   },
+   {
+    "nombre": "Berner Fachhochschule (BFH)",
+    "sector": "Educación superior"
+   },
+   {
+    "nombre": "Oficina Federal del Deporte (BASPO), en Magglingen",
+    "sector": "Administración federal y deporte"
+   }
+  ],
+  "paro": {
+   "valor": "2,3 %",
+   "fecha": "noviembre 2026",
+   "ambito": "cantón de Berna",
+   "fuente": "https://arbeit.swiss/api/media/fileservice/sdweb-docs-prod-arbeitswiss-files/files/2026/12/07/a0085d39-1a81-46c3-82f3-3ac699ec2ad8.pdf"
+  },
+  "salarioMediano": {
+   "valor": "6.964 CHF/mes brutos",
+   "ambito": "Espace Mittelland (Berna, Friburgo, Soleura, Neuchâtel, Jura)",
+   "año": 2024,
+   "fuente": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0304010000_201/"
+  },
+  "consejos": [
+   "Hablar alemán y francés es la gran ventaja en Biel: muchas ofertas piden los dos. Si solo tienes uno, el francés abre la relojería del Jura y el alemán, Berna y Soleura.",
+   "Busca en portales de las dos zonas lingüísticas: jobs.ch (alemán) y jobup.ch (francés).",
+   "Multimondo (Neumarktstrasse 64) es el centro de integración de la región: cursos de idiomas bilingües, orientación y programas de inserción laboral, incluido uno de producción relojera.",
+   "Para la administración federal (BAKOM en Biel, BASPO en Magglingen), mira las ofertas en el portal de empleo de la Confederación.",
+   "Al registrarte eliges el idioma (alemán o francés) en que te escribirá el ayuntamiento: elige el que mejor leas."
+  ]
+ },
+ "comunidad": {
+  "consuladoEspana": {
+   "nombre": "Consulado General de España en Berna",
+   "direccion": "Marienstrasse 12, 3005 Berna. Tel. 031 356 22 20",
+   "web": "https://www.exteriores.gob.es/Consulados/berna/es/Paginas/index.aspx",
+   "nota": "Biel no tiene consulado: el cantón de Berna depende del de Berna, a 26–36 minutos en tren."
+  },
+  "consuladosLatam": [
+   {
+    "pais": "Argentina",
+    "tipo": "embajada",
+    "ciudad": "Berna",
+    "web": "https://esuiz.cancilleria.gob.ar/"
+   },
+   {
+    "pais": "Chile",
+    "tipo": "embajada",
+    "ciudad": "Berna",
+    "web": "https://www.chile.gob.cl/suiza/"
+   },
+   {
+    "pais": "Perú",
+    "tipo": "embajada (con sección consular)",
+    "ciudad": "Berna",
+    "web": "https://www.gob.pe/embajada-del-peru-en-suiza"
+   }
+  ],
+  "misionCatolicaEspanol": {
+   "nombre": "Misión Católica de Lengua Española Bienne y región",
+   "direccion": "Rue de Morat 48 / Murtenstrasse 48, 2502 Biel/Bienne. Tel. +41 32 323 54 08. Abierto de lunes a viernes, 8:30–11:30. Misa en castellano los domingos a las 11:30 en la iglesia Bruder Klaus / St-Nicolas",
+   "web": "https://www.cathberne.ch/region-de-bienne/mision-catolica-de-lengua-espanola-bienne-y-region"
+  },
+  "alce": "Sí. La ALCE de Berna tiene aula en Biel en la Ecole du Châtelet (Rue du Châtelet 37, 2504 Bienne), miércoles y jueves por la tarde según el nivel, curso 2026-27. Fuente: https://www.educacionfpydeportes.gob.es/suiza/alce-berna/quienes-somos/sedes-secundarias/canton-berna/biel-bienne.html",
+  "asociaciones": [
+   {
+    "nombre": "Multimondo",
+    "web": "https://www.multimondo.ch/",
+    "que": "Centro de integración de Biel, Seeland y Jura bernés: cursos de idiomas, inserción laboral y encuentros"
+   }
+  ],
+  "tiendas": [
+   {
+    "nombre": "Au Rendez-Vous",
+    "direccion": "Pont du Moulin 8 / Mühlebrücke 8, 2502 Biel/Bienne",
+    "web": "http://www.tapasaurendezvous.ch/",
+    "que": "Restaurante de tapas y cocina ibérica (abierto desde 2021)"
+   },
+   {
+    "nombre": "Casa Carmen",
+    "direccion": "Untergässli 9, 2502 Biel/Bienne",
+    "web": "https://www.casacarmenrestaurant.ch/",
+    "que": "Restaurante mexicano"
+   }
+  ]
+ },
+ "colegios": {
+  "publico": "Escuela pública gratuita en alemán o en francés: la familia elige el idioma. Empieza con 2 años de Kindergarten / école enfantine desde los 4 años. Para guardería, el cantón de Berna da bonos (Betreuungsgutscheine) según los ingresos; el precio final depende de cada guardería.",
+  "internacionales": []
+ },
+ "costeMensual": {
+  "personaSola": {
+   "alquiler": 1310,
+   "seguroMedico": 688,
+   "transporte": 78,
+   "comida": 500,
+   "otros": 400,
+   "total": 2976
+  },
+  "familia4": {
+   "alquiler": 2115,
+   "seguroMedico": 1696,
+   "transporte": 156,
+   "comida": 1200,
+   "guarderia": null,
+   "otros": 700,
+   "total": 5867
+  },
+  "notas": "Alquiler: mediana de los anuncios de Flatfox (dic-2026) con gastos, 2,5 hab. para una persona y 4,5 hab. para la familia (muchos 4,5 hab. anunciados son de obra nueva). Seguro: prima media de 2027 en la región 1 (687,60 CHF por adulto y 160,50 CHF por niño, franquicia 300); en Nidau o Brügg (región 2) pagas menos, y con un modelo alternativo unos 110 CHF menos por adulto. Transporte: abono Libero de las zonas 300/301 a 78 CHF por adulto. Comida y otros (teléfono, internet, seguro de hogar y responsabilidad civil, canon Serafe, ocio básico): estimación propia según precios de supermercado (Migros/Coop), no es una estadística oficial. Guardería: sin dato verificable; depende de cada centro y del bono del cantón. El total de la familia no la incluye."
+ },
+ "clima": "Biel no tiene estación de MeteoSuiza; la más cercana en el mismo sistema de lagos es Neuchâtel: 1,8 °C de media en enero y 20,1 °C en julio, con 956 mm de lluvia al año (media 1991–2020).",
+ "ocio": [
+  "Lago de Biel: barcos de la Bielersee-Schifffahrt hacia la isla de St. Petersinsel y los pueblos de viñedos de la orilla norte.",
+  "Funiculares a Magglingen/Macolin y a Evilard/Leubringen: rutas por el Jura con vistas al lago y a los Alpes.",
+  "Garganta de Taubenloch, entre Bözingen y Frinvillier: paseo gratis junto al río Suze.",
+  "Centro de arte Pasquart: arte contemporáneo y fotografía.",
+  "Bieler Lauftage: la carrera de los 100 km de Biel y otras distancias, 11 y 12 de junio de 2027.",
+  "Casco antiguo y orillas del lago: paseos y baño en verano sin coste."
+ ],
+ "erroresTipicos": [
+  "Vivir en Biel sin mirar Nidau o Brügg: a 5 minutos, el seguro médico medio es unos 58 CHF más barato al mes por adulto (región 2).",
+  "Calcular los impuestos con la cifra de 2026: en 2027 el multiplicador municipal sube de 1,63 a 1,73.",
+  "Creer que con un solo idioma basta para todo: la ciudad es bilingüe, pero muchas empresas piden alemán y francés.",
+  "No elegir bien el idioma al registrarte y al escolarizar a los niños: eliges idioma de correspondencia con el ayuntamiento y escuela en alemán o francés.",
+  "Olvidar el plazo de 14 días para registrarse, también si vienes de la UE."
+ ],
+ "pros": [
+  "Bilingüe: puedes vivir y trabajar en alemán o en francés, y aprender los dos.",
+  "Alquiler moderado y más pisos libres que en Berna (1,42 % vacíos en 2026).",
+  "Muy bien conectada: Berna a menos de media hora, Neuchâtel a 19 minutos y Zúrich a 1 h 11 min.",
+  "Lago, viñedos y Jura a pocos minutos del centro.",
+  "Misión católica en español con misa cada domingo y clases ALCE."
+ ],
+ "contras": [
+  "Impuesto municipal al alza: de 1,63 a 1,73 en 2027.",
+  "Prima de seguro médico de las más caras del cantón (región 1).",
+  "Renta media baja: la renta imponible media era de 47.000 CHF (2022), frente a 56.000 CHF en el cantón y 66.000 CHF en Suiza.",
+  "Zúrich y Ginebra quedan a más de 1 hora en tren."
+ ],
+ "faqs": [
+  {
+   "q": "¿En Biel se habla alemán o francés?",
+   "a": "Los dos. Es oficialmente bilingüe. En 2024, el 44,4 % de los habitantes eligió el francés para tratar con el ayuntamiento. En la calle oirás suizo-alemán y francés, a menudo en la misma conversación."
+  },
+  {
+   "q": "¿Cuánto cuesta un piso de 3,5 habitaciones?",
+   "a": "En anuncios de diciembre de 2026, entre 1.420 y 1.970 CHF al mes con gastos (mediana 1.650 CHF). En Madretsch hay más oferta por debajo de 1.600 CHF."
+  },
+  {
+   "q": "¿Me conviene vivir en Biel o en Nidau?",
+   "a": "Nidau está pegada a Biel y en la región 2 de primas: el adulto paga de media 629,20 CHF en 2027, frente a 687,60 CHF en Biel. En impuestos, Nidau tenía 1,70 en 2026 y Biel pasa de 1,63 a 1,73 en 2027."
+  },
+  {
+   "q": "¿Dónde está el consulado de España?",
+   "a": "En Berna (Marienstrasse 12), que cubre todo el cantón de Berna. En tren está a 26–36 minutos."
+  },
+  {
+   "q": "¿Hay clases de español para mis hijos?",
+   "a": "Sí. La ALCE de Berna da clases en la Ecole du Châtelet (Rue du Châtelet 37) los miércoles y jueves por la tarde, por niveles."
+  },
+  {
+   "q": "¿Puedo trabajar en Berna viviendo en Biel?",
+   "a": "Sí, es muy habitual. El tren tarda entre 26 y 36 minutos. El abono Libero de Biel no cubre Berna: necesitas un abono de más zonas o uno de recorrido."
+  }
+ ],
+ "fuentes": [
+  "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/",
+  "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0103010000_101/",
+  "https://www.plattformj.ch/artikel/236345/",
+  "https://statistik.admin.ch/de/asset/36841152",
+  "https://flatfox.ch/de/search/?query=Biel%2FBienne",
+  "https://www.biel-bienne.ch/de/zuzug-umzug-wegzug.html/728",
+  "https://www.biel-bienne.ch/de/wohnsitzwechsel-auslaender.html/733",
+  "https://www.biel-bienne.ch/de/zuzug-von-eu-efta-staatsagehoerigen.html/735",
+  "https://www.mylibero.ch/de/libero-abo/biel",
+  "https://www.mylibero.ch/de/libero-abo/monatsabo",
+  "https://vb-tpb.ch/de",
+  "https://transport.opendata.ch/",
+  "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf",
+  "https://www.priminfo.admin.ch/downloads/praemienregionen-2027.xlsx",
+  "https://www.priminfo.admin.ch/downloads/gesamtbericht_ch-2027.pdf",
+  "https://www.fin.be.ch/content/dam/fin/dokumente/de/finanzverwaltung/finanzausgleich/publikationen/fv-stat-steueranlage_2026_1.pdf",
+  "https://www.plattformj.ch/artikel/249001/",
+  "https://www.raiffeisen.ch/rch/de/privatkunden/wohnen-und-hypotheken/gemeindeinfo.biel-bienne.html",
+  "https://arbeit.swiss/api/media/fileservice/sdweb-docs-prod-arbeitswiss-files/files/2026/12/07/a0085d39-1a81-46c3-82f3-3ac699ec2ad8.pdf",
+  "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0304010000_201/",
+  "https://www.swatchgroup.com/en/contact/swatch-group-head-office",
+  "https://www.bakom.admin.ch/de/kontakt",
+  "https://www.spitalzentrum-biel.ch/",
+  "https://www.bfh.ch/de/",
+  "https://www.baspo.admin.ch/de",
+  "https://www.exteriores.gob.es/Consulados/berna/es/Consulado/Paginas/Demarcacion.aspx",
+  "https://www.exteriores.gob.es/Consulados/berna/es/Paginas/index.aspx",
+  "https://esuiz.cancilleria.gob.ar/",
+  "https://www.chile.gob.cl/suiza/",
+  "https://www.gob.pe/embajada-del-peru-en-suiza",
+  "https://www.kathbern.ch/ueber-uns/anderssprachige-gemeinschaften",
+  "https://www.cathberne.ch/region-de-bienne/mision-catolica-de-lengua-espanola-bienne-y-region",
+  "https://www.educacionfpydeportes.gob.es/suiza/alce-berna.html",
+  "https://www.educacionfpydeportes.gob.es/suiza/alce-berna/quienes-somos/sedes-secundarias/canton-berna/biel-bienne.html",
+  "https://www.multimondo.ch/",
+  "http://www.tapasaurendezvous.ch/",
+  "https://www.casacarmenrestaurant.ch/",
+  "https://data.geo.admin.ch/ch.meteoschweiz.ogd-nbcn/neu/ogd-nbcn_neu_m.csv",
+  "https://www.bielersee.ch/",
+  "https://www.pasquart.ch/",
+  "https://100km.ch/"
+ ]
+}

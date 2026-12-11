@@ -1,0 +1,319 @@
+{
+ "slug": "zug",
+ "nombre": "Zug",
+ "canton": "Zug (ZG)",
+ "idioma": "Alemán (suizo-alemán en la calle; mucho inglés en las multinacionales)",
+ "poblacion": {
+  "valor": 32155,
+  "año": 2025,
+  "fuente": "https://publiclogin2.zg.ch/dam/jcr:4817a9cc-3751-4173-9a1b-4a275e0f5a40/MM_10_Bevoelkerungswachstum_20260402.pdf"
+ },
+ "extranjerosPct": {
+  "valor": 37.3,
+  "año": 2025,
+  "fuente": "https://zg.ch/de/news/2026/April/zuger-bevoelkerung-waechst-weiter-eine-gemeinde-sticht-heraus"
+ },
+ "hispanos": {
+  "texto": "En el cantón de Zug viven 1.355 españoles. Hay unos 440 latinoamericanos de países hispanohablantes: los grupos más grandes son Colombia (92), México (64), Perú (49) y Argentina (48). Además hay 316 brasileños (2025, cantón).",
+  "fuente": "https://data.zg.ch/store/1/resource/204"
+ },
+ "resumen": "Zug es una ciudad pequeña de 32.000 habitantes con impuestos muy bajos y un 37 % de extranjeros, la cifra más alta del cantón. Atrae sedes de multinacionales y empresas de materias primas y finanzas. A cambio, encontrar piso es muy difícil: en junio de 2026 solo había 27 pisos vacíos en toda la ciudad (0,17 %).",
+ "descripcionLarga": "Zug es la ciudad suiza de las sedes. En el cantón están la central de Glencore (Baar), Partners Group y V-ZUG, entre otras. Los impuestos son muy bajos: en 2026 el cantón bajó su coeficiente del 82 % al 78 %, y la ciudad aplica un 52 %. El seguro médico también es barato: la prima media de un adulto en 2027 es de 434 CHF, la más baja de Suiza, frente a 582 CHF en Lucerna ciudad.\n\nEs buena opción si tienes un contrato en una multinacional o en finanzas, y sobre todo si cobras bien: el ahorro fiscal compensa el alquiler. Con un sueldo medio, las cuentas salen peor, porque los pisos que se anuncian en la ciudad son muy caros. Zúrich está a unos 25 minutos en tren y Lucerna a unos 20-25.\n\nLa vivienda es el gran problema. El 1 de junio de 2026 la tasa de pisos vacíos de la ciudad era del 0,17 % (27 pisos), y la del cantón, del 0,20 %. La mediana de los anuncios de 3 habitaciones en la ciudad era de 3.100 CHF en el 3.er trimestre de 2026. Mucha gente busca en Baar, Cham, Steinhausen o Risch-Rotkreuz, o directamente en Lucerna.\n\nEl día a día es tranquilo y muy internacional. En la oficina se oye mucho inglés, pero la administración, la escuela pública y la vida de barrio van en alemán. Hay una comunidad española con historia: el Centro Español de Zug existe desde 1964 y tiene restaurante. La Misión Católica de lengua española de Lucerna celebra misas en la iglesia Gut Hirt de Zug.",
+ "alquiler": {
+  "2.5hab": "≈2.540 CHF (mediana de los anuncios de 2 habitaciones, ciudad de Zug, 3.er trimestre 2026)",
+  "3.5hab": "≈3.100 CHF (mediana de los anuncios de 3 habitaciones, ciudad de Zug, 3.er trimestre 2026)",
+  "4.5hab": "≈3.720 CHF (mediana de los anuncios de 4 habitaciones, ciudad de Zug, 3.er trimestre 2026)",
+  "habitacionCompartida": "≈890-2.200 CHF (13 anuncios de WG-Zimmer, dic-2026; la mitad baja ronda los 900-1.100)",
+  "notas": "Pisos vacíos el 1-jun-2026: 0,17 % en la ciudad (27 pisos) y 0,20 % en el cantón, frente al 0,42 % de 2025. Son medianas de alquiler neto de pisos anunciados para alquilar de nuevo (datos de Wüest Partner que publica el cantón), sin gastos de comunidad. En el cantón, la mediana de 3 habitaciones es de 2.880 CHF.",
+  "fuente": "https://data.zg.ch/store/1/resource/339"
+ },
+ "barrios": [
+  {
+   "nombre": "Centro y casco antiguo (Altstadt)",
+   "perfil": "Junto al lago, con edificios históricos, restaurantes y la estación cerca. Es lo más caro y lo que menos sale al mercado.",
+   "paraQuien": "parejas sin hijos con buen sueldo",
+   "alquiler3_5": "≈3.100 CHF (mediana de la ciudad)",
+   "transporte": "a pie de la estación de Zug"
+  },
+  {
+   "nombre": "Oberwil (ciudad de Zug)",
+   "perfil": "Barrio de la ciudad en la orilla del lago, hacia Walchwil. Es residencial y tranquilo.",
+   "paraQuien": "familias",
+   "alquiler3_5": null,
+   "transporte": "S-Bahn o bus, pocos minutos a la estación de Zug"
+  },
+  {
+   "nombre": "Baar",
+   "perfil": "Municipio pegado a Zug por el norte. Aquí están la sede de Glencore y el campus principal del ISZL. Es el que más creció en 2025 (+503 habitantes) por obra nueva, y su coeficiente de impuestos es aún más bajo (47,53 %).",
+   "paraQuien": "familias y trabajadores de multinacionales",
+   "alquiler3_5": "≈2.800 CHF (3T 2026)",
+   "transporte": "S-Bahn, unos 3-5 min a Zug"
+  },
+  {
+   "nombre": "Cham",
+   "perfil": "Junto al lago, al oeste de Zug. Es residencial y tiene buena conexión.",
+   "paraQuien": "familias",
+   "alquiler3_5": "≈3.000 CHF (3T 2026)",
+   "transporte": "S-Bahn, unos 5-6 min a Zug"
+  },
+  {
+   "nombre": "Steinhausen",
+   "perfil": "Pequeño y residencial, entre Zug y Cham. De los alquileres más bajos alrededor de la ciudad.",
+   "paraQuien": "presupuesto más ajustado",
+   "alquiler3_5": "≈2.490 CHF (3T 2026)",
+   "transporte": "S-Bahn, unos 5 min a Zug"
+  },
+  {
+   "nombre": "Risch-Rotkreuz",
+   "perfil": "Al suroeste, nudo ferroviario hacia Lucerna. Aquí está el colegio SIS Rotkreuz-Zug.",
+   "paraQuien": "quien trabaja entre Zug y Lucerna",
+   "alquiler3_5": "≈2.540 CHF (3T 2026)",
+   "transporte": "tren, unos 10 min a Zug y unos 15 a Lucerna"
+  },
+  {
+   "nombre": "Hünenberg",
+   "perfil": "Residencial y tranquilo. Aquí está el instituto (High School) del ISZL. Tiene el porcentaje de extranjeros más bajo del cantón (20,2 %).",
+   "paraQuien": "familias",
+   "alquiler3_5": "≈2.930 CHF (3T 2026)",
+   "transporte": "bus o S-Bahn, unos 10-15 min a Zug"
+  }
+ ],
+ "registro": {
+  "oficina": "Amt für Migration des Kantons Zug (oficina cantonal de migración). Los suizos se registran en la Einwohnerkontrolle (registro de habitantes) de la ciudad.",
+  "direccion": "Amt für Migration: Aabachstrasse 1, 6301 Zug. Einwohnerkontrolle: Stadthaus, Gubelstrasse 22, 6301 Zug",
+  "web": "https://stadtzug.ch/de/leben/wohnen-umziehen/umziehen/zuzug",
+  "plazo": "14 días desde la llegada",
+  "documentos": [
+   "Pasaporte o documento de identidad de cada persona",
+   "Justificante del seguro médico obligatorio (KVG)",
+   "Contrato de alquiler y de trabajo, si los tienes (los pide Migración para el permiso)",
+   "Los extranjeros que llegan del extranjero o de otro cantón van al Amt für Migration, sea cual sea su permiso; la ciudad recibe el alta de forma automática"
+  ],
+  "coste": "Registro en la ciudad: gratis. El permiso de residencia tiene una tasa del Amt für Migration (importe no comprobado)"
+ },
+ "transporte": {
+  "red": "Tarifverbund Zug (autobuses ZVB, S-Bahn Stadtbahn Zug)",
+  "abonoMensual": "En 2.ª clase y 2026: 65 CHF (1 zona), 69 CHF (2 zonas), 81 CHF (todo el cantón). Desde el cambio de horario de diciembre de 2026, los abonos mensuales de adulto suben 4 CHF",
+  "abonoJoven": "En 2026: 50 CHF (1 zona) y 53 CHF (2 zonas), de 6 a 24 años. Sube 1 CHF en diciembre de 2026",
+  "fuente": "https://www.tarifverbund-zug.ch/en/subs-tickets/monthly-subscription/",
+  "notas": "El abono anual cuesta lo mismo que 9 meses. En tren: Zúrich a unos 25 min, Lucerna a unos 20-25 min, Berna a 1 h y algo, Ginebra a unas 3 h."
+ },
+ "seguroMedico": {
+  "regionPrimas": "Cantón de Zug, una sola región de primas",
+  "primaAdulto": "434,00 CHF al mes de media (adulto de 26 años o más, franquicia 300, con accidente, 2027); 19-25 años: 310,50 CHF; niños: 103,10 CHF",
+  "primaMasBarataAprox": null,
+  "fuente": "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf"
+ },
+ "impuestos": {
+  "coeficienteMunicipal": "52 % del impuesto simple en 2026 (52,11 % en 2024-2025: 54 % con un descuento del 3,5 %). Coeficiente del cantón: 78 % en 2026 (82 % en 2025)",
+  "comparacion": "La ciudad está en la media baja de su cantón: Baar cobra 47,53 % y Walchwil 51 %, y Cham y Risch, 54 %. Frente a Lucerna (1,45 unidades en 2026), la carga total es claramente menor, aunque los sistemas no se comparan directamente. Calcula tu caso con el simulador de la Administración Federal de Contribuciones.",
+  "fuente": "https://cdn.zg.ch/dam/jcr:24fb8832-3383-4718-9a48-9461bc7501fc/Steuerf%C3%BCsse%202026_effektiv%2021.1.26.pdf"
+ },
+ "trabajo": {
+  "sectores": [
+   "Sedes de multinacionales",
+   "Materias primas y trading",
+   "Finanzas y private equity",
+   "Tecnología y empresas cripto/blockchain",
+   "Industria (electrodomésticos)"
+  ],
+  "empleadores": [
+   {
+    "nombre": "Glencore",
+    "sector": "Materias primas (sede mundial en Baar)"
+   },
+   {
+    "nombre": "Partners Group",
+    "sector": "Private equity (sede mundial en el cantón de Zug)"
+   },
+   {
+    "nombre": "V-ZUG",
+    "sector": "Electrodomésticos (sede y fábrica en Zug)"
+   }
+  ],
+  "paro": {
+   "valor": "2,7 %",
+   "fecha": "noviembre 2026",
+   "ambito": "cantón",
+   "fuente": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/12/04/45f0a220-e54b-40c9-81d3-220e2c236f52.pdf"
+  },
+  "salarioMediano": {
+   "valor": "7.092 CHF brutos al mes (jornada completa)",
+   "ambito": "Suiza central (LU, UR, SZ, OW, NW, ZG)",
+   "año": 2024,
+   "fuente": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36195854/master"
+  },
+  "consejos": [
+   "En las sedes internacionales el inglés suele ser el idioma de trabajo. En comercio, sanidad, administración y oficios piden alemán.",
+   "El paro de Zug (2,7 %) es más alto que el de Lucerna (2,0 %): no des por hecho que encontrarás trabajo rápido.",
+   "La Fachstelle Migration Zug (FMZ, Chamerstrasse 50) asesora también en español, ayuda con formularios y la declaración de impuestos, y organiza los encuentros 'Neu in Zug'.",
+   "Antes de aceptar una oferta, haz números con el alquiler real (≈3.100 CHF por 3 habitaciones en la ciudad). Con salario de Zug y piso en Lucerna o Rotkreuz se ahorra mucho."
+  ]
+ },
+ "comunidad": {
+  "consuladoEspana": {
+   "nombre": "Consulado General de España en Zúrich",
+   "direccion": "Riedtlistrasse 17, 8006 Zúrich",
+   "web": "https://exteriores.gob.es/Consulados/zurich/es/Consulado/Paginas/Demarcacion.aspx",
+   "nota": "Zug no tiene consulado propio: depende del de Zúrich."
+  },
+  "consuladosLatam": [],
+  "misionCatolicaEspanol": {
+   "nombre": "Misión Católica Hispanohablante de Lucerna (atiende también Zug: misas en la iglesia Gut Hirt de Zug y en la capilla de Santa Anna de Baar)",
+   "direccion": "Sede: Weystrasse 8, 6006 Luzern (tel. 041 268 24 70)",
+   "web": "https://spaniermission.bplaced.net/"
+  },
+  "alce": "Sí. ALCE de Zúrich, aula de Zug en el Schulhaus Loreto (Loretostrasse 10, 6300 Zug). Curso 2026-2027: miércoles desde las 15:00 (niveles A1 a B1) y viernes de 17:30 a 19:30 (B2 y C1).",
+  "asociaciones": [
+   {
+    "nombre": "Centro Español de Zug",
+    "web": "https://www.centro-espanol-zug.ch/",
+    "que": "Asociación española desde 1964, en Chamerstrasse 169. Tiene restaurante y organiza eventos, cuentacuentos y excursiones para socios."
+   },
+   {
+    "nombre": "Centro Galego Zug 'A nosa terra'",
+    "web": "https://www.fmzug.ch/docs/Adressen-Vereine-und-Organisationen-2026-September.pdf",
+    "que": "Asociación gallega. Aparece en la lista de asociaciones de migrantes de la FMZ (septiembre de 2026); el contacto es por correo electrónico."
+   },
+   {
+    "nombre": "Fachstelle Migration Zug (FMZ)",
+    "web": "https://www.fmzug.ch/neu-in-zug",
+    "que": "Servicio de información y asesoría para recién llegados (también en español), en Chamerstrasse 50."
+   }
+  ],
+  "tiendas": []
+ },
+ "colegios": {
+  "publico": "Escuela pública en alemán y gratuita (Stadtschulen Zug, www.stadtschulenzug.ch). El cantón tiene un folleto de apoyo a la primera infancia y formación de padres en 13 idiomas, y la FMZ orienta a las familias recién llegadas.",
+  "internacionales": [
+   {
+    "nombre": "International School of Zug and Luzern (ISZL): infantil a secundaria en Baar y High School en Hünenberg, programa IB",
+    "web": "https://www.iszl.ch/"
+   },
+   {
+    "nombre": "SIS Swiss International School Rotkreuz-Zug (bilingüe)",
+    "web": "https://www.swissinternationalschool.ch/"
+   },
+   {
+    "nombre": "Institut Montana Zugerberg (internado y externado, programas bilingüe e internacional)",
+    "web": "https://www.montana-zug.ch/"
+   }
+  ]
+ },
+ "costeMensual": {
+  "personaSola": {
+   "alquiler": 2540,
+   "seguroMedico": 434,
+   "transporte": 73,
+   "comida": 500,
+   "otros": 300,
+   "total": 3847
+  },
+  "familia4": {
+   "alquiler": 3720,
+   "seguroMedico": 1074,
+   "transporte": 146,
+   "comida": 1200,
+   "guarderia": null,
+   "otros": 500,
+   "total": 6640
+  },
+  "notas": "Alquiler: medianas de los anuncios de 2 y 4 habitaciones en la ciudad (3T 2026). Seguro: primas medias de 2027 con franquicia 300: un adulto 434 CHF; familia: 2 adultos (434 cada uno) y 2 niños (103,10 cada uno). Transporte: abono de 2 zonas a 69 CHF más la subida anunciada de 4 CHF (diciembre 2026), dos en la familia. La comida y 'otros' son estimaciones redondas: no hemos comprobado una cesta Migros/Coop. Guardería sin dato comprobado y no incluida en el total. Sin impuestos."
+ },
+ "clima": "Parecido al de Lucerna, a 25 km: la estación de MeteoSchweiz en Lucerna marca 1,1 °C de media en enero y 19,5 °C en julio (1991-2020). No hemos comprobado un dato oficial para la propia Zug.",
+ "ocio": [
+  "Chriesisturm: la carrera tradicional de la cosecha de cerezas, un lunes de mediados o finales de junio a las 12:00, cuando suena la 'Chriesigloggä'.",
+  "Stierenmarkt (feria de toros), el primer miércoles o jueves de septiembre.",
+  "Märlisunntig, el segundo domingo de Adviento.",
+  "Festivales de música: Jazz Night Zug (agosto) y Rock the Docks (agosto/septiembre).",
+  "Subir al Zugerberg, la montaña de la ciudad, y pasear gratis por la orilla del lago.",
+  "Carnaval: Greth Schell el lunes de carnaval (Güdelmontag); en 2027 cae el 8 de febrero."
+ ],
+ "erroresTipicos": [
+  "Ir a registrarse al ayuntamiento (Stadthaus): si eres extranjero y llegas del extranjero o de otro cantón, te registras en el Amt für Migration (Aabachstrasse 1). La ciudad recibe el alta de forma automática.",
+  "Buscar solo en la ciudad: en junio de 2026 había 27 pisos vacíos. Baar, Steinhausen o Risch-Rotkreuz amplían mucho la búsqueda, y Baar tiene además impuestos más bajos.",
+  "Comparar sueldos sin restar el alquiler: el ahorro fiscal es grande con sueldos altos, pero con un sueldo medio el alquiler se lo come.",
+  "Pensar que en Zug todo es en inglés: la oficina quizá sí, pero el colegio público, la administración y los vecinos funcionan en alemán.",
+  "Pagar de más en el seguro: la prima media de Zug (434 CHF por adulto en 2027) es la más baja de Suiza. Si te dan un precio mucho más alto, compara."
+ ],
+ "pros": [
+  "Impuestos muy bajos: ciudad al 52 % y cantón al 78 % en 2026",
+  "Seguro médico barato: 434 CHF de media por adulto en 2027",
+  "Muchas sedes internacionales donde se trabaja en inglés",
+  "Zúrich y Lucerna a 20-25 minutos en tren",
+  "Centro Español desde 1964, misa en español y aula ALCE en la ciudad"
+ ],
+ "contras": [
+  "Mercado de alquiler casi cerrado: 0,17 % de pisos vacíos en la ciudad (2026)",
+  "Alquileres muy altos: ≈3.100 CHF por 3 habitaciones (anuncios, 3T 2026)",
+  "Paro del 2,7 % (nov-2026), más alto que en Lucerna (2,0 %)",
+  "Ciudad pequeña: poca vida nocturna y oferta cultural limitada frente a Zúrich"
+ ],
+ "faqs": [
+  {
+   "q": "¿De verdad se pagan tan pocos impuestos en Zug?",
+   "a": "La carga es baja: en 2026 la ciudad aplica un 52 % del impuesto simple y el cantón, un 78 %. Pero el alquiler (≈3.100 CHF por 3 habitaciones) se come buena parte del ahorro si tu sueldo es medio. Haz tu cálculo con el simulador de la Administración Federal de Contribuciones."
+  },
+  {
+   "q": "¿Dónde me registro al llegar a Zug?",
+   "a": "Si eres extranjero y vienes del extranjero o de otro cantón, en el Amt für Migration del cantón (Aabachstrasse 1, 6301 Zug), en un plazo de 14 días. La ciudad recibe el alta de forma automática y el registro municipal es gratuito."
+  },
+  {
+   "q": "¿Qué consulado español me corresponde?",
+   "a": "El Consulado General de España en Zúrich (Riedtlistrasse 17). Zug está en su demarcación."
+  },
+  {
+   "q": "¿Hay clases de español para niños en Zug?",
+   "a": "Sí. La ALCE de Zúrich tiene un aula en el Schulhaus Loreto (Loretostrasse 10). En el curso 2026-2027 hay clases los miércoles por la tarde y los viernes de 17:30 a 19:30."
+  },
+  {
+   "q": "¿Puedo vivir fuera de la ciudad y trabajar en Zug?",
+   "a": "Sí, y es lo habitual. Baar, Cham y Steinhausen están a menos de 10 minutos en S-Bahn, y Lucerna a unos 20-25 minutos en tren, con alquileres bastante más bajos."
+  },
+  {
+   "q": "¿Hay comunidad española?",
+   "a": "Sí. En el cantón viven 1.355 españoles (2025). El Centro Español de Zug (Chamerstrasse 169) funciona desde 1964, y la Misión Católica de lengua española celebra misas en la iglesia Gut Hirt de Zug y en Baar."
+  }
+ ],
+ "fuentes": [
+  "https://publiclogin2.zg.ch/dam/jcr:4817a9cc-3751-4173-9a1b-4a275e0f5a40/MM_10_Bevoelkerungswachstum_20260402.pdf",
+  "https://zg.ch/de/news/2026/April/zuger-bevoelkerung-waechst-weiter-eine-gemeinde-sticht-heraus",
+  "https://data.zg.ch/store/1/resource/204",
+  "https://data.zg.ch/store/1/resource/339",
+  "https://data.zg.ch/store/1/resource/511",
+  "https://data.zg.ch/store/1/resource/1208",
+  "https://data.zg.ch/store/1/resource/504",
+  "https://realadvisor.ch/de/mieten/stadt-zug/wohnung/2-zimmer",
+  "https://realadvisor.ch/de/mieten/stadt-zug/wohnung/4-zimmer",
+  "https://realadvisor.ch/de/mieten/stadt-zug/wg-zimmer",
+  "https://stadtzug.ch/de/leben/wohnen-umziehen/umziehen/zuzug",
+  "https://zg.ch/de/sicherheitsdirektion/amt-fuer-migration",
+  "https://publiclogin1.zg.ch/dam/jcr:ceef462f-5c3b-4a56-952e-78268e405057/Merkblatt%20Umzug.pdf",
+  "https://www.tarifverbund-zug.ch/en/subs-tickets/monthly-subscription/",
+  "https://www.tarifverbund-zug.ch/en/ueber-uns/presse-pr/tarifverbund-news/news/zug-fare-network-raises-prices-moderately/",
+  "https://www.tarifverbund-zug.ch/fileadmin/Files/TVZG/Dokumente/TVZG_Preise_und_Sortiment_Flyer_2026_EN_final.pdf",
+  "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf",
+  "https://www.srf.ch/news/schweiz/erneuter-anstieg-krankenkassenpraemien-steigen-2027-um-5-prozent",
+  "https://cdn.zg.ch/dam/jcr:24fb8832-3383-4718-9a48-9461bc7501fc/Steuerf%C3%BCsse%202026_effektiv%2021.1.26.pdf",
+  "https://www.admin.ch/de/newnsb/lq0JQQiEl1l5",
+  "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/12/04/45f0a220-e54b-40c9-81d3-220e2c236f52.pdf",
+  "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36195854/master",
+  "https://en.wikipedia.org/wiki/Glencore",
+  "https://en.wikipedia.org/wiki/Partners_Group",
+  "https://www.vzug.com/ch/de/find-us",
+  "https://exteriores.gob.es/Consulados/zurich/es/Consulado/Paginas/Demarcacion.aspx",
+  "https://spaniermission.bplaced.net/",
+  "https://spaniermission.bplaced.net/wp-content/uploads/2026/04/Gong-629-Web.pdf",
+  "https://www.educacionfpydeportes.gob.es/suiza/dam/jcr:f6d9ab1f-8e36-4501-8bda-e0e3c1f7c905/horarios-definitivos-aulas-alce-z-rich-2026-2027-vers--7-septiembre-2026.pdf",
+  "https://www.centro-espanol-zug.ch/",
+  "https://www.fmzug.ch/docs/Adressen-Vereine-und-Organisationen-2026-September.pdf",
+  "https://www.fmzug.ch/vernetzen-und-einleben/zuger-migrationsvereine",
+  "https://zg.ch/de/migration-integration/neu-in-zug/sprache-integration",
+  "https://stadtzug.ch/de",
+  "https://www.iszl.ch/",
+  "https://www.swissinternationalschool.ch/",
+  "https://www.montana-zug.ch/",
+  "https://de.wikipedia.org/wiki/Zug_(Stadt)",
+  "https://de.wikipedia.org/wiki/Luzern"
+ ]
+}

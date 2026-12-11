@@ -1,0 +1,275 @@
+{
+ "slug": "neuchatel",
+ "nombre": "Neuchâtel",
+ "canton": "Neuchâtel (NE)",
+ "idioma": "Francés",
+ "poblacion": {
+  "valor": 45456,
+  "año": 2025,
+  "fuente": "https://www.citypopulation.de/en/switzerland/neuchatel/neuchâtel/6458__neuchâtel/"
+ },
+ "extranjerosPct": {
+  "valor": 32.9,
+  "año": 2024,
+  "fuente": "https://www.citypopulation.de/en/switzerland/neuchatel/neuchâtel/6458__neuchâtel/"
+ },
+ "hispanos": {
+  "texto": null,
+  "fuente": null
+ },
+ "resumen": "Neuchâtel es una ciudad universitaria y tranquila de unos 45.500 habitantes a orillas del lago del mismo nombre, en la Suiza francófona. Aquí tienen su sede la Oficina Federal de Estadística, el centro tecnológico CSEM y la Universidad de Neuchâtel. Los alquileres son mucho más bajos que en Ginebra o Lausana, pero el paro del cantón (4,3 % en octubre de 2026) está por encima de la media suiza.",
+ "descripcionLarga": "Neuchâtel es la capital de un cantón pequeño y francófono, entre el lago y las primeras montañas del Jura. Desde 2021 la ciudad incluye también Peseux y Corcelles-Cormondrèche, por eso hoy ronda los 45.500 habitantes. Uno de cada tres es extranjero. Se habla francés en todas partes, y bastante gente trabaja en alemán o en inglés en la industria de precisión y la investigación.\n\nLo que la distingue es el tamaño y el ritmo. El centro histórico, el castillo y la orilla del lago se recorren a pie, y en tren estás en Berna en 36 minutos y en Lausana en 47. Muchos trabajan en Berna o en Biel/Bienne y vuelven a dormir aquí. El empleo local gira en torno a la administración (la Oficina Federal de Estadística, el cantón), la universidad y la HE-Arc, el CSEM y la relojería y microtécnica del Arco jurasiano.\n\nEs buena ciudad para familias, estudiantes y gente con trabajo en Berna o en la región que quiere pagar menos alquiler que en Ginebra o Lausana. En los anuncios de diciembre de 2026, un 3,5 habitaciones en la ciudad rondaba los 1.790 CHF con gastos, frente a más de 3.000 en Ginebra. Es más difícil para quien busca trabajo sin francés: el paro del cantón (4,3 % en octubre de 2026) está muy por encima de la media suiza (3,0 %).\n\nLa vida es tranquila y de pueblo grande, con picos en verano (festival de cine fantástico NIFFF) y en septiembre (Fête des Vendanges, la fiesta de la vendimia). Para trámites españoles dependes del consulado de Berna, que está a menos de 40 minutos en tren.",
+ "alquiler": {
+  "2.5hab": "1.155–1.715 CHF/mes con gastos (cuartiles de anuncios en la ciudad, CP 2000, dic. 2026; mediana 1.412)",
+  "3.5hab": "1.650–1.975 CHF/mes con gastos (cuartiles de anuncios en la ciudad; mediana 1.790). En los pueblos de alrededor, mediana 1.700.",
+  "4.5hab": "2.030–2.735 CHF/mes con gastos (cuartiles de anuncios en la ciudad; mediana 2.200)",
+  "habitacionCompartida": "550–870 CHF/mes (solo 4 anuncios en la zona en dic. 2026: muestra muy pequeña)",
+  "notas": "En la región del Littoral, que incluye la ciudad, la tasa de pisos vacíos fue del 0,95 % el 1 de junio de 2026 (+0,03 puntos en un año). Es más que en Ginebra, pero por debajo del 1,5 % que se considera escasez. Las cifras de alquiler salen de anuncios de flatfox en diciembre de 2026 (pocos anuncios por tipo), no de una estadística oficial: tómalas como orientación.",
+  "fuente": "https://flatfox.ch/fr/ ; https://latele.ch/articles/neuchatel-la-penurie-de-logements-se-maintient-dans-deux-regions"
+ },
+ "barrios": [
+  {
+   "nombre": "Centro y casco antiguo",
+   "perfil": "Calles peatonales, castillo y colegiata, a un paso del lago. Pisos antiguos, a menudo sin ascensor.",
+   "paraQuien": "jóvenes, estudiantes y parejas",
+   "alquiler3_5": "1.790 CHF con gastos (mediana de anuncios de 3,5 hab. en el CP 2000, dic. 2026)",
+   "transporte": "a pie de la estación (funicular Fun'ambule de la estación al centro)"
+  },
+  {
+   "nombre": "Peseux",
+   "perfil": "Antiguo municipio, parte de la ciudad desde 2021. Residencial, con tiendas propias y algo más barato que el centro.",
+   "paraQuien": "familias con presupuesto ajustado",
+   "alquiler3_5": "1.540 CHF con gastos (mediana de anuncios de 3 a 4 hab., muestra de 9)",
+   "transporte": "bus al centro de Neuchâtel"
+  },
+  {
+   "nombre": "Corcelles-Cormondrèche",
+   "perfil": "Pueblo de viñedos en la ladera, integrado en la ciudad desde 2021, con estación de tren propia (Corcelles-Peseux).",
+   "paraQuien": "familias que buscan tranquilidad",
+   "alquiler3_5": "1.500 CHF aprox. con gastos (pocos anuncios)",
+   "transporte": "tren regional o bus al centro"
+  },
+  {
+   "nombre": "Saint-Blaise",
+   "perfil": "Pueblo vinícola al este, junto al lago, con estación de tren. Ambiente de pueblo y buenos accesos.",
+   "paraQuien": "familias",
+   "alquiler3_5": "1.430 CHF con gastos (mediana de anuncios de 3 a 4 hab., muestra de 5)",
+   "transporte": "tren o bus a Neuchâtel"
+  },
+  {
+   "nombre": "Marin-Epagnier (La Tène)",
+   "perfil": "Zona con centro comercial, empresas y playa en el lago. Aquí hay un aula de la ALCE.",
+   "paraQuien": "familias y quien trabaja en la zona industrial",
+   "alquiler3_5": "1.525 CHF con gastos (mediana de anuncios de 3 a 4 hab., muestra de 7)",
+   "transporte": "tren regional o bus a Neuchâtel"
+  },
+  {
+   "nombre": "Colombier (Milvignes)",
+   "perfil": "Pueblo con castillo y playa al oeste de la ciudad. También tiene aula de la ALCE.",
+   "paraQuien": "familias",
+   "alquiler3_5": null,
+   "transporte": "tren regional o tranvía Littorail a Neuchâtel"
+  },
+  {
+   "nombre": "Cortaillod y Boudry",
+   "perfil": "Municipios del oeste entre viñas y lago, más baratos y con más casas.",
+   "paraQuien": "familias con presupuesto ajustado",
+   "alquiler3_5": "Cortaillod 1.581 / Boudry 1.450 CHF con gastos (medianas de anuncios de 3 a 4 hab., muestras de 6-7)",
+   "transporte": "tranvía Littorail o bus a Neuchâtel"
+  }
+ ],
+ "registro": {
+  "oficina": "Contrôle des habitants (registro de habitantes) de la Ville de Neuchâtel",
+  "direccion": "Rue de l'Hôtel-de-Ville 1, 2000 Neuchâtel",
+  "web": null,
+  "plazo": "14 días desde la llegada al cantón",
+  "documentos": [
+   "DNI o pasaporte",
+   "Copia del acta de nacimiento o certificado de estado civil",
+   "Contrato de alquiler, o formulario de autorización de alojamiento (autorisation de logement) firmado por el arrendador si vives en casa de un particular"
+  ],
+  "coste": null
+ },
+ "transporte": {
+  "red": "Onde Verte (comunidad tarifaria del cantón; la red urbana la opera transN)",
+  "abonoMensual": "79 CHF adulto (25+), 1-2 zonas en 2ª clase, tarifa desde el 13 de diciembre de 2026 (antes 76). Anual: 711 CHF.",
+  "abonoJoven": "59 CHF/mes (16 a 24 años, 1-2 zonas). Desde el 1 de julio de 2026 el cantón y los municipios pagan el 66 % de los abonos de joven a residentes del cantón; se pide en guichetunique.ch.",
+  "fuente": "https://www.ondeverte.ch/abonnements/abonnements-onde-verte ; https://www.transn.ch",
+  "notas": "Tren desde Neuchâtel: Berna 36 min, Lausana 47 min, Ginebra 1 h 16 min (con un transbordo), Zúrich 1 h 34 min (horario de diciembre 2026). El funicular Fun'ambule une la estación con el centro y la zona del lago."
+ },
+ "seguroMedico": {
+  "regionPrimas": "Neuchâtel tiene una sola región de primas",
+  "primaAdulto": "722,20 CHF/mes: prima media de adulto (26+) con franquicia 300 y accidentes, 2027. Con todas las franquicias y modelos, la media de adulto es 558,80 CHF. Niños: 165,40 CHF.",
+  "primaMasBarataAprox": null,
+  "fuente": "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf"
+ },
+ "impuestos": {
+  "coeficienteMunicipal": null,
+  "comparacion": null,
+  "fuente": null
+ },
+ "trabajo": {
+  "sectores": [
+   "Administración pública (Oficina Federal de Estadística, cantón)",
+   "Investigación y microtecnología",
+   "Relojería e industria de precisión del Arco jurasiano",
+   "Educación superior (Universidad, HE-Arc)",
+   "Banca regional y servicios"
+  ],
+  "empleadores": [
+   {
+    "nombre": "Office fédéral de la statistique (OFS)",
+    "sector": "administración federal (sede en Espace de l'Europe 10)"
+   },
+   {
+    "nombre": "CSEM",
+    "sector": "investigación y tecnología (Rue Jaquet-Droz 1)"
+   },
+   {
+    "nombre": "Université de Neuchâtel",
+    "sector": "educación superior"
+   },
+   {
+    "nombre": "HE-Arc (campus de Neuchâtel)",
+    "sector": "educación superior"
+   },
+   {
+    "nombre": "Banque Cantonale Neuchâteloise (BCN)",
+    "sector": "banca"
+   }
+  ],
+  "paro": {
+   "valor": "4,3 %",
+   "fecha": "octubre 2026",
+   "ambito": "cantón (media suiza 3,0 %)",
+   "fuente": "https://www.seco.admin.ch/dam/fr/sd-web/Adw9I97GOT7i/2026-10_Die_Lage_auf_dem_Arbeitsmarkt_FR.pdf"
+  },
+  "salarioMediano": {
+   "valor": null,
+   "ambito": null,
+   "año": null,
+   "fuente": null
+  },
+  "consejos": [
+   "Sin francés es muy difícil encontrar trabajo en la ciudad. Si hablas alemán, mira también Berna y Biel/Bienne: muchos viven en Neuchâtel y trabajan allí.",
+   "La industria de precisión y la relojería están por toda la región (Marin, La Chaux-de-Fonds, Le Locle): con formación técnica o de mecánica, amplía la búsqueda a todo el cantón.",
+   "La Oficina Federal de Estadística y otros empleos federales publican sus vacantes en el portal de empleo de la Confederación; suelen pedir dos idiomas nacionales.",
+   "Si eres estudiante, la Universidad de Neuchâtel y la HE-Arc tienen sus propias bolsas de prácticas y de empleo."
+  ]
+ },
+ "comunidad": {
+  "consuladoEspana": {
+   "nombre": "Consulado General de España en Berna",
+   "direccion": "Marienstrasse 12, 3005 Berna. Tel. 031 356 22 20. Lunes a viernes, 8:30-13:30, y dos sábados al mes con cita previa.",
+   "web": "https://exteriores.gob.es/Consulados/berna/es/Consulado/Paginas/Horario,-Localizacion-y-Contacto.aspx",
+   "nota": "Neuchâtel no depende del consulado de Ginebra sino del de Berna, que cubre Berna, Basilea-Ciudad, Basilea-Campiña, Friburgo, Jura, Neuchâtel y Soleura."
+  },
+  "consuladosLatam": [],
+  "misionCatolicaEspanol": {
+   "nombre": null,
+   "direccion": null,
+   "web": null
+  },
+  "alce": "No hay aula en la ciudad misma, pero sí muy cerca: la ALCE de Berna tiene aulas en Marin-Epagnier y Colombier, además de La Chaux-de-Fonds. Las clases son gratuitas para hijos de españoles de 7 a 18 años.",
+  "asociaciones": [],
+  "tiendas": []
+ },
+ "colegios": {
+  "publico": "La escuela pública es gratuita y en francés. Como en el resto de la Suiza romanda, la escolaridad obligatoria empieza a los 4 años. Para la Universidad y estudios superiores tienes la Université de Neuchâtel y la HE-Arc en la propia ciudad.",
+  "internacionales": []
+ },
+ "costeMensual": {
+  "personaSola": {
+   "alquiler": 1450,
+   "seguroMedico": 722,
+   "transporte": 79,
+   "comida": 450,
+   "otros": 300,
+   "total": 3001
+  },
+  "familia4": {
+   "alquiler": 2200,
+   "seguroMedico": 1775,
+   "transporte": 158,
+   "comida": 1100,
+   "guarderia": null,
+   "otros": 500,
+   "total": 5733
+  },
+  "notas": "Alquiler: medianas de anuncios con gastos en la ciudad (dic. 2026): unos 1.450 CHF por un 2,5 habitaciones para una persona y 2.200 CHF por un 4,5 habitaciones para la familia. Seguro: primas medias 2027 con franquicia 300 (adulto 722,20; niño 165,40); familia = 2 adultos + 2 niños. Transporte: abono Onde Verte de 1-2 zonas a 79 CHF por adulto (desde el 13-12-2026). Comida y otros (teléfono, internet, electricidad, seguro del hogar, ocio básico) son estimaciones nuestras con precios de supermercado tipo Migros/Coop, no una estadística oficial. Guardería: sin dato, no hemos podido comprobar las tarifas de Neuchâtel; el total de la familia NO la incluye. Sin impuestos."
+ },
+ "clima": "Enero tiene una media de 1,9 °C y julio de 20,1 °C (estación de Neuchâtel, medias 1991-2020 de MeteoSuiza). Unas 1.770 horas de sol y 956 mm de lluvia al año. En invierno es frecuente la niebla sobre el lago; por encima, en Chaumont, suele hacer sol.",
+ "ocio": [
+  "Fête des Vendanges: la gran fiesta de la vendimia, el último fin de semana de septiembre. La edición 100 será del 24 al 26 de septiembre de 2027.",
+  "NIFFF, festival internacional de cine fantástico: del 2 al 10 de julio de 2027.",
+  "Laténium (Hauterive): museo de arqueología junto al lago. Adultos 12 CHF, menores de 16 gratis; el parque arqueológico es de acceso libre todo el año.",
+  "Bañarse en el lago en verano y pasear por los muelles y el casco antiguo, con el castillo y la colegiata: gratis.",
+  "Subir a Chaumont para salir de la niebla en invierno y ver los Alpes en días claros."
+ ],
+ "erroresTipicos": [
+  "Ir al consulado de Ginebra: a Neuchâtel le corresponde el Consulado General de España en Berna.",
+  "No pedir la ayuda del abono joven: desde julio de 2026 el cantón paga el 66 % del abono a los residentes menores de 25 años, pero hay que solicitarlo en guichetunique.ch.",
+  "Comprar el abono sin mirar la fecha: Onde Verte sube las tarifas el 13 de diciembre de 2026 (de 76 a 79 CHF al mes en 1-2 zonas).",
+  "Pensar que Neuchâtel es solo el casco urbano: desde 2021 la ciudad incluye Peseux y Corcelles-Cormondrèche, y hay mucha oferta de pisos en esos barrios.",
+  "Dejar el registro para más tarde: tienes 14 días desde tu llegada para declararte en el Contrôle des habitants."
+ ],
+ "pros": [
+  "Alquiler mucho más asequible que en Ginebra o Lausana: un 3,5 habitaciones rondaba los 1.790 CHF con gastos en los anuncios de diciembre de 2026.",
+  "Berna a 36 minutos y Lausana a 47 en tren directo.",
+  "Ciudad pequeña, con lago y casco antiguo que se recorren a pie.",
+  "Ayuda del 66 % en el abono de transporte para jóvenes residentes desde julio de 2026.",
+  "Universidad, HE-Arc y centros de investigación (CSEM) en la propia ciudad."
+ ],
+ "contras": [
+  "Paro cantonal del 4,3 % (octubre de 2026), por encima de la media suiza.",
+  "Seguro médico caro: 722,20 CHF de media para un adulto con franquicia 300 en 2027.",
+  "Poca vida comunitaria hispana organizada en la ciudad: consulado en Berna y aulas de la ALCE en los pueblos de alrededor.",
+  "Mercado laboral pequeño: muchas veces toca trabajar en Berna, Biel/Bienne o Lausana."
+ ],
+ "faqs": [
+  {
+   "q": "¿Cuánto cuesta alquilar en Neuchâtel?",
+   "a": "En los anuncios de diciembre de 2026, con gastos incluidos, la mediana era de unos 1.412 CHF por un 2,5 habitaciones, 1.790 CHF por un 3,5 y 2.200 CHF por un 4,5 en la ciudad. En Peseux, Saint-Blaise o Boudry se encuentra algo más barato."
+  },
+  {
+   "q": "¿Qué consulado español me corresponde?",
+   "a": "El Consulado General de España en Berna (Marienstrasse 12), no el de Ginebra. Atiende de lunes a viernes de 8:30 a 13:30 y dos sábados al mes con cita previa."
+  },
+  {
+   "q": "¿Cuánto cuesta el seguro médico en Neuchâtel en 2027?",
+   "a": "La prima media de un adulto con franquicia 300 es de 722,20 CHF al mes, y la de un niño, 165,40 CHF. Con una franquicia más alta o un modelo de médico de cabecera pagas menos: compara en priminfo.admin.ch."
+  },
+  {
+   "q": "¿Se puede vivir en Neuchâtel y trabajar en Berna?",
+   "a": "Sí, y mucha gente lo hace: hay trenes directos en 36 minutos. Ten en cuenta que pagarás el abono de tren aparte del abono urbano."
+  },
+  {
+   "q": "¿Hay clases de español para niños en Neuchâtel?",
+   "a": "La ALCE de Berna tiene aulas cerca de la ciudad, en Marin-Epagnier y Colombier, y otra en La Chaux-de-Fonds. Las clases son gratuitas para hijos de españoles de 7 a 18 años."
+  }
+ ],
+ "fuentes": [
+  "https://www.citypopulation.de/en/switzerland/neuchatel/neuchâtel/6458__neuchâtel/",
+  "https://flatfox.ch/fr/",
+  "https://latele.ch/articles/neuchatel-la-penurie-de-logements-se-maintient-dans-deux-regions",
+  "https://www.unine.ch/mobilite/en/residence-permit/",
+  "https://www.ondeverte.ch/abonnements/abonnements-onde-verte",
+  "https://www.transn.ch",
+  "https://transport.opendata.ch/",
+  "https://www.bag.admin.ch/dam/de/sd-web/2kyeU3CIU3dJ/regionale%20monatliche%20durchschnittliche%20Pr%C3%A4mie_PG2027.pdf",
+  "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/09/29/f21880a8-516b-414a-8044-15f6e1c84c18.pdf",
+  "https://www.seco.admin.ch/dam/fr/sd-web/Adw9I97GOT7i/2026-10_Die_Lage_auf_dem_Arbeitsmarkt_FR.pdf",
+  "https://exteriores.gob.es/Consulados/berna/es/Consulado/Paginas/Horario,-Localizacion-y-Contacto.aspx",
+  "https://exteriores.gob.es/Consulados/berna/es/Consulado/Paginas/Demarcacion.aspx",
+  "https://www.educacionfpydeportes.gob.es/suiza/agrupaciones1/agrupaciones2.html",
+  "https://cath-ne.ch/",
+  "https://www.csem.ch/en/about-us/",
+  "https://www.bcn.ch/",
+  "https://www.he-arc.ch/",
+  "https://www.unine.ch/",
+  "https://www.fete-des-vendanges.ch",
+  "https://www.nifff.ch",
+  "https://latenium.ch",
+  "https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/neu/ogd-smn_neu_m.csv"
+ ]
+}
