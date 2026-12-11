@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { tasaEfectiva } from "@/lib/quellensteuer";
 import { CANTONES } from "@/lib/data";
 
 interface ComparadorProps {
@@ -34,7 +35,7 @@ export default function MultiCantonComparator({ salarioBruto }: ComparadorProps)
     const coordinado = anual < 22680 ? 0 : Math.max(Math.min(anual, 90720) - 26460, 3780);
     const bvg = (coordinado * 0.045) / 12;
     const baseImponible = salarioBruto - avs - desempleo - accidente - bvg;
-    const impuesto = baseImponible * canton.tasa;
+    const impuesto = baseImponible * tasaEfectiva(canton.tasa, salarioBruto);
     const totalDescuentos = avs + desempleo + accidente + bvg + impuesto;
     const neto = salarioBruto - totalDescuentos;
 

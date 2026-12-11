@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { netoMensual } from "@/lib/quellensteuer";
 import Link from "next/link";
 import { CIUDADES, type CiudadData } from "@/lib/data";
 import { useAuth } from "@/contexts/AuthContext";
@@ -9,7 +10,7 @@ const fmt = (n: number) =>
   new Intl.NumberFormat("de-CH", { style: "currency", currency: "CHF", maximumFractionDigits: 0 }).format(n);
 const fmtDec = (n: number) =>
   new Intl.NumberFormat("de-CH", { style: "currency", currency: "CHF", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
-const neto = (bruto: number, c: CiudadData) => Math.round(bruto * (1 - c.tasa - 0.064));
+const neto = (bruto: number, c: CiudadData) => Math.round(netoMensual(bruto, c.tasa));
 
 function totalMensual(c: CiudadData) {
   return c.alquiler1HabPeriferia + c.transporte + c.alimentacion + c.seguroMedico + c.ocio;
@@ -356,7 +357,7 @@ export default function ComparadorCiudadesPage() {
               icon: "💰",
               label: "Fiscalidad",
               winner: A.tasa <= B.tasa ? A : B,
-              detail: `${((Math.min(A.tasa, B.tasa)) * 100).toFixed(1)}% IRPF`,
+              detail: `${((Math.min(A.tasa, B.tasa)) * 100).toFixed(1)}% impuesto a la fuente (referencia)`,
             },
             {
               icon: "🏠",

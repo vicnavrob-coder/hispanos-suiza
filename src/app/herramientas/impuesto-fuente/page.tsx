@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { tasaEfectiva as tasaProgresiva } from "@/lib/quellensteuer";
 import Link from "next/link";
 
 /* ─── Data ─────────────────────────────────────────────────────────────────── */
@@ -11,11 +12,11 @@ const CANTONES = [
   { code: "BE", name: "Berna", tasa: 0.124 },
   { code: "BS", name: "Basilea-Ciudad", tasa: 0.115 },
   { code: "VD", name: "Vaud (Lausana)", tasa: 0.128 },
-  { code: "ZG", name: "Zug", tasa: 0.115 },
-  { code: "AG", name: "Argovia", tasa: 0.112 },
+  { code: "ZG", name: "Zug", tasa: 0.088 },
+  { code: "AG", name: "Argovia", tasa: 0.120 },
   { code: "LU", name: "Lucerna", tasa: 0.124 },
   { code: "TI", name: "Tesino", tasa: 0.121 },
-  { code: "SG", name: "San Galo", tasa: 0.116 },
+  { code: "SG", name: "San Galo", tasa: 0.125 },
 ];
 
 const ESTADOS_CIVILES = [
@@ -28,7 +29,7 @@ const ESTADOS_CIVILES = [
   {
     code: "casado_unico",
     label: "Casado/a — un ingreso",
-    multiplier: 0.92,
+    multiplier: 0.7,
     desc: "Pareja sin ingresos propios",
   },
   {
@@ -40,7 +41,7 @@ const ESTADOS_CIVILES = [
   {
     code: "monoparental",
     label: "Familia monoparental",
-    multiplier: 0.9,
+    multiplier: 0.75,
     desc: "Un progenitor con hijos a cargo",
   },
 ];
@@ -67,7 +68,7 @@ function calcular(
   hijos: number,
   salarioBruto: number
 ) {
-  const impuestoBruto = salarioBruto * tasaBase * multiplier;
+  const impuestoBruto = salarioBruto * tasaProgresiva(tasaBase, salarioBruto) * multiplier;
   const deduccionHijos = Math.min(hijos * 250, impuestoBruto * 0.3);
   const impuestoFinal = Math.max(0, impuestoBruto - deduccionHijos);
   const salarioNeto = salarioBruto - impuestoFinal;
@@ -156,7 +157,7 @@ export default function ImpuestoFuentePage() {
                   ${canton?.code === c.code ? "border-red-700 bg-red-50" : "border-gray-200 bg-white"}`}
               >
                 <div className="font-semibold text-gray-800 text-sm">{c.name}</div>
-                <div className="text-xs text-gray-400 mt-0.5">Tasa base {pct(c.tasa)}</div>
+                <div className="text-xs text-gray-400 mt-0.5">referencia {pct(c.tasa)}</div>
               </button>
             ))}
           </div>
@@ -269,7 +270,7 @@ export default function ImpuestoFuentePage() {
                 </tr>
                 <tr className="border-b border-gray-100">
                   <td className="px-4 py-3 text-gray-600">
-                    Cantón: {canton.name} · tasa {pct(canton.tasa)}
+                    Cantón: {canton.name} · tasa de referencia {pct(canton.tasa)} (la real sube con el salario)
                   </td>
                   <td className="px-4 py-3 text-right text-gray-500">—</td>
                 </tr>

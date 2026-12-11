@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { tasaEfectiva } from "@/lib/quellensteuer";
 import Link from "next/link";
 import { SALARY_DATA, CANTONES as CANTONES_DATA } from "@/lib/data";
 import PremiumGate from "@/components/PremiumGate";
@@ -83,7 +84,8 @@ export default function SalarioNetoPage() {
     const bvg       = (coordinado * 0.045) / 12;
     // 5. Impuesto a la fuente – sobre base ya reducida por cotizaciones
     const baseImponible = salarioBruto - avs - desempleo - accidente - bvg;
-    const impuesto      = baseImponible * cantonData.tasa;
+    const tasa          = tasaEfectiva(cantonData.tasa, salarioBruto);
+    const impuesto      = baseImponible * tasa;
 
     const neto = salarioBruto - avs - desempleo - accidente - bvg - impuesto;
 
@@ -93,7 +95,7 @@ export default function SalarioNetoPage() {
       netoPorHora: neto / horasMes,
       netoPorDia:  neto / diasMes,
       horasMes, diasMes,
-      tasaCanton: cantonData.tasa,
+      tasaCanton: tasa,
     });
   }
 
