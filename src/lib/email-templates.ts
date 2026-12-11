@@ -106,7 +106,7 @@ export const EMAIL_TEMPLATES: Record<number, { subject: string; html: (nombre?: 
     subject: "Bienvenido a HispanosEnSuiza 🇨🇭 — tu guía empieza aquí",
     html: (nombre) => layout("¡Bienvenido a la comunidad!", [
       p(`Hola${nombre ? ` ${nombre}` : ""},`),
-      p("Acabas de unirte a <strong>+5.000 hispanohablantes</strong> que viven (o quieren vivir) en Suiza. Cada semana te enviaremos lo más útil: guías prácticas, herramientas y consejos que no encontrarás en ningún otro sitio."),
+      p("Ya formas parte de la lista de HispanosEnSuiza, para quienes viven (o quieren vivir) en Suiza. Cada semana te enviaremos lo más útil: guías prácticas, herramientas y consejos prácticos en español."),
       p("<strong>🎁 Tu regalo de bienvenida:</strong>"),
       `<table width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 20px">
         <tr><td style="padding:14px;background:#fef2f2;border-radius:8px;border-left:4px solid #C8102E">

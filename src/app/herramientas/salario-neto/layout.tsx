@@ -4,7 +4,7 @@ import { buildMetadata, BASE_URL, softwareAppSchema, breadcrumbSchema, faqSchema
 export const metadata: Metadata = buildMetadata({
   title: "Calculadora Salario Neto Suiza 2026 | Sueldo Real con Impuestos",
   description:
-    "🧮 Calcula tu salario NETO real en Suiza. ✅ AVS, BVG, impuestos por cantón, seguro médico. Descubre cuánto cobrarás realmente. Zug vs Ginebra: diferencias de +5.000 CHF/año.",
+    "🧮 Calcula tu salario NETO real en Suiza. ✅ AVS, BVG, impuestos por cantón, seguro médico. Descubre cuánto cobrarás realmente. Entre cantones la diferencia puede ser de miles de francos al año.",
   path: "/herramientas/salario-neto",
   ogImage: "propia",
   keywords: [

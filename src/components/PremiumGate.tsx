@@ -181,7 +181,7 @@ export default function PremiumGate({
                 Upgrade a Premium - 2,99 CHF/mes
               </button>
               <p className="text-sm text-gray-500 mt-3">
-                Cancela cuando quieras. Ahorro potencial: +5.000 CHF/año
+                Cancela cuando quieras.
               </p>
             </div>
           </div>
