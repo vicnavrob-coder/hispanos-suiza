@@ -207,7 +207,16 @@ def recoger_brevo():
         st = ((c.get("statistics") or {}).get("globalStats") or {})
         campanas.append({"nombre": c.get("name"), "fecha": c.get("sentDate"), "enviados": st.get("sent", 0) or st.get("delivered", 0),
                          "aperturas": st.get("uniqueViews", 0), "clics": st.get("uniqueClicks", 0)})
-    return {"total": lista.get("totalSubscribers", 0), "bloqueados": lista.get("totalBlacklisted", 0), "campanas": campanas}
+    correos, off = [], 0
+    while True:
+        r = S.get("https://api.brevo.com/v3/contacts/lists/%d/contacts?limit=500&offset=%d" % (BREVO_LISTA, off), headers=h, timeout=20).json()
+        lote = r.get("contacts", [])
+        correos += [c["email"].lower() for c in lote if not c.get("emailBlacklisted")]
+        if len(lote) < 500:
+            break
+        off += 500
+    return {"total": lista.get("uniqueSubscribers") or lista.get("totalSubscribers", 0), "bloqueados": lista.get("totalBlacklisted", 0),
+            "campanas": campanas, "correos": correos}
 
 
 # ─── Stripe ──────────────────────────────────────────────────────────────────
@@ -260,6 +269,12 @@ COMPROBACIONES = [
     ("API revisor (cifrado)", "POST", "/api/revisor/analizar", {"docs": ["A" * 64]}, 500),
     ("API CV (sin sesión)", "POST", "/api/cv/acceso", {}, 401),
     ("Sitemap", "GET", "/sitemap.xml", None, 200),
+    ("Swiss Starter Pack (venta)", "GET", "/productos/swiss-starter-pack", None, 200),
+    ("Plantilla (venta)", "GET", "/productos/template-emigrar-suiza", None, 200),
+    ("Premium", "GET", "/premium", None, 200),
+    ("Descarga pack sin pagar (bloqueada)", "GET", "/api/descargas/swiss-starter-pack?id=prueba-dashboard", None, 307),
+    ("Descarga plantilla sin pagar (bloqueada)", "GET", "/api/descargas/template?id=prueba-dashboard", None, 307),
+    ("Plantilla ya no es pública", "GET", "/template-emigrar-suiza-v1.0.zip", None, 404),
 ]
 
 
@@ -268,7 +283,7 @@ def recoger_salud():
     for nombre, metodo, ruta, cuerpo, esperado in COMPROBACIONES:
         t0 = time.time()
         try:
-            r = requests.request(metodo, SITE + ruta, json=cuerpo, timeout=20, headers={"User-Agent": "hispanos-dashboard"})
+            r = requests.request(metodo, SITE + ruta, json=cuerpo, timeout=20, headers={"User-Agent": "hispanos-dashboard"}, allow_redirects=False)
             ms = int((time.time() - t0) * 1000)
             ok = r.status_code == esperado
             out.append({"nombre": nombre, "ruta": ruta, "codigo": r.status_code, "ms": ms, "ok": ok})
@@ -283,7 +298,37 @@ def recoger_salud():
         revisor_gratis = "REVISOR_GRATIS = true" in cfg
     except Exception:
         revisor_gratis = None
-    return {"comprobaciones": out, "crons": crons, "revisor_gratis": revisor_gratis}
+    repo_publico = None
+    try:
+        rg = requests.get("https://api.github.com/repos/vicnavrob-coder/hispanos-suiza", timeout=15, headers={"User-Agent": "hispanos-dashboard"})
+        repo_publico = (rg.status_code == 200 and not rg.json().get("private"))
+    except Exception:
+        pass
+    return {"comprobaciones": out, "crons": crons, "revisor_gratis": revisor_gratis, "repo_publico": repo_publico}
+
+
+# ─── Igualar redes (vídeos que faltan en cada red) ───────────────────────────
+
+def recoger_igualar():
+    import sys
+    carpeta = os.path.join(PROYECTO, "tools", "rrss")
+    if carpeta not in sys.path:
+        sys.path.insert(0, carpeta)
+    import igualar
+    if not os.path.exists(igualar.INVENTARIO):
+        raise RuntimeError("falta el inventario (python tools/rrss/inventario.py)")
+    igualar.YA_EN_YOUTUBE = igualar.en_youtube()
+    filas, excluidos, estado, privados = igualar.plan()
+    faltan = {r: sum(1 for f in filas if r in f["faltan"]) for r in igualar.REDES}
+    subidos = []
+    for v in estado.values():
+        for red, d in v.items():
+            subidos.append({"red": red, "fecha": d.get("fecha"), "titulo": d.get("titulo"), "url": d.get("url")})
+    inv_fecha = datetime.fromtimestamp(os.path.getmtime(igualar.INVENTARIO)).isoformat(timespec="minutes")
+    return {"total": len(filas), "faltan": faltan, "por_tanda": igualar.POR_TANDA, "subidos": sorted(subidos, key=lambda x: x["fecha"] or "", reverse=True),
+            "privados_youtube": [{"titulo": t, "id": i} for t, i in privados],
+            "excluidos": [{"fecha": v["primera_fecha"], "motivo": m, "texto": (v["texto"] or "(sin texto)")[:80]} for v, m in excluidos],
+            "proximos": [{"titulo": f["titulo"], "faltan": f["faltan"]} for f in filas if f["faltan"]][:8], "inventario": inv_fecha}
 
 
 # ─── Todo ────────────────────────────────────────────────────────────────────
@@ -321,6 +366,7 @@ def recoger_todo(log=print):
         from hispanos_rrss_datos import recoger_rrss
         return recoger_rrss()
     paso("rrss", rrss)
+    paso("igualar", recoger_igualar)
     paso("salud", recoger_salud)
     return datos
 

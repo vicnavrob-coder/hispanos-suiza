@@ -310,7 +310,58 @@ YT_CANAL = "UCcOWIP__fmqrPmoXMiiEF8Q"
 YT_USUARIO = "hispanosensuizach"
 
 
+CRED_NEXUS = r"D:\nexus_tools\credenciales\hispanos"
+
+
+def _youtube_api():
+    """Datos completos del canal con el token de solo lectura de Nexus (incluye vídeos privados y sus estadísticas)."""
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+    creds = Credentials.from_authorized_user_file(os.path.join(CRED_NEXUS, "youtube_token.json"))
+    if not creds.valid:
+        creds.refresh(Request())
+    api = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    ch = api.channels().list(part="snippet,statistics,contentDetails", mine=True).execute()["items"][0]
+    st = ch.get("statistics", {})
+    yt = {"ok": True, "error": None, "via": "api", "usuario": ch["snippet"].get("customUrl") or "@" + YT_USUARIO, "canal": ch["id"],
+          "nombre": ch["snippet"].get("title", ""), "descripcion": ch["snippet"].get("description", ""),
+          "suscriptores": int(st.get("subscriberCount", 0)), "vistas_totales": int(st.get("viewCount", 0)),
+          "url": "https://www.youtube.com/" + (ch["snippet"].get("customUrl") or "@" + YT_USUARIO), "videos": []}
+    up = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, tok = [], None
+    while True:
+        r = api.playlistItems().list(part="contentDetails", playlistId=up, maxResults=50, pageToken=tok).execute()
+        ids += [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+        tok = r.get("nextPageToken")
+        if not tok:
+            break
+    for i in range(0, len(ids), 50):
+        for v in api.videos().list(part="snippet,statistics,status,contentDetails", id=",".join(ids[i:i + 50])).execute().get("items", []):
+            s2 = v.get("statistics", {})
+            yt["videos"].append({"red": "youtube", "id": v["id"], "fecha": v["snippet"]["publishedAt"], "texto": _primera_linea(v["snippet"]["title"]),
+                                 "url": "https://www.youtube.com/shorts/" + v["id"], "duracion": None,
+                                 "likes": int(s2.get("likeCount", 0)), "comentarios": int(s2.get("commentCount", 0)), "vistas": int(s2.get("viewCount", 0)),
+                                 "privacidad": v["status"]["privacyStatus"], "short": True})
+    yt["videos"].sort(key=lambda v: v["fecha"], reverse=True)
+    yt["num_videos"] = len(yt["videos"])
+    yt["publicos"] = sum(1 for v in yt["videos"] if v["privacidad"] == "public")
+    yt["privados"] = yt["num_videos"] - yt["publicos"]
+    return yt
+
+
 def recoger_youtube():
+    try:
+        return _youtube_api()
+    except Exception as e:  # sin credenciales de Nexus o sin red: se lee la página pública
+        error_api = str(e)[:120]
+    yt = recoger_youtube_publico()
+    yt["via"] = "pagina publica"
+    yt["error_api"] = error_api
+    return yt
+
+
+def recoger_youtube_publico():
     yt = {"ok": False, "error": None, "usuario": "@" + YT_USUARIO, "canal": YT_CANAL, "nombre": "", "suscriptores": None,
           "num_videos": 0, "descripcion": "", "videos": [], "url": "https://www.youtube.com/@" + YT_USUARIO}
     try:
@@ -409,6 +460,24 @@ def actualizar_historial(fb, ig, tt, yt=None):
     return hist
 
 
+def estado_api_tiktok():
+    """Estado de la publicación por API en TikTok según los ficheros de Nexus (no llama a TikTok ni toca tokens)."""
+    try:
+        app = json.load(open(os.path.join(CRED_NEXUS, "tiktok_app.json"), encoding="utf-8"))
+        tok = json.load(open(os.path.join(CRED_NEXUS, "tiktok_token.json"), encoding="utf-8"))
+        produccion = app.get("produccion_estado") or ""
+        try:  # el LEEME de Nexus es lo más reciente
+            leeme = open(os.path.join(CRED_NEXUS, "LEEME.md"), encoding="utf-8").read()
+            m = re.search(r"enviada a revisi[oó]n el ([\d\w-]+)", leeme)
+            if m:
+                produccion = "en revisión desde el " + m.group(1) + " (TikTok tarda 3-7 días)"
+        except OSError:
+            pass
+        return {"conectada": bool(tok.get("refresh_token")), "permisos": tok.get("scope", ""), "produccion": produccion}
+    except Exception as e:
+        return {"conectada": False, "error": str(e)[:120]}
+
+
 def recoger_rrss():
     """Punto de entrada: todo lo que necesita el dashboard."""
     env = _leer_env()
@@ -416,6 +485,7 @@ def recoger_rrss():
     fb = recoger_facebook(token, env.get("META_PAGE_ID", ""))
     ig = recoger_instagram(token, env.get("META_IG_USER_ID", ""))
     tt = recoger_tiktok()
+    tt["api"] = estado_api_tiktok()
     yt = recoger_youtube()
     web = recoger_web()
     hist = actualizar_historial(fb, ig, tt, yt)

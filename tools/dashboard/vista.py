@@ -269,12 +269,27 @@ def alertas(d):
     rr = d.get("rrss") or {}
     tt = rr.get("tiktok") or {}
     if tt.get("ok") and not tt.get("videos"):
-        out.append(("aviso", "<b>TikTok @hispanosensuiza</b> todavía no tiene vídeos (%s seguidor%s). Subir el primer vídeo: valen los reels de Instagram%s." % (n(tt.get("seguidores")), "" if tt.get("seguidores") == 1 else "es", "" if "hispanosensuiza.ch" in (tt.get("bio") or "").lower() else ", y poner hispanosensuiza.ch en la biografía")))
+        api_tt = tt.get("api") or {}
+        out.append(("aviso", "<b>TikTok @hispanosensuiza</b> todavía no tiene vídeos (%s seguidor%s). %s%s" % (n(tt.get("seguidores")), "" if tt.get("seguidores") == 1 else "es",
+                    ("La API ya está conectada; la app está %s: cuando la aprueben se suben los vídeos que tienen las demás redes." % e(api_tt.get("produccion"))) if api_tt.get("conectada") else "Falta conectar la API de TikTok.",
+                    "" if "hispanosensuiza.ch" in (tt.get("bio") or "").lower() else " Falta poner hispanosensuiza.ch en la biografía.")))
     elif not tt.get("ok") and rr:
         out.append(("error", "No se ha podido leer el perfil de <b>TikTok</b>: %s" % e(tt.get("error"))))
     yt = rr.get("youtube") or {}
     if yt.get("ok") and not yt.get("num_videos"):
         out.append(("aviso", "<b>YouTube @hispanosensuizach</b> está vacío: 0 vídeos%s. Los reels de Instagram se pueden subir como Shorts." % (" y sin descripción" if not yt.get("descripcion") else "")))
+    elif yt.get("privados"):
+        out.append(("aviso", "<b>YouTube</b>: %s de %s vídeos están en <b>privado</b> y nadie los ve. Hay que hacerlos públicos en YouTube Studio (lista en «Publicar en redes»)." % (n(yt["privados"]), n(yt["num_videos"]))))
+    if yt.get("ok") and not yt.get("descripcion"):
+        out.append(("info", "El canal de <b>YouTube</b> no tiene descripción: añadir una con el enlace a hispanosensuiza.ch."))
+    ig_ = d.get("igualar") or {}
+    if ig_.get("faltan"):
+        f_ = ig_["faltan"]
+        pend = ", ".join("%s %s" % (k.capitalize(), n(v)) for k, v in f_.items() if v)
+        if pend:
+            out.append(("info", "Vídeos que faltan para que las 4 redes tengan lo mismo: %s. Se suben con <code>python tools/rrss/igualar.py</code> (YouTube permite unos 6 al día)." % pend))
+    if (d.get("salud") or {}).get("repo_publico"):
+        out.append(("error", "El repositorio de GitHub <b>vicnavrob-coder/hispanos-suiza es público</b>: cualquiera puede descargar gratis los productos de pago (plantilla y Swiss Starter Pack). Hay que hacerlo privado en GitHub → Settings → Change visibility."))
     if rr and not ((rr.get("instagram") or {}).get("permiso_vistas") or (rr.get("facebook") or {}).get("permiso_vistas")):
         out.append(("info", "Las <b>visualizaciones y el alcance</b> de publicaciones y vídeos no se pueden leer: al token de Meta le faltan los permisos <code>instagram_manage_insights</code> y <code>read_insights</code>."))
     bd = d.get("bd") or {}
@@ -288,8 +303,11 @@ def alertas(d):
             if not sp.get("facebook") or not sp.get("instagram"):
                 out.append(("aviso", "La historia «%s» aún no está en %s (se publica sola en la próxima revisión)." % (e(h.get("titulo")), " ni ".join(r for r in ("Facebook", "Instagram") if not sp.get(r.lower())))))
     br = d.get("brevo") or {}
-    if br and bd and abs(br.get("total", 0) - len(bd.get("suscriptores", []))) > 5:
-        out.append(("info", "Suscriptores: <b>%s</b> en la base de datos de la web y <b>%s</b> en Brevo. Las listas no coinciden." % (n(len(bd.get("suscriptores", []))), n(br.get("total")))))
+    sync = _sync_newsletter(d)
+    if sync and sync["solo_brevo"]:
+        out.append(("aviso", "Newsletter: <b>%s</b> personas están en Brevo pero no en la lista de la web (no reciben la newsletter de los jueves). Se copian solas cuando esté la variable <code>BREVO_API_KEY</code> en Vercel." % n(sync["solo_brevo"])))
+    if sync and sync["solo_web"]:
+        out.append(("info", "Newsletter: <b>%s</b> suscriptores de la web todavía no están en Brevo." % n(sync["solo_web"])))
     st = d.get("stripe") or {}
     if st is not None and d.get("stripe") is not None and not st.get("pagos"):
         out.append(("info", "Stripe no registra <b>ningún pago en los últimos 90 días</b>."))
@@ -297,6 +315,17 @@ def alertas(d):
         out.append(("ok", "Todo en orden: no hay nada urgente que atender."))
     iconos = {"error": "⛔", "aviso": "⚠️", "info": "ℹ️", "ok": "✅"}
     return "".join('<div class="alerta %s"><span>%s</span><div>%s</div></div>' % (t, iconos[t], txt) for t, txt in out), sum(1 for t, _ in out if t in ("error", "aviso"))
+
+
+def _sync_newsletter(d):
+    bd, br = d.get("bd") or {}, d.get("brevo") or {}
+    if not bd or not br or "correos" not in br:
+        return None
+    prueba = lambda c: bool(re.search(r"@(example\.(com|org|net)|test\.invalid|test\.com)$", c) or re.match(r"^(test|prueba)[-_.@+]", c) or c.startswith("brevo-test"))
+    web = {(x.get("email") or "").lower() for x in bd.get("suscriptores", []) if not x.get("blacklisted")}
+    web = {c for c in web if c and not prueba(c)}
+    brevo = {c for c in br.get("correos", []) if not prueba(c)}
+    return {"web": len(web), "brevo": len(brevo), "en_ambas": len(web & brevo), "solo_web": len(web - brevo), "solo_brevo": len(brevo - web)}
 
 
 def sec_resumen(d):
@@ -430,6 +459,8 @@ def sec_usuarios(d):
                 tarjeta("🔁 Cuántas veces vuelven a entrar", lista_barras(frecuencia, C["azul"]) + '<p class="sub">Accesos totales: %s · media %s por usuario</p>' % (n(sum(u.get("loginCount") or 1 for u in us)), n(sum(u.get("loginCount") or 1 for u in us) / len(us), 1) if us else "—")),
                 tarjeta("📬 Secuencia de bienvenida (emails)", lista_barras([(nombres_pasos.get(k, str(k)), pasos.get(k, 0)) for k in range(0, 6)], C["morado"]) + '<p class="sub">Origen de los suscriptores: %s</p>' % ", ".join("%s %s" % (e(k), n(v)) for k, v in fuentes.most_common(6))))
             + tarjeta("👤 Últimos registrados", tabla(["Fecha", "Nombre", "Email", "Método", "País", "Accesos", "Último acceso"], filas, {5: "num"}))
+            + (tarjeta("🔄 Newsletter: lista de la web y Brevo", (lambda sy: lista_barras([("En las dos listas", sy["en_ambas"]), ("Solo en la web (falta en Brevo)", sy["solo_web"]), ("Solo en Brevo (no reciben la de los jueves)", sy["solo_brevo"])], C["ambar"])
+                       + '<p class="sub">Sin contar direcciones de prueba. Las altas nuevas se copian solas a Brevo; cada día a las 10:00 se igualan las dos listas, siempre que la variable <code>BREVO_API_KEY</code> esté en Vercel.</p>')(_sync_newsletter(d))) if _sync_newsletter(d) else "")
             + tarjeta("📧 Campañas de email enviadas (Brevo)", tabla(["Fecha", "Campaña", "Enviados", "Aperturas", "Clics"], camp, {2: "num", 3: "num", 4: "num"})))
 
 
@@ -667,22 +698,29 @@ def sec_redes(d):
                '<div class="stat"><span>Vídeos</span><b>%s</b></div><div class="stat"><span>Me gusta totales</span><b>%s</b></div>'
                '<div class="stat"><span>Biografía</span><b>%s</b></div><div class="stat"><span>Enlace del perfil</span><b>%s</b></div>'
                '<div class="stat"><span>Creada</span><b>%s</b></div><div class="stat"><span>Tipo</span><b>%s</b></div>'
+               '<div class="stat"><span>Publicar por API</span><b>%s</b></div>'
                '<p class="sub">Leído del perfil público el %s · <a href="%s" target="_blank">abrir en TikTok ↗</a>. TikTok no da visualizaciones por vídeo sin una app aprobada.</p>') % (
         e(tt.get("nombre") or "Hispanos en Suiza"), e(tt.get("usuario") or "hispanosensuiza"), n(tt.get("seguidores")), n(tt.get("siguiendo")), n(tt.get("videos")), n(tt.get("me_gusta")),
         tt_bio, ('<a href="%s" target="_blank">%s</a>' % (e(tt["enlace"]), e(tt["enlace"]))) if tt.get("enlace") else "❌ sin enlace (TikTok lo permite con 1.000 seguidores; mientras, ponerlo en la biografía)",
         fecha(tt.get("creada"), False) if tt.get("creada") else "—", ("🔒 privada" if tt.get("privada") else "pública") + (" · verificada" if tt.get("verificada") else ""),
+        ("✅ conectada · app " + e((tt.get("api") or {}).get("produccion") or "en sandbox")) if (tt.get("api") or {}).get("conectada") else "❌ sin conectar",
         fecha(tt.get("leido")) if tt.get("leido") else "hoy", e(tt.get("url") or "https://www.tiktok.com/@hispanosensuiza"))
-    tt_pasos = [(bool(tt.get("bio")), "Biografía rellenada"), (tt_web, "hispanosensuiza.ch en la biografía o el enlace del perfil"), (bool(tt.get("videos")), "Primer vídeo publicado (se pueden reaprovechar los reels de Instagram)"), ((tt.get("videos") or 0) >= 10, "10 vídeos publicados"), ((tt.get("seguidores") or 0) >= 1000, "1.000 seguidores (desbloquea el enlace clicable)")]
+    tt_pasos = [((tt.get("api") or {}).get("conectada"), "API de TikTok conectada (Nexus)"), ("aprob" in ((tt.get("api") or {}).get("produccion") or "").lower(), "App aprobada por TikTok para publicar en público"), (bool(tt.get("bio")), "Biografía rellenada"), (tt_web, "hispanosensuiza.ch en la biografía o el enlace del perfil"), (bool(tt.get("videos")), "Primer vídeo publicado (se pueden reaprovechar los reels de Instagram)"), ((tt.get("videos") or 0) >= 10, "10 vídeos publicados"), ((tt.get("seguidores") or 0) >= 1000, "1.000 seguidores (desbloquea el enlace clicable)")]
     fechas_tt = [f for f in sorted(hist) if "tiktok" in (hist[f].get("seguidores") or {})]
     tt_graf = tarjeta("📈 Seguidores de TikTok", grafica_linea([("Seguidores", [hist[f]["seguidores"]["tiktok"] for f in fechas_tt], C["tiktok"])], [f[8:10] + "/" + f[5:7] for f in fechas_tt], alto=200, ancho=560, leyenda="ultimo")
                        if len(fechas_tt) >= 2 else vacio("La evolución se dibuja con una foto diaria cada vez que se abre el dashboard."))
     tt_html = _perfil_por_empezar("tiktok", tt, tt_pasos, tt_info, tt_graf)
     yt_info = ('<div class="stat"><span>Canal</span><b>%s · @hispanosensuizach</b></div><div class="stat"><span>Suscriptores</span><b>%s</b></div><div class="stat"><span>Vídeos</span><b>%s</b></div>'
-               '<div class="stat"><span>Descripción</span><b>%s</b></div><p class="sub">Datos del canal público y de su feed. Cuando haya vídeos aparecerán aquí y en la sección Vídeos con sus visualizaciones y me gusta.</p>') % (
-        e(yt.get("nombre") or "Hispanos en Suiza"), n(yt.get("suscriptores")) if yt.get("suscriptores") is not None else "oculto o 0", n(yt.get("num_videos")), e(yt.get("descripcion")) or "❌ vacía")
-    yt_html = _perfil_por_empezar("youtube", yt, [(bool(yt.get("descripcion")), "Descripción del canal con el enlace a la web"), (bool(yt.get("num_videos")), "Primer vídeo o Short publicado (los reels sirven como Shorts)"), ((yt.get("num_videos") or 0) >= 10, "10 vídeos publicados"), (False, "Permiso de YouTube en el token de Google para estadísticas completas")], yt_info)
+               '<div class="stat"><span>Visualizaciones totales</span><b>%s</b></div>'
+               '<div class="stat"><span>Descripción</span><b>%s</b></div><p class="sub">%s</p>') % (
+        e(yt.get("nombre") or "Hispanos en Suiza"), n(yt.get("suscriptores")) if yt.get("suscriptores") is not None else "oculto o 0",
+        ("%s (%s públicos · %s privados)" % (n(yt.get("num_videos")), n(yt.get("publicos")), n(yt.get("privados")))) if yt.get("via") == "api" else n(yt.get("num_videos")),
+        n(yt.get("vistas_totales")) if yt.get("vistas_totales") is not None else "—", e(yt.get("descripcion")) or "❌ vacía",
+        "Datos de la API de YouTube (token de solo lectura de Nexus), incluidos los vídeos privados." if yt.get("via") == "api" else "Datos del canal público y de su feed (la API no respondió: %s)." % e(yt.get("error_api") or ""))
+    yt_html = _perfil_por_empezar("youtube", yt, [(bool(yt.get("descripcion")), "Descripción del canal con el enlace a la web"), (bool(yt.get("num_videos")), "Primer vídeo o Short publicado (los reels sirven como Shorts)"), ((yt.get("num_videos") or 0) >= 10, "10 vídeos publicados"), (yt.get("via") == "api", "API de YouTube conectada (estadísticas completas)"), (bool(yt.get("num_videos")) and not yt.get("privados"), "Todos los vídeos públicos")], yt_info)
     if yt.get("videos"):
-        yt_html += tarjeta("▶️ Vídeos del canal", tabla(["Fecha", "Vídeo", "Visualizaciones", "Me gusta"], [[fecha(v["fecha"]), '<a href="%s" target="_blank">%s</a>' % (e(v["url"]), e(v["texto"])), n(v.get("vistas")), n(v.get("likes"))] for v in yt["videos"]], {2: "num", 3: "num"}))
+        yt_html += tarjeta("▶️ Vídeos del canal", tabla(["Fecha", "Vídeo", "Estado", "Visualizaciones", "Me gusta", "Comentarios"], [[fecha(v["fecha"]), '<a href="%s" target="_blank">%s</a>' % (e(v["url"]), e(v["texto"])),
+                                                                     {"public": "🌍 público", "private": "🔒 privado", "unlisted": "🔗 oculto"}.get(v.get("privacidad"), "🌍 público"), n(v.get("vistas")), n(v.get("likes")), n(v.get("comentarios")) if v.get("comentarios") is not None else "—"] for v in yt["videos"]], {3: "num", 4: "num", 5: "num"}))
     return ('<div class="kpis k4">%s</div>' % comparativa
             + '<div class="grid g2">%s%s</div>' % (tarjeta("👥 Reparto de seguidores", reparto), tarjeta("📌 Resumen por red", tabla(["Red", "Seguidores", "Publicaciones (30 d)", "Interacciones (30 d)", "Tasa"], [
                 ["📘\u00a0Facebook", n(fb.get("seguidores")), n(len([p for p in fb.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30)])), n(sum(_inter(p) for p in fb.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30))), _tasa(fb)],
@@ -692,6 +730,32 @@ def sec_redes(d):
             + '<div class="subtabs"><button class="st on" data-st="fb">📘 Facebook</button><button class="st" data-st="ig">📸 Instagram</button><button class="st" data-st="tt">🎵 TikTok</button><button class="st" data-st="yt">▶️ YouTube</button></div>'
             + '<div class="stp" id="st-fb">%s</div><div class="stp" id="st-ig" hidden>%s</div><div class="stp" id="st-tt" hidden>%s</div><div class="stp" id="st-yt" hidden>%s</div>' % (
                 _red_seccion("facebook", fb, hist), _red_seccion("instagram", ig, hist), tt_html, yt_html))
+
+
+def sec_publicar(d):
+    g = d.get("igualar")
+    if not g:
+        return vacio("No hay datos de publicación: %s" % e((d.get("errores") or {}).get("igualar")))
+    f = g["faltan"]
+    iconos = {"youtube": "▶️", "instagram": "📸", "facebook": "📘", "tiktok": "🎵"}
+    colores = {"youtube": C["youtube"], "instagram": C["instagram"], "facebook": C["facebook"], "tiktok": C["tiktok"]}
+    notas = {"youtube": "unos 6 al día (cuota de YouTube)", "instagram": "%s por tanda" % g["por_tanda"].get("instagram"), "facebook": "%s por tanda" % g["por_tanda"].get("facebook"),
+             "tiktok": "en espera: app de TikTok en revisión"}
+    kpis = "".join(kpi("%s %s" % (iconos[r], r.capitalize()), n(f.get(r, 0)), "vídeos que le faltan · %s" % notas[r], colores[r]) for r in ("youtube", "instagram", "facebook", "tiktok"))
+    hoy = datetime.now().date().isoformat()
+    sub = g.get("subidos", [])
+    filas_sub = [[fecha(x["fecha"]), iconos.get(x["red"], "") + " " + e(x["red"].capitalize()), ('<a href="%s" target="_blank">%s</a>' % (e(x["url"]), e(x["titulo"]))) if x.get("url") else e(x["titulo"])] for x in sub[:30]]
+    priv = [['<a href="https://studio.youtube.com/video/%s/edit" target="_blank">%s</a>' % (e(p["id"]), e(p["titulo"]))] for p in g.get("privados_youtube", [])]
+    prox = [[e(x["titulo"]), " ".join(iconos[r] for r in x["faltan"])] for x in g.get("proximos", [])]
+    excl = [[fecha(x["fecha"], False), e(x["motivo"]), e(x["texto"])] for x in g.get("excluidos", [])]
+    return ('<div class="kpis k4">%s</div>' % kpis
+            + '<p class="sub" style="margin:-6px 0 14px">%s vídeos distintos entre Instagram y Facebook (inventario del %s). Se publican tal cual, con su texto original; lo de Navidad primero. Subidos hoy: %s. Para subir la siguiente tanda: <code>python tools/rrss/igualar.py</code>.</p>'
+               % (n(g["total"]), fecha(g.get("inventario")), n(sum(1 for x in sub if (x.get("fecha") or "").startswith(hoy))))
+            + '<div class="grid g2">%s%s</div>' % (
+                tarjeta("🔒 En YouTube pero privados (hacer públicos en YouTube Studio)", tabla(["Vídeo"], priv) if priv else vacio("Ninguno: todo lo subido es público.")),
+                tarjeta("⏭️ Próximos en subirse", tabla(["Vídeo", "Le falta en"], prox) if prox else vacio("No falta nada: las redes están igualadas.")))
+            + tarjeta("✅ Publicado para igualar redes", tabla(["Fecha", "Red", "Vídeo"], filas_sub) if filas_sub else vacio("Todavía no se ha subido nada."))
+            + tarjeta("🚫 No se vuelven a publicar", tabla(["Publicado", "Motivo", "Vídeo"], excl) if excl else vacio("Ninguno.")))
 
 
 def _tasa(d):
@@ -776,7 +840,22 @@ def sec_negocio(d):
     ])
     etq, vals = _semanas(pagos, "fecha", lambda p: p["importe"])
     filas_pagos = [[fecha(p["fecha"]), e(p["producto"]), chf(p["importe"]), e(p.get("email") or "—")] for p in sorted(pagos, key=lambda p: p["fecha"], reverse=True)[:25]]
-    filas_pagos += [[fecha(c.get("timestamp")), "Plantilla Notion (Gist)", chf(c.get("amount") or 0), e(c.get("email"))] for c in plantilla]
+    nombres_gist = {"template-emigrar-suiza": "Plantilla emigrar (registro)", "swiss-starter-pack": "Swiss Starter Pack (registro)"}
+    filas_pagos += [[fecha(c.get("timestamp")), nombres_gist.get(c.get("product") or "template-emigrar-suiza", e(c.get("product"))) + (" · prueba" if "simulation" in (c.get("sessionId") or "") else ""),
+                     chf(c.get("amount") or 0), e(c.get("email"))] for c in plantilla]
+    reales = [c for c in plantilla if "simulation" not in (c.get("sessionId") or "") and "test" not in (c.get("email") or "")]
+    def ventas(clave, *alias):
+        st_n = sum(1 for p_ in pagos if any(a in (p_["producto"] or "").lower() for a in (clave,) + alias))
+        gi_n = sum(1 for c in reales if (c.get("product") or "template-emigrar-suiza") == clave)
+        return max(st_n, gi_n)
+    catalogo = [
+        ["📘 Swiss Starter Pack", "67 CHF", "Guía PDF 39 págs + 6 plantillas + calculadora", n(ventas("swiss-starter-pack")), '<a href="https://hispanosensuiza.ch/productos/swiss-starter-pack" target="_blank">a la venta ↗</a>'],
+        ["🗂️ Plantilla emigrar a Suiza", "19 CHF", "Checklist, guías y trackers (descarga protegida)", n(ventas("template-emigrar-suiza", "template")), '<a href="https://hispanosensuiza.ch/productos/template-emigrar-suiza" target="_blank">a la venta ↗</a>'],
+        ["🔍 Revisor de nóminas", "GRATIS" if sa.get("revisor_gratis") else "49 CHF", "Informe + carta de reclamación en alemán", n(sum(1 for c in revisor if c.get("pagado"))), '<a href="https://hispanosensuiza.ch/herramientas/revisor-nominas" target="_blank">activo ↗</a>'],
+        ["⭐ Plan Premium", "9 CHF/mes", "Comparador de 26 cantones + soporte", n(st.get("suscripciones", 0)) + " activas", '<a href="https://hispanosensuiza.ch/precios" target="_blank">a la venta ↗</a>'],
+        ["📝 Generador de CV", "6,99 CHF", "CV suizo (el primero gratis)", n(ventas("cv")), '<a href="https://hispanosensuiza.ch/herramientas/generador-cv" target="_blank">activo ↗</a>'],
+        ["🤝 Servicio VIP (Starter Pack VIP)", "2.290–2.890 CHF", "Alojamiento + acompañamiento (solicitud por formulario)", "—", '<a href="https://hispanosensuiza.ch/starter-pack-vip" target="_blank">activo ↗</a>'],
+    ]
     etq_r, vals_r = _serie_dias([c.get("creado") for c in revisor], 30)
     filas_rev = [[fecha(c.get("creado")), ", ".join("%s %s" % (v, k) for k, v in (c.get("documentos") or {}).items()), chf(c.get("reclamableNeto") or 0), chf(c.get("pendienteNeto") or 0), "✅" if c.get("carta") else "—", "✅" if c.get("pagado") else "—"] for c in sorted(revisor, key=lambda c: c.get("creado") or "", reverse=True)[:15]]
     return ('<div class="kpis">%s</div>' % kpis
@@ -786,6 +865,7 @@ def sec_negocio(d):
             + '<div class="grid g2">%s%s</div>' % (
                 tarjeta("🔍 Revisiones de nóminas por día · 30 días", grafica_barras(vals_r, etq_r, C["web"])),
                 tarjeta("📝 Generador de CV (desde el 09/12/2026)", lista_barras([("CV gratis (1.º)", ev.get("generado-gratis", 0)), ("CV Premium", ev.get("generado-premium", 0)), ("CV tras pagar", ev.get("generado-tras-pago", 0)), ("Llegaron al límite", ev.get("limite-alcanzado", 0)), ("Pagos iniciados", ev.get("pago-iniciado", 0))], C["azul"]) + '<p class="sub">Cuentas que ya usaron su CV gratis: %s</p>' % n(bd.get("cv_gratis", 0))))
+            + tarjeta("🛒 Catálogo de productos", tabla(["Producto", "Precio", "Qué es", "Ventas", "Página"], catalogo, {3: "num"}) + '<p class="sub">Ventas: pagos de Stripe de los últimos 90 días y compras registradas en la web (sin contar pruebas).</p>')
             + tarjeta("🔍 Últimas revisiones de nóminas (anónimas)", tabla(["Fecha", "Documentos", "Reclamable", "Pendiente", "Carta", "Pagado"], filas_rev, {2: "num", 3: "num"}))
             + tarjeta("💳 Últimos pagos", tabla(["Fecha", "Producto", "Importe", "Cliente"], filas_pagos, {2: "num"})))
 
@@ -819,14 +899,14 @@ def sec_sistemas(d):
     comp = sa.get("comprobaciones", [])
     ok = sum(1 for c in comp if c["ok"])
     filas = [["✅" if c["ok"] else "⛔", e(c["nombre"]), '<code>%s</code>' % e(c["ruta"]), n(c["codigo"]), ("%s ms" % n(c["ms"])) if c.get("ms") is not None else "—"] for c in comp]
-    crons = [['<code>%s</code>' % e(c.get("path")), '<code>%s</code>' % e(c.get("schedule")), e({"/api/cron/weekly-newsletter": "Newsletter semanal (jueves)", "/api/cron/welcome-sequence": "Emails de bienvenida (diario)",
+    crons = [['<code>%s</code>' % e(c.get("path")), '<code>%s</code>' % e(c.get("schedule")), e({"/api/cron/weekly-newsletter": "Newsletter semanal (jueves)", "/api/cron/welcome-sequence": "Emails de bienvenida + igualar lista con Brevo (diario)",
                                                                                                   "/api/cron/auto-publish-blog": "Artículo de blog automático (cada 3 días)", "/api/cron/sync-social-comments": "Comentarios de redes + reparar publicaciones (diario)"}.get(c.get("path"), ""))] for c in sa.get("crons", [])]
     errores = d.get("errores") or {}
     media_ms = [c["ms"] for c in comp if c.get("ms")]
     kpis = "".join([
         kpi("Comprobaciones de la web", "%d / %d" % (ok, len(comp)), "funcionando ahora mismo", C["verde"] if ok == len(comp) else C["web"], "🩺"),
         kpi("Tiempo de respuesta", "%s ms" % n(sum(media_ms) / len(media_ms)) if media_ms else "—", "media de las páginas comprobadas", C["azul"], "⚡"),
-        kpi("Fuentes de datos", "%d / %d" % (7 - len(errores), 7), "responden (Analytics, Google, BD, Brevo, Stripe, Meta, web)", C["morado"], "🔌"),
+        kpi("Fuentes de datos", "%d / %d" % (8 - len(errores), 8), "responden (Analytics, Google, BD, Brevo, Stripe, redes, publicar, web)", C["morado"], "🔌"),
         kpi("Última sincronización de redes", hace(bd.get("ultima_sync_redes")), fecha(bd.get("ultima_sync_redes")), C["ambar"], "🔄"),
     ])
     archivos = ", ".join("<code>%s</code>" % e(a) for a in bd.get("archivos", []))
@@ -839,7 +919,7 @@ def sec_sistemas(d):
 # ─── Página ──────────────────────────────────────────────────────────────────
 
 SECCIONES = [("resumen", "🏠", "Resumen", sec_resumen), ("web", "📊", "Web", sec_web), ("google", "🔍", "Google", sec_google),
-             ("usuarios", "👤", "Usuarios", sec_usuarios), ("redes", "📱", "Redes sociales", sec_redes), ("videos", "🎬", "Vídeos", sec_videos),
+             ("usuarios", "👤", "Usuarios", sec_usuarios), ("redes", "📱", "Redes sociales", sec_redes), ("publicar", "🔁", "Publicar en redes", sec_publicar), ("videos", "🎬", "Vídeos", sec_videos),
              ("negocio", "💰", "Negocio y herramientas", sec_negocio), ("comunidad", "❤️", "Comunidad", sec_comunidad), ("sistemas", "🩺", "Sistemas", sec_sistemas)]
 
 
