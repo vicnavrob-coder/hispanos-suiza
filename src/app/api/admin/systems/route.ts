@@ -178,9 +178,9 @@ async function generateSystemsReport(): Promise<SystemsReport> {
     apiNewsletter,
     gistDatabase,
   ] = await Promise.all([
-    checkUrl('https://hispanosensuiza.com'),
+    checkUrl('https://hispanosensuiza.ch'),
     checkVercelDeployment(),
-    checkUrl('https://hispanosensuiza.com/api/newsletter'),
+    checkUrl('https://hispanosensuiza.ch/api/newsletter'),
     checkGist(),
   ]);
 

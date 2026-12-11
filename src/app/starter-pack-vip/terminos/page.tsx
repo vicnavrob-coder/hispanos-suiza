@@ -271,10 +271,10 @@ export default function TerminosPage() {
               <li>
                 <strong>Web:</strong>{" "}
                 <a
-                  href="https://hispanosensuiza.com"
+                  href="https://hispanosensuiza.ch"
                   className="text-blue-600 hover:text-blue-700 underline"
                 >
-                  hispanosensuiza.com
+                  hispanosensuiza.ch
                 </a>
               </li>
             </ul>

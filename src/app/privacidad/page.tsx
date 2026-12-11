@@ -9,7 +9,7 @@ export const metadata: Metadata = buildMetadata({
   noIndex: false,
 });
 
-const LAST_UPDATE = "2 de octubre de 2026";
+const LAST_UPDATE = "11 de diciembre de 2026";
 
 export default function PrivacidadPage() {
   return (
@@ -41,7 +41,7 @@ export default function PrivacidadPage() {
         </p>
         <p>
           <strong>HispanosEnSuiza</strong><br />
-          Sitio web: www.hispanosensuiza.com<br />
+          Sitio web: hispanosensuiza.ch<br />
           Contacto: hispanosensuiza@gmail.com
         </p>
 
@@ -50,10 +50,12 @@ export default function PrivacidadPage() {
         <ul>
           <li><strong>Registro de cuenta:</strong> nombre, país de origen, dirección de correo electrónico y contraseña (almacenada de forma hasheada, nunca en texto plano).</li>
           <li><strong>Suscripción al newsletter:</strong> dirección de correo electrónico.</li>
+          <li><strong>Revisor de nóminas:</strong> los documentos que subes (nóminas, contrato) se envían a un modelo de inteligencia artificial para leerlos y se procesan en el momento. No guardamos los documentos: solo un registro anónimo con la fecha, el número de documentos y los importes totales calculados.</li>
+          <li><strong>Compras:</strong> tu email y el producto comprado. El pago lo gestiona Stripe; nunca vemos ni guardamos los datos de tu tarjeta.</li>
           <li><strong>Datos de uso:</strong> páginas visitadas, herramientas utilizadas y tiempo de sesión, recopilados de forma anónima mediante cookies de analítica (solo con tu consentimiento previo).</li>
         </ul>
         <p>
-          <strong>No recopilamos</strong> datos sensibles (salud, ideología política, religión), datos de tarjetas de crédito ni información financiera.
+          <strong>No pedimos</strong> datos sensibles (salud, ideología política, religión) ni datos de tarjetas. Si una nómina que subes contiene datos de ese tipo, solo se usan para el análisis y no se guardan.
         </p>
 
         <h2>3. Base legal del tratamiento</h2>
@@ -76,11 +78,21 @@ export default function PrivacidadPage() {
 
         <h2>5. Almacenamiento de datos</h2>
         <p>
-          Los datos de registro de cuenta se almacenan <strong>localmente en tu navegador</strong> (localStorage) y no se transmiten a ningún servidor externo. Esto significa que los datos son accesibles únicamente desde el dispositivo donde te registraste.
+          Los datos de la cuenta (nombre, país y email) se guardan en tu navegador y en un almacén privado de la web alojado en GitHub, para poder enviarte los emails que hayas pedido.
         </p>
         <p>
           Los datos del newsletter (email y nombre) se almacenan de forma segura y se gestionan directamente por el equipo de HispanosEnSuiza. Los correos se envían desde nuestra cuenta oficial <strong>hispanosensuiza@gmail.com</strong> a través de los servidores de Google (Gmail). Puedes consultar la política de privacidad de Google en policies.google.com/privacy.
         </p>
+        <p>Para que la web funcione usamos estos proveedores, que tratan datos por cuenta nuestra:</p>
+        <ul>
+          <li><strong>Vercel</strong> (alojamiento de la web).</li>
+          <li><strong>GitHub</strong> (almacén privado de suscriptores y registros).</li>
+          <li><strong>Google</strong> (envío de emails con Gmail y, solo si lo aceptas, Google Analytics).</li>
+          <li><strong>Brevo</strong> (gestión de la lista del newsletter).</li>
+          <li><strong>Stripe</strong> (cobros).</li>
+          <li><strong>Anthropic</strong> (modelo de inteligencia artificial que lee los documentos del revisor de nóminas; según sus condiciones, no los usa para entrenar sus modelos).</li>
+        </ul>
+        <p>Algunos de estos proveedores están en Estados Unidos; la transferencia se ampara en sus cláusulas contractuales tipo.</p>
 
         <h2>6. Conservación de los datos</h2>
         <ul>

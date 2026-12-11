@@ -21,7 +21,7 @@ export default function AvisoLegalPage() {
         <h1 className="text-3xl font-black text-[#0A0A0A] mb-2" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
           Aviso Legal
         </h1>
-        <p className="text-sm text-[#9CA3AF]">Última actualización: 2 de octubre de 2026</p>
+        <p className="text-sm text-[#9CA3AF]">Última actualización: 11 de diciembre de 2026</p>
       </div>
 
       <div className="prose max-w-none" style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif" }}>
@@ -29,16 +29,16 @@ export default function AvisoLegalPage() {
         <h2>1. Titular del sitio web</h2>
         <p>
           <strong>HispanosEnSuiza</strong><br />
-          Sitio web: www.hispanosensuiza.com<br />
+          Sitio web: hispanosensuiza.ch<br />
           Correo electrónico: hispanosensuiza@gmail.com
         </p>
 
         <h2>2. Objeto y ámbito de aplicación</h2>
         <p>
-          El presente aviso legal regula el acceso y uso del sitio web <strong>hispanosensuiza.com</strong>, titularidad de HispanosEnSuiza, cuya finalidad es proporcionar información, guías y herramientas sobre vida en Suiza dirigidas a hispanohablantes.
+          El presente aviso legal regula el acceso y uso del sitio web <strong>hispanosensuiza.ch</strong>, titularidad de HispanosEnSuiza, cuya finalidad es proporcionar información, guías y herramientas sobre vida en Suiza dirigidas a hispanohablantes.
         </p>
         <p>
-          El acceso al sitio web es gratuito. El uso de determinadas herramientas (buscador de trabajo, comparador de vivienda, calculadoras) requiere registro previo, también gratuito.
+          El acceso al sitio web es gratuito. Algunas herramientas, como el buscador de trabajo, piden crear una cuenta gratuita. Los productos de pago se indican claramente con su precio.
         </p>
 
         <h2>3. Propiedad intelectual</h2>
@@ -52,6 +52,11 @@ export default function AvisoLegalPage() {
           <li>Se trate de uso personal y no comercial.</li>
           <li>Se cite la fuente con enlace al artículo original.</li>
         </ul>
+        <p>
+          Muchas fotos de la web proceden de Wikimedia Commons y se usan bajo licencias Creative Commons (CC BY o CC BY-SA)
+          o de dominio público. El autor y la licencia de cada una aparecen sobre la propia foto, con enlace a su página original.
+          Esas fotos no son propiedad de HispanosEnSuiza.
+        </p>
 
         <h2>4. Exclusión de garantías y responsabilidad</h2>
         <p>
