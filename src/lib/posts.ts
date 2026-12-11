@@ -31,6 +31,67 @@ export const categorias = [
 
 const postsManual: Post[] = [
   // ─────────────────────────────────────────────────────────
+  // CASO REAL — revisor de nóminas (caso del fundador)
+  // ─────────────────────────────────────────────────────────
+  {
+    slug: "caso-real-recupere-1500-chf-baja-accidente-suiza",
+    titulo: "Caso real: recuperé 1.500 CHF que me debía mi empresa tras un accidente laboral",
+    descripcion: "Tuve un accidente en la obra y meses de baja. Revisé contrato, nóminas y certificados con nuestro revisor de nóminas, reclamé con una carta en alemán y la empresa pagó 1.500 CHF.",
+    categoria: "trabajo",
+    fecha: "2026-12-11",
+    tiempoLectura: 6,
+    imagen: "/fotos/caso-revisor-1500.jpg",
+    destacado: true,
+    autor: "Víctor Navarro, fundador de HispanosEnSuiza",
+    palabrasClave: ["baja por accidente suiza", "reclamar salario suiza", "nómina suiza errores", "suva baja pago", "revisar nómina suiza", "reclamar empresa suiza"],
+    faq: [
+      { pregunta: "¿Quién paga el sueldo durante una baja por accidente en Suiza?", respuesta: "Desde el tercer día después del accidente, el seguro de accidentes (Suva u otra aseguradora) paga el 80 % del salario, normalmente a través de la empresa en la nómina. Los dos primeros días los paga la empresa si la relación laboral dura más de 3 meses o si lo dice el convenio colectivo." },
+      { pregunta: "¿Cuánto tiempo tengo para reclamar un salario que no me pagaron?", respuesta: "Las deudas de salario prescriben a los 5 años. Puedes reclamar aunque ya no trabajes en esa empresa." },
+      { pregunta: "¿Qué documentos necesito para revisar mis pagos durante una baja?", respuesta: "Las nóminas de todo el periodo, el contrato, los certificados médicos y, si la tienes, la declaración del accidente o las cartas de la aseguradora. Con eso se puede comprobar si cada día de baja se ha pagado y a qué tarifa." },
+      { pregunta: "¿La revisión sustituye a un abogado o al sindicato?", respuesta: "No. Es una revisión orientativa con tus documentos y la ley suiza. Si la empresa no te da la razón, consulta con tu sindicato (Unia, Syna) o con un abogado." },
+    ],
+    contenido: `
+<p><em>Este es mi caso. Soy Víctor, el fundador de HispanosEnSuiza, y lo cuento porque es el primer dinero recuperado con la herramienta que hemos creado para la comunidad.</em></p>
+
+<img src="/fotos/caso-revisor-1500.jpg" alt="Caso real: 1.500 CHF recuperados tras un accidente laboral con el revisor de nóminas de HispanosEnSuiza" width="1080" height="1350" style="max-width:420px;width:100%;height:auto;border-radius:16px;margin:0 auto 1.5rem;display:block" />
+
+<h2>Lo que pasó</h2>
+<p>En agosto de 2026 tuve un accidente trabajando en la construcción y estuve de baja durante meses. A partir de ahí empezaron a llegar papeles: certificados médicos, la declaración del accidente, cartas del seguro y nóminas con líneas que no entendía, cada mes distintas.</p>
+<p>El problema no era que nadie quisiera engañarme. Es que en una baja intervienen la empresa, el seguro de accidentes y el impuesto a la fuente, y cada uno calcula una parte. Si algo no cuadra, nadie te avisa. Y si no hablas bien alemán, es muy difícil saber qué preguntar.</p>
+
+<h2>Cómo lo revisé</h2>
+<p>Subí al <a href="/herramientas/revisor-nominas">revisor de nóminas</a> lo que tenía: el contrato, las nóminas de esos meses, los certificados médicos y la declaración del accidente. La herramienta:</p>
+<ul>
+  <li><strong>comprobó que cada nómina cuadra</strong>: salario, cotizaciones e impuesto a la fuente;</li>
+  <li><strong>comparó los días de baja</strong> de los certificados con los días que me habían pagado;</li>
+  <li><strong>calculó la tarifa diaria</strong> que debía pagar el seguro según mi contrato;</li>
+  <li>separó lo que ya había cobrado, lo que me iba a llegar solo y <strong>lo que tenía que reclamar</strong>, con el artículo de ley de cada punto;</li>
+  <li>y me preparó <strong>la carta de reclamación en alemán</strong>, con su traducción.</li>
+</ul>
+
+<h2>El resultado: 1.500 CHF</h2>
+<p>Envié la carta a la empresa y pagó: <strong>1.500 CHF</strong> que no habría cobrado si no lo hubiera revisado, porque no sabía que me faltaban.</p>
+
+<h2>Qué revisar si estás de baja por accidente</h2>
+<p>Estos son los puntos que más fallan y que conviene comprobar con tus nóminas:</p>
+<ul>
+  <li><strong>El día del accidente:</strong> las horas trabajadas ese día se pagan como salario normal. A veces no aparecen en ninguna nómina.</li>
+  <li><strong>Los dos primeros días:</strong> el seguro paga desde el tercer día. Los dos primeros los paga la empresa si llevas más de 3 meses o si tu convenio colectivo lo dice (en la construcción, mira el convenio nacional, el LMV).</li>
+  <li><strong>La tarifa diaria:</strong> el seguro paga el 80 % del salario. Comprueba que el cálculo incluye lo que dice tu contrato, por ejemplo la paga 13.ª.</li>
+  <li><strong>Días con certificado y días pagados:</strong> cada día de baja tiene que estar cubierto por un certificado y pagado en alguna nómina.</li>
+  <li><strong>Descuentos raros:</strong> un descuento que no es cotización ni impuesto solo es legal si lo pactaste.</li>
+  <li><strong>Datos de la declaración del accidente:</strong> la fecha de inicio del contrato y las horas tienen que coincidir con tu contrato.</li>
+  <li><strong>Secuelas:</strong> si te queda un daño permanente del 5 % o más, el seguro paga una indemnización única. Pregunta a tu médico antes del alta.</li>
+  <li><strong>Impuesto a la fuente:</strong> si ese año ganaste menos de lo normal, puedes pedir una revisión hasta el 31 de marzo del año siguiente.</li>
+</ul>
+
+<h2>Revisa tus nóminas</h2>
+<p>No hace falta haber tenido un accidente: el revisor también detecta horas extra sin pagar, vacaciones mal calculadas o salarios por debajo del convenio. <strong>El resumen es gratis</strong>; el informe completo con la carta en alemán cuesta 49 CHF.</p>
+<p><a href="/herramientas/revisor-nominas"><strong>Revisar mis nóminas →</strong></a></p>
+<p><small>Revisión orientativa con tus documentos y la ley suiza; no es asesoría jurídica. Si la empresa o la aseguradora no te dan la razón, consulta con tu sindicato (<a href="/unia">Unia</a>, Syna) o con un abogado.</small></p>
+    `
+  },
+  // ─────────────────────────────────────────────────────────
   // 1. GUÍA EMIGRAR — artículo principal
   // ─────────────────────────────────────────────────────────
   {

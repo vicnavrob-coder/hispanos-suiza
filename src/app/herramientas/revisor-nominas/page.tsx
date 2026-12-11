@@ -284,6 +284,16 @@ export default function RevisorNominasPage() {
           Sube tus nóminas y, si los tienes, el contrato, los ingresos del banco y los papeles de la baja. Comprobamos las cuentas
           con la ley suiza y te decimos <strong>qué está bien, qué te llega solo y qué puedes reclamar</strong>.
         </p>
+        <Link
+          href="/blog/caso-real-recupere-1500-chf-baja-accidente-suiza"
+          className="mt-4 flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-3 sm:p-4 hover:bg-green-100 transition-colors"
+        >
+          <span className="shrink-0 rounded-lg bg-green-700 text-white text-sm font-bold px-2.5 py-1.5 whitespace-nowrap">1.500 CHF</span>
+          <span className="text-sm text-green-900 leading-snug">
+            <strong>Caso real:</strong> tras un accidente laboral, el fundador de HispanosEnSuiza revisó sus nóminas aquí,
+            reclamó con la carta en alemán y la empresa le pagó 1.500 CHF. <span className="underline whitespace-nowrap">Leer el caso →</span>
+          </span>
+        </Link>
       </header>
 
       {error && <div className="mb-5 rounded-xl border border-red-200 bg-red-50 text-red-800 text-sm p-3">{error}</div>}

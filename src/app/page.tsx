@@ -67,7 +67,7 @@ const HERRAMIENTAS = [
 ];
 
 const PRODUCTOS = [
-  { href: "/herramientas/revisor-nominas", t: "Revisor de nóminas", precio: "Resumen gratis · informe 49 CHF", d: "Sube tus nóminas y te dice si te deben horas extra, vacaciones o bajas. Con carta de reclamación en alemán.", color: "#7c3aed" },
+  { href: "/herramientas/revisor-nominas", t: "Revisor de nóminas", precio: "Resumen gratis · informe 49 CHF", d: "Sube tus nóminas y te dice si te deben horas extra, vacaciones o bajas. Con carta de reclamación en alemán. Caso real: 1.500 CHF recuperados tras una baja por accidente.", color: "#7c3aed" },
   { href: "/productos/swiss-starter-pack", t: "Swiss Starter Pack", precio: "67 CHF", d: "Guía de 39 páginas para conseguir trabajo, CV y cartas en alemán y francés, y calculadora de sueldo.", color: "#15803d" },
   { href: "/productos/template-emigrar-suiza", t: "Plantilla para la mudanza", precio: "19 CHF", d: "Checklist de 50 pasos, guías de trámites y control de gastos para organizar la llegada.", color: "#C8102E" },
 ];
