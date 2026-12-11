@@ -28,7 +28,7 @@ export default function Footer() {
               className="text-sm text-[#6B7280] leading-relaxed"
               style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif" }}
             >
-              La guía real para hispanohablantes que viven o quieren vivir en Suiza. Información verificada con experiencias reales.
+              Información práctica en español para quien vive en Suiza o está pensando en venir: trabajo, vivienda, seguros e impuestos.
             </p>
             {/* Redes sociales y contacto (fuente única: src/lib/redes.ts) */}
             <div className="flex items-center gap-2 mt-5" aria-label="Redes sociales">
@@ -160,5 +160,7 @@ function IconoRed({ id }: { id: Red["id"] }) {
     return <svg {...p}><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z" /></svg>;
   if (id === "instagram")
     return <svg {...p}><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c2.4 0 2.7 0 3.7.1 2.4.1 3.6 1.3 3.7 3.7.1 1 .1 1.3.1 3.7s0 2.7-.1 3.7c-.1 2.4-1.3 3.6-3.7 3.7-1 .1-1.3.1-3.7.1s-2.7 0-3.7-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-1-.1-1.3-.1-3.7s0-2.7.1-3.7C4.7 6 5.9 4.8 8.3 4.7c1-.1 1.3-.1 3.7-.1zM12 3c-2.4 0-2.8 0-3.8.1C5 3.2 3.2 5 3.1 8.2 3 9.2 3 9.6 3 12s0 2.8.1 3.8c.1 3.2 1.9 5 5.1 5.1 1 .1 1.4.1 3.8.1s2.8 0 3.8-.1c3.2-.1 5-1.9 5.1-5.1.1-1 .1-1.4.1-3.8s0-2.8-.1-3.8C20.8 5 19 3.2 15.8 3.1 14.8 3 14.4 3 12 3z" /></svg>;
+  if (id === "youtube")
+    return <svg {...p}><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z" /></svg>;
   return <svg {...p}><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z" /></svg>;
 }
