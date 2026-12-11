@@ -146,6 +146,11 @@ export async function addSubscriber(
   });
 
   const saved = await saveSubscribers(subs);
+  if (saved) {
+    // Copia en Brevo (sin bloquear el alta si Brevo falla)
+    const { brevoAlta } = await import("./brevo-sync");
+    await brevoAlta(email, nombre);
+  }
   return { ok: saved, already: false };
 }
 

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { getSubscribers, markEmailSent, canSendEmail } from "@/lib/subscribers";
 import { EMAIL_TEMPLATES } from "@/lib/email-templates";
+import { sincronizarBrevo, type ResultadoSync } from "@/lib/brevo-sync";
 
 export const runtime = "nodejs";
 
@@ -46,12 +47,20 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Gmail credentials not configured" }, { status: 500 });
   }
 
-  const subs = await getSubscribers();
+  // Igualar la lista de la web con Brevo antes de enviar (altas, bajas y pruebas)
+  let brevo: ResultadoSync | { ok: false; motivo: string };
+  try {
+    brevo = await sincronizarBrevo();
+  } catch (e) {
+    brevo = { ok: false, motivo: e instanceof Error ? e.message : "error" };
+  }
+
+  const subs = await getSubscribers(true);
   if (subs === null) {
     return NextResponse.json({ error: "Failed to read subscribers" }, { status: 500 });
   }
   if (subs.length === 0) {
-    return NextResponse.json({ sent: 0, errors: [], message: "No subscribers" });
+    return NextResponse.json({ sent: 0, errors: [], message: "No subscribers", brevo });
   }
 
   const transporter = getTransporter();
@@ -99,5 +108,5 @@ export async function GET(req: NextRequest) {
   }
 
   console.log(`[welcome-cron] Sent: ${totalSent}, Errors: ${errors.length}`);
-  return NextResponse.json({ sent: totalSent, errors });
+  return NextResponse.json({ sent: totalSent, errors, brevo });
 }
