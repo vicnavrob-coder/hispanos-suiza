@@ -9,7 +9,6 @@ export const metadata: Metadata = buildMetadata({
   title: "Historias reales — Comunidad de hispanohablantes en Suiza",
   description: "Historias reales de españoles y latinoamericanos que viven en Suiza. Comparte tu experiencia y lee lo que otros han vivido.",
   path: "/historias-reales",
-  ogImage: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=85&auto=format&fit=crop",
   keywords: [
     "historias reales suiza", "experiencias españoles suiza", "vivir en suiza testimonios",
     "comunidad hispana suiza", "expatriados suiza experiencias",

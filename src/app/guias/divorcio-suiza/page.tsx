@@ -12,7 +12,6 @@ export const metadata: Metadata = buildMetadata({
     "Guía completa del divorcio en Suiza: proceso civil, custodia, pensiones, segundo pilar y qué pasa con tu permiso de residencia. En español, con datos reales.",
   path: "/guias/divorcio-suiza",
   ogType: "article",
-  ogImage: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&q=85&auto=format&fit=crop",
   keywords: [
     "divorcio suiza español",
     "separación suiza trámites",

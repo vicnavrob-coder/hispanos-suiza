@@ -7,7 +7,6 @@ export const metadata: Metadata = buildMetadata({
   title: "Herramientas gratuitas para vivir en Suiza — Calculadoras y comparadores",
   description: "8 herramientas para hispanohablantes en Suiza: revisor de nóminas, generador CV profesional con foto, salario neto, comparador de salarios, seguros médicos, comparador de ciudades, permisos y más.",
   path: "/herramientas",
-  ogImage: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=85&auto=format&fit=crop",
   keywords: [
     // General
     "herramientas suiza", "calculadora suiza gratis", "calculadora salario suiza",

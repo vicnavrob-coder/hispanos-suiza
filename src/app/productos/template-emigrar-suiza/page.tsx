@@ -196,7 +196,7 @@ export default function TemplateEmigrarPage() {
     currency: "CHF",
     url: "https://hispanosensuiza.ch/productos/template-emigrar-suiza",
     sku: "TEMPLATE-EMIGRAR-SUIZA-V1",
-    image: "https://hispanosensuiza.ch/og-template.jpg",
+    image: "https://hispanosensuiza.ch/productos/plantilla-portada.jpg",
     offers: {
       availability: "https://schema.org/InStock",
       priceValidUntil: "2027-12-31",

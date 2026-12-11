@@ -50,9 +50,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     publishedTime: post.fecha,
     modifiedTime: post.fechaModificada ?? post.fecha,
     keywords: post.palabrasClave,
-    ogImage: post.imagen?.startsWith("/images/")
-      ? `${BASE_URL}${post.imagen}`
-      : post.imagen ?? undefined,
+    // Vista previa: la imagen generada con el título (opengraph-image.tsx); las fotos de stock no correspondían al tema
+    ogImage: "propia",
     noIndex: post.noIndex,
   });
 }

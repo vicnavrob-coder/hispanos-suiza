@@ -8,8 +8,6 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Guía completa para trabajar en estaciones de esquí suizas: salarios, puestos, permisos y qué estaciones tienen más hispanohablantes. Actualizada 2026.",
   path: "/trabajo/esqui-suiza",
-  ogImage:
-    "https://images.unsplash.com/photo-1547483238-f400e65ccd56?w=1200&q=85&auto=format&fit=crop",
   keywords: [
     "trabajo estacion esqui suiza",
     "trabajar en suiza ski",

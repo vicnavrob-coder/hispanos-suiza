@@ -6,7 +6,6 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Sube tu contrato, tus nóminas (Lohnabrechnung) y los ingresos del banco: comprobamos si te han pagado bien, qué te llega solo y qué puedes reclamar. Revisión rápida gratis; informe completo y carta de reclamación en alemán por 49 CHF.",
   path: "/herramientas/revisor-nominas",
-  ogImage: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=85&auto=format&fit=crop",
   keywords: [
     "revisar nómina suiza",
     "lohnabrechnung prüfen",

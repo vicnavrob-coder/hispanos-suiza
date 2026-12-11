@@ -6,7 +6,6 @@ export const metadata: Metadata = buildMetadata({
   title: "Sobre nosotros — Hispanohablantes que viven en Suiza",
   description: "HispanosEnSuiza es un proyecto creado por hispanohablantes que viven en Suiza. Información real, verificada y en español sobre cómo vivir, trabajar y prosperar en Suiza.",
   path: "/sobre-nosotros",
-  ogImage: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=85&auto=format&fit=crop",
   keywords: [
     "hispanohablantes suiza", "comunidad hispana suiza", "guía española suiza",
     "hispanosensuiza proyecto", "información vivir suiza español",

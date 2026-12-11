@@ -35,7 +35,9 @@ export interface SeoOptions {
 
 export function buildMetadata(opts: SeoOptions): Metadata {
   const url = `${BASE_URL}${opts.path}`;
-  const image = opts.ogImage ?? DEFAULT_OG_IMAGE;
+  // Sin ogImage explícita: la imagen generada de la portada (/opengraph-image).
+  // Las rutas con su propio opengraph-image.tsx lo indican con ogImage: "propia" y no se fija ninguna.
+  const image = opts.ogImage === "propia" ? undefined : (opts.ogImage ?? DEFAULT_OG_IMAGE);
 
   return {
     title: opts.title,
@@ -61,7 +63,7 @@ export function buildMetadata(opts: SeoOptions): Metadata {
       alternateLocale: ["es_MX", "es_AR", "es_CO"],
       siteName: SITE_NAME,
       url,
-      images: [{ url: image, width: 1200, height: 630, alt: opts.title }],
+      ...(image ? { images: [{ url: image, width: 1200, height: 630, alt: opts.title }] } : {}),
       ...(opts.publishedTime ? { publishedTime: opts.publishedTime } : {}),
       ...(opts.modifiedTime ? { modifiedTime: opts.modifiedTime } : {}),
     },
@@ -70,7 +72,7 @@ export function buildMetadata(opts: SeoOptions): Metadata {
       site: TWITTER_HANDLE,
       title: opts.title,
       description: opts.description,
-      images: [image],
+      ...(image ? { images: [image] } : {}),
     },
     robots: opts.noIndex
       ? { index: false, follow: false }

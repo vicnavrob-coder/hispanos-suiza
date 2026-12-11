@@ -6,6 +6,7 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Compara ciudades suizas: coste de vida, alquiler, transporte, salarios e impuestos. Encuentra la mejor ciudad para vivir en Suiza según tu situación.",
   path: "/herramientas/comparador-ciudades",
+  ogImage: "propia",
   keywords: [
     "comparador ciudades suiza",
     "coste de vida suiza",

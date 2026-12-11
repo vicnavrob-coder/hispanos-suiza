@@ -5,6 +5,7 @@ export const metadata: Metadata = buildMetadata({
   title: "Calculadora permiso de trabajo Suiza 2026 — L, B, C o G",
   description: "Descubre qué permiso de trabajo te corresponde en Suiza según tu nacionalidad y tipo de contrato. Guía para españoles, latinoamericanos y ciudadanos UE.",
   path: "/herramientas/permiso-trabajo",
+  ogImage: "propia",
   keywords: [
     "permiso trabajo suiza", "calculadora permiso suiza", "permiso b suiza", "permiso l suiza",
     "permiso g suiza", "que permiso necesito suiza", "permiso trabajo español suiza",

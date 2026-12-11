@@ -7,7 +7,6 @@ export const metadata: Metadata = buildMetadata({
   // Description optimizada para CTR (máx 155 chars, con CTA implícito)
   description: '🎄 Descubre +50 eventos en Suiza: Street Parade, Fasnacht Basel, Montreux Jazz, mercados navideños. ✅ Filtros avanzados, fechas actualizadas, TODO en español. ¡Encuentra tu próximo evento!',
   path: '/eventos',
-  ogImage: `${BASE_URL}/og-eventos.png`,
   keywords: [
     // === TIER 1: Alto volumen, intención clara ===
     'eventos suiza', 'eventos en suiza', 'que hacer en suiza',

@@ -58,6 +58,7 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
       >
         <div
           style={{
+            display: "flex",
             background: accentColor,
             color: "white",
             fontSize: 14,
@@ -69,7 +70,7 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
             textTransform: "uppercase",
           }}
         >
-          {cat?.icono} {cat?.label ?? post.categoria}
+          {cat?.label ?? post.categoria}
         </div>
         <span style={{ color: "#6B7280", fontSize: 14, fontFamily: "system-ui, sans-serif" }}>
           {post.tiempoLectura} min de lectura
@@ -85,6 +86,7 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
           lineHeight: 1.2,
           marginBottom: 24,
           flex: 1,
+          display: "flex",
         }}
       >
         {post.titulo}
@@ -98,13 +100,12 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
           fontFamily: "system-ui, sans-serif",
           lineHeight: 1.5,
           marginBottom: 40,
-          display: "-webkit-box",
-          WebkitLineClamp: 2,
-          WebkitBoxOrient: "vertical",
+          display: "flex",
           overflow: "hidden",
+          maxHeight: 64,
         }}
       >
-        {post.descripcion}
+        {post.descripcion.length > 150 ? post.descripcion.slice(0, 147) + "…" : post.descripcion}
       </div>
 
       {/* Footer */}
@@ -128,11 +129,13 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
               alignItems: "center",
               justifyContent: "center",
               fontSize: 20,
+              position: "relative",
             }}
           >
-            🇨🇭
+            <div style={{ position: "absolute", left: 17, top: 9, width: 6, height: 22, background: "white" }} />
+            <div style={{ position: "absolute", left: 9, top: 17, width: 22, height: 6, background: "white" }} />
           </div>
-          <div>
+          <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ color: "white", fontWeight: 700, fontSize: 18, fontFamily: "system-ui, sans-serif" }}>
               HispanosEnSuiza
             </div>

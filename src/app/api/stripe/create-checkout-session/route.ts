@@ -6,7 +6,7 @@ const PRODUCTS = {
   "template-emigrar-suiza": {
     name: "Template Notion: Checklist Completa Emigrar a Suiza",
     description: "Sistema completo con 50 pasos, 7 guías profesionales, tracker de gastos y 50+ contactos verificados",
-    image: "https://hispanosensuiza.ch/og-template.jpg",
+    image: "https://hispanosensuiza.ch/productos/plantilla-portada.jpg",
     price: 1900, // CHF 19.00 en centavos
     successUrl: "/productos/template-emigrar-suiza/compra-exitosa",
     cancelUrl: "/productos/template-emigrar-suiza",

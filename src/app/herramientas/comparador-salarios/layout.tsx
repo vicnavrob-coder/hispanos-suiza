@@ -5,6 +5,7 @@ export const metadata: Metadata = buildMetadata({
   title: "Comparador de salarios por profesión en Suiza 2026 — Cuánto se gana",
   description: "Compara salarios por sector y experiencia en Zúrich, Ginebra, Berna, Basilea, Lausana y Lugano. IT, sanidad, construcción, hostelería y más.",
   path: "/herramientas/comparador-salarios",
+  ogImage: "propia",
   keywords: [
     "salario suiza por profesion",
     "cuanto gana un informatico suiza",

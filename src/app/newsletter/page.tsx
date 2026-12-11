@@ -10,7 +10,6 @@ export const metadata: Metadata = {
     title: "Newsletter Semanal Gratis - HispanosEnSuiza",
     description:
       "Top 3 empleos + historias reales + guías prácticas. Cada jueves en tu email. Gratis.",
-    images: ["/og-newsletter.jpg"],
   },
 };
 

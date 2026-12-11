@@ -43,19 +43,19 @@ export default async function OgImage({ params }: { params: Promise<{ ciudad: st
       {/* Badge */}
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 32 }}>
         <div style={{
-          background: "#C8102E", color: "white", fontSize: 13, fontFamily: "system-ui, sans-serif",
+          display: "flex", background: "#C8102E", color: "white", fontSize: 13, fontFamily: "system-ui, sans-serif",
           fontWeight: 700, padding: "6px 16px", borderRadius: 999, letterSpacing: "0.08em", textTransform: "uppercase",
         }}>
-          🏙️ Guía de ciudad
+          Guía de ciudad
         </div>
-        <span style={{ color: "#6B7280", fontSize: 14, fontFamily: "system-ui, sans-serif" }}>
-          {c.idioma} · {COSTE_LABEL[c.costeVida]}
+        <span style={{ display: "flex", color: "#6B7280", fontSize: 14, fontFamily: "system-ui, sans-serif" }}>
+          {`${c.idioma} · ${COSTE_LABEL[c.costeVida]}`}
         </span>
       </div>
 
       {/* Title */}
       <div style={{ color: "white", fontSize: 58, fontWeight: 900, lineHeight: 1.15, marginBottom: 16 }}>
-        Vivir en {c.nombre}
+        {`Vivir en ${c.nombre}`}
       </div>
       <div style={{ color: "#C8102E", fontSize: 28, fontWeight: 700, fontFamily: "system-ui, sans-serif", marginBottom: 32 }}>
         Guía completa para hispanohablantes
@@ -90,9 +90,12 @@ export default async function OgImage({ params }: { params: Promise<{ ciudad: st
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <div style={{
             width: 40, height: 40, borderRadius: "50%", background: "#C8102E",
-            display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20,
-          }}>🇨🇭</div>
-          <div>
+            display: "flex", alignItems: "center", justifyContent: "center", position: "relative",
+          }}>
+            <div style={{ position: "absolute", left: 17, top: 9, width: 6, height: 22, background: "white" }} />
+            <div style={{ position: "absolute", left: 9, top: 17, width: 22, height: 6, background: "white" }} />
+          </div>
+          <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ color: "white", fontWeight: 700, fontSize: 18, fontFamily: "system-ui, sans-serif" }}>HispanosEnSuiza</div>
             <div style={{ color: "#6B7280", fontSize: 13, fontFamily: "system-ui, sans-serif" }}>hispanosensuiza.ch</div>
           </div>

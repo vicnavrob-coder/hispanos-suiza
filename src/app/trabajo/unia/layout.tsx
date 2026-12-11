@@ -6,8 +6,6 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Guía completa UNIA, el principal sindicato de Suiza. Solicita cita gratuita con asesor, conoce precios (~1% salario), derechos laborales, CCT y cómo afiliarte desde España o Latinoamérica.",
   path: "/trabajo/unia",
-  ogImage:
-    "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&q=85&auto=format&fit=crop",
   keywords: [
     "unia suiza",
     "sindicato suiza",

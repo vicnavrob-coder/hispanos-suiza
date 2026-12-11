@@ -7,7 +7,6 @@ export const metadata: Metadata = buildMetadata({
   title: "Asesor de seguros en español en Suiza | Consulta gratuita con José",
   description: "Habla con José, asesor español experto en seguros médicos suizos. Videollamada gratuita de 45 minutos donde te explica todo, resuelve tus dudas y puedes contratar tu seguro LAMal/KVG.",
   path: "/seguros/asesoria",
-  ogImage: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1200&q=85&auto=format&fit=crop",
   keywords: [
     "asesor seguros suiza español",
     "consulta seguro medico suiza",

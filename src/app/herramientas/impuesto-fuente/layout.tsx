@@ -6,8 +6,7 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Calcula el Quellensteuer (impuesto a la fuente) según tu cantón, estado civil, número de hijos y salario bruto. Herramienta gratuita para extranjeros sin permiso C en Suiza.",
   path: "/herramientas/impuesto-fuente",
-  ogImage:
-    "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=85&auto=format&fit=crop",
+  ogImage: "propia",
   keywords: [
     "impuesto a la fuente suiza",
     "quellensteuer calculadora",

@@ -7,7 +7,6 @@ export const metadata: Metadata = buildMetadata({
   title: "Itinerarios en Suiza — Rutas y planes curados para hispanohablantes",
   description: "Itinerarios completos para visitar Suiza: fin de semana en Berna, semana en los Alpes, viaje en familia, ruta del esquí y mucho más. Guías en español.",
   path: "/planes/itinerarios",
-  ogImage: "https://images.unsplash.com/photo-1573108724029-4c46571d6490?w=1200&q=85&auto=format&fit=crop",
   keywords: ["itinerarios suiza", "ruta suiza español", "qué ver suiza semana", "viaje suiza familia", "suiza 7 días", "qué ver suiza", "visitar suiza primera vez"],
 });
 

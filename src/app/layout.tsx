@@ -73,7 +73,6 @@ export const metadata: Metadata = {
     alternateLocale: ["es_MX", "es_AR", "es_CO"],
     siteName: SITE_NAME,
     url: BASE_URL,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: SITE_NAME }],
   },
   twitter: {
     card: "summary_large_image",
