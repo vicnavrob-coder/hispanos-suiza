@@ -306,8 +306,8 @@ def recoger_tiktok(usuario=TIKTOK_USUARIO):
 
 # ─── YouTube (página pública + feed RSS, sin necesidad de permisos) ───────────
 
-YT_CANAL = "UCeImY_6is5XFAL3L6FeOUfQ"
-YT_USUARIO = "HispanosEnSuiza"
+YT_CANAL = "UCcOWIP__fmqrPmoXMiiEF8Q"
+YT_USUARIO = "hispanosensuizach"
 
 
 def recoger_youtube():
