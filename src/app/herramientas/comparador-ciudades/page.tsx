@@ -241,7 +241,7 @@ export default function ComparadorCiudadesPage() {
             <div className="space-y-2.5">
               <div>
                 <div className="text-xs text-[#9CA3AF] mb-0.5">Coste mensual est.</div>
-                <div className="text-3xl font-black" style={{ color: A.color, fontFamily: "var(--font-playfair), Georgia, serif" }}>
+                <div className="text-2xl sm:text-3xl font-black" style={{ color: A.color, fontFamily: "var(--font-playfair), Georgia, serif" }}>
                   {fmt(totalA)}
                 </div>
               </div>
@@ -286,7 +286,7 @@ export default function ComparadorCiudadesPage() {
             <div className="space-y-2.5">
               <div>
                 <div className="text-xs text-[#9CA3AF] mb-0.5">Coste mensual est.</div>
-                <div className="text-3xl font-black" style={{ color: B.color, fontFamily: "var(--font-playfair), Georgia, serif" }}>
+                <div className="text-2xl sm:text-3xl font-black" style={{ color: B.color, fontFamily: "var(--font-playfair), Georgia, serif" }}>
                   {fmt(totalB)}
                 </div>
               </div>
@@ -393,12 +393,12 @@ export default function ComparadorCiudadesPage() {
 
       {/* ── tabla comparativa (duel layout) ── */}
       <div className="bg-white rounded-2xl overflow-hidden mb-6" style={{ border: "1px solid #E8E5E0" }}>
-        <div className="overflow-x-auto">
-        <div className="min-w-[420px]">
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center px-5 py-3 text-xs font-bold uppercase tracking-wider"
+        <div>
+        <div>
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-5 py-3 text-xs font-bold uppercase tracking-wider"
           style={{ background: "#F8F6F3", borderBottom: "1px solid #E8E5E0" }}>
           <span style={{ color: A.color }}>{A.emoji} {A.nombre}</span>
-          <span className="text-center text-[#9CA3AF] px-4">Concepto</span>
+          <span className="text-center text-[#9CA3AF] px-2 sm:px-4">Concepto</span>
           <span className="text-right" style={{ color: B.color }}>{B.emoji} {B.nombre}</span>
         </div>
 
@@ -411,11 +411,11 @@ export default function ComparadorCiudadesPage() {
             const isDec = key === "cafe";
             return (
               <div key={key}
-                className="grid grid-cols-[1fr_auto_1fr] items-center px-5 py-3.5 hover:bg-[#FAFAF9] transition-colors">
+                className="grid grid-cols-[1fr_auto_1fr] items-center gap-1 px-3 sm:px-5 py-3.5 hover:bg-[#FAFAF9] transition-colors">
                 {/* A */}
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1 sm:gap-2">
                   <span
-                    className="text-base font-black tabular-nums"
+                    className="text-sm sm:text-base font-black tabular-nums whitespace-nowrap"
                     style={{ color: aWins ? "#15803d" : "#0A0A0A", fontFamily: "var(--font-playfair), Georgia, serif" }}
                   >
                     {isDec ? fmtDec(vA) : fmt(vA)}
@@ -426,18 +426,18 @@ export default function ComparadorCiudadesPage() {
                   )}
                 </div>
                 {/* center label */}
-                <div className="text-center px-3">
+                <div className="text-center px-1 sm:px-3 max-w-[110px] sm:max-w-none">
                   <div className="text-sm">{icon}</div>
-                  <div className="text-xs text-[#9CA3AF] whitespace-nowrap">{label}</div>
+                  <div className="text-[11px] sm:text-xs leading-tight text-[#9CA3AF] sm:whitespace-nowrap">{label}</div>
                 </div>
                 {/* B */}
-                <div className="flex items-center gap-2 justify-end">
+                <div className="flex items-center gap-1 sm:gap-2 justify-end">
                   {bWins && (
                     <span className="text-xs font-bold px-1.5 py-0.5 rounded-full text-white"
                       style={{ background: "#15803d" }}>✓</span>
                   )}
                   <span
-                    className="text-base font-black tabular-nums"
+                    className="text-sm sm:text-base font-black tabular-nums whitespace-nowrap"
                     style={{ color: bWins ? "#15803d" : "#0A0A0A", fontFamily: "var(--font-playfair), Georgia, serif" }}
                   >
                     {isDec ? fmtDec(vB) : fmt(vB)}
@@ -450,20 +450,20 @@ export default function ComparadorCiudadesPage() {
 
         {/* total row */}
         <div className="grid grid-cols-2 gap-px" style={{ borderTop: "2px solid #E8E5E0" }}>
-          <div className="p-5 text-center" style={{ background: A.colorLight }}>
+          <div className="p-3 sm:p-5 text-center" style={{ background: A.colorLight }}>
             <div className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: A.color }}>
               Total {A.nombre}
             </div>
-            <div className="text-3xl font-black" style={{ color: A.color, fontFamily: "var(--font-playfair), Georgia, serif" }}>
+            <div className="text-2xl sm:text-3xl font-black" style={{ color: A.color, fontFamily: "var(--font-playfair), Georgia, serif" }}>
               {fmt(totalA)}
             </div>
             <div className="text-xs text-[#9CA3AF] mt-1">al mes</div>
           </div>
-          <div className="p-5 text-center" style={{ background: B.colorLight }}>
+          <div className="p-3 sm:p-5 text-center" style={{ background: B.colorLight }}>
             <div className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: B.color }}>
               Total {B.nombre}
             </div>
-            <div className="text-3xl font-black" style={{ color: B.color, fontFamily: "var(--font-playfair), Georgia, serif" }}>
+            <div className="text-2xl sm:text-3xl font-black" style={{ color: B.color, fontFamily: "var(--font-playfair), Georgia, serif" }}>
               {fmt(totalB)}
             </div>
             <div className="text-xs text-[#9CA3AF] mt-1">al mes</div>
@@ -571,7 +571,7 @@ export default function ComparadorCiudadesPage() {
                 <div className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: A.color }}>
                   {A.emoji} {A.nombre}
                 </div>
-                <div className="text-3xl font-black" style={{ color: A.color, fontFamily: "var(--font-playfair), Georgia, serif" }}>
+                <div className="text-2xl sm:text-3xl font-black" style={{ color: A.color, fontFamily: "var(--font-playfair), Georgia, serif" }}>
                   {fmt(sal)}
                 </div>
                 <div className="text-xs text-[#9CA3AF] mt-1">bruto/mes</div>
@@ -589,7 +589,7 @@ export default function ComparadorCiudadesPage() {
                 <div className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: B.color }}>
                   {B.emoji} {B.nombre}
                 </div>
-                <div className="text-3xl font-black" style={{ color: B.color, fontFamily: "var(--font-playfair), Georgia, serif" }}>
+                <div className="text-2xl sm:text-3xl font-black" style={{ color: B.color, fontFamily: "var(--font-playfair), Georgia, serif" }}>
                   {fmt(salarioEquiv(A, B, sal))}
                 </div>
                 <div className="text-xs text-[#9CA3AF] mt-1">bruto/mes necesario</div>

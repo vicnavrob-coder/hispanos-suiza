@@ -191,11 +191,11 @@ export default function TrabajoPage() {
                 >
                   {paso.done ? "✓" : paso.n}
                 </div>
-                <span className={`text-sm font-medium whitespace-nowrap ${paso.done ? "text-gray-800" : "text-gray-400"}`}>
+                <span className={`text-xs sm:text-sm font-medium whitespace-nowrap ${paso.done ? "text-gray-800" : "text-gray-400"}`}>
                   {paso.label}
                 </span>
               </div>
-              {i < 2 && <div className="w-8 md:w-12 h-px bg-gray-200 mx-2 flex-shrink-0" />}
+              {i < 2 && <div className="w-4 sm:w-8 md:w-12 h-px bg-gray-200 mx-1.5 sm:mx-2 flex-shrink-0" />}
             </div>
           ))}
         </div>

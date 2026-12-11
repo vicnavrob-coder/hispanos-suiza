@@ -492,8 +492,8 @@ export default function EventosCliente({ iniciales }: { iniciales: Evento[] }) {
               fontSize: '1rem'
             }}
           >
-            Contacta con nosotros para aparecer en nuestro calendario de eventos y llegar a
-            miles de hispanohablantes en Suiza
+            Contacta con nosotros para aparecer en nuestro calendario de eventos y llegar a la
+            comunidad hispanohablante en Suiza
           </p>
 
           <a

@@ -80,9 +80,9 @@ function Desglose({ titulo, datos }: { titulo: string; datos: Record<string, num
   const total = datos.total ?? partes.reduce((s, [, v]) => s + v, 0);
   return (
     <div className="bg-white border border-gray-100 rounded-xl p-5">
-      <div className="flex items-baseline justify-between mb-4">
+      <div className="flex items-baseline justify-between gap-3 mb-4">
         <h3 className="font-bold">{titulo}</h3>
-        <div className="text-xl font-bold" style={{ color: "var(--rojo)" }}>{fmt(total)} CHF<span className="text-xs text-gray-400 font-normal">/mes</span></div>
+        <div className="text-xl font-bold whitespace-nowrap" style={{ color: "var(--rojo)" }}>{fmt(total)} CHF<span className="text-xs text-gray-400 font-normal">/mes</span></div>
       </div>
       <ul className="space-y-2.5">
         {partes.map(([k, v]) => (
@@ -261,8 +261,13 @@ export default async function CiudadPage({ params }: Props) {
                         ["Piso de 4,5 habitaciones", d.alquiler["4.5hab"]],
                       ].filter(([, v]) => v).map(([k, v]) => (
                         <tr key={k} className="border-b border-gray-50 last:border-0">
-                          <td className="p-3 text-gray-600">{k}</td>
-                          <td className="p-3 font-semibold text-right">{v}</td>
+                          <td className="p-3 align-top">
+                            <div className="flex items-baseline justify-between gap-3">
+                              <span className="text-gray-600">{k}</span>
+                              <span className="font-semibold text-right whitespace-nowrap">{corto(v) ?? v}</span>
+                            </div>
+                            {corto(v) && corto(v) !== v && <p className="text-xs text-gray-500 mt-1 leading-relaxed">{v}</p>}
+                          </td>
                         </tr>
                       ))}
                     </tbody>

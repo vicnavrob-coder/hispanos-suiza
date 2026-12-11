@@ -224,14 +224,14 @@ export default function CosteVidaPage() {
                   <button
                     key={key}
                     onClick={() => setTipoVivienda(key as TipoVivienda)}
-                    className={`w-full p-3 rounded-lg text-left transition flex justify-between ${
+                    className={`w-full p-3 rounded-lg text-left transition flex justify-between items-center gap-3 ${
                       tipoVivienda === key
                         ? "bg-[#C8102E] text-white"
                         : "bg-gray-50 hover:bg-gray-100"
                     }`}
                   >
                     <span>{label}</span>
-                    <span className="font-semibold">
+                    <span className="font-semibold whitespace-nowrap">
                       CHF {fmt(ciudadData[key as TipoVivienda])}
                     </span>
                   </button>
