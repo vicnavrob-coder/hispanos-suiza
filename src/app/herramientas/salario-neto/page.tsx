@@ -432,13 +432,13 @@ export default function SalarioNetoPage() {
                 </div>
               </Link>
               <Link
-                href="/herramientas/traductor-cv"
+                href="/herramientas/generador-cv"
                 className="bg-white border border-gray-100 rounded-xl p-4 hover:border-red-200 hover:shadow-sm transition-all flex items-center gap-3"
               >
                 <span className="text-2xl">📄</span>
                 <div>
-                  <div className="font-semibold text-gray-800 text-sm">Traductor de CV al alemán</div>
-                  <div className="text-xs text-gray-500">Lebenslauf formato suizo</div>
+                  <div className="font-semibold text-gray-800 text-sm">Generador de CV suizo</div>
+                  <div className="text-xs text-gray-500">Tu CV en formato suizo</div>
                 </div>
               </Link>
               <Link

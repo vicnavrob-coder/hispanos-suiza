@@ -2637,7 +2637,7 @@ Un cordial saludo,<br>
 <ul>
   <li><a href="/herramientas/salario-neto">Calculadora de salario neto</a> — Sabe cuánto te quedará realmente</li>
   <li><a href="/trabajo">Buscador de trabajo en Suiza</a> — 8 portales + 13 ETTs</li>
-  <li><a href="/herramientas/traductor-cv">Traductor de CV al alemán</a> — Adapta tu currículum al formato suizo</li>
+  <li><a href="/herramientas/generador-cv">Generador de CV suizo</a> — Tu currículum en el formato que esperan las empresas suizas</li>
   <li><a href="/blog/cv-suizo-como-adaptar-curriculum-espanol">Cómo adaptar tu CV al formato suizo</a> — Guía completa</li>
 </ul>
     `
@@ -3003,7 +3003,7 @@ Un cordial saludo,<br>
 <h2>Recursos gratuitos relacionados</h2>
 <ul>
   <li><a href="/blog/guia-emigrar-suiza-espanoles-2026">Guía completa para emigrar a Suiza en 2026</a></li>
-  <li><a href="/blog/cuanto-cuesta-vivir-suiza-presupuesto-real">¿Cuánto cuesta realmente vivir en Suiza?</a></li>
+  <li><a href="/blog/costo-vida-suiza-2026-presupuesto-real">¿Cuánto cuesta realmente vivir en Suiza?</a></li>
   <li><a href="/trabajo">Encontrar trabajo en Suiza: guía completa</a></li>
   <li><a href="/vivienda">Buscador de vivienda en Suiza</a></li>
   <li><a href="/herramientas/salario-neto">Calculadora de salario neto suizo</a></li>

@@ -754,13 +754,13 @@ export default function ComparadorCiudadesPage() {
             </div>
           </Link>
           <Link
-            href="/herramientas/traductor-cv"
+            href="/herramientas/generador-cv"
             className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#F8F6F3] transition-colors"
           >
             <span className="text-2xl">📄</span>
             <div>
-              <div className="font-semibold text-sm text-[#0A0A0A]">Traductor de CV al alemán</div>
-              <div className="text-xs text-[#9CA3AF]">Lebenslauf formato suizo</div>
+              <div className="font-semibold text-sm text-[#0A0A0A]">Generador de CV suizo</div>
+              <div className="text-xs text-[#9CA3AF]">Tu CV en formato suizo</div>
             </div>
           </Link>
           <Link

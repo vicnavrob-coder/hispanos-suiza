@@ -56,7 +56,7 @@ const pasos = [
     tiempo: "2-8 semanas",
     herramientas: [
       { nombre: "Buscador de trabajo", url: "/trabajo" },
-      { nombre: "Traductor CV alemán", url: "/herramientas/traductor-cv" }
+      { nombre: "Generador de CV suizo", url: "/herramientas/generador-cv" }
     ]
   },
   {

@@ -19,17 +19,17 @@ const PLANS: Record<string, { priceId: string; mode: "subscription" | "payment";
   "cv-single": {
     priceId: process.env.STRIPE_PRICE_ID_CV_SINGLE || "",
     mode: "payment",
-    successPath: "/herramientas/traductor-cv?payment=success",
+    successPath: "/herramientas/generador-cv",
   },
   "cv-monthly": {
     priceId: process.env.STRIPE_PRICE_ID_CV_MONTHLY || "",
     mode: "subscription",
-    successPath: "/herramientas/traductor-cv?payment=success",
+    successPath: "/herramientas/generador-cv",
   },
   "cv-yearly": {
     priceId: process.env.STRIPE_PRICE_ID_CV_YEARLY || "",
     mode: "subscription",
-    successPath: "/herramientas/traductor-cv?payment=success",
+    successPath: "/herramientas/generador-cv",
   },
 };
 

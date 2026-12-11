@@ -340,13 +340,13 @@ export default function ImpuestoFuentePage() {
             <h3 className="font-semibold text-gray-800 mb-3 text-sm">Otras herramientas útiles</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Link
-                href="/herramientas/traductor-cv"
+                href="/herramientas/generador-cv"
                 className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors"
               >
                 <span className="text-xl">📄</span>
                 <div>
-                  <div className="font-medium text-gray-800 text-sm">Traductor de CV al alemán</div>
-                  <div className="text-xs text-gray-500">Lebenslauf formato suizo</div>
+                  <div className="font-medium text-gray-800 text-sm">Generador de CV suizo</div>
+                  <div className="text-xs text-gray-500">Tu CV en formato suizo</div>
                 </div>
               </Link>
               <Link

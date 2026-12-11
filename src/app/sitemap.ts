@@ -1,5 +1,8 @@
 import { MetadataRoute } from 'next';
-import { allPosts } from '@/lib/posts';
+import { allPosts, categorias as categoriasBlog } from '@/lib/posts';
+import { ciudades as listaCiudades } from '@/lib/ciudades';
+import { paises as listaPaises } from '@/lib/latinoamericanos';
+import { cantones as listaCantones } from '@/lib/planes';
 
 const BASE_URL = 'https://hispanosensuiza.ch';
 
@@ -390,7 +393,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Ciudades dinámicas
-  const ciudades = ['zurich', 'ginebra', 'basilea', 'berna', 'lucerna', 'lausana', 'lugano', 'winterthur', 'san-galo', 'biel', 'thun'];
+  // Salen de los mismos datos que generan las páginas (antes había listas a mano con páginas que no existen)
+  const ciudades = listaCiudades.map((c) => c.slug);
   const ciudadesPosts: MetadataRoute.Sitemap = ciudades.map((ciudad) => ({
     url: `${BASE_URL}/ciudades/${ciudad}`,
     lastModified: new Date(),
@@ -399,7 +403,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Países latinoamericanos
-  const paises = ['argentina', 'colombia', 'mexico', 'chile', 'peru', 'venezuela', 'ecuador', 'uruguay', 'bolivia', 'paraguay'];
+  const paises = listaPaises.map((p) => p.slug);
   const paisesPosts: MetadataRoute.Sitemap = paises.map((pais) => ({
     url: `${BASE_URL}/latinoamericanos/${pais}`,
     lastModified: new Date(),
@@ -408,7 +412,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Categorías
-  const categorias = ['trabajo', 'vivienda', 'banca', 'seguros', 'impuestos', 'permisos', 'educacion', 'vida-diaria'];
+  const categorias = categoriasBlog.map((c) => c.slug);
   const categoriasPosts: MetadataRoute.Sitemap = categorias.map((cat) => ({
     url: `${BASE_URL}/categorias/${cat}`,
     lastModified: new Date(),
@@ -417,11 +421,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Cantones suizos (SEO local)
-  const cantones = [
-    'zurich', 'ginebra', 'vaud', 'berna', 'argovia', 'san-galo', 'lucerna',
-    'tesino', 'valais', 'friburgo', 'basilea-ciudad', 'basilea-campo',
-    'solothurn', 'turgovia', 'graubunden', 'neuchatel', 'schwyz', 'zug'
-  ];
+  const cantones = listaCantones.map((c) => c.slug);
   const cantonesPosts: MetadataRoute.Sitemap = cantones.map((canton) => ({
     url: `${BASE_URL}/planes/${canton}`,
     lastModified: new Date(),

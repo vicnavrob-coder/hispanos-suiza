@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
       { source: "/tienda/:path*", destination: "/herramientas", permanent: true },
       { source: "/tienda", destination: "/herramientas", permanent: true },
       { source: "/suscripcion", destination: "/planes", permanent: true },
+      // El traductor de CV se sustituyó por el generador (5-nov-2026)
+      { source: "/herramientas/traductor-cv", destination: "/herramientas/generador-cv", permanent: true },
     ];
   },
   images: {
