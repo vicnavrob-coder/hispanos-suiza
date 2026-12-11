@@ -58,6 +58,8 @@ body {
   .text-white h1, .text-white h2, .text-white h3, .text-white h4 { color: inherit; }
   a { color: var(--rojo); text-decoration: none; }
   a:hover { color: var(--rojo-oscuro); }
+  .text-white a:not(:hover) { color: inherit; }
+  .text-white a:hover { color: #fff; }
 }
 
 /* ── Mono utility ── */
