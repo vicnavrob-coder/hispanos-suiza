@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import CreditoFoto from "@/components/CreditoFoto";
 import dynamic from "next/dynamic";
 import { cantones, type TipoActividad, type Temporada, type Dificultad, type Actividad } from "@/lib/planes";
 
@@ -160,7 +161,7 @@ export default function PlanesPage() {
       <div className="relative rounded-3xl overflow-hidden mb-10"
            style={{ background: "linear-gradient(135deg, #0A0A0A 0%, #1a1a2e 50%, #16213e 100%)" }}>
         <div className="absolute inset-0 opacity-20"
-             style={{ backgroundImage: "url(https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=60&auto=format&fit=crop)", backgroundSize: "cover", backgroundPosition: "center" }} />
+             style={{ backgroundImage: "url(/fotos/suiza-vierwaldstaettersee.webp)", backgroundSize: "cover", backgroundPosition: "center" }} />
         <div className="absolute top-0 left-0 right-0 h-1" style={{ background: "linear-gradient(90deg, #C8102E, #FF4D6D)" }} />
         <div className="relative z-10 p-8 md:p-12">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
@@ -353,6 +354,7 @@ export default function PlanesPage() {
               <Link key={c.slug} href={`/planes/${c.slug}`}
                 className="group relative rounded-xl overflow-hidden hover:shadow-md transition-shadow aspect-[4/3]">
                 <Image src={c.imagen} alt={c.nombre} fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
+                <CreditoFoto src={c.imagen} enlace={false} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-2.5 text-white">
                   <div className="font-bold text-xs leading-tight">{c.nombre}</div>
@@ -435,6 +437,7 @@ function MiniCard({ a, esFav, onToggleFav }: { a: ActividadConCanton; esFav: boo
       <Link href={`/planes/${a.cantonSlug}/${a.slug}`}
         className="block relative rounded-xl overflow-hidden aspect-[3/2]">
         <Image src={a.imagen} alt={a.nombre} fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
+        <CreditoFoto src={a.imagen} enlace={false} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
         <div className="absolute bottom-0 left-0 p-2.5 text-white">
           <div className="font-bold text-xs leading-tight">{a.nombre}</div>
@@ -462,6 +465,7 @@ function ActividadCard({ a, esFav, onToggleFav, vista }: {
         <Link href={`/planes/${a.cantonSlug}/${a.slug}`} className="flex gap-3 flex-1 p-3">
           <div className="relative w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
             <Image src={a.imagen} alt={a.nombre} fill className="object-cover" />
+            <CreditoFoto src={a.imagen} enlace={false} />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between gap-2 mb-1">
@@ -501,6 +505,7 @@ function ActividadCard({ a, esFav, onToggleFav, vista }: {
       <Link href={`/planes/${a.cantonSlug}/${a.slug}`} className="block">
         <div className="relative h-44">
           <Image src={a.imagen} alt={a.nombre} fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
+          <CreditoFoto src={a.imagen} enlace={false} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           <div className="absolute top-3 left-3 flex gap-1.5 flex-wrap">
             <span className="text-xs font-semibold bg-black/50 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">

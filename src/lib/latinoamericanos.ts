@@ -132,8 +132,7 @@ Económicamente, incluso los salarios más bajos del mercado suizo superan ampli
         descripcion: "Apostilla de documentos, antecedentes penales para el exterior y registro consular.",
       },
     ],
-    imagen:
-      "https://images.unsplash.com/photo-1622737133809-d95047b9e673?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/pais-colombia.webp",
     keywords: [
       "emigrar a suiza desde colombia",
       "colombianos en suiza",
@@ -272,8 +271,7 @@ El idioma no es tan barrera para los mexicanos que llegan a entornos internacion
         descripcion: "Información sobre apostillado de documentos mexicanos para uso en el extranjero.",
       },
     ],
-    imagen:
-      "https://images.unsplash.com/photo-1518638150340-f706e86654de?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/pais-mexico.webp",
     keywords: [
       "emigrar a suiza desde mexico",
       "mexicanos en suiza",
@@ -412,8 +410,7 @@ Una ventaja que los venezolanos han ido construyendo: la red. La comunidad venez
         descripcion: "Información oficial para renovación de pasaporte venezolano desde el exterior.",
       },
     ],
-    imagen:
-      "https://images.unsplash.com/photo-1564769625905-50e93615e769?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/pais-venezuela.webp",
     keywords: [
       "emigrar a suiza desde venezuela",
       "venezolanos en suiza",
@@ -552,8 +549,7 @@ El cantón de Zug merece mención especial: es el cantón con los impuestos más
         descripcion: "Si tienes abuelos o bisabuelos italianos, infórmate sobre la ciudadanía italiana jure sanguinis.",
       },
     ],
-    imagen:
-      "https://images.unsplash.com/photo-1518638150340-f706e86654de?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/pais-argentina.webp",
     keywords: [
       "emigrar a suiza desde argentina",
       "argentinos en suiza",
@@ -692,8 +688,7 @@ La construcción en Suiza es otro sector con demanda. Los especialistas en acaba
         descripcion: "Trámite de apostilla para documentos peruanos destinados al extranjero.",
       },
     ],
-    imagen:
-      "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/pais-peru.webp",
     keywords: [
       "emigrar a suiza desde peru",
       "peruanos en suiza",
@@ -832,8 +827,7 @@ Una particularidad del mercado suizo que conviene conocer: los sueldos en constr
         descripcion: "Información sobre legalización y apostilla de títulos universitarios ecuatorianos.",
       },
     ],
-    imagen:
-      "https://images.unsplash.com/photo-1593642702909-dec73df255d7?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/pais-ecuador.webp",
     keywords: [
       "emigrar a suiza desde ecuador",
       "ecuatorianos en suiza",

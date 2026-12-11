@@ -1,304 +1,243 @@
 {
-  "eventos": [
-    {
-      "id": "event_ejemplo_001",
-      "titulo": "Mercadillo Navideño de Zürich",
-      "titulo_original": "Zürcher Weihnachtsmarkt",
-      "descripcion": "El mercadillo navideño más grande de interior de Europa. Disfruta de artesanías, comida tradicional y un ambiente festivo único en el corazón de Zürich.",
-      "descripcion_original": "Europas grösster Weihnachtsmarkt im Inneren. Geniessen Sie Handwerk, traditionelles Essen und eine einzigartige festliche Atmosphäre.",
-      "fecha": "2026-12-01",
-      "fecha_texto": "1-24 Diciembre 2026",
-      "ciudad": "Zürich",
-      "canton": "Zürich",
-      "categoria": "christmas",
-      "categoria_nombre": "🎄 Mercadillos Navideños",
-      "idioma_original": "alemán",
-      "link": "https://www.christkindlimarkt.ch",
-      "imagen": "https://images.unsplash.com/photo-1512389098783-66b81f86e199?w=800&q=85&auto=format&fit=crop",
-      "fuente": "MySwitzerland",
-      "fecha_scraping": "2026-11-23T12:00:00",
-      "precio": "Gratis",
-      "ubicacion": {
-        "ciudad": "Zürich",
-        "canton": "Zürich"
-      }
-    },
-    {
-      "id": "event_ejemplo_002",
-      "titulo": "Festival de Jazz de Montreux",
-      "titulo_original": "Montreux Jazz Festival",
-      "descripcion": "Uno de los festivales de jazz más prestigiosos del mundo. Artistas internacionales y conciertos gratuitos junto al lago Lemán en un ambiente mágico.",
-      "descripcion_original": "L'un des festivals de jazz les plus prestigieux au monde. Artistes internationaux et concerts gratuits au bord du Lac Léman.",
-      "fecha": "2027-07-01",
-      "fecha_texto": "1-16 Julio 2027",
-      "ciudad": "Montreux",
-      "canton": "Vaud",
-      "categoria": "music",
-      "categoria_nombre": "🎵 Música y Conciertos",
-      "idioma_original": "francés",
-      "link": "https://www.montreuxjazzfestival.com",
-      "imagen": "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800&q=85&auto=format&fit=crop",
-      "fuente": "MySwitzerland",
-      "fecha_scraping": "2026-11-23T12:00:00",
-      "precio": "Variable (CHF 50-200)",
-      "ubicacion": {
-        "ciudad": "Montreux",
-        "canton": "Vaud"
-      }
-    },
-    {
-      "id": "event_ejemplo_003",
-      "titulo": "Fasnacht de Basilea",
-      "titulo_original": "Basler Fasnacht",
-      "descripcion": "El carnaval más grande de Suiza. Tres días de desfiles coloridos, música en vivo y tradición centenaria. Patrimonio Cultural Inmaterial de la UNESCO.",
-      "descripcion_original": "Der grösste Karneval der Schweiz. Drei Tage Umzüge, Musik und Tradition. UNESCO Immaterielles Kulturerbe.",
-      "fecha": "2027-02-21",
-      "fecha_texto": "21-23 Febrero 2027",
-      "ciudad": "Basilea",
-      "canton": "Basel-Stadt",
-      "categoria": "festival",
-      "categoria_nombre": "🎊 Festivales",
-      "idioma_original": "alemán",
-      "link": "https://www.fasnacht.ch",
-      "imagen": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&q=85&auto=format&fit=crop",
-      "fuente": "MySwitzerland",
-      "fecha_scraping": "2026-11-23T12:00:00",
-      "precio": "Gratis",
-      "ubicacion": {
-        "ciudad": "Basilea",
-        "canton": "Basel-Stadt"
-      }
-    },
-    {
-      "id": "event_ejemplo_004",
-      "titulo": "Fiesta de la Vendimia en Vevey",
-      "titulo_original": "Fête des Vignerons",
-      "descripcion": "Celebración tradicional de la cosecha de uva en la región de Lavaux, Patrimonio Mundial de la UNESCO. Vino, música y cultura suiza.",
-      "descripcion_original": "Célébration traditionnelle de la récolte du raisin dans la région de Lavaux, Patrimoine mondial de l'UNESCO.",
-      "fecha": "2027-09-15",
-      "fecha_texto": "15-17 Septiembre 2027",
-      "ciudad": "Vevey",
-      "canton": "Vaud",
-      "categoria": "wine",
-      "categoria_nombre": "🍷 Vino y Gastronomía",
-      "idioma_original": "francés",
-      "link": "https://www.fetedesvignerons.ch",
-      "imagen": "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=800&q=85&auto=format&fit=crop",
-      "fuente": "MySwitzerland",
-      "fecha_scraping": "2026-11-23T12:00:00",
-      "precio": "CHF 15-30",
-      "ubicacion": {
-        "ciudad": "Vevey",
-        "canton": "Vaud"
-      }
-    },
-    {
-      "id": "event_ejemplo_005",
-      "titulo": "Street Parade Zürich",
-      "titulo_original": "Street Parade Zürich",
-      "descripcion": "El festival de música electrónica más grande de Suiza. Más de un millón de personas celebran en las calles con música techno, house y trance.",
-      "descripcion_original": "Das grösste Techno-Festival der Schweiz. Über eine Million Menschen feiern auf den Strassen mit Techno, House und Trance.",
-      "fecha": "2027-08-14",
-      "fecha_texto": "14 Agosto 2027",
-      "ciudad": "Zürich",
-      "canton": "Zürich",
-      "categoria": "nightlife",
-      "categoria_nombre": "🎉 Vida Nocturna",
-      "idioma_original": "alemán",
-      "link": "https://www.streetparade.com",
-      "imagen": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=85&auto=format&fit=crop",
-      "fuente": "MySwitzerland",
-      "fecha_scraping": "2026-11-23T12:00:00",
-      "precio": "Gratis",
-      "ubicacion": {
-        "ciudad": "Zürich",
-        "canton": "Zürich"
-      }
-    },
-    {
-      "id": "event_ejemplo_006",
-      "titulo": "Festival de las Luces en Lucerna",
-      "titulo_original": "Luzerner Lichtfestival",
-      "descripcion": "Espectáculo de luces y proyecciones artísticas en el casco antiguo de Lucerna. Instalaciones interactivas y performances visuales impresionantes.",
-      "descripcion_original": "Lichtspektakel und Kunstprojektionen in der Altstadt von Luzern. Interaktive Installationen und beeindruckende visuelle Performances.",
-      "fecha": "2027-01-10",
-      "fecha_texto": "10-18 Enero 2027",
-      "ciudad": "Lucerna",
-      "canton": "Luzern",
-      "categoria": "art",
-      "categoria_nombre": "🎨 Arte y Exposiciones",
-      "idioma_original": "alemán",
-      "link": "https://www.lichtfestival.ch",
-      "imagen": "https://images.unsplash.com/photo-1514214246283-d427a95c5d2f?w=800&q=85&auto=format&fit=crop",
-      "fuente": "MySwitzerland",
-      "fecha_scraping": "2026-11-23T12:00:00",
-      "precio": "Gratis",
-      "ubicacion": {
-        "ciudad": "Lucerna",
-        "canton": "Luzern"
-      }
-    },
-    {
-      "id": "event_ejemplo_007",
-      "titulo": "Copa del Mundo de Esquí en St. Moritz",
-      "titulo_original": "FIS Weltcup St. Moritz",
-      "descripcion": "Competición internacional de esquí alpino en una de las estaciones más prestigiosas de los Alpes. Ambiente deportivo único.",
-      "descripcion_original": "Internationaler alpiner Skiwettbewerb in einem der prestigeträchtigsten Skigebiete der Alpen.",
-      "fecha": "2027-01-24",
-      "fecha_texto": "24-25 Enero 2027",
-      "ciudad": "St. Moritz",
-      "canton": "Graubünden",
-      "categoria": "winter",
-      "categoria_nombre": "⛷️ Deportes de Invierno",
-      "idioma_original": "alemán",
-      "link": "https://www.stmoritz-weltcup.ch",
-      "imagen": "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=800&q=85&auto=format&fit=crop",
-      "fuente": "MySwitzerland",
-      "fecha_scraping": "2026-11-23T12:00:00",
-      "precio": "CHF 30-80",
-      "ubicacion": {
-        "ciudad": "St. Moritz",
-        "canton": "Graubünden"
-      }
-    },
-    {
-      "id": "event_ejemplo_008",
-      "titulo": "Festival Internacional de Cine de Locarno",
-      "titulo_original": "Festival Internazionale del Film Locarno",
-      "descripcion": "Uno de los festivales de cine más antiguos del mundo. Proyecciones al aire libre en la Piazza Grande con capacidad para 8.000 personas.",
-      "descripcion_original": "Uno dei festival cinematografici più antichi al mondo. Proiezioni all'aperto in Piazza Grande con capacità per 8.000 persone.",
-      "fecha": "2027-08-04",
-      "fecha_texto": "4-14 Agosto 2027",
-      "ciudad": "Locarno",
-      "canton": "Ticino",
-      "categoria": "culture",
-      "categoria_nombre": "🎭 Cultura y Arte",
-      "idioma_original": "italiano",
-      "link": "https://www.locarnofestival.ch",
-      "imagen": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=85&auto=format&fit=crop",
-      "fuente": "MySwitzerland",
-      "fecha_scraping": "2026-11-23T12:00:00",
-      "precio": "CHF 20-50",
-      "ubicacion": {
-        "ciudad": "Locarno",
-        "canton": "Ticino"
-      }
-    },
-    {
-      "id": "event_ejemplo_009",
-      "titulo": "Fiesta Nacional Suiza en Berna",
-      "titulo_original": "Schweizer Bundesfeier Bern",
-      "descripcion": "Celebración del Día Nacional de Suiza con fuegos artificiales, discursos y actividades familiares en la capital federal.",
-      "descripcion_original": "Feier des Schweizer Nationalfeiertags mit Feuerwerk, Reden und Familienaktivitäten in der Bundeshauptstadt.",
-      "fecha": "2027-08-01",
-      "fecha_texto": "1 Agosto 2027",
-      "ciudad": "Berna",
-      "canton": "Bern",
-      "categoria": "festival",
-      "categoria_nombre": "🎊 Festivales",
-      "idioma_original": "alemán",
-      "link": "https://www.bern.com/bundesfeier",
-      "imagen": "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=800&q=85&auto=format&fit=crop",
-      "fuente": "MySwitzerland",
-      "fecha_scraping": "2026-11-23T12:00:00",
-      "precio": "Gratis",
-      "ubicacion": {
-        "ciudad": "Berna",
-        "canton": "Bern"
-      }
-    },
-    {
-      "id": "event_ejemplo_010",
-      "titulo": "Zurich Tech Summit",
-      "titulo_original": "Zurich Tech Summit",
-      "descripcion": "Conferencia de tecnología e innovación con speakers internacionales. Networking, startups y las últimas tendencias en IA, blockchain y fintech.",
-      "descripcion_original": "Technologie- und Innovationskonferenz mit internationalen Referenten. Networking, Startups und die neuesten Trends in KI, Blockchain und Fintech.",
-      "fecha": "2027-03-20",
-      "fecha_texto": "20-21 Marzo 2027",
-      "ciudad": "Zürich",
-      "canton": "Zürich",
-      "categoria": "tech",
-      "categoria_nombre": "💻 Tecnología e Innovación",
-      "idioma_original": "inglés",
-      "link": "https://www.zurichtechsummit.com",
-      "imagen": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=85&auto=format&fit=crop",
-      "fuente": "MySwitzerland",
-      "fecha_scraping": "2026-11-23T12:00:00",
-      "precio": "CHF 150-400",
-      "ubicacion": {
-        "ciudad": "Zürich",
-        "canton": "Zürich"
-      }
-    },
-    {
-      "id": "event_ejemplo_011",
-      "titulo": "Maratón de Ginebra",
-      "titulo_original": "Geneva Marathon",
-      "descripcion": "Maratón internacional junto al lago Lemán. Recorrido escénico por la ciudad con vistas a los Alpes y el emblemático Jet d'Eau.",
-      "descripcion_original": "Marathon international au bord du Lac Léman. Parcours panoramique à travers la ville avec vue sur les Alpes et le célèbre Jet d'Eau.",
-      "fecha": "2027-05-02",
-      "fecha_texto": "2 Mayo 2027",
-      "ciudad": "Ginebra",
-      "canton": "Genève",
-      "categoria": "sports",
-      "categoria_nombre": "🏃 Deportes",
-      "idioma_original": "francés",
-      "link": "https://www.genevamarathon.org",
-      "imagen": "https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=800&q=85&auto=format&fit=crop",
-      "fuente": "MySwitzerland",
-      "fecha_scraping": "2026-11-23T12:00:00",
-      "precio": "CHF 60-100",
-      "ubicacion": {
-        "ciudad": "Ginebra",
-        "canton": "Genève"
-      }
-    },
-    {
-      "id": "event_ejemplo_012",
-      "titulo": "Zibelemärit - Feria de la Cebolla en Berna",
-      "titulo_original": "Zibelemärit Bern",
-      "descripcion": "Mercado tradicional con más de 500 años de historia. Miles de trenzas de cebollas, comida local y ambiente festivo en el casco antiguo.",
-      "descripcion_original": "Traditioneller Markt mit über 500 Jahren Geschichte. Tausende Zwiebelzöpfe, lokales Essen und festliche Atmosphäre in der Altstadt.",
-      "fecha": "2026-11-23",
-      "fecha_texto": "23 Noviembre 2026",
-      "ciudad": "Berna",
-      "canton": "Bern",
-      "categoria": "food",
-      "categoria_nombre": "🍴 Gastronomía",
-      "idioma_original": "alemán",
-      "link": "https://www.zibelemarit.ch",
-      "imagen": "https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=800&q=85&auto=format&fit=crop",
-      "fuente": "MySwitzerland",
-      "fecha_scraping": "2026-11-23T12:00:00",
-      "precio": "Gratis",
-      "ubicacion": {
-        "ciudad": "Berna",
-        "canton": "Bern"
-      }
-    }
-  ],
-  "total": 12,
-  "fecha_actualizacion": "2026-11-23T13:30:00",
-  "ciudades": [
-    {"nombre": "Zürich", "canton": "Zürich"},
-    {"nombre": "Ginebra", "canton": "Genève"},
-    {"nombre": "Basilea", "canton": "Basel-Stadt"},
-    {"nombre": "Berna", "canton": "Bern"},
-    {"nombre": "Lausana", "canton": "Vaud"},
-    {"nombre": "Lucerna", "canton": "Luzern"},
-    {"nombre": "Lugano", "canton": "Ticino"},
-    {"nombre": "St. Gallen", "canton": "St. Gallen"},
-    {"nombre": "Winterthur", "canton": "Zürich"},
-    {"nombre": "Biel/Bienne", "canton": "Bern"},
-    {"nombre": "Montreux", "canton": "Vaud"},
-    {"nombre": "Vevey", "canton": "Vaud"},
-    {"nombre": "Friburgo", "canton": "Fribourg"},
-    {"nombre": "Neuchâtel", "canton": "Neuchâtel"},
-    {"nombre": "Thun", "canton": "Bern"},
-    {"nombre": "Zug", "canton": "Zug"},
-    {"nombre": "Schaffhausen", "canton": "Schaffhausen"},
-    {"nombre": "Interlaken", "canton": "Bern"},
-    {"nombre": "St. Moritz", "canton": "Graubünden"},
-    {"nombre": "Locarno", "canton": "Ticino"}
-  ]
+ "eventos": [
+  {
+   "id": "evento-01",
+   "titulo": "Mercadillo navideño de la estación de Zúrich",
+   "titulo_original": "Christkindlimarkt im Zürcher Hauptbahnhof",
+   "descripcion": "Uno de los mercadillos de Navidad cubiertos más grandes de Europa, dentro de la estación central, con el árbol de cristales de Swarovski. Ideal para ir después del trabajo.",
+   "descripcion_original": "",
+   "fecha": "2026-11-26",
+   "fecha_texto": "Hasta el 24 de diciembre de 2026",
+   "ciudad": "Zürich",
+   "canton": "Zürich",
+   "categoria": "christmas",
+   "categoria_nombre": "🎄 Mercadillos navideños",
+   "idioma_original": "alemán",
+   "link": "https://www.christkindlimarkt.ch",
+   "imagen": "/fotos/zurich-800.webp",
+   "fuente": "Web oficial del evento",
+   "fecha_scraping": "2026-12-11T00:00:00",
+   "precio": "Entrada gratis",
+   "ubicacion": {
+    "ciudad": "Zürich",
+    "canton": "Zürich"
+   }
+  },
+  {
+   "id": "evento-02",
+   "titulo": "Lilu, festival de luces de Lucerna",
+   "titulo_original": "Lilu Lichtfestival Luzern",
+   "descripcion": "Proyecciones e instalaciones de luz por el casco antiguo y la orilla del lago. Se recorre a pie, de 18:00 a 22:00.",
+   "descripcion_original": "",
+   "fecha": "2027-01-14",
+   "fecha_texto": "14–24 de enero de 2027",
+   "ciudad": "Lucerna",
+   "canton": "Lucerna",
+   "categoria": "culture",
+   "categoria_nombre": "🎨 Cultura",
+   "idioma_original": "alemán",
+   "link": "https://www.luzern.com/de/poi/lilu-lichtfestival-luzern",
+   "imagen": "/fotos/plan-lucerna-800.webp",
+   "fuente": "Web oficial del evento",
+   "fecha_scraping": "2026-12-11T00:00:00",
+   "precio": "Gratis",
+   "ubicacion": {
+    "ciudad": "Lucerna",
+    "canton": "Lucerna"
+   }
+  },
+  {
+   "id": "evento-03",
+   "titulo": "Carnaval de Basilea (Fasnacht)",
+   "titulo_original": "Basler Fasnacht",
+   "descripcion": "El carnaval más grande de Suiza y Patrimonio de la UNESCO. Empieza el lunes a las 4:00 con el Morgestraich, cuando se apagan todas las luces de la ciudad, y dura 72 horas.",
+   "descripcion_original": "",
+   "fecha": "2027-02-15",
+   "fecha_texto": "15–17 de febrero de 2027",
+   "ciudad": "Basilea",
+   "canton": "Basilea-Ciudad",
+   "categoria": "culture",
+   "categoria_nombre": "🎭 Fiestas",
+   "idioma_original": "alemán",
+   "link": "https://www.basel.com/de/basler-fasnacht",
+   "imagen": "/fotos/plan-carnaval-basilea-800.webp",
+   "fuente": "Web oficial del evento",
+   "fecha_scraping": "2026-12-11T00:00:00",
+   "precio": "Gratis",
+   "ubicacion": {
+    "ciudad": "Basilea",
+    "canton": "Basilea-Ciudad"
+   }
+  },
+  {
+   "id": "evento-04",
+   "titulo": "Maratón de Ginebra",
+   "titulo_original": "Generali Genève Marathon",
+   "descripcion": "Maratón, media maratón y carreras populares junto al lago Lemán. Fecha según los calendarios de carreras; confirma en la web oficial.",
+   "descripcion_original": "",
+   "fecha": "2027-05-08",
+   "fecha_texto": "8–9 de mayo de 2027",
+   "ciudad": "Ginebra",
+   "canton": "Ginebra",
+   "categoria": "sports",
+   "categoria_nombre": "🏃 Deporte",
+   "idioma_original": "francés",
+   "link": "https://generaligenevemarathon.com",
+   "imagen": "/fotos/ginebra-800.webp",
+   "fuente": "Web oficial del evento",
+   "fecha_scraping": "2026-12-11T00:00:00",
+   "precio": "Inscripción de pago",
+   "ubicacion": {
+    "ciudad": "Ginebra",
+    "canton": "Ginebra"
+   }
+  },
+  {
+   "id": "evento-05",
+   "titulo": "Montreux Jazz Festival",
+   "titulo_original": "Montreux Jazz Festival",
+   "descripcion": "Dos semanas de conciertos a orillas del lago. Los grandes conciertos son de pago, pero hay escenarios y ambiente gratis por todo el paseo.",
+   "descripcion_original": "",
+   "fecha": "2027-07-02",
+   "fecha_texto": "2–17 de julio de 2027",
+   "ciudad": "Montreux",
+   "canton": "Vaud",
+   "categoria": "music",
+   "categoria_nombre": "🎵 Música",
+   "idioma_original": "francés",
+   "link": "https://www.montreuxjazzfestival.com",
+   "imagen": "/fotos/plan-montreux-riviera-800.webp",
+   "fuente": "Web oficial del evento",
+   "fecha_scraping": "2026-12-11T00:00:00",
+   "precio": "Conciertos de pago y zonas gratis",
+   "ubicacion": {
+    "ciudad": "Montreux",
+    "canton": "Vaud"
+   }
+  },
+  {
+   "id": "evento-06",
+   "titulo": "Fiesta Nacional de Suiza",
+   "titulo_original": "Bundesfeier / Fête nationale",
+   "descripcion": "El 1 de agosto se celebra en todo el país con hogueras, fuegos artificiales y fiestas en cada municipio. En Berna, la capital, hay actos en la ciudad vieja.",
+   "descripcion_original": "",
+   "fecha": "2027-08-01",
+   "fecha_texto": "1 de agosto de 2027",
+   "ciudad": "Berna",
+   "canton": "Berna",
+   "categoria": "culture",
+   "categoria_nombre": "🇨🇭 Fiesta nacional",
+   "idioma_original": "alemán",
+   "link": "https://www.bern.com",
+   "imagen": "/fotos/berna-800.webp",
+   "fuente": "Web oficial del evento",
+   "fecha_scraping": "2026-12-11T00:00:00",
+   "precio": "Gratis",
+   "ubicacion": {
+    "ciudad": "Berna",
+    "canton": "Berna"
+   }
+  },
+  {
+   "id": "evento-07",
+   "titulo": "Festival de Cine de Locarno",
+   "titulo_original": "Locarno Film Festival",
+   "descripcion": "Uno de los festivales de cine más antiguos de Europa, con proyecciones al aire libre en la Piazza Grande. El festival estudiaba adelantar su fecha a julio en 2027: confirma en la web oficial.",
+   "descripcion_original": "",
+   "fecha": "2027-08-04",
+   "fecha_texto": "4–14 de agosto de 2027 (por confirmar)",
+   "ciudad": "Locarno",
+   "canton": "Tesino",
+   "categoria": "culture",
+   "categoria_nombre": "🎬 Cine",
+   "idioma_original": "italiano",
+   "link": "https://www.locarnofestival.ch",
+   "imagen": "/fotos/plan-lago-maggiore-ascona-800.webp",
+   "fuente": "Web oficial del evento",
+   "fecha_scraping": "2026-12-11T00:00:00",
+   "precio": "Entradas de pago",
+   "ubicacion": {
+    "ciudad": "Locarno",
+    "canton": "Tesino"
+   }
+  },
+  {
+   "id": "evento-08",
+   "titulo": "Street Parade de Zúrich",
+   "titulo_original": "Street Parade",
+   "descripcion": "La fiesta de música electrónica al aire libre más grande del mundo, con carrozas alrededor del lago de Zúrich.",
+   "descripcion_original": "",
+   "fecha": "2027-08-14",
+   "fecha_texto": "Sábado 14 de agosto de 2027",
+   "ciudad": "Zürich",
+   "canton": "Zürich",
+   "categoria": "music",
+   "categoria_nombre": "🎵 Música",
+   "idioma_original": "alemán",
+   "link": "https://www.streetparade.com",
+   "imagen": "/fotos/plan-rapperswil-lago-zurich-800.webp",
+   "fuente": "Web oficial del evento",
+   "fecha_scraping": "2026-12-11T00:00:00",
+   "precio": "Gratis",
+   "ubicacion": {
+    "ciudad": "Zürich",
+    "canton": "Zürich"
+   }
+  },
+  {
+   "id": "evento-09",
+   "titulo": "Zibelemärit, feria de la cebolla de Berna",
+   "titulo_original": "Zibelemärit",
+   "descripcion": "El cuarto lunes de noviembre, Berna se llena de puestos de cebollas y ajos trenzados, y de batallas de confeti. Empieza de madrugada.",
+   "descripcion_original": "",
+   "fecha": "2027-11-22",
+   "fecha_texto": "Lunes 22 de noviembre de 2027",
+   "ciudad": "Berna",
+   "canton": "Berna",
+   "categoria": "culture",
+   "categoria_nombre": "🎭 Fiestas",
+   "idioma_original": "alemán",
+   "link": "https://www.bern.com",
+   "imagen": "/fotos/plan-ciudad-berna-historica-800.webp",
+   "fuente": "Web oficial del evento",
+   "fecha_scraping": "2026-12-11T00:00:00",
+   "precio": "Gratis",
+   "ubicacion": {
+    "ciudad": "Berna",
+    "canton": "Berna"
+   }
+  }
+ ],
+ "total": 9,
+ "fecha_actualizacion": "2026-12-11T00:00:00",
+ "ciudades": [
+  {
+   "nombre": "Basilea",
+   "canton": "Basilea-Ciudad"
+  },
+  {
+   "nombre": "Berna",
+   "canton": "Berna"
+  },
+  {
+   "nombre": "Ginebra",
+   "canton": "Ginebra"
+  },
+  {
+   "nombre": "Locarno",
+   "canton": "Tesino"
+  },
+  {
+   "nombre": "Lucerna",
+   "canton": "Lucerna"
+  },
+  {
+   "nombre": "Montreux",
+   "canton": "Vaud"
+  },
+  {
+   "nombre": "Zürich",
+   "canton": "Zürich"
+  }
+ ]
 }

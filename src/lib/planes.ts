@@ -47,7 +47,7 @@ const cantones: Canton[] = [
     nombre: "Valais",
     region: "francesa",
     descripcion: "El cantón más montañoso de Suiza, hogar del Matterhorn y Zermatt. Imprescindible para esquí, senderismo alpino y los mejores vinos suizos.",
-    imagen: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-valais.webp",
     coordenadas: { lat: 46.2313, lng: 7.3597 },
     actividades: [
       {
@@ -89,7 +89,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["verano"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/suiza-zermatt.webp",
         comoLlegar: "Inicio en Zermatt (tren desde Visp/Brig). Final en Saas-Fee (autobús desde Visp).",
         consejos: [
           "Reserva refugios con meses de antelación; se llenan enseguida en julio y agosto.",
@@ -139,7 +139,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["primavera", "verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-gorge-de-baltschieder.webp",
         comoLlegar: "Tren hasta Visp, luego autobús al pueblo de Baltschieder (15 min).",
         consejos: [
           "Lleva calzado de trekking con buena suela antideslizante.",
@@ -190,7 +190,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1474722883778-792e7990302f?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-vinedos-sion.webp",
         comoLlegar: "Tren directo a Sion desde Lausana (1h) o desde Brig (45 min).",
         consejos: [
           "La cosecha es en septiembre/octubre: la época más animada del año.",
@@ -240,7 +240,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["invierno", "verano"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1547234935-80c7145ec969?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-zermatt-esqui-cervino.webp",
         comoLlegar: "Tren Matterhon Gotthard Bahn desde Brig hasta Zermatt (sin coches).",
         consejos: [
           "El forfait Zermatt Peak Pass es el más completo e incluye el Glacier Paradise.",
@@ -266,7 +266,7 @@ const cantones: Canton[] = [
         altitud: "2.872m",
         temporada: ["verano"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-aletsch-glaciar-sendero.webp",
         comoLlegar: "Tren hasta Mörel o Betten, luego telecabina hasta Bettmerhorn. Desde Brig ~30 min.",
         consejos: [
           "El mirador de Bettmerhorn da la vista más impactante del glaciar.",
@@ -292,7 +292,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/suiza-zermatt.webp",
         comoLlegar: "Tren Matterhorn Gotthard Bahn desde Brig o Visp hasta Zermatt. Solo accesible en tren.",
         consejos: [
           "Los únicos vehículos permitidos son eléctricos: el pueblo es silencioso.",
@@ -318,7 +318,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-vinedos-sion.webp",
         comoLlegar: "Tren hasta Saxon desde Sion o Martigny, luego bus hasta Saillon (15 min).",
         consejos: [
           "Las piscinas exteriores están abiertas todo el año incluso con nieve.",
@@ -410,7 +410,7 @@ const cantones: Canton[] = [
         altitud: "1.322m",
         temporada: ["primavera", "verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-harder-kulm-interlaken.webp",
         comoLlegar: "A pie desde la estación de Interlaken Ost (5 min), estación del funicular al lado del puente sobre el Aare.",
         consejos: [
           "Es la mejor vista de Interlaken sin tener que caminar.",
@@ -436,7 +436,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-eiger-trail-grindelwald.webp",
         comoLlegar: "Tren Jungfraubahn desde Grindelwald hasta Eigergletscher (incluido en billete Jungfraujoch o tarifa reducida).",
         consejos: [
           "Inicio en Eigergletscher (2.300m), descenso hacia Grindelwald.",
@@ -460,7 +460,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1516802273409-68526ee1bdd6?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-esqui-grindelwald-wengen.webp",
         comoLlegar: "Tren hasta Grindelwald o Lauterbrunnen, luego telecabinas hasta las pistas.",
         consejos: [
           "La pista Lauberhorn (Wengen) es famosa por el descenso de Copa del Mundo.",
@@ -484,7 +484,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1555993539-1732b0258235?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-ciudad-berna-historica.webp",
         comoLlegar: "Tren directo a Berna desde Zúrich (1h), Ginebra (1h45) o Basilea (55 min).",
         consejos: [
           "El reloj Zytglogge da el espectáculo de los autómatas 4 minutos antes de cada hora.",
@@ -510,7 +510,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-cascadas-trummelbach.webp",
         comoLlegar: "Autobús desde Lauterbrunnen (10 min). Lauterbrunnen en tren desde Interlaken (20 min).",
         consejos: [
           "El ascensor interno te lleva hasta la catarata más alta.",
@@ -536,7 +536,7 @@ const cantones: Canton[] = [
         altitud: "1.963m",
         temporada: ["primavera", "verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-niederhorn-beatenberg.webp",
         comoLlegar: "Barco desde Interlaken hasta Beatenbucht, luego funicular hasta Beatenberg y telecabina al Niederhorn.",
         consejos: [
           "La combinación barco + funicular + telecabina está incluida en el Swiss Travel Pass.",
@@ -559,7 +559,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["primavera", "verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1503249023995-51b0f3778ccf?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-berna-rosen-rosengarten.webp",
         comoLlegar: "Tren a Berna, luego bus línea 10 hasta Rosengarten o 20 min a pie desde la ciudad vieja.",
         consejos: [
           "Las rosas florecen entre mayo y septiembre: la mejor época para visitarlo.",
@@ -586,7 +586,7 @@ const cantones: Canton[] = [
         altitud: "2.350m",
         temporada: ["verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1478827217976-7214a0556393?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-brienz-rothorn-cremallera.webp",
         comoLlegar: "Tren hasta Brienz desde Interlaken (30 min). La estación del tren de vapor está junto a la estación SBB.",
         consejos: [
           "El tren de vapor funciona de mayo a octubre: comprueba fechas exactas.",
@@ -613,7 +613,7 @@ const cantones: Canton[] = [
         altitud: "2.190m",
         temporada: ["primavera", "verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-stockhorn-senderismo.webp",
         comoLlegar: "Tren hasta Erlenbach im Simmental, luego bus hasta la estación del teleférico Stockhorn. Desde Berna ~1h.",
         consejos: [
           "El Hinterstockensee (lago glaciar) en la cresta es un espectáculo único.",
@@ -637,7 +637,7 @@ const cantones: Canton[] = [
     nombre: "Grisones",
     region: "romanche",
     descripcion: "El cantón más grande de Suiza con tres idiomas oficiales, el Parque Nacional Suizo, Davos y los lujosos deportes de invierno de St. Moritz.",
-    imagen: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-grisones.webp",
     coordenadas: { lat: 46.6567, lng: 9.5782 },
     actividades: [
       {
@@ -674,7 +674,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1478827217976-7214a0556393?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-glacier-express.webp",
         comoLlegar: "Sale de Zermatt y llega a St. Moritz, o viceversa. Reserva el asiento online.",
         consejos: [
           "Los asientos del lado derecho (sentido Zermatt→St.Moritz) tienen las mejores vistas.",
@@ -700,7 +700,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-parque-nacional-suizo.webp",
         comoLlegar: "Autobús PostAuto desde Zernez (estación de tren Engadina) hasta las distintas entradas del parque.",
         consejos: [
           "Está completamente prohibido salirse de los senderos marcados.",
@@ -725,7 +725,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-davos-esqui-parsenn.webp",
         comoLlegar: "Tren directo desde Zúrich a Davos (2h15) con el tren panorámico Rätische Bahn.",
         consejos: [
           "El Parsenn tiene la bajada más larga de Suiza (12 km hasta Küblis).",
@@ -749,7 +749,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-via-mala.webp",
         comoLlegar: "Autobús o coche desde Thusis (A13, salida Thusis). A 30 min al sur de Coira.",
         consejos: [
           "Los puentes sobre el precipicio generan vértigo: no apto para acrofóbicos.",
@@ -773,7 +773,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1548247416-ec66f4900b2e?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-laax-esqui-freestyle.webp",
         comoLlegar: "Autobús directo desde Zúrich hasta Flims-Laax (2h) o desde Coira en 45 min.",
         consejos: [
           "El Freestyle.ch contest (febrero) es uno de los eventos de nieve más espectaculares.",
@@ -797,7 +797,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["primavera", "verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-flims-laax-sendero.webp",
         comoLlegar: "Tren hasta Ilanz o Reichenau-Tamins, sendero señalizado a lo largo del Rin Anterior. Desde Coira ~30 min.",
         consejos: [
           "La ruta va de Ilanz hasta Reichenau-Tamins (o viceversa) junto al río.",
@@ -823,7 +823,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1565098772267-60af42b81ef2?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-maloja-pass-ciclismo.webp",
         comoLlegar: "Tren hasta St. Moritz o Maloja. Alquiler de bici en St. Moritz. Regreso en tren desde Chiavenna (cambio en Lugano).",
         consejos: [
           "El tramo italiano hasta Chiavenna es el más espectacular y técnico.",
@@ -870,7 +870,7 @@ const cantones: Canton[] = [
     nombre: "Ticino",
     region: "italiana",
     descripcion: "El cantón italiano de Suiza con lagos como Lugano, Maggiore y Como, palmeras y el sabor mediterráneo de la Confederación.",
-    imagen: "https://images.unsplash.com/photo-1573108724029-4c46571d6490?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-ticino.webp",
     coordenadas: { lat: 46.1984, lng: 8.9554 },
     actividades: [
       {
@@ -885,7 +885,7 @@ const cantones: Canton[] = [
         altitud: "925m",
         temporada: ["primavera", "verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-lugano-lago-monte-bre.webp",
         comoLlegar: "Tren hasta Lugano (2h desde Zúrich, 3h desde Ginebra). Embarcadero junto a la estación del funicular.",
         consejos: [
           "Gandria es un pueblo medieval sin coches accesible solo en barco o a pie.",
@@ -910,7 +910,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-lago-maggiore-ascona.webp",
         comoLlegar: "Tren hasta Locarno, luego bus o barco hasta Ascona (20 min).",
         consejos: [
           "Las Isole di Brissago tienen el único jardín botánico subtropical de Suiza.",
@@ -935,7 +935,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["verano"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-valle-verzasca.webp",
         comoLlegar: "Autobús desde Locarno hasta Lavertezzo (1h). Paradas en varios puntos del valle.",
         consejos: [
           "La piscina natural de Lavertezzo es la más fotografiada del valle.",
@@ -987,7 +987,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-lugano-ciudad-cultura.webp",
         comoLlegar: "Tren hasta Lugano desde Zúrich (2h), Bellinzona (30 min) o Milán (1h15).",
         consejos: [
           "El LAC (Lugano Arte e Cultura) tiene exposiciones temporales de primer nivel.",
@@ -1012,7 +1012,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1573108724029-4c46571d6490?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-morcote-pueblo-lago.webp",
         comoLlegar: "Barco desde Lugano hasta Morcote (45 min) o autobús desde Lugano. La ruta en barco es mucho más bonita.",
         consejos: [
           "La escalinata barroca hacia la iglesia Santa Maria del Sasso vale el esfuerzo.",
@@ -1065,7 +1065,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-gandria-pueblo-barco.webp",
         comoLlegar: "Barco desde el embarcadero de Lugano (15 min). Sale varias veces al día de mayo a octubre.",
         consejos: [
           "El pueblo tiene solo 200 habitantes y cero coches: auténtico y tranquilo.",
@@ -1182,7 +1182,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1530062063719-e2d6fe70d7b8?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-rapperswil-lago-zurich.webp",
         comoLlegar: "S-Bahn desde Zúrich HB hasta Rapperswil (45 min). Regreso en barco (2h).",
         consejos: [
           "El barco de vuelta es panorámico y muy cómodo en verano.",
@@ -1207,7 +1207,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1503249023995-51b0f3778ccf?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-zoo-zurich.webp",
         comoLlegar: "Tram línea 6 desde Zúrich HB hasta parada Zoo (20 min).",
         consejos: [
           "El pabellón Masoala (selva tropical Madagascar) es único en Europa.",
@@ -1258,7 +1258,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1565098772267-60af42b81ef2?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-pfaeffikon-seedamm-ciclismo.webp",
         comoLlegar: "Alquiler de bici en Zúrich HB o en ZüriRollt (sistema de bici gratis en verano). Inicio en cualquier punto del lago.",
         consejos: [
           "La ruta es bien señalizada: sigue los carteles 99 (Veloland Schweiz).",
@@ -1281,7 +1281,7 @@ const cantones: Canton[] = [
     nombre: "Vaud",
     region: "francesa",
     descripcion: "Viñedos Patrimonio de la Humanidad, el lago Lemán y Lausana, el Olympism con el CIO, y las estaciones de esquí de Leysin y Les Diablerets.",
-    imagen: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-vaud.webp",
     coordenadas: { lat: 46.5697, lng: 6.5784 },
     actividades: [
       {
@@ -1295,7 +1295,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-vinedos-lavaux-barco.webp",
         comoLlegar: "Tren hasta Lutry o Grandvaux (15 min desde Lausana). El sendero de los viñedos está señalizado.",
         consejos: [
           "La ruta más bonita va de Rivaz a Cully (5 km, fácil).",
@@ -1321,7 +1321,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-castillo-chillon.webp",
         comoLlegar: "Tren hasta Veytaux-Chillon o barco desde Montreux (10 min). Desde Montreux a pie por el lago (45 min).",
         consejos: [
           "La mazmorra donde estuvo prisionero Bonivard inspiró el poema de Byron.",
@@ -1345,7 +1345,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["invierno", "verano"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1548247416-ec66f4900b2e?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-leysin-esqui-las-diablerets.webp",
         comoLlegar: "Tren + bus desde Lausana hasta Les Diablerets (1h45) o desde Aigle.",
         consejos: [
           "El Peak Walk (puente colgante entre dos cumbres) no tiene coste extra.",
@@ -1369,7 +1369,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1474537341486-989e325e6d32?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-lausana-olimpismo.webp",
         comoLlegar: "Tren hasta Lausana desde Ginebra (45 min) o Zúrich (2h15).",
         consejos: [
           "El metro de Lausana (M2) es el único metro suizo automático sin conductor.",
@@ -1395,7 +1395,7 @@ const cantones: Canton[] = [
         altitud: "2.042m",
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1478827217976-7214a0556393?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-rochers-de-naye.webp",
         comoLlegar: "Tren MOB desde Montreux directo hasta Rochers de Naye (1h). Montreux en tren desde Lausana (25 min).",
         consejos: [
           "En invierno hay trineo y nieve con vistas al Lemán: combinación única.",
@@ -1420,7 +1420,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-montreux-riviera.webp",
         comoLlegar: "Tren hasta Montreux desde Lausana (25 min) o Ginebra (1h). El paseo empieza junto a la estación.",
         consejos: [
           "El Festival de Jazz de Montreux en julio es uno de los más famosos del mundo.",
@@ -1484,7 +1484,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1555993539-1732b0258235?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-vieille-ville-ginebra.webp",
         comoLlegar: "Desde la estación Cornavin, tram línea 12 o 15 min a pie cuesta arriba hasta la colina de la catedral.",
         consejos: [
           "Las torres de la catedral dan la mejor vista panorámica de Ginebra.",
@@ -1509,7 +1509,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-barco-leman-yvoire.webp",
         comoLlegar: "Embarcadero CGN junto al Jet d'Eau (Jardin Anglais) en Ginebra.",
         consejos: [
           "Necesitas pasaporte o DNI para cruzar a Francia.",
@@ -1533,7 +1533,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1774514580599-c3dae376348e?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-museo-arte-historia-ginebra.webp",
         comoLlegar: "Tram línea 12 desde Ginebra Cornavin hasta parada Muséum Rath, luego 5 min a pie.",
         consejos: [
           "La colección permanente es completamente gratuita: uno de los mejores museos gratuitos de Suiza.",
@@ -1560,7 +1560,7 @@ const cantones: Canton[] = [
         altitud: "1.100m",
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-saleve-teleferico.webp",
         comoLlegar: "Tram línea 8 desde Ginebra hasta Veyrier-Douane, luego cruzar la frontera a pie (500m) hasta la base del teleférico.",
         consejos: [
           "Lleva euros: está en territorio francés.",
@@ -1584,7 +1584,7 @@ const cantones: Canton[] = [
     nombre: "Lucerna",
     region: "alemana",
     descripcion: "La ciudad más turística de Suiza con el Puente de la Capilla, el lago de los Cuatro Cantones y acceso al Pilatus y Rigi.",
-    imagen: "https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-lucerna.webp",
     coordenadas: { lat: 47.0502, lng: 8.3093 },
     actividades: [
       {
@@ -1677,7 +1677,7 @@ const cantones: Canton[] = [
         altitud: "3.020m",
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1482784160316-6eb046863ece?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-titlis-engelberg.webp",
         comoLlegar: "Tren desde Lucerna hasta Engelberg (1h), luego telecabinas hasta la cumbre.",
         consejos: [
           "El Rotair (teleférico giratorio 360°) da vuelta completa en 5 min.",
@@ -1767,7 +1767,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1774514580599-c3dae376348e?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-kunstmuseum-basilea.webp",
         comoLlegar: "Tren a Basilea SBB, luego tram línea 2 o 15 min a pie. El museo está junto al Steinenberg.",
         consejos: [
           "El primer domingo del mes la entrada es gratuita.",
@@ -1792,7 +1792,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["verano"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-bano-rin-basilea.webp",
         comoLlegar: "Tram hasta Johanniterbrücke o Mittlere Brücke. El río está a 5 min de cualquier punto del centro.",
         consejos: [
           "El Wickelfisch (bolsa estanca en forma de pez) sirve de flotador y porta-ropa.",
@@ -1817,7 +1817,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-carnaval-basilea.webp",
         comoLlegar: "Tren a Basilea SBB. Empieza a las 4 AM del lunes: el Morgestraich (apagado de luces y salida de cliques).",
         consejos: [
           "Reserva alojamiento con 6 meses de antelación: la ciudad se llena.",
@@ -1843,7 +1843,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1774514580599-c3dae376348e?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-vitra-campus-weil.webp",
         comoLlegar: "Tram línea 8 desde Basilea hasta Vitra (20 min). O bicicleta desde Basilea (6 km).",
         consejos: [
           "La visita guiada (en español disponible) es muy recomendable para entender los edificios.",
@@ -1869,7 +1869,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1503249023995-51b0f3778ccf?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-basilea-zoo-zolli.webp",
         comoLlegar: "Tren a Basilea SBB, luego 10 min a pie o tram hasta la entrada del zoo.",
         consejos: [
           "Es el zoo más céntrico de Suiza: a solo 5 min a pie de la estación.",
@@ -1893,7 +1893,7 @@ const cantones: Canton[] = [
     nombre: "Friburgo",
     region: "francesa",
     descripcion: "La ciudad bilingüe frontera entre Suiza alemana y francesa, con una de las mejores catedrales góticas de Europa y la cuna de la fondue.",
-    imagen: "https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-friburgo.webp",
     coordenadas: { lat: 46.8067, lng: 7.1608 },
     actividades: [
       {
@@ -1907,7 +1907,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1746591948888-7cc1e170c17b?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-catedral-friburgo-fondue.webp",
         comoLlegar: "Tren desde Berna (30 min) o Lausana (1h). A pie desde la estación (15 min).",
         consejos: [
           "Friburgo es ciudad bilingüe: el alemán y el francés conviven en las mismas calles.",
@@ -1932,7 +1932,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-lac-de-la-gruyere.webp",
         comoLlegar: "Tren hasta Broc o Gruyères desde Friburgo (45 min). Autobús local desde la estación.",
         consejos: [
           "La fábrica de queso Gruyère en Pringy tiene visitas con cata incluida.",
@@ -1956,7 +1956,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["primavera", "verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-schwarzsee-lago-prealpes.webp",
         comoLlegar: "Bus desde Friburgo hasta Schwarzsee (1h15). O coche: a 35 km de Friburgo por la ruta Plaffeien.",
         consejos: [
           "El sendero que rodea el lago (6 km, 2h) es fácil y espectacular.",
@@ -1982,7 +1982,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1555993539-1732b0258235?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-morat-murten-ciudad.webp",
         comoLlegar: "Tren desde Friburgo (30 min) o Berna (40 min) hasta Murten. La ciudad medieval está a 5 min de la estación.",
         consejos: [
           "El camino sobre las murallas (totalmente completo) da una vista única de la ciudad y el lago.",
@@ -2006,7 +2006,7 @@ const cantones: Canton[] = [
     nombre: "Neuchâtel",
     region: "francesa",
     descripcion: "Ciudad lacustre con un castillo medieval que domina el lago de Neuchâtel, la segunda ciudad universitaria de la Suiza francesa.",
-    imagen: "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-neuchatel.webp",
     coordenadas: { lat: 46.9931, lng: 6.9294 },
     actividades: [
       {
@@ -2045,7 +2045,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["primavera", "verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-creux-du-van-suiza.webp",
         comoLlegar: "Bus desde Neuchâtel hasta Noiraigue o Môtiers (1h). El sendero sube desde el valle del Areuse.",
         consejos: [
           "La cresta del Creux du Van tiene senderos sin barandilla: cuidado al borde.",
@@ -2069,7 +2069,7 @@ const cantones: Canton[] = [
     nombre: "Jura",
     region: "francesa",
     descripcion: "El cantón más joven de Suiza (1979), con paisajes de mesetas, caballos Franches-Montagnes y rutas de senderismo poco transitadas.",
-    imagen: "https://images.unsplash.com/photo-1490682143684-14369e18dce8?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-jura.webp",
     coordenadas: { lat: 47.3667, lng: 7.3500 },
     actividades: [
       {
@@ -2083,7 +2083,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1490682143684-14369e18dce8?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-franches-montagnes-caballos.webp",
         comoLlegar: "Tren hasta Saignelégier desde Biel/Bienne (1h) o desde La Chaux-de-Fonds (45 min).",
         consejos: [
           "El Marché-Concours en Saignelégier (agosto) es la feria de caballos más famosa de Suiza.",
@@ -2107,7 +2107,7 @@ const cantones: Canton[] = [
     nombre: "Uri",
     region: "alemana",
     descripcion: "El corazón histórico de la Confederación Suiza, con la ruta original de Guillermo Tell, el lago de Uri y el paso del San Gotardo.",
-    imagen: "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-uri.webp",
     coordenadas: { lat: 46.8801, lng: 8.6344 },
     actividades: [
       {
@@ -2121,7 +2121,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-brunnen-lago-uri-ferrocarril.webp",
         comoLlegar: "Tren hasta Flüelen (conexión en Arth-Goldau), barco por el lago de Uri.",
         consejos: [
           "El barco de paletas del lago de los 4 Cantones es uno de los más bonitos de Suiza.",
@@ -2146,7 +2146,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-gotthard-sendero-historico.webp",
         comoLlegar: "Tren hasta Andermatt desde Luzern (1h15) o Zúrich (2h). Final en Airolo con tren de regreso.",
         consejos: [
           "El tramo del paso en sí (día 2) cruza paisajes de alta montaña imponentes.",
@@ -2169,7 +2169,7 @@ const cantones: Canton[] = [
     nombre: "Schwyz",
     region: "alemana",
     descripcion: "El cantón que da nombre a Suiza, con los Mythen y el lago de Lauerz. Aquí se firmó el Pacto Original de la Confederación en 1291.",
-    imagen: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-schwyz.webp",
     coordenadas: { lat: 47.0200, lng: 8.6531 },
     actividades: [
       {
@@ -2185,7 +2185,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-mythen-hike.webp",
         comoLlegar: "Bus desde Schwyz hasta Haggenegg. Schwyz en tren desde Arth-Goldau o Zúrich (1h).",
         consejos: [
           "El último tramo es por roca sólida con cadenas de seguridad.",
@@ -2210,7 +2210,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-brunnen-lago-uri-ferrocarril.webp",
         comoLlegar: "Tren desde Luzern hasta Brunnen (1h) o desde Zúrich (1h15). Embarcadero junto a la estación.",
         consejos: [
           "El paseo lacustre de Brunnen con vistas a las montañas Uri es extraordinario.",
@@ -2234,7 +2234,7 @@ const cantones: Canton[] = [
     nombre: "Zug",
     region: "alemana",
     descripcion: "El cantón más rico de Suiza con el pintoresco lago de Zug y la ciudad medieval. Famoso por su tarta de cereza (Zuger Kirschtorte).",
-    imagen: "https://images.unsplash.com/photo-1665945203723-d823de195bf4?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-zug.webp",
     coordenadas: { lat: 47.1667, lng: 8.5167 },
     actividades: [
       {
@@ -2248,7 +2248,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["primavera", "verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1665945203723-d823de195bf4?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-lago-zug-paseo.webp",
         comoLlegar: "Tren directo desde Zúrich en 25 min. La ciudad está a 5 min de la estación.",
         consejos: [
           "La Zuger Kirschtorte (tarta de cereza con kirsch) es el postre local por excelencia.",
@@ -2297,7 +2297,7 @@ const cantones: Canton[] = [
     nombre: "Glaris",
     region: "alemana",
     descripcion: "El cantón más pequeño de Suiza continental, con la democracia directa más antigua del mundo (Landsgemeinde) y paisajes alpinos vírgenes.",
-    imagen: "https://images.unsplash.com/photo-1482784160316-6eb046863ece?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-glaris.webp",
     coordenadas: { lat: 47.0400, lng: 9.0677 },
     actividades: [
       {
@@ -2311,7 +2311,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["primavera", "verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-klontalersee.webp",
         comoLlegar: "Tren hasta Glarus desde Zúrich (1h15), luego bus hasta el lago o bicicleta (9 km).",
         consejos: [
           "El lago apenas aparece en guías turísticas: tranquilidad garantizada.",
@@ -2338,7 +2338,7 @@ const cantones: Canton[] = [
         altitud: "1.300m",
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-braunwald-autofreiheit.webp",
         comoLlegar: "Tren hasta Linthal desde Zúrich (1h30), luego tren de cremallera hasta Braunwald (12 min).",
         consejos: [
           "Braunwald es completamente sin coches: la tranquilidad es total.",
@@ -2362,7 +2362,7 @@ const cantones: Canton[] = [
     nombre: "Soleura",
     region: "alemana",
     descripcion: "La ciudad del número 11 con la catedral más bella de Suiza y el río Aare. Conocida como la ciudad más barroca del país.",
-    imagen: "https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-soleura.webp",
     coordenadas: { lat: 47.2098, lng: 7.5332 },
     actividades: [
       {
@@ -2376,7 +2376,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1503249023995-51b0f3778ccf?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-catedral-san-ursus-soleura.webp",
         comoLlegar: "Tren desde Berna (35 min) o Basilea (50 min) hasta Solothurn.",
         consejos: [
           "Todo en Soleura viene en grupos de 11: el número tiene significado histórico.",
@@ -2399,7 +2399,7 @@ const cantones: Canton[] = [
     nombre: "Basilea-Campiña",
     region: "alemana",
     descripcion: "El cantón que rodea Basilea-Ciudad con los viñedos del Sundgau, castillos medievales y el pueblo termal de Liestal.",
-    imagen: "https://images.unsplash.com/photo-1503249023995-51b0f3778ccf?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-basilea-campina.webp",
     coordenadas: { lat: 47.4833, lng: 7.7500 },
     actividades: [
       {
@@ -2413,7 +2413,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1555993539-1732b0258235?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-augst-augusta-raurica.webp",
         comoLlegar: "Tren desde Basilea hasta Kaiseraugst (15 min), luego 10 min a pie.",
         consejos: [
           "El anfiteatro romano acoge espectáculos de teatro en verano.",
@@ -2436,7 +2436,7 @@ const cantones: Canton[] = [
     nombre: "Schaffhausen",
     region: "alemana",
     descripcion: "Hogar de las Cataratas del Rin, las más grandes de Europa central, y una de las ciudades medievales mejor conservadas de Suiza.",
-    imagen: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-schaffhausen.webp",
     coordenadas: { lat: 47.6779, lng: 8.6364 },
     actividades: [
       {
@@ -2450,7 +2450,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-cataratas-rin.webp",
         comoLlegar: "Tren hasta Schaffhausen (45 min desde Zúrich), bus hasta Neuhausen am Rheinfall (10 min).",
         consejos: [
           "En mayo/junio el caudal es máximo: el espectáculo más impresionante.",
@@ -2475,7 +2475,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1555993539-1732b0258235?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-stein-am-rhein-ciudad.webp",
         comoLlegar: "Tren desde Schaffhausen hasta Stein am Rhein (20 min). O barco desde Schaffhausen (1h, muy recomendable).",
         consejos: [
           "La plaza del Mercado (Rathausplatz) con las casas pintadas es impresionante.",
@@ -2499,7 +2499,7 @@ const cantones: Canton[] = [
     nombre: "Appenzell Rodas Exteriores",
     region: "alemana",
     descripcion: "El cantón que rodea a Appenzell Interior, con el pico Säntis y las tradiciones alpinas más antiguas de Suiza.",
-    imagen: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-appenzell-exterior.webp",
     coordenadas: { lat: 47.3663, lng: 9.3023 },
     actividades: [
       {
@@ -2540,7 +2540,7 @@ const cantones: Canton[] = [
         altitud: "1.477m",
         temporada: ["primavera", "verano", "otono"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-wildkirchli-caves.webp",
         comoLlegar: "Tren hasta Appenzell, luego bus o a pie hasta Wasserauen (8 km). Teleférico hasta Ebenalp, sendero a las cuevas.",
         consejos: [
           "La capilla rupestre (siglo XVII) sigue activa y tiene misas en verano.",
@@ -2564,7 +2564,7 @@ const cantones: Canton[] = [
     nombre: "Appenzell Rodas Interiores",
     region: "alemana",
     descripcion: "El cantón más pequeño de Suiza y el último que concedió el voto a la mujer (1990). Famoso por sus tradiciones, bordados y queso.",
-    imagen: "https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-appenzell-interior.webp",
     coordenadas: { lat: 47.3296, lng: 9.4083 },
     actividades: [
       {
@@ -2578,7 +2578,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-pueblo-appenzell.webp",
         comoLlegar: "Tren desde Gossau o St. Gallen (1h desde Zúrich, cambio en Gossau/Herisau).",
         consejos: [
           "La Landsgemeinde (votación a mano alzada al aire libre) es cada último domingo de abril.",
@@ -2603,7 +2603,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-seealpsee-senderismo.webp",
         comoLlegar: "Tren hasta Appenzell, luego bus hasta Wasserauen (20 min). El sendero sube 45 min hasta el lago.",
         consejos: [
           "El lago refleja el Säntis de forma espectacular en días tranquilos.",
@@ -2627,7 +2627,7 @@ const cantones: Canton[] = [
     nombre: "San Galo",
     region: "alemana",
     descripcion: "La ciudad del lino y el bordado, con la abadía de St. Gallen (Patrimonio UNESCO) y su biblioteca barroca considerada la más bella del mundo.",
-    imagen: "https://images.unsplash.com/photo-1552325225-59770dcc3a69?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-san-galo.webp",
     coordenadas: { lat: 47.4233, lng: 9.3769 },
     actividades: [
       {
@@ -2641,7 +2641,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1762928289094-197055a5d5c3?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-biblioteca-abadia-san-galo.webp",
         comoLlegar: "Tren desde Zúrich hasta St. Gallen (1h). La abadía está a 10 min a pie de la estación.",
         consejos: [
           "Solo se puede visitar con zapatillas de fieltro para proteger el parquet.",
@@ -2666,7 +2666,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-toggenburg-sendero-ski.webp",
         comoLlegar: "Tren desde St. Gallen hasta Nesslau (1h) o Lichtensteig. Bus PostAuto hasta Wildhaus.",
         consejos: [
           "Wildhaus es el pueblo natal de Ulrico Zuinglio, el reformador protestante.",
@@ -2690,7 +2690,7 @@ const cantones: Canton[] = [
     nombre: "Argovia",
     region: "alemana",
     descripcion: "El cantón de los castillos (más de 200), los Habsburgo y el río Aare con termas naturales en Schinznach-Bad.",
-    imagen: "https://images.unsplash.com/photo-1568883654012-283591d1e9b8?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-argovia.webp",
     coordenadas: { lat: 47.3875, lng: 8.0819 },
     actividades: [
       {
@@ -2704,7 +2704,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-argovia.webp",
         comoLlegar: "Bus desde Brugg (10 min). Brugg en tren desde Zúrich (35 min) o Berna (50 min).",
         consejos: [
           "El sendero de 2 km desde Brugg hasta el castillo es fácil y agradable.",
@@ -2729,7 +2729,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1555993539-1732b0258235?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-brugg-vindonissa-romano.webp",
         comoLlegar: "Tren hasta Brugg desde Zúrich (35 min) o Berna (50 min), luego bus hasta Windisch (5 min).",
         consejos: [
           "El museo combina objetos originales con reconstrucciones muy didácticas.",
@@ -2753,7 +2753,7 @@ const cantones: Canton[] = [
     nombre: "Turgovia",
     region: "alemana",
     descripcion: "El cantón de los manzanos y el lago de Constanza. Las orillas del Bodensee son perfectas para ciclismo y deportes acuáticos.",
-    imagen: "https://images.unsplash.com/photo-1553532434-5ab5b6b84993?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-turgovia.webp",
     coordenadas: { lat: 47.5333, lng: 9.1000 },
     actividades: [
       {
@@ -2767,7 +2767,7 @@ const cantones: Canton[] = [
         gratuito: false,
         temporada: ["primavera", "verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1565098772267-60af42b81ef2?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-lago-constanza-ciclovia.webp",
         comoLlegar: "Tren hasta Kreuzlingen o Konstanz desde Zúrich (1h). Las bicis se alquilan en la estación.",
         consejos: [
           "La ruta es plana y apta para toda la familia.",
@@ -2791,7 +2791,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["primavera", "verano", "otono", "invierno"],
         destacado: false,
-        imagen: "https://images.unsplash.com/photo-1553532434-5ab5b6b84993?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-kreuzlingen-constanza-paseo.webp",
         comoLlegar: "Tren desde Zúrich hasta Kreuzlingen (1h). Constanza está a 10 min a pie cruzando la frontera.",
         consejos: [
           "Lleva el pasaporte: cruzas la frontera aunque el paso sea informal.",
@@ -2815,7 +2815,7 @@ const cantones: Canton[] = [
     nombre: "Obwalden",
     region: "alemana",
     descripcion: "Pequeño cantón en el corazón de los Alpes con el Monte Pilatus en su frontera y el lago Sarner, perfecto para retiros tranquilos.",
-    imagen: "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-obwalden.webp",
     coordenadas: { lat: 46.8977, lng: 8.2515 },
     actividades: [
       {
@@ -2830,7 +2830,7 @@ const cantones: Canton[] = [
         gratuito: true,
         temporada: ["verano", "otono"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-lago-sarnen-engstlen.webp",
         comoLlegar: "Bus desde Meiringen hasta Engstlenalp (verano), luego a pie. Meiringen en tren desde Interlaken.",
         consejos: [
           "El hotel-restaurante en Engstlenalp permite hacer noche en medio de las montañas.",
@@ -2856,7 +2856,7 @@ const cantones: Canton[] = [
         altitud: "1.902m",
         temporada: ["verano", "otono", "invierno"],
         destacado: true,
-        imagen: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1200&q=85&auto=format&fit=crop",
+        imagen: "/fotos/plan-melchsee-frutt-sendero.webp",
         comoLlegar: "Bus desde Sarnen o Stans hasta Stöckalp, luego telecabina hasta Melchsee-Frutt. Desde Lucerna ~1h.",
         consejos: [
           "La meseta es completamente libre de coches: el silencio es total.",

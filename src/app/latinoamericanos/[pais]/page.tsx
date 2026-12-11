@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import CreditoFoto from "@/components/CreditoFoto";
 import { paises, getPais } from "@/lib/latinoamericanos";
 import { BASE_URL, buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo";
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `Emigrar a Suiza desde ${pais.nombre}: visado, permiso y proceso ${new Date().getFullYear()}`,
     description: `Guía ${new Date().getFullYear()} para emigrar a Suiza desde ${pais.nombre}: permiso de trabajo, sistema de cuotas, cantones más abiertos y profesiones en demanda.`,
     path: `/latinoamericanos/${pais.slug}`,
-    ogImage: pais.imagen,
+    ogImage: `https://hispanosensuiza.ch${pais.imagen}`,
     keywords: pais.keywords,
     extraLanguages: extraHreflang[pais.slug] ?? {},
   });
@@ -81,6 +82,7 @@ export default async function PaisPage({ params }: Props) {
           className="object-cover"
           priority
         />
+          <CreditoFoto src={pais.imagen} posicion="arriba-derecha" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
         <div className="absolute bottom-0 left-0 p-6 text-white">
           <div className="flex flex-wrap items-center gap-2 mb-2">

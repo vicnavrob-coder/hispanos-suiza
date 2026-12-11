@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import CreditoFoto from "@/components/CreditoFoto";
 import { BASE_URL, buildMetadata, breadcrumbSchema, itemListSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -98,7 +99,7 @@ const itinerarios: Itinerario[] = [
     perfil: "Aventureros, amantes de la montaña, parejas activas",
     emoji: "🏔️",
     color: "#1d3557",
-    imagen: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/suiza-zermatt.webp",
     descripcion: "La ruta definitiva por los Alpes suizos: Zermatt y el Matterhorn, Jungfraujoch (el 'Top of Europe'), Glacier Express y el Engadin. Una semana que lo tiene todo.",
     highlights: ["Matterhorn Glacier Paradise (3.883m)", "Jungfraujoch — Top of Europe (3.454m)", "Glacier Express: el tren panorámico", "St. Moritz y el Engadin", "Verbier o Grindelwald ski (invierno)"],
     dias: [
@@ -383,7 +384,7 @@ const itinerarios: Itinerario[] = [
     perfil: "Parejas, escapada romántica, primavera/verano",
     emoji: "🌴",
     color: "#2d6a4f",
-    imagen: "https://images.unsplash.com/photo-1573108724029-4c46571d6490?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/plan-gandria-pueblo-barco.webp",
     descripcion: "El Ticino es el secreto mejor guardado de Suiza: idioma italiano, palmeras, lagos turquesa y pueblos medievales con encanto mediterráneo. A solo 2 horas de Zúrich.",
     highlights: ["Lago Lugano desde Monte Brè", "Valle Verzasca: el agua más turquesa del mundo", "Morcote: el pueblo más bonito de Suiza", "Lago Maggiore y las Isole di Brissago", "Risotto al tartufo en Lugano"],
     dias: [
@@ -445,7 +446,7 @@ const itinerarios: Itinerario[] = [
     perfil: "Viajeros culturales, historia, arquitectura, gastronomía",
     emoji: "🏛️",
     color: "#4a4e69",
-    imagen: "https://images.unsplash.com/photo-1749195403421-b40b0ff3cae7?w=1200&q=85&auto=format&fit=crop",
+    imagen: "/fotos/ginebra.webp",
     descripcion: "La Romandy (Suiza francesa) en toda su dimensión: Ginebra con el Jet d'Eau y las instituciones internacionales, Lausana con el Museo Olímpico, y Berna la capital federal con sus arcadas medievales.",
     highlights: ["Jet d'Eau y Vieille Ville de Ginebra", "Palacio de las Naciones (visita ONU)", "Museo Olímpico de Lausana", "Viñedos de Lavaux (UNESCO) en barco", "Ciudad Vieja de Berna (UNESCO)"],
     dias: [
@@ -518,6 +519,7 @@ function ItinerarioCard({ it }: { it: Itinerario }) {
     <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
       <div className="relative h-48">
         <Image src={it.imagen} alt={it.titulo} fill className="object-cover" />
+          <CreditoFoto src={it.imagen} enlace={false} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         <div className="absolute top-4 left-4">
           <span className="text-3xl">{it.emoji}</span>

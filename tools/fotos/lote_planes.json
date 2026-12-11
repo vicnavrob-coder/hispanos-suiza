@@ -1,0 +1,390 @@
+[
+{
+"clave": "plan-valais",
+"consulta": "Sion Valère Tourbillon"
+},
+{
+"clave": "plan-ruta-alta-via-valais",
+"consulta": "Saas-Fee village Alps"
+},
+{
+"clave": "plan-gorge-de-baltschieder",
+"consulta": "Baltschiedertal"
+},
+{
+"clave": "plan-vinedos-sion",
+"consulta": "Sion vineyards Valais"
+},
+{
+"clave": "plan-zermatt-esqui-cervino",
+"consulta": "Zermatt ski Matterhorn"
+},
+{
+"clave": "plan-aletsch-glaciar-sendero",
+"consulta": "Aletsch Glacier"
+},
+{
+"clave": "plan-zermatt-pueblo-paseo",
+"consulta": "Zermatt Bahnhofstrasse village"
+},
+{
+"clave": "plan-saillon-termas",
+"consulta": "Saillon village Valais"
+},
+{
+"clave": "plan-harder-kulm-interlaken",
+"consulta": "Harder Kulm Interlaken"
+},
+{
+"clave": "plan-eiger-trail-grindelwald",
+"consulta": "Eiger north face Grindelwald"
+},
+{
+"clave": "plan-esqui-grindelwald-wengen",
+"consulta": "Wengen ski Jungfrau"
+},
+{
+"clave": "plan-ciudad-berna-historica",
+"consulta": "Zytglogge Bern"
+},
+{
+"clave": "plan-cascadas-trummelbach",
+"consulta": "Trümmelbach Falls"
+},
+{
+"clave": "plan-niederhorn-beatenberg",
+"consulta": "Niederhorn Beatenberg Thunersee"
+},
+{
+"clave": "plan-berna-rosen-rosengarten",
+"consulta": "Rosengarten Bern view old town"
+},
+{
+"clave": "plan-brienz-rothorn-cremallera",
+"consulta": "Brienz Rothorn Bahn"
+},
+{
+"clave": "plan-stockhorn-senderismo",
+"consulta": "Stockhorn Hinterstockensee"
+},
+{
+"clave": "plan-grisones",
+"consulta": "Chur Altstadt"
+},
+{
+"clave": "plan-glacier-express",
+"consulta": "Glacier Express train"
+},
+{
+"clave": "plan-parque-nacional-suizo",
+"consulta": "Swiss National Park Engadin"
+},
+{
+"clave": "plan-davos-esqui-parsenn",
+"consulta": "Davos Parsenn"
+},
+{
+"clave": "plan-via-mala",
+"consulta": "Viamala gorge"
+},
+{
+"clave": "plan-laax-esqui-freestyle",
+"consulta": "Laax ski"
+},
+{
+"clave": "plan-flims-laax-sendero",
+"consulta": "Ruinaulta Rhine gorge"
+},
+{
+"clave": "plan-maloja-pass-ciclismo",
+"consulta": "Maloja Pass road"
+},
+{
+"clave": "plan-ticino",
+"consulta": "Bellinzona Castelgrande"
+},
+{
+"clave": "plan-lugano-lago-monte-bre",
+"consulta": "Monte Brè Lugano"
+},
+{
+"clave": "plan-lago-maggiore-ascona",
+"consulta": "Ascona Lago Maggiore"
+},
+{
+"clave": "plan-valle-verzasca",
+"consulta": "Verzasca Lavertezzo"
+},
+{
+"clave": "plan-lugano-ciudad-cultura",
+"consulta": "Lugano Piazza della Riforma"
+},
+{
+"clave": "plan-morcote-pueblo-lago",
+"consulta": "Morcote"
+},
+{
+"clave": "plan-gandria-pueblo-barco",
+"consulta": "Gandria Lugano"
+},
+{
+"clave": "plan-rapperswil-lago-zurich",
+"consulta": "Rapperswil Schloss Zürichsee"
+},
+{
+"clave": "plan-zoo-zurich",
+"consulta": "Zoo Zürich"
+},
+{
+"clave": "plan-pfaeffikon-seedamm-ciclismo",
+"consulta": "Seedamm Rapperswil Pfäffikon"
+},
+{
+"clave": "plan-vaud",
+"consulta": "Lavaux vineyards"
+},
+{
+"clave": "plan-vinedos-lavaux-barco",
+"consulta": "Lavaux terraces Lake Geneva"
+},
+{
+"clave": "plan-castillo-chillon",
+"consulta": "Château de Chillon"
+},
+{
+"clave": "plan-leysin-esqui-las-diablerets",
+"consulta": "Glacier 3000 Les Diablerets"
+},
+{
+"clave": "plan-lausana-olimpismo",
+"consulta": "Musée Olympique Lausanne"
+},
+{
+"clave": "plan-rochers-de-naye",
+"consulta": "Rochers de Naye"
+},
+{
+"clave": "plan-montreux-riviera",
+"consulta": "Montreux quai lake"
+},
+{
+"clave": "plan-vieille-ville-ginebra",
+"consulta": "Cathédrale Saint-Pierre Genève"
+},
+{
+"clave": "plan-barco-leman-yvoire",
+"consulta": "Yvoire village"
+},
+{
+"clave": "plan-museo-arte-historia-ginebra",
+"consulta": "Musée d'art et d'histoire Genève"
+},
+{
+"clave": "plan-saleve-teleferico",
+"consulta": "Téléphérique du Salève"
+},
+{
+"clave": "plan-lucerna",
+"consulta": "Luzern Kapellbrücke"
+},
+{
+"clave": "plan-titlis-engelberg",
+"consulta": "Titlis Engelberg"
+},
+{
+"clave": "plan-kunstmuseum-basilea",
+"consulta": "Kunstmuseum Basel"
+},
+{
+"clave": "plan-bano-rin-basilea",
+"consulta": "Rheinschwimmen Basel"
+},
+{
+"clave": "plan-carnaval-basilea",
+"consulta": "Basler Fasnacht"
+},
+{
+"clave": "plan-vitra-campus-weil",
+"consulta": "Vitra Campus Weil am Rhein"
+},
+{
+"clave": "plan-basilea-zoo-zolli",
+"consulta": "Zoo Basel"
+},
+{
+"clave": "plan-friburgo",
+"consulta": "Fribourg vieille ville"
+},
+{
+"clave": "plan-catedral-friburgo-fondue",
+"consulta": "Cathédrale Saint-Nicolas Fribourg"
+},
+{
+"clave": "plan-lac-de-la-gruyere",
+"consulta": "Château de Gruyères"
+},
+{
+"clave": "plan-schwarzsee-lago-prealpes",
+"consulta": "Schwarzsee Fribourg"
+},
+{
+"clave": "plan-morat-murten-ciudad",
+"consulta": "Murten Altstadt"
+},
+{
+"clave": "plan-neuchatel",
+"consulta": "Neuchâtel ville lac"
+},
+{
+"clave": "plan-creux-du-van-suiza",
+"consulta": "Creux du Van"
+},
+{
+"clave": "plan-jura",
+"consulta": "Saint-Ursanne"
+},
+{
+"clave": "plan-franches-montagnes-caballos",
+"consulta": "Franches-Montagnes chevaux"
+},
+{
+"clave": "plan-uri",
+"consulta": "Altdorf Telldenkmal"
+},
+{
+"clave": "plan-ruta-guillermo-tell",
+"consulta": "Tellskapelle Urnersee"
+},
+{
+"clave": "plan-gotthard-sendero-historico",
+"consulta": "Gotthardpass Tremola"
+},
+{
+"clave": "plan-schwyz",
+"consulta": "Schwyz Mythen"
+},
+{
+"clave": "plan-mythen-hike",
+"consulta": "Grosser Mythen"
+},
+{
+"clave": "plan-brunnen-lago-uri-ferrocarril",
+"consulta": "Brunnen Vierwaldstättersee"
+},
+{
+"clave": "plan-zug",
+"consulta": "Zug Altstadt Zugersee"
+},
+{
+"clave": "plan-lago-zug-paseo",
+"consulta": "Zugersee Zug"
+},
+{
+"clave": "plan-glaris",
+"consulta": "Glarus Klöntalersee"
+},
+{
+"clave": "plan-klontalersee",
+"consulta": "Klöntalersee"
+},
+{
+"clave": "plan-braunwald-autofreiheit",
+"consulta": "Braunwald Glarus"
+},
+{
+"clave": "plan-soleura",
+"consulta": "Solothurn Altstadt"
+},
+{
+"clave": "plan-catedral-san-ursus-soleura",
+"consulta": "St.-Ursen-Kathedrale Solothurn"
+},
+{
+"clave": "plan-basilea-campina",
+"consulta": "Liestal Altstadt"
+},
+{
+"clave": "plan-augst-augusta-raurica",
+"consulta": "Augusta Raurica theater"
+},
+{
+"clave": "plan-schaffhausen",
+"consulta": "Schaffhausen Munot"
+},
+{
+"clave": "plan-cataratas-rin",
+"consulta": "Rheinfall"
+},
+{
+"clave": "plan-stein-am-rhein-ciudad",
+"consulta": "Stein am Rhein Rathausplatz"
+},
+{
+"clave": "plan-appenzell-exterior",
+"consulta": "Appenzellerland landscape"
+},
+{
+"clave": "plan-wildkirchli-caves",
+"consulta": "Wildkirchli Aescher"
+},
+{
+"clave": "plan-appenzell-interior",
+"consulta": "Appenzell Hauptgasse"
+},
+{
+"clave": "plan-pueblo-appenzell",
+"consulta": "Appenzell Landsgemeindeplatz"
+},
+{
+"clave": "plan-seealpsee-senderismo",
+"consulta": "Seealpsee"
+},
+{
+"clave": "plan-san-galo",
+"consulta": "St. Gallen Stiftsbezirk"
+},
+{
+"clave": "plan-biblioteca-abadia-san-galo",
+"consulta": "Stiftsbibliothek St. Gallen"
+},
+{
+"clave": "plan-toggenburg-sendero-ski",
+"consulta": "Churfirsten Toggenburg"
+},
+{
+"clave": "plan-argovia",
+"consulta": "Aarau Altstadt"
+},
+{
+"clave": "plan-castillo-habsburg",
+"consulta": "Schloss Habsburg"
+},
+{
+"clave": "plan-brugg-vindonissa-romano",
+"consulta": "Vindonissa Amphitheater"
+},
+{
+"clave": "plan-turgovia",
+"consulta": "Frauenfeld Schloss"
+},
+{
+"clave": "plan-lago-constanza-ciclovia",
+"consulta": "Bodensee Thurgau Ufer"
+},
+{
+"clave": "plan-kreuzlingen-constanza-paseo",
+"consulta": "Kreuzlingen Bodensee"
+},
+{
+"clave": "plan-obwalden",
+"consulta": "Sarnersee Sarnen"
+},
+{
+"clave": "plan-lago-sarnen-engstlen",
+"consulta": "Engstlensee"
+},
+{
+"clave": "plan-melchsee-frutt-sendero",
+"consulta": "Melchsee-Frutt"
+}
+]
