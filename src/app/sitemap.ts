@@ -385,7 +385,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // Posts dinámicos del blog (incluye posts manuales y automáticos)
-  const blogPosts: MetadataRoute.Sitemap = allPosts.map((post) => ({
+  const blogPosts: MetadataRoute.Sitemap = allPosts.filter((post) => !post.noIndex).map((post) => ({
     url: `${BASE_URL}/blog/${post.slug}`,
     lastModified: post.fecha ? new Date(post.fecha) : new Date(),
     changeFrequency: 'monthly' as const,

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { POSTS_REDIRIGIDOS } from "./src/lib/posts-redirigidos";
 
 // Updated: 2026-11-19 06:05 CET - FORCE CACHE BYPASS (Critical deployment)
 const nextConfig: NextConfig = {
@@ -12,6 +13,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Artículos duplicados -> página que los sustituye (lista en src/lib/posts-redirigidos.ts)
+      ...Object.entries(POSTS_REDIRIGIDOS).map(([slug, destino]) => ({ source: `/blog/${slug}`, destination: destino, permanent: true })),
       // Páginas duplicadas
       { source: "/servicios-premium", destination: "/premium", permanent: true },
       { source: "/suiza-starter-pack/terminos", destination: "/starter-pack-vip/terminos", permanent: true },

@@ -144,12 +144,12 @@ const postsManual: Post[] = [
 <h2>Precios reales por ciudad en 2026</h2>
 <p>Los precios varían enormemente según la ciudad y el barrio. Usa nuestro <a href="/herramientas/comparador-ciudades">comparador de ciudades</a> para ver el coste de vida completo. Como referencia para un apartamento de 1 habitación en zona no céntrica:</p>
 <ul>
-  <li><strong><a href="/blog/vivir-en-zurich-espanoles-hispanohablantes">Zúrich</a>:</strong> 1.600 – 2.200 CHF/mes</li>
-  <li><strong><a href="/blog/vivir-en-ginebra-espanoles-hispanohablantes">Ginebra</a>:</strong> 1.500 – 2.100 CHF/mes</li>
-  <li><strong><a href="/blog/vivir-en-basilea-guia-hispanohablantes">Basilea</a>:</strong> 1.200 – 1.700 CHF/mes</li>
-  <li><strong><a href="/blog/vivir-en-berna-guia-hispanohablantes">Berna</a>:</strong> 1.200 – 1.600 CHF/mes</li>
-  <li><strong><a href="/blog/vivir-en-lausana-guia-hispanohablantes">Lausana</a>:</strong> 1.300 – 1.800 CHF/mes</li>
-  <li><strong><a href="/blog/vivir-en-zug-guia-hispanohablantes">Zug</a>:</strong> 1.500 – 2.000 CHF/mes (muy demandada por baja fiscalidad)</li>
+  <li><strong><a href="/ciudades/zurich">Zúrich</a>:</strong> 1.600 – 2.200 CHF/mes</li>
+  <li><strong><a href="/ciudades/ginebra">Ginebra</a>:</strong> 1.500 – 2.100 CHF/mes</li>
+  <li><strong><a href="/ciudades/basilea">Basilea</a>:</strong> 1.200 – 1.700 CHF/mes</li>
+  <li><strong><a href="/ciudades/berna">Berna</a>:</strong> 1.200 – 1.600 CHF/mes</li>
+  <li><strong><a href="/ciudades/lausana">Lausana</a>:</strong> 1.300 – 1.800 CHF/mes</li>
+  <li><strong><a href="/ciudades/zug">Zug</a>:</strong> 1.500 – 2.000 CHF/mes (muy demandada por baja fiscalidad)</li>
 </ul>
 <p>Recuerda que al precio del alquiler hay que sumar los gastos adicionales (Nebenkosten): agua, calefacción, basura. Suelen ser entre 100 y 250 CHF/mes adicionales.</p>
 
@@ -305,12 +305,12 @@ const postsManual: Post[] = [
 <h2>Cuánto pagarás según cantón y ciudad</h2>
 <p>La prima del KVG varía mucho según el cantón. Los más caros son Ginebra, Basilea y Vaud. Los más baratos, Appenzell y Uri. Compara el <a href="/herramientas/comparador-ciudades">coste de vida completo por ciudad</a> antes de elegir dónde vivir. Como referencia para un adulto con franquicia de 300 CHF en 2026:</p>
 <ul>
-  <li><strong><a href="/blog/vivir-en-ginebra-espanoles-hispanohablantes">Ginebra</a>:</strong> 480 – 560 CHF/mes</li>
-  <li><strong><a href="/blog/vivir-en-zurich-espanoles-hispanohablantes">Zúrich</a>:</strong> 420 – 490 CHF/mes</li>
-  <li><strong><a href="/blog/vivir-en-basilea-guia-hispanohablantes">Basilea</a>:</strong> 440 – 510 CHF/mes</li>
-  <li><strong><a href="/blog/vivir-en-berna-guia-hispanohablantes">Berna</a>:</strong> 380 – 450 CHF/mes</li>
-  <li><strong><a href="/blog/vivir-en-zug-guia-hispanohablantes">Zug</a>:</strong> 320 – 390 CHF/mes</li>
-  <li><strong><a href="/blog/vivir-en-lucerna-guia-hispanohablantes">Lucerna</a>:</strong> 330 – 400 CHF/mes</li>
+  <li><strong><a href="/ciudades/ginebra">Ginebra</a>:</strong> 480 – 560 CHF/mes</li>
+  <li><strong><a href="/ciudades/zurich">Zúrich</a>:</strong> 420 – 490 CHF/mes</li>
+  <li><strong><a href="/ciudades/basilea">Basilea</a>:</strong> 440 – 510 CHF/mes</li>
+  <li><strong><a href="/ciudades/berna">Berna</a>:</strong> 380 – 450 CHF/mes</li>
+  <li><strong><a href="/ciudades/zug">Zug</a>:</strong> 320 – 390 CHF/mes</li>
+  <li><strong><a href="/ciudades/lucerna">Lucerna</a>:</strong> 330 – 400 CHF/mes</li>
 </ul>
 <p>Con franquicia de 2.500 CHF, resta entre 100 y 150 CHF a cada cifra.</p>
 
@@ -831,7 +831,7 @@ const postsManual: Post[] = [
 <h2>La comunidad hispanohablante en Zúrich</h2>
 <p>Zúrich tiene una comunidad hispanohablante activa. Grupos en Facebook como "Españoles en Zúrich" o "Latinoamericanos en Zúrich" tienen miles de miembros y son muy útiles para encontrar piso, hacer contactos o simplemente resolver dudas prácticas.</p>
 <p>También hay eventos regulares: cenas, salidas al lago, grupos de español para suizos que quieren practicar (muy útil para hacer amigos locales).</p>
-<p>¿Quieres comparar Zúrich con otras ciudades suizas? Lee nuestra guía sobre <a href="/blog/vivir-en-ginebra-espanoles-hispanohablantes">vivir en Ginebra</a> (más internacional, con francés) o <a href="/blog/vivir-en-lugano-espanoles-hispanohablantes">vivir en Lugano</a> (más latina, con italiano y clima mediterráneo). También puedes usar el <a href="/herramientas/comparador-ciudades">comparador de ciudades</a> para ver las diferencias de coste real lado a lado.</p>
+<p>¿Quieres comparar Zúrich con otras ciudades suizas? Lee nuestra guía sobre <a href="/ciudades/ginebra">vivir en Ginebra</a> (más internacional, con francés) o <a href="/ciudades/lugano">vivir en Lugano</a> (más latina, con italiano y clima mediterráneo). También puedes usar el <a href="/herramientas/comparador-ciudades">comparador de ciudades</a> para ver las diferencias de coste real lado a lado.</p>
     `
   },
 
@@ -892,7 +892,7 @@ const postsManual: Post[] = [
 
 <h2>Salario mínimo y poder adquisitivo</h2>
 <p>Ginebra tiene el salario mínimo cantonal más alto de Suiza: 24 CHF/hora (aproximadamente 4.000 CHF/mes para jornada completa). Los salarios medios en banca privada o en organizaciones internacionales superan holgadamente los 8.000 CHF/mes brutos.</p>
-<p>Para comparar el poder adquisitivo real entre Ginebra y otras ciudades suizas, usa nuestra <a href="/herramientas/comparador-ciudades">herramienta de comparación de ciudades</a>. Si valoras más las oportunidades tech o financieras, lee también nuestra guía sobre <a href="/blog/vivir-en-zurich-espanoles-hispanohablantes">vivir en Zúrich</a>. Y si buscas un ritmo de vida más tranquilo con clima mediterráneo, Lugano puede sorprenderte: <a href="/blog/vivir-en-lugano-espanoles-hispanohablantes">vivir en Lugano</a>.</p>
+<p>Para comparar el poder adquisitivo real entre Ginebra y otras ciudades suizas, usa nuestra <a href="/herramientas/comparador-ciudades">herramienta de comparación de ciudades</a>. Si valoras más las oportunidades tech o financieras, lee también nuestra guía sobre <a href="/ciudades/zurich">vivir en Zúrich</a>. Y si buscas un ritmo de vida más tranquilo con clima mediterráneo, Lugano puede sorprenderte: <a href="/ciudades/lugano">vivir en Lugano</a>.</p>
     `
   },
 
@@ -959,7 +959,7 @@ const postsManual: Post[] = [
 <h2>La comunidad hispanohablante en Lugano</h2>
 <p>Lugano tiene la mayor concentración proporcional de hispanohablantes de Suiza — especialmente colombianos, argentinos, venezolanos y ecuatorianos que llevan décadas en el Ticino. La comunidad es activa y acogedora con los recién llegados.</p>
 <p>Grupos como "Hispanos en Lugano" en Facebook tienen miles de miembros y son el mejor canal para encontrar piso, trabajo informal o simplemente adaptarse más rápido.</p>
-<p>¿Valoras más las oportunidades laborales y el tamaño de ciudad? Lee nuestras guías sobre <a href="/blog/vivir-en-zurich-espanoles-hispanohablantes">vivir en Zúrich</a> (mayor hub tecnológico y financiero) y <a href="/blog/vivir-en-ginebra-espanoles-hispanohablantes">vivir en Ginebra</a> (organizaciones internacionales y banca privada). Compara los tres destinos con el <a href="/herramientas/comparador-ciudades">comparador de ciudades suizas</a>.</p>
+<p>¿Valoras más las oportunidades laborales y el tamaño de ciudad? Lee nuestras guías sobre <a href="/ciudades/zurich">vivir en Zúrich</a> (mayor hub tecnológico y financiero) y <a href="/ciudades/ginebra">vivir en Ginebra</a> (organizaciones internacionales y banca privada). Compara los tres destinos con el <a href="/herramientas/comparador-ciudades">comparador de ciudades suizas</a>.</p>
     `
   },
 
@@ -984,7 +984,7 @@ const postsManual: Post[] = [
     ],
     contenido: `
 <h2>El shock del alemán suizo: lo que nadie te avisa</h2>
-<p>Llegas a <a href="/blog/vivir-en-zurich-espanoles-hispanohablantes">Zúrich</a> con tu A2 de alemán que tanto te costó estudiar. Abres la boca en el supermercado y el cajero te responde algo que no se parece en nada a lo que aprendiste. Eso es el Schweizerdeutsch — y es una de las primeras sorpresas reales de <a href="/blog/guia-emigrar-suiza-espanoles-2026">vivir en la Suiza alemana</a>.</p>
+<p>Llegas a <a href="/ciudades/zurich">Zúrich</a> con tu A2 de alemán que tanto te costó estudiar. Abres la boca en el supermercado y el cajero te responde algo que no se parece en nada a lo que aprendiste. Eso es el Schweizerdeutsch — y es una de las primeras sorpresas reales de <a href="/blog/guia-emigrar-suiza-espanoles-2026">vivir en la Suiza alemana</a>.</p>
 <p>Entender la diferencia entre el alemán que estudias y el alemán que hablan los suizos en la calle es esencial antes de empezar cualquier curso.</p>
 
 <h2>Hochdeutsch vs Schweizerdeutsch: la diferencia clave</h2>
@@ -1015,7 +1015,7 @@ const postsManual: Post[] = [
 
 <h3>Opciones de precio medio</h3>
 <ul>
-  <li><strong>Migros Klubschule:</strong> La escuela de idiomas más popular de Suiza. Cursos de todos los niveles, horarios flexibles, instructores nativos. Precio: 300-500 CHF por nivel (unas 40 horas). Muy buena calidad-precio. Tienen sedes en <a href="/blog/vivir-en-zurich-espanoles-hispanohablantes">Zúrich</a>, <a href="/blog/vivir-en-berna-guia-hispanohablantes">Berna</a>, <a href="/blog/vivir-en-basilea-guia-hispanohablantes">Basilea</a> y otras ciudades.</li>
+  <li><strong>Migros Klubschule:</strong> La escuela de idiomas más popular de Suiza. Cursos de todos los niveles, horarios flexibles, instructores nativos. Precio: 300-500 CHF por nivel (unas 40 horas). Muy buena calidad-precio. Tienen sedes en <a href="/ciudades/zurich">Zúrich</a>, <a href="/ciudades/berna">Berna</a>, <a href="/ciudades/basilea">Basilea</a> y otras ciudades.</li>
   <li><strong>Volkshochschule (VHS):</strong> Escuela pública de adultos, presencia en todas las ciudades. Precios moderados, cursos intensivos y regulares.</li>
 </ul>
 
@@ -1601,7 +1601,7 @@ const postsManual: Post[] = [
 <ul>
   <li>Carnet de conducir original español (válido y no caducado)</li>
   <li>DNI o pasaporte</li>
-  <li><a href="/blog/permiso-residencia-suiza-espanoles-latinoamericanos-2026">Permiso de residencia suizo</a> (permiso B o superior)</li>
+  <li><a href="/blog/permiso-residencia-suiza-tipos-tramites">Permiso de residencia suizo</a> (permiso B o superior)</li>
   <li>Fotografía de carnet reciente</li>
   <li>Formulario de solicitud de la oficina cantonal (lo puedes descargar online)</li>
 </ul>
@@ -1750,7 +1750,7 @@ const postsManual: Post[] = [
 <h2>Pasos para mudarte a Berna</h2>
 <ol>
   <li><strong>Antes de llegar:</strong> Consigue un contrato de trabajo o al menos una oferta. Sin empleo, el empadronamiento estable es difícil. Usa el <a href="/trabajo/buscador">buscador de trabajo en Suiza</a> para buscar ofertas en Berna.</li>
-  <li><strong>Permiso de trabajo:</strong> Los ciudadanos de la UE obtienen el permiso B automáticamente al empezar a trabajar. Para latinoamericanos es necesario tramitarlo desde el consulado suizo. Consulta nuestra <a href="/herramientas/permiso-trabajo">calculadora de permiso de trabajo</a> y la <a href="/blog/permiso-residencia-suiza-espanoles-latinoamericanos-2026">guía de permisos de residencia</a>.</li>
+  <li><strong>Permiso de trabajo:</strong> Los ciudadanos de la UE obtienen el permiso B automáticamente al empezar a trabajar. Para latinoamericanos es necesario tramitarlo desde el consulado suizo. Consulta nuestra <a href="/herramientas/permiso-trabajo">calculadora de permiso de trabajo</a> y la <a href="/blog/permiso-residencia-suiza-tipos-tramites">guía de permisos de residencia</a>.</li>
   <li><strong>Empadronamiento:</strong> Debes registrarte en la Einwohnergemeinde (oficina de empadronamiento) de tu municipio en Berna dentro de los 14 días de llegar. Necesitas: pasaporte/DNI, contrato de trabajo, contrato de alquiler y foto.</li>
   <li><strong>Seguro médico:</strong> Contrátalo antes de los 3 meses. Compara precios por cantón en Comparis.ch. En Berna el coste medio ronda los 400 CHF/mes.</li>
   <li><strong>Cuenta bancaria:</strong> PostFinance tiene oficinas en toda Berna y es la más accesible para recién llegados. También puedes usar Neon o Yuh (bancos digitales suizos) desde el primer día.</li>
@@ -1844,7 +1844,7 @@ const postsManual: Post[] = [
 <h2>Pasos para mudarte a Basilea</h2>
 <ol>
   <li><strong>Busca trabajo antes de llegar:</strong> el mercado pharma publica en LinkedIn, en las webs de Novartis y Roche, y en portales especializados como jobs.ch. El <a href="/trabajo/buscador">buscador de trabajo en Suiza</a> agrega todas las fuentes.</li>
-  <li><strong>Permiso de residencia o frontera:</strong> si vives en Basilea, obtienes permiso B como trabajador UE. Si vives en Francia o Alemania, necesitas el permiso G (frontalier). Consulta la <a href="/herramientas/permiso-trabajo">calculadora de permiso de trabajo</a> y nuestra <a href="/blog/permiso-residencia-suiza-espanoles-latinoamericanos-2026">guía de permisos</a>.</li>
+  <li><strong>Permiso de residencia o frontera:</strong> si vives en Basilea, obtienes permiso B como trabajador UE. Si vives en Francia o Alemania, necesitas el permiso G (frontalier). Consulta la <a href="/herramientas/permiso-trabajo">calculadora de permiso de trabajo</a> y nuestra <a href="/blog/permiso-residencia-suiza-tipos-tramites">guía de permisos</a>.</li>
   <li><strong>Empadronamiento:</strong> en la Einwohnerdienste de Basilea-Ciudad. Lleva contrato de trabajo, pasaporte y contrato de alquiler. Plazo: 14 días desde la llegada.</li>
   <li><strong>Seguro médico:</strong> en Basilea las primas son de las más bajas de Suiza. Compara en Comparis.ch antes de contratar. Tienes 3 meses desde la llegada.</li>
   <li><strong>Transporte:</strong> el abono mensual del BVB (Basler Verkehrs-Betriebe) cuesta alrededor de 80 CHF. Basilea es muy ciclable y muchos trabajadores van en bici.</li>
@@ -1939,7 +1939,7 @@ const postsManual: Post[] = [
 <h2>Pasos para mudarte a Lausana</h2>
 <ol>
   <li><strong>Busca trabajo antes de llegar:</strong> LinkedIn es especialmente activo para los perfiles tech y científicos de Lausana. El <a href="/trabajo/buscador">buscador de trabajo en Suiza</a> agrega también portales locales como jobs.ch y jobup.ch.</li>
-  <li><strong>Permiso de trabajo y residencia:</strong> los ciudadanos de la UE obtienen permiso B al empezar a trabajar. Para latinoamericanos, el trámite es previo a la llegada. Consulta la <a href="/herramientas/permiso-trabajo">calculadora de permiso de trabajo</a> y la <a href="/blog/permiso-residencia-suiza-espanoles-latinoamericanos-2026">guía de permisos</a>.</li>
+  <li><strong>Permiso de trabajo y residencia:</strong> los ciudadanos de la UE obtienen permiso B al empezar a trabajar. Para latinoamericanos, el trámite es previo a la llegada. Consulta la <a href="/herramientas/permiso-trabajo">calculadora de permiso de trabajo</a> y la <a href="/blog/permiso-residencia-suiza-tipos-tramites">guía de permisos</a>.</li>
   <li><strong>Empadronamiento:</strong> en el Contrôle des habitants de Lausana dentro de los 14 días de llegada. El trámite está en francés y es muy ordenado.</li>
   <li><strong>Seguro médico:</strong> imprescindible comparar bien en Lausana, donde las primas son de las más altas. Usa Comparis.ch. Tienes 3 meses desde la llegada.</li>
   <li><strong>Cuenta bancaria:</strong> Raiffeisen y BCV (Banque Cantonale Vaudoise) son las opciones más accesibles. Neon y Yuh (digitales) también funcionan perfectamente.</li>
@@ -2032,7 +2032,7 @@ const postsManual: Post[] = [
 <h2>Pasos para mudarte a Lucerna</h2>
 <ol>
   <li><strong>Busca trabajo en hostelería o turismo:</strong> los hoteles de lujo de Lucerna contratan directamente y en plataformas como Gastrojob.ch. El <a href="/trabajo/buscador">buscador de trabajo en Suiza</a> incluye estas fuentes especializadas.</li>
-  <li><strong>Permiso de trabajo y residencia:</strong> ciudadanos de la UE obtienen permiso B al empezar a trabajar. Para latinoamericanos, el trámite es previo. Consulta la <a href="/herramientas/permiso-trabajo">calculadora de permiso de trabajo</a> y la <a href="/blog/permiso-residencia-suiza-espanoles-latinoamericanos-2026">guía de permisos</a>.</li>
+  <li><strong>Permiso de trabajo y residencia:</strong> ciudadanos de la UE obtienen permiso B al empezar a trabajar. Para latinoamericanos, el trámite es previo. Consulta la <a href="/herramientas/permiso-trabajo">calculadora de permiso de trabajo</a> y la <a href="/blog/permiso-residencia-suiza-tipos-tramites">guía de permisos</a>.</li>
   <li><strong>Empadronamiento:</strong> en el Einwohnerdienst de Lucerna, dentro de los 14 días de llegada. Llevar contrato de trabajo, pasaporte y contrato de alquiler.</li>
   <li><strong>Seguro médico:</strong> en el cantón de Lucerna las primas son razonables (≈ 395 CHF/mes). Compara en Comparis.ch. Tienes 3 meses desde la llegada.</li>
   <li><strong>Cuenta bancaria:</strong> la Luzerner Kantonalbank (LUKB) es la opción más accesible localmente. Las opciones digitales (Neon, Yuh) funcionan bien también.</li>
@@ -2127,7 +2127,7 @@ const postsManual: Post[] = [
 <h2>Pasos para mudarte a Zug</h2>
 <ol>
   <li><strong>Busca trabajo en cripto, finanzas o corporativo:</strong> LinkedIn es el canal principal en Zug. También hay comunidades específicas de blockchain jobs y eventos de Crypto Valley Association. Usa el <a href="/trabajo/buscador">buscador de trabajo en Suiza</a>.</li>
-  <li><strong>Permiso de trabajo y residencia:</strong> ciudadanos de la UE obtienen permiso B al empezar a trabajar. Para latinoamericanos, el proceso es previo a la llegada. Consulta la <a href="/herramientas/permiso-trabajo">calculadora de permiso de trabajo</a> y la <a href="/blog/permiso-residencia-suiza-espanoles-latinoamericanos-2026">guía de permisos de residencia</a>.</li>
+  <li><strong>Permiso de trabajo y residencia:</strong> ciudadanos de la UE obtienen permiso B al empezar a trabajar. Para latinoamericanos, el proceso es previo a la llegada. Consulta la <a href="/herramientas/permiso-trabajo">calculadora de permiso de trabajo</a> y la <a href="/blog/permiso-residencia-suiza-tipos-tramites">guía de permisos de residencia</a>.</li>
   <li><strong>Empadronamiento:</strong> en el Einwohneramt de Zug, dentro de los 14 días de llegada. Documentos: pasaporte, contrato de trabajo y contrato de alquiler.</li>
   <li><strong>Seguro médico:</strong> el cantón de Zug tiene primas relativamente bajas (≈ 388 CHF/mes). Compara en Comparis.ch. Tienes 3 meses desde la llegada.</li>
   <li><strong>Cuenta bancaria:</strong> la Zuger Kantonalbank (ZKB) es la referencia local. Los bancos digitales suizos (Neon, Yuh) y los exchanges cripto regulados (Sygnum, SEBA Bank, ambos en Zug) son opciones para el sector blockchain.</li>
@@ -3789,7 +3789,11 @@ Un cordial saludo,<br>
 ];
 
 // ── Índice completo (manuales + auto) ─────────────────────────────────────────
-export const allPosts: Post[] = [...postsManual, ...postsAuto];
+
+import { POSTS_REDIRIGIDOS } from "./posts-redirigidos";
+export { POSTS_REDIRIGIDOS };
+
+export const allPosts: Post[] = [...postsManual, ...postsAuto].filter((p) => !POSTS_REDIRIGIDOS[p.slug]);
 
 export function getPost(slug: string): Post | undefined {
   return allPosts.find(p => p.slug === slug);

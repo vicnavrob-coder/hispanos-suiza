@@ -1,36 +1,12 @@
 import type { Metadata } from 'next'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Checklist Emigrar a Suiza | 50 Pasos Esenciales | HispanosEnSuiza',
-  description:
-    'Descarga gratis el checklist completo para emigrar a Suiza desde Espana. 50 pasos esenciales: documentos, trabajo, vivienda, permisos y mas.',
-  keywords: [
-    'emigrar a suiza',
-    'checklist emigrar suiza',
-    'mudarse a suiza',
-    'trabajar en suiza',
-    'vivir en suiza',
-    'espanoles en suiza',
-    'permisos suiza',
-    'documentos suiza',
-  ],
-  openGraph: {
-    title: 'Checklist: 50 Pasos para Emigrar a Suiza',
-    description:
-      'Todo lo que necesitas hacer antes, durante y despues de mudarte a Suiza. Descarga gratis.',
-    type: 'website',
-    locale: 'es_ES',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Checklist Emigrar a Suiza - Gratis',
-    description: '50 pasos esenciales para mudarte a Suiza sin olvidar nada.',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-}
+export const metadata: Metadata = buildMetadata({
+  title: "Checklist para emigrar a Suiza: 50 pasos",
+  description: "La lista de lo que hay que hacer antes, durante y después de mudarte a Suiza: documentos, trabajo, vivienda, permisos y seguro. Gratis.",
+  path: "/recursos/checklist-emigrar",
+  keywords: ["checklist emigrar suiza", "emigrar a suiza", "mudarse a suiza", "documentos suiza", "permisos suiza"],
+})
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children

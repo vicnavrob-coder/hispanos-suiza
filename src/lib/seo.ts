@@ -33,15 +33,33 @@ export interface SeoOptions {
 // buildMetadata — genera Metadata de Next.js completo
 // ─────────────────────────────────────────────
 
+/** Título para Google: sin la marca repetida y, si con « | HispanosEnSuiza» pasa de 60 caracteres, sin la marca. */
+function tituloSeo(t: string): Metadata["title"] {
+  const limpio = t.replace(/\s*[|—–-]\s*HispanosEnSuiza\s*$/i, "").replace(/\s*[|—–-]\s*HispanosEnSuiza\s*$/i, "").trim();
+  if ((limpio + " | " + SITE_NAME).length <= 60) return limpio;
+  if (limpio.length <= 60) return { absolute: limpio };
+  // Demasiado largo: se queda con la parte antes de «:» o «—», que es la que lleva la búsqueda principal
+  const corto = limpio.split(/\s*(?::|—|–|\|)\s+/)[0].trim();
+  return { absolute: corto.length >= 20 && corto.length <= 60 ? corto : limpio };
+}
+
+/** Descripción de 160 caracteres como máximo, cortada en una palabra. */
+export function descripcionSeo(d: string): string {
+  if (d.length <= 160) return d;
+  return d.slice(0, 157).replace(/[\s,;:.—–-]+\S*$/, "") + "…";
+}
+
 export function buildMetadata(opts: SeoOptions): Metadata {
   const url = `${BASE_URL}${opts.path}`;
+  const titulo = tituloSeo(opts.title);
+  const descripcion = descripcionSeo(opts.description);
   // Sin ogImage explícita: la imagen generada de la portada (/opengraph-image).
   // Las rutas con su propio opengraph-image.tsx lo indican con ogImage: "propia" y no se fija ninguna.
   const image = opts.ogImage === "propia" ? undefined : (opts.ogImage ?? DEFAULT_OG_IMAGE);
 
   return {
-    title: opts.title,
-    description: opts.description,
+    title: titulo,
+    description: descripcion,
     ...(opts.keywords?.length ? { keywords: opts.keywords } : {}),
     alternates: {
       canonical: url,
@@ -57,7 +75,7 @@ export function buildMetadata(opts: SeoOptions): Metadata {
     },
     openGraph: {
       title: opts.title,
-      description: opts.description,
+      description: descripcion,
       type: opts.ogType ?? "website",
       locale: "es_ES",
       alternateLocale: ["es_MX", "es_AR", "es_CO"],
@@ -71,7 +89,7 @@ export function buildMetadata(opts: SeoOptions): Metadata {
       card: "summary_large_image",
       site: TWITTER_HANDLE,
       title: opts.title,
-      description: opts.description,
+      description: descripcion,
       ...(image ? { images: [image] } : {}),
     },
     robots: opts.noIndex

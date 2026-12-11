@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Calculadora Coste de Vida Suiza 2026 | ¿Cuánto Necesitas para Vivir?",
+  title: { absolute: "Calculadora de coste de vida en Suiza (2026)" },
   description:
     "💰 Calcula cuánto necesitas para vivir en Suiza. Compara costes entre Zürich, Ginebra, Basilea, Berna. Alquiler, supermercado, transporte, seguro médico. Personaliza tus gastos.",
   keywords: [

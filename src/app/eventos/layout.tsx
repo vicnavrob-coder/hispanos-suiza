@@ -3,7 +3,7 @@ import { buildMetadata, BASE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
   // Title optimizado para CTR (máx 60 chars visibles)
-  title: 'Eventos Suiza 2026-2027 | Festivales, Mercados Navideños, Conciertos',
+  title: 'Eventos en Suiza 2027: fiestas, festivales y mercados',
   // Description optimizada para CTR (máx 155 chars, con CTA implícito)
   description: '🎄 Descubre +50 eventos en Suiza: Street Parade, Fasnacht Basel, Montreux Jazz, mercados navideños. ✅ Filtros avanzados, fechas actualizadas, TODO en español. ¡Encuentra tu próximo evento!',
   path: '/eventos',

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Emigra a Suiza sin perderte → Calculadora salario neto, buscador trabajo + vivienda, 50+ guías verificadas, comparador seguros. 100% gratis. Ahorra CHF 15.000/año ✓",
+    "Guías en español para vivir y trabajar en Suiza: permisos, trabajo, vivienda, seguro médico e impuestos, con calculadoras gratuitas de salario neto e impuestos.",
   keywords: [
     // Generales
     "vivir en suiza", "españoles en suiza", "emigrar a suiza", "latinoamericanos suiza",
@@ -56,17 +56,7 @@ export const metadata: Metadata = {
     "tercer pilar suiza explicacion", "deducciones fiscales suiza",
   ],
   metadataBase: new URL(BASE_URL),
-  alternates: {
-    canonical: BASE_URL,
-    languages: {
-      "es":    BASE_URL,
-      "es-ES": BASE_URL,
-      "es-MX": BASE_URL,
-      "es-AR": BASE_URL,
-      "es-CO": BASE_URL,
-      "x-default": BASE_URL,
-    },
-  },
+  // Sin canonical global: cada página declara la suya (si no, todas heredarían la de la portada)
   openGraph: {
     type: "website",
     locale: "es_ES",

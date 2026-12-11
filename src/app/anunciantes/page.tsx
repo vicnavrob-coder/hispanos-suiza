@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Anunciantes y Partners — HispanosEnSuiza.ch",
-  description: "Llega a los hispanohablantes que viven o quieren vivir en Suiza. Afiliados, contenido patrocinado y acuerdos de referidos para seguros, bancos y servicios expat.",
-  robots: { index: true, follow: true },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Anunciantes y partners",
+  description: "Llega a los hispanohablantes que viven o quieren vivir en Suiza: afiliados, contenido patrocinado y acuerdos de referidos para seguros, bancos y servicios.",
+  path: "/anunciantes",
+});
 
 const STATS = [
   { label: "Audiencia", value: "Suiza + España", icon: "👥" },

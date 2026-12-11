@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCiudad(ciudad);
   if (!c) return {};
   return buildMetadata({
-    title: `Vivir en ${c.nombre}: barrios, alquiler, trabajo y trámites (guía en español)`,
+    title: `Vivir en ${c.nombre}: barrios, alquiler y trabajo`,
     description: c.seoDescription ?? c.descripcion,
     path: `/ciudades/${ciudad}`,
     ogImage: c.imagen.startsWith("/") ? `${BASE_URL}${c.imagen}` : c.imagen,

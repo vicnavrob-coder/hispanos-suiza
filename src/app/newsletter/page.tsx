@@ -1,17 +1,13 @@
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import NewsletterSignupForm from "@/components/NewsletterSignupForm";
 
-export const metadata: Metadata = {
-  title: "Newsletter Semanal Gratis - HispanosEnSuiza",
-  description:
-    "Recibe cada jueves: ofertas de trabajo con salarios reales, historias de hispanos en Suiza, guías prácticas y herramientas gratis. +50 suscriptores activos.",
-  openGraph: {
-    title: "Newsletter Semanal Gratis - HispanosEnSuiza",
-    description:
-      "Top 3 empleos + historias reales + guías prácticas. Cada jueves en tu email. Gratis.",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Newsletter semanal gratis",
+  description: "Cada jueves en tu email: ofertas de trabajo, cambios que te afectan en Suiza, guías prácticas y herramientas. Gratis y en español.",
+  path: "/newsletter",
+});
 
 export default function NewsletterPage() {
   return (

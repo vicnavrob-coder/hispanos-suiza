@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { descripcionSeo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JOB_CATEGORIES, PORTALES_EMPLEO_BUSQUEDA, AGENCIAS_ETT, buildUrl } from "@/lib/buscador";
@@ -157,8 +158,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Profesión no encontrada" };
   }
 
-  const title = `Trabajar de ${data.titleEs} en Suiza 2027: Salario, Requisitos y Ofertas`;
-  const description = `${category.icono} Sueldo ${data.titleEs} en Suiza: ${category.salarioMin.toLocaleString()}-${category.salarioMax.toLocaleString()} CHF/mes. ${data.descripcionLarga.slice(0, 120)}...`;
+  // Título corto con la profesión principal (Google corta a ~60 caracteres)
+  const principal = data.titleEs.split(" / ")[0];
+  const title = { absolute: `Trabajar de ${principal} en Suiza: sueldo y requisitos` };
+  const description = descripcionSeo(`Sueldo de ${data.titleEs.toLowerCase()} en Suiza: ${category.salarioMin.toLocaleString("de-CH")}–${category.salarioMax.toLocaleString("de-CH")} CHF al mes. ${data.descripcionLarga}`);
 
   return {
     title,
@@ -175,7 +178,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: `https://hispanosensuiza.ch/trabajo/${profesion}`,
     },
     openGraph: {
-      title,
+      title: title.absolute,
       description,
       url: `https://hispanosensuiza.ch/trabajo/${profesion}`,
       type: "article",
