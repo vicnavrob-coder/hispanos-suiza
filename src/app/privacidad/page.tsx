@@ -42,7 +42,7 @@ export default function PrivacidadPage() {
         <p>
           <strong>HispanosEnSuiza</strong><br />
           Sitio web: www.hispanosensuiza.com<br />
-          Contacto: privacidad@hispanosensuiza.com
+          Contacto: hispanosensuiza@gmail.com
         </p>
 
         <h2>2. Datos que recopilamos</h2>
@@ -100,7 +100,7 @@ export default function PrivacidadPage() {
           <li><strong>Retirada del consentimiento:</strong> en cualquier momento, sin que ello afecte a la licitud del tratamiento previo.</li>
         </ul>
         <p>
-          Para ejercer cualquiera de estos derechos, escríbenos a <strong>privacidad@hispanosensuiza.com</strong>. Responderemos en un plazo máximo de 30 días.
+          Para ejercer cualquiera de estos derechos, escríbenos a <strong>hispanosensuiza@gmail.com</strong>. Responderemos en un plazo máximo de 30 días.
         </p>
         <p>
           También tienes derecho a presentar una reclamación ante la autoridad supervisora competente. En Suiza: <strong>Comisionado Federal de Protección de Datos (PFPDT)</strong> — edoeb.admin.ch. En la UE: la autoridad de protección de datos de tu país de residencia.
@@ -124,7 +124,7 @@ export default function PrivacidadPage() {
 
         <h2>11. Contacto</h2>
         <p>
-          Para cualquier consulta sobre privacidad: <strong>privacidad@hispanosensuiza.com</strong>
+          Para cualquier consulta sobre privacidad: <strong>hispanosensuiza@gmail.com</strong>
         </p>
 
       </div>

@@ -125,7 +125,7 @@ export default function AfiliadosPage() {
 
         <h2>¿Tienes preguntas?</h2>
         <p>
-          Si tienes dudas sobre algún enlace específico o quieres saber si una recomendación tiene interés económico, escríbenos a <strong>hola@hispanosensuiza.com</strong>. Responderemos con total transparencia.
+          Si tienes dudas sobre algún enlace específico o quieres saber si una recomendación tiene interés económico, escríbenos a <strong>hispanosensuiza@gmail.com</strong>. Responderemos con total transparencia.
         </p>
       </div>
 

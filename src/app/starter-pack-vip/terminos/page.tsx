@@ -262,10 +262,10 @@ export default function TerminosPage() {
               <li>
                 <strong>Email:</strong>{" "}
                 <a
-                  href="mailto:contacto@hispanosensuiza.com"
+                  href="mailto:hispanosensuiza@gmail.com"
                   className="text-blue-600 hover:text-blue-700 underline"
                 >
-                  contacto@hispanosensuiza.com
+                  hispanosensuiza@gmail.com
                 </a>
               </li>
               <li>

@@ -81,7 +81,7 @@ export async function POST(request: Request) {
             </ul>
           </div>
 
-          <p>Si tienes dudas urgentes, escríbenos a: <a href="mailto:contacto@hispanosensuiza.com" style="color: #2563eb;">contacto@hispanosensuiza.com</a></p>
+          <p>Si tienes dudas urgentes, escríbenos a: <a href="mailto:hispanosensuiza@gmail.com" style="color: #2563eb;">hispanosensuiza@gmail.com</a></p>
 
           <p>¡Nos vemos pronto en Suiza!</p>
           <p><strong>Equipo HispanosEnSuiza</strong></p>

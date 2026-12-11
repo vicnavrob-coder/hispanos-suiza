@@ -598,7 +598,7 @@ export default function SuizaStarterPackPage() {
       <section className="py-8 bg-slate-900 text-slate-400 text-center text-sm">
         <div className="max-w-7xl mx-auto px-4">
           <p>
-            ¿Dudas? Escríbenos: <a href="mailto:contacto@hispanosensuiza.com" className="text-blue-400 hover:text-blue-300">contacto@hispanosensuiza.com</a>
+            ¿Dudas? Escríbenos: <a href="mailto:hispanosensuiza@gmail.com" className="text-blue-400 hover:text-blue-300">hispanosensuiza@gmail.com</a>
           </p>
           <p className="mt-2">
             <Link href="/" className="hover:text-white">← Volver a HispanosEnSuiza</Link>

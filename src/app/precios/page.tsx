@@ -76,9 +76,6 @@ export default function PreciosPage() {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <span className="inline-block bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full mb-4">
-            +5.000 hispanohablantes confían en nosotros
-          </span>
           <h1 className="text-4xl font-bold text-[#1a1a2e] mb-4" style={{ fontFamily: "Playfair Display, serif" }}>
             Toma mejores decisiones en Suiza
           </h1>
@@ -101,7 +98,7 @@ export default function PreciosPage() {
               </div>
             </div>
             <ul className="space-y-3 mb-8">
-              {["Artículos y guías básicas", "Newsletter semanal", "Acceso parcial a herramientas"].map((f) => (
+              {["Todas las guías y artículos", "Newsletter semanal", "Calculadoras y herramientas básicas"].map((f) => (
                 <li key={f} className="flex items-start gap-2 text-sm text-gray-600">
                   <CheckIcon /> {f}
                 </li>
@@ -117,12 +114,9 @@ export default function PreciosPage() {
 
           {/* Premium */}
           <div className="bg-[#1a1a2e] rounded-2xl p-8 relative overflow-hidden">
-            <div className="absolute top-4 right-4 bg-[#C8102E] text-white text-xs font-bold px-3 py-1 rounded-full">
-              MÁS POPULAR
-            </div>
             <div className="mb-6">
               <h2 className="text-xl font-bold text-white mb-1">{plan.name}</h2>
-              <p className="text-gray-400 text-sm">Acceso completo</p>
+              <p className="text-gray-400 text-sm">Herramientas avanzadas</p>
               <div className="mt-4">
                 <span className="text-4xl font-bold text-white">CHF {plan.price_chf}</span>
                 <span className="text-gray-400 ml-1">/mes</span>
@@ -183,40 +177,6 @@ export default function PreciosPage() {
           ))}
         </div>
 
-        {/* Testimonials */}
-        <div className="mt-16 max-w-2xl mx-auto">
-          <h3 className="text-xl font-bold text-[#1a1a2e] mb-6 text-center">
-            Lo que dicen nuestros usuarios
-          </h3>
-          <div className="space-y-4">
-            {[
-              {
-                text: "La calculadora de salario neto me ahorró horas de búsqueda. Negocié mi contrato con los números claros y conseguí un mejor salario.",
-                name: "Carlos M.",
-                location: "Madrid → Zúrich",
-                emoji: "🇪🇸",
-              },
-              {
-                text: "La cita con UNIA fue clave. Me ayudaron a reclamar horas extra que no me pagaban. Recuperé casi 2.000 CHF.",
-                name: "Ana L.",
-                location: "Bogotá → Ginebra",
-                emoji: "🇨🇴",
-              },
-            ].map((t) => (
-              <div key={t.name} className="bg-white rounded-xl p-5 border border-gray-100">
-                <p className="text-gray-600 text-sm mb-3 italic">&ldquo;{t.text}&rdquo;</p>
-                <div className="flex items-center gap-2">
-                  <span className="text-lg">{t.emoji}</span>
-                  <div>
-                    <p className="text-sm font-semibold text-gray-800">{t.name}</p>
-                    <p className="text-xs text-gray-500">{t.location}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* FAQ */}
         <div className="mt-16 max-w-2xl mx-auto">
           <h3 className="text-2xl font-bold text-[#1a1a2e] mb-6 text-center" style={{ fontFamily: "Playfair Display, serif" }}>
@@ -230,15 +190,15 @@ export default function PreciosPage() {
               },
               {
                 q: "¿Qué métodos de pago aceptáis?",
-                a: "Aceptamos todas las tarjetas de crédito y débito (Visa, Mastercard, Amex) y PostFinance Card.",
+                a: "Tarjeta de crédito o débito (Visa, Mastercard, Amex), mediante Stripe.",
               },
               {
                 q: "¿Se renueva automáticamente?",
-                a: "Sí, la suscripción se renueva mensualmente. Te avisamos por email antes de cada cobro.",
+                a: "Sí, la suscripción se renueva cada mes. Puedes cancelarla cuando quieras desde tu perfil.",
               },
               {
                 q: "¿Qué incluye el plan Premium?",
-                a: "Acceso completo a todas las herramientas (calculadora de salario, comparador de ciudades, buscador de empleo), guías PDF descargables y soporte prioritario.",
+                a: "El comparador de salario neto en los 26 cantones a la vez, con ranking y el ahorro anual si te mudas, y soporte prioritario por email. Las guías y el resto de herramientas siguen siendo gratis.",
               },
             ].map(({ q, a }) => (
               <div key={q} className="bg-white rounded-xl p-5 border border-gray-100">

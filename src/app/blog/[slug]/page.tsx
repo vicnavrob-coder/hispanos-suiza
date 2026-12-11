@@ -186,21 +186,34 @@ export default async function PostPage({ params }: Props) {
             </div>
           ) : null}
 
-          {/* CTA afiliados */}
-          <div style={{ background: "linear-gradient(135deg, #C8102E, #A00D24)" }} className="text-white rounded-2xl p-6 mt-10">
-            <h3 className="font-bold text-lg mb-2">¿Necesitas seguro médico en Suiza?</h3>
-            <p className="text-red-100 text-sm mb-4">
-              Compara las mejores aseguradoras y ahorra hasta 1.200 CHF al año. Obligatorio para todos los residentes.
-            </p>
-            <a
-              href="https://www.comparis.ch/krankenkassen/index"
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              className="inline-block bg-white text-red-700 font-bold px-5 py-2.5 rounded-full hover:bg-red-50 transition-colors text-sm"
-            >
-              Comparar seguros →
-            </a>
-          </div>
+          {/* CTA final según el tema del artículo */}
+          {/(baja|accidente|nomina|n\u00f3mina|salario|sueldo|horas|despido|paro|finiquito|vacaciones|jubilacion|ahv|pension|pensi\u00f3n|suva|contrato)/i.test(post.slug) || post.categoria === "trabajo" ? (
+            <div style={{ background: "linear-gradient(135deg, #C8102E, #A00D24)" }} className="text-white rounded-2xl p-6 mt-10">
+              <h3 className="font-bold text-lg mb-2">¿Te han pagado bien la nómina, la baja o el accidente?</h3>
+              <p className="text-red-100 text-sm mb-4">
+                Sube tus nóminas y el revisor las compara con la ley suiza: horas extra, vacaciones, 13.º sueldo, bajas y Suva. Te dice cuánto puedes reclamar y te prepara la carta en alemán.
+              </p>
+              <Link
+                href="/herramientas/revisor-nominas"
+                className="inline-block bg-white text-red-700 font-bold px-5 py-2.5 rounded-full hover:bg-red-50 transition-colors text-sm"
+              >
+                Revisar mis nóminas →
+              </Link>
+            </div>
+          ) : (
+            <div style={{ background: "linear-gradient(135deg, #C8102E, #A00D24)" }} className="text-white rounded-2xl p-6 mt-10">
+              <h3 className="font-bold text-lg mb-2">¿Pagas demasiado de seguro médico?</h3>
+              <p className="text-red-100 text-sm mb-4">
+                José, asesor de seguros que habla español, revisa tu caso gratis: seguro médico, franquicia y seguros complementarios.
+              </p>
+              <Link
+                href="/seguros/asesoria"
+                className="inline-block bg-white text-red-700 font-bold px-5 py-2.5 rounded-full hover:bg-red-50 transition-colors text-sm"
+              >
+                Consulta gratuita con José →
+              </Link>
+            </div>
+          )}
         </article>
 
         {/* Sidebar */}

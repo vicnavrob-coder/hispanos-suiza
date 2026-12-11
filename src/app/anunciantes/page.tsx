@@ -3,12 +3,12 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Anunciantes y Partners — HispanosEnSuiza.ch",
-  description: "Llega a más de 15.000 hispanos en Suiza cada mes. Afiliados, contenido patrocinado y acuerdos de referidos para seguros, bancos y servicios expat.",
+  description: "Llega a los hispanohablantes que viven o quieren vivir en Suiza. Afiliados, contenido patrocinado y acuerdos de referidos para seguros, bancos y servicios expat.",
   robots: { index: true, follow: true },
 };
 
 const STATS = [
-  { label: "Lectores mensuales", value: "15.000+", icon: "👥" },
+  { label: "Audiencia", value: "Suiza + España", icon: "👥" },
   { label: "Artículos publicados", value: "120+", icon: "📄" },
   { label: "Nicho", value: "Hispanos en Suiza", icon: "🇨🇭" },
   { label: "Canales", value: "Web + Newsletter", icon: "📧" },
@@ -60,9 +60,9 @@ export default function AnunciantesPage() {
           Llega a los hispanohablantes<br />que viven en Suiza
         </h1>
         <p className="text-lg text-[#374151] leading-relaxed max-w-2xl">
-          HispanosEnSuiza.ch es el principal recurso en español para expats en Suiza.
-          Más de <strong>15.000 lectores mensuales</strong> que toman decisiones activas
-          sobre seguros, banca, vivienda y trabajo.
+          HispanosEnSuiza.ch es una guía práctica en español para vivir y trabajar en Suiza.
+          Lectores que toman decisiones activas sobre seguros, banca, vivienda y trabajo,
+          la mayoría desde Google. Te enviamos las cifras de tráfico reales cuando nos escribas.
         </p>
       </div>
 

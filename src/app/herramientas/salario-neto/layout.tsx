@@ -62,7 +62,6 @@ export default function SalarioNetoLayout({
       description: "Calcula tu sueldo neto real en Suiza con deducciones de AVS, BVG, impuestos y seguro médico. Válido para los 26 cantones.",
       path: "/herramientas/salario-neto",
       applicationCategory: "FinanceApplication",
-      aggregateRating: { ratingValue: 4.9, reviewCount: 287 },
     }),
     faqSchema([
       { pregunta: "¿Cuánto se descuenta del salario bruto en Suiza?", respuesta: "En Suiza se descuenta aproximadamente entre 12% y 18% del salario bruto, dependiendo del cantón. Incluye AVS (5.3%), seguro de desempleo (1.1%), accidentes (~1%), BVG/pensión (~7%) e impuesto a la fuente (variable por cantón)." },

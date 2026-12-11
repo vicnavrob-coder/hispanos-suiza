@@ -197,11 +197,6 @@ const RESTAURANTS_SCHEMA = {
           postalCode: "8008",
           addressCountry: "CH"
         },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.9",
-          reviewCount: "267"
-        },
         telephone: "+41 44 383 77 88"
       }
     },
@@ -220,11 +215,6 @@ const RESTAURANTS_SCHEMA = {
           addressLocality: "Lausanne",
           postalCode: "1003",
           addressCountry: "CH"
-        },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.8",
-          reviewCount: "423"
         },
         telephone: "+41 21 320 55 88"
       }
@@ -245,11 +235,6 @@ const RESTAURANTS_SCHEMA = {
           postalCode: "1201",
           addressCountry: "CH"
         },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.8",
-          reviewCount: "534"
-        },
         telephone: "+41 22 731 55 66"
       }
     },
@@ -269,11 +254,6 @@ const RESTAURANTS_SCHEMA = {
           postalCode: "4051",
           addressCountry: "CH"
         },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.7",
-          reviewCount: "189"
-        },
         telephone: "+41 61 272 33 44"
       }
     },
@@ -292,11 +272,6 @@ const RESTAURANTS_SCHEMA = {
           addressLocality: "Winterthur",
           postalCode: "8400",
           addressCountry: "CH"
-        },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.7",
-          reviewCount: "156"
         },
         telephone: "+41 52 212 33 55"
       }

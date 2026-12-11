@@ -4,15 +4,12 @@ export const PLANS = {
     name: "Premium",
     price_chf: 9,
     features: [
-      "Calculadora de salario neto ilimitada",
-      "Comparador completo de 11 ciudades",
-      "Buscador de empleo con filtros avanzados",
-      "Guías PDF descargables",
-      "Citas con UNIA (asesoría laboral)",
+      "Comparador de salario neto en los 26 cantones a la vez",
+      "Ranking de cantones y ahorro anual si te mudas al mejor",
       "Soporte prioritario por email",
-      "Sin anuncios ni límites",
+      "Ayudas a que las guías y herramientas sigan siendo gratis",
     ],
-    highlight: "Ahorra +100 CHF/año en decisiones mejor informadas",
+    highlight: "Descubre en qué cantón te quedaría más sueldo neto",
   },
 } as const;
 

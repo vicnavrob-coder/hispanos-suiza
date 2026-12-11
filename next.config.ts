@@ -6,6 +6,25 @@ const nextConfig: NextConfig = {
     // Force unique build ID to bypass all caching
     return `build-${Date.now()}-${Math.random().toString(36).substring(7)}`;
   },
+  // Archivos de pago: fuera de public/, solo los sirve /api/descargas/template tras comprobar el pago
+  outputFileTracingIncludes: {
+    "/api/descargas/template": ["./descargas/template-emigrar-suiza-v1.0.zip"],
+  },
+  async redirects() {
+    return [
+      // Swiss Starter Pack retirado (no hay archivo que entregar): se ofrece la plantilla
+      { source: "/productos/swiss-starter-pack/:path*", destination: "/productos/template-emigrar-suiza", permanent: false },
+      { source: "/productos/swiss-starter-pack", destination: "/productos/template-emigrar-suiza", permanent: false },
+      // Páginas duplicadas
+      { source: "/servicios-premium", destination: "/premium", permanent: true },
+      { source: "/suiza-starter-pack/terminos", destination: "/starter-pack-vip/terminos", permanent: true },
+      { source: "/suiza-starter-pack", destination: "/starter-pack-vip", permanent: true },
+      // Direcciones antiguas que dan 404
+      { source: "/tienda/:path*", destination: "/herramientas", permanent: true },
+      { source: "/tienda", destination: "/herramientas", permanent: true },
+      { source: "/suscripcion", destination: "/planes", permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       {

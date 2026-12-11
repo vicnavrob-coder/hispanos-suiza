@@ -138,8 +138,8 @@ export const postsAuto: Post[] = [
   // ── AUTO-GENERADO 2026-10-06 ──
   {
     slug: "abrir-cuenta-bancaria-suiza-paso-a-paso",
-    titulo: "Cómo abrir una cuenta bancaria en Suiza en 2026: guía paso a paso",
-    descripcion: "Abre tu cuenta bancaria en Suiza desde cero: qué documentos necesitas, qué bancos aceptan recién llegados, opciones gratuitas y comparativa entre UBS, Neon, Yuh y PostFinance.",
+    titulo: "Abrir cuenta bancaria en Suiza 2026: bancos gratis y papeles",
+    descripcion: "Neon, Yuh, PostFinance o UBS: cuál es gratis, cuál acepta a recién llegados y qué documentos te piden. Paso a paso para abrir tu cuenta en Suiza en 2026.",
     categoria: "banca",
     fecha: "2026-10-06",
     tiempoLectura: 7,
@@ -201,8 +201,8 @@ export const postsAuto: Post[] = [
 
   {
     slug: "carnet-conducir-suiza-canjear-espanol",
-    titulo: "Canjear el carnet de conducir en Suiza: guía para españoles y latinoamericanos",
-    descripcion: "Si tienes carnet español o latinoamericano y vives en Suiza, tienes plazos para canjearlo. Qué documentos necesitas, cuánto cuesta, si hay que hacer el examen y cómo hacerlo en 2026.",
+    titulo: "Canjear el carnet de conducir en Suiza 2026: plazo, precio y pasos",
+    descripcion: "Tienes 12 meses desde que llegas para canjear tu carnet español o latinoamericano. Qué papeles piden, cuánto cuesta y en qué casos te toca examen.",
     categoria: "vida-diaria",
     fecha: "2026-10-06",
     tiempoLectura: 6,
@@ -328,8 +328,8 @@ export const postsAuto: Post[] = [
 
   {
     slug: "supermercados-baratos-suiza-donde-comprar",
-    titulo: "Supermercados más baratos de Suiza en 2026: Aldi y Lidl vs Migros y Coop — comparativa real",
-    descripcion: "Migros y Coop son caros. Aldi y Lidl ahorran hasta un 35% en productos equivalentes. Comparamos precios reales, qué comprar en cada cadena y cómo recortar 300-400 CHF/mes en la compra.",
+    titulo: "Supermercados baratos en Suiza 2026: Aldi, Lidl, Migros o Coop",
+    descripcion: "Precios reales comparados: Aldi y Lidl salen hasta un 35 % más baratos que Migros y Coop. Qué comprar en cada uno y cómo ahorrar 300-400 CHF al mes.",
     categoria: "vida-diaria",
     fecha: "2026-10-08",
     tiempoLectura: 7,
@@ -497,8 +497,8 @@ export const postsAuto: Post[] = [
 
   {
     slug: "impuestos-suiza-vs-espana-comparativa-2026",
-    titulo: "Impuestos en Suiza vs España 2026: cuánto pagarías de más o de menos",
-    descripcion: "Un sueldo de 80.000€ en España tributa al 37%. El mismo salario en Zúrich, al 22%. En Zug, al 14%. Comparativa completa de IRPF, cotizaciones sociales, IVA y carga fiscal total entre Suiza y España.",
+    titulo: "Impuestos Suiza vs España 2026: cuánto pagas en cada país",
+    descripcion: "Con 80.000 € pagas un 37 % en España, un 22 % en Zúrich y un 14 % en Zug. Ejemplos por sueldo con IRPF, cotizaciones e IVA para ver cuánto ahorrarías.",
     categoria: "banca",
     fecha: "2026-10-16",
     fechaModificada: "2026-10-16",

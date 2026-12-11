@@ -24,30 +24,6 @@ const BTN_RED: React.CSSProperties = {
 // Lucerna, Suiza - Puente de la Capilla y Monte Pilatus
 const HERO_IMG = "https://images.unsplash.com/photo-1527004013197-933c4bb611b3?w=1000&q=90&auto=format&fit=crop";
 
-const TESTIMONIOS = [
-  {
-    texto: "Llegué a Suiza con este template y no me perdí ningún deadline crítico. El registro en la comuna lo hice a tiempo y evité la multa. Las guías son increíblemente detalladas.",
-    nombre: "María G.",
-    origen: "Valencia → Zúrich",
-    emoji: "🇪🇸",
-    ahorro: "CHF 1'000 en multas evitadas",
-  },
-  {
-    texto: "La guía del seguro médico me ahorró literalmente CHF 2'000 al año. Comparé todas las opciones y elegí la franquicia óptima para mi perfil. Ya se pagó solo 100 veces.",
-    nombre: "Roberto P.",
-    origen: "Buenos Aires → Ginebra",
-    emoji: "🇦🇷",
-    ahorro: "CHF 2'000/año en seguro",
-  },
-  {
-    texto: "El dosier perfecto de la guía de vivienda funcionó. Envié 15 solicitudes y conseguí 3 visitas. Firmé contrato en Zúrich en solo 2 semanas. Sin esto habría sido imposible.",
-    nombre: "Laura M.",
-    origen: "Madrid → Basilea",
-    emoji: "🇪🇸",
-    ahorro: "2 semanas vs 3-6 meses típicos",
-  },
-];
-
 const MODULOS = [
   {
     icon: "✅",
@@ -221,10 +197,6 @@ export default function TemplateEmigrarPage() {
     url: "https://hispanosensuiza.ch/productos/template-emigrar-suiza",
     sku: "TEMPLATE-EMIGRAR-SUIZA-V1",
     image: "https://hispanosensuiza.ch/og-template.jpg",
-    aggregateRating: {
-      ratingValue: 4.8,
-      reviewCount: 127,
-    },
     offers: {
       availability: "https://schema.org/InStock",
       priceValidUntil: "2027-12-31",
@@ -566,68 +538,6 @@ export default function TemplateEmigrarPage() {
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          TESTIMONIOS
-      ══════════════════════════════════════════ */}
-      <section style={{ background: "#F8F6F3", borderTop: "1px solid #E8E5E0", borderBottom: "1px solid #E8E5E0" }}>
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-14">
-          <div className="text-center mb-8 sm:mb-12">
-            <h2
-              className="font-bold text-2xl sm:text-3xl mb-3"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif", color: "#0A0A0A" }}
-            >
-              Lo que dicen quienes lo usan
-            </h2>
-            <p className="text-sm sm:text-base" style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif", color: "#6B7280" }}>
-              Experiencias reales de hispanohablantes que emigraron con este sistema
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TESTIMONIOS.map((t) => (
-              <div
-                key={t.nombre}
-                className="bg-white rounded-2xl p-6"
-                style={{ border: "1px solid #E8E5E0" }}
-              >
-                <div className="flex gap-0.5 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <svg key={i} className="w-4 h-4" fill="#C8102E" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
-                </div>
-                <p
-                  className="mb-4 text-sm leading-relaxed"
-                  style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif", color: "#374151" }}
-                >
-                  &ldquo;{t.texto}&rdquo;
-                </p>
-                <div
-                  className="text-xs font-semibold px-3 py-1.5 rounded-full inline-block mb-4"
-                  style={{ background: "#D1FAE5", color: "#059669" }}
-                >
-                  💰 {t.ahorro}
-                </div>
-                <div className="flex items-center gap-3 pt-4" style={{ borderTop: "1px solid #F0EDEA" }}>
-                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-lg" style={{ background: "#F8F6F3" }}>
-                    {t.emoji}
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold" style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif", color: "#0A0A0A" }}>
-                      {t.nombre}
-                    </div>
-                    <div className="text-xs" style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif", color: "#9CA3AF" }}>
-                      {t.origen}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

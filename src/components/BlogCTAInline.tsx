@@ -148,7 +148,7 @@ export default function BlogCTAInline({
             <p className="text-xs text-red-500 mt-2">{msg}</p>
           )}
           <p className="text-xs text-gray-400 mt-2">
-            +4.200 hispanos ya suscritos
+            Sin spam. Te das de baja con un clic.
           </p>
         </div>
       </div>

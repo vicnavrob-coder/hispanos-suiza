@@ -37,13 +37,6 @@ export default function SegurosLayout({
         path: "/seguros",
         applicationCategory: "FinanceApplication",
       }),
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        reviewCount: "241",
-        bestRating: "5",
-        worstRating: "1",
-      },
     },
     faqSchema([
       { pregunta: "¿Es obligatorio el seguro médico en Suiza?", respuesta: "Sí, el seguro básico (KVG/LAMal) es obligatorio para todos los residentes. Tienes 3 meses desde tu llegada para contratarlo. Si no lo haces, el cantón te asigna uno automáticamente, normalmente más caro." },

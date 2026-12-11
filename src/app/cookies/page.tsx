@@ -146,7 +146,7 @@ export default function CookiesPage() {
 
         <h2>Más información</h2>
         <p>
-          Para cualquier consulta sobre cookies, escríbenos a <strong>privacidad@hispanosensuiza.com</strong> o consulta nuestra{" "}
+          Para cualquier consulta sobre cookies, escríbenos a <strong>hispanosensuiza@gmail.com</strong> o consulta nuestra{" "}
           <Link href="/privacidad" className="text-[#C8102E] hover:underline">Política de privacidad</Link>.
         </p>
 

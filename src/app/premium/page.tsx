@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Servicios Premium — Emigra a Suiza con Acompañamiento Profesional",
-  description: "Servicios exclusivos para hispanohablantes que emigran a Suiza: Template Notion, Swiss Pack eBook, y Suiza Starter Pack con alojamiento y acompañamiento completo. Desde CHF 29 hasta servicio VIP completo.",
+  description: "Servicios para hispanohablantes que emigran o ya viven en Suiza: plantilla para organizar la mudanza, revisor de nóminas con la ley suiza y servicio VIP con alojamiento y acompañamiento. Desde 19 CHF.",
   path: "/premium",
   keywords: [
     "servicios premium suiza",
@@ -22,52 +22,42 @@ const SERVICIOS = [
     id: "template",
     nombre: "Template Notion",
     subtitulo: "Organizate desde el día 1",
-    descripcion: "Sistema completo en Notion con 50 pasos, tracker de gastos, 30 documentos rastreados y 50+ contactos verificados.",
-    precio: "29 CHF",
+    descripcion: "Sistema completo con 50 pasos, tracker de gastos, documentos rastreados, contactos verificados y 7 guías paso a paso.",
+    precio: "19 CHF",
     precioOriginal: null,
-    badge: "Más Popular",
+    badge: "Para llegar",
     badgeColor: "bg-blue-600",
     destacados: [
       "✅ Checklist 50 pasos organizada por prioridad",
       "📄 30 documentos importantes rastreados",
       "👥 50+ contactos verificados 2026",
       "💰 Tracker de gastos y presupuestos",
-      "📚 10 guías paso a paso incluidas",
+      "📚 7 guías paso a paso incluidas",
       "⚡ Acceso inmediato después del pago",
     ],
-    testimonial: {
-      texto: "No me perdí ningún deadline crítico. El registro en la comuna lo hice a tiempo y evité la multa.",
-      autor: "María G.",
-      origen: "Valencia → Zürich",
-    },
     cta: "Ver Template",
     link: "/productos/template-emigrar-suiza",
     color: "from-red-600 to-red-700",
   },
   {
-    id: "ebook",
-    nombre: "Swiss Starter Pack",
-    subtitulo: "Guía completa para trabajar",
-    descripcion: "eBook 70+ páginas con guías paso a paso, plantillas profesionales en alemán, calculadora de salarios y directorio completo de recursos.",
-    precio: "67 CHF",
+    id: "revisor",
+    nombre: "Revisor de nóminas",
+    subtitulo: "Para quien ya trabaja en Suiza",
+    descripcion: "Sube tus nóminas y el revisor las compara con la ley suiza: te dice si te deben dinero, cuánto y te prepara la carta de reclamación en alemán.",
+    precio: "49 CHF",
     precioOriginal: null,
-    badge: "Best Value",
+    badge: "Nuevo",
     badgeColor: "bg-purple-600",
     destacados: [
-      "📚 eBook 70+ páginas en español",
-      "📝 Plantillas CV + carta motivación (alemán)",
-      "💶 Calculadora salarios y negociación",
-      "🏥 Comparativa seguros médicos",
-      "🏦 Guía cuenta bancaria paso a paso",
-      "🎯 Directorio 100+ recursos verificados",
+      "🔍 Horas extra, vacaciones y 13.º sueldo",
+      "🏥 Bajas por enfermedad y accidentes (Suva)",
+      "💶 Importe que puedes reclamar, en neto",
+      "✉️ Carta de reclamación en alemán y español",
+      "🔒 Tus documentos no se guardan",
+      "⚡ Resultado en unos minutos",
     ],
-    testimonial: {
-      texto: "Las plantillas en alemán fueron clave. Conseguí 3 entrevistas en 2 semanas después de usarlas.",
-      autor: "Carlos R.",
-      origen: "IT Developer → Luzern",
-    },
-    cta: "Ver eBook",
-    link: "/productos/swiss-starter-pack",
+    cta: "Revisar mis nóminas",
+    link: "/herramientas/revisor-nominas",
     color: "from-purple-600 to-purple-700",
   },
   {
@@ -87,11 +77,7 @@ const SERVICIOS = [
       "💬 Grupo WhatsApp 24/7 soporte primer mes",
       "👥 Comunidad exclusiva HispanosEnSuiza Premium",
     ],
-    testimonial: {
-      texto: "Oferta lanzamiento: Las primeras 2 personas obtienen 600 CHF descuento → solo 2.290 CHF",
-      autor: "Solo 2 plazas/mes",
-      origen: "Servicio premium personalizado",
-    },
+    nota: "Oferta de lanzamiento: las 2 primeras personas, 600 CHF de descuento (2.290 CHF). Máximo 2 plazas al mes.",
     cta: "Solicitar Plaza",
     link: "/starter-pack-vip",
     color: "from-blue-600 to-blue-700",
@@ -128,7 +114,7 @@ export default function ServiciosPremiumPage() {
               <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
-              <span>142K+ usuarios confían en nosotros</span>
+              <span>Hecho por hispanos que viven en Suiza</span>
             </div>
             <div className="flex items-center gap-2">
               <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
@@ -185,7 +171,7 @@ export default function ServiciosPremiumPage() {
                 {servicio.id === "template" && (
                   <p className="text-sm text-slate-600 mt-1">Pago único</p>
                 )}
-                {servicio.id === "ebook" && (
+                {servicio.id === "revisor" && (
                   <p className="text-sm text-slate-600 mt-1">Pago único</p>
                 )}
                 {servicio.id === "relocation" && (
@@ -207,15 +193,11 @@ export default function ServiciosPremiumPage() {
                   ))}
                 </div>
 
-                {/* Testimonial */}
-                <div className="bg-slate-50 rounded-lg p-4 mb-6 border-l-4 border-slate-300">
-                  <p className="text-sm text-slate-700 italic mb-2">"{servicio.testimonial.texto}"</p>
-                  <p className="text-xs text-slate-600 font-medium">
-                    — {servicio.testimonial.autor}
-                    <br />
-                    <span className="text-slate-500">{servicio.testimonial.origen}</span>
-                  </p>
-                </div>
+                {"nota" in servicio && servicio.nota && (
+                  <div className="bg-slate-50 rounded-lg p-4 mb-6 border-l-4 border-slate-300">
+                    <p className="text-sm text-slate-700">{servicio.nota}</p>
+                  </div>
+                )}
 
                 {/* CTA */}
                 <Link
@@ -244,7 +226,7 @@ export default function ServiciosPremiumPage() {
                 <tr>
                   <th className="px-6 py-4 text-left">Característica</th>
                   <th className="px-6 py-4 text-center">Template</th>
-                  <th className="px-6 py-4 text-center">eBook</th>
+                  <th className="px-6 py-4 text-center">Revisor</th>
                   <th className="px-6 py-4 text-center bg-blue-600">VIP Pack</th>
                 </tr>
               </thead>
@@ -252,7 +234,7 @@ export default function ServiciosPremiumPage() {
                 <tr>
                   <td className="px-6 py-4 font-medium">Mejor para</td>
                   <td className="px-6 py-4 text-center text-sm">Organizarte</td>
-                  <td className="px-6 py-4 text-center text-sm">Buscar trabajo</td>
+                  <td className="px-6 py-4 text-center text-sm">Cobrar lo que te deben</td>
                   <td className="px-6 py-4 text-center text-sm bg-blue-50">Llegar sin estrés</td>
                 </tr>
                 <tr>
@@ -274,7 +256,7 @@ export default function ServiciosPremiumPage() {
                   <td className="px-6 py-4 text-center bg-blue-50">✅</td>
                 </tr>
                 <tr>
-                  <td className="px-6 py-4 font-medium">Plantillas profesionales</td>
+                  <td className="px-6 py-4 font-medium">Carta de reclamación en alemán</td>
                   <td className="px-6 py-4 text-center">—</td>
                   <td className="px-6 py-4 text-center">✅</td>
                   <td className="px-6 py-4 text-center bg-blue-50">✅</td>
@@ -287,8 +269,8 @@ export default function ServiciosPremiumPage() {
                 </tr>
                 <tr>
                   <td className="px-6 py-4 font-medium">Inversión</td>
-                  <td className="px-6 py-4 text-center font-bold">29 CHF</td>
-                  <td className="px-6 py-4 text-center font-bold">67 CHF</td>
+                  <td className="px-6 py-4 text-center font-bold">19 CHF</td>
+                  <td className="px-6 py-4 text-center font-bold">49 CHF</td>
                   <td className="px-6 py-4 text-center font-bold bg-blue-50">2.890 CHF</td>
                 </tr>
               </tbody>
@@ -306,13 +288,13 @@ export default function ServiciosPremiumPage() {
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
-              href="/suiza-starter-pack"
+              href="/starter-pack-vip"
               className="bg-white text-blue-600 font-bold px-8 py-4 rounded-xl hover:bg-blue-50 transition-colors shadow-lg"
             >
               Ver Servicio VIP
             </Link>
             <a
-              href="mailto:contacto@hispanosensuiza.com"
+              href="mailto:hispanosensuiza@gmail.com"
               className="border-2 border-white text-white font-bold px-8 py-4 rounded-xl hover:bg-white/10 transition-colors"
             >
               Contáctanos

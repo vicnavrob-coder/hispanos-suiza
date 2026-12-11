@@ -36,13 +36,6 @@ export default function ComparadorCiudadesLayout({
         path: "/herramientas/comparador-ciudades",
         applicationCategory: "LifestyleApplication",
       }),
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.8",
-        reviewCount: "193",
-        bestRating: "5",
-        worstRating: "1",
-      },
     },
     faqSchema([
       { pregunta: "¿Cuál es la ciudad más barata para vivir en Suiza?", respuesta: "Las ciudades más económicas de Suiza son Lugano (cantón Ticino) y ciudades del cantón de Argovia como Aarau. El coste de vida puede ser hasta un 30% menor que en Zúrich o Ginebra." },

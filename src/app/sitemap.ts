@@ -248,25 +248,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.95,
     },
-    {
-      url: `${BASE_URL}/suiza-starter-pack`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/servicios-premium`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
     // Productos
-    {
-      url: `${BASE_URL}/productos/swiss-starter-pack`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
     {
       url: `${BASE_URL}/productos/template-emigrar-suiza`,
       lastModified: new Date(),

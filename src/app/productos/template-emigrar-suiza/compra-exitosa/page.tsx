@@ -7,7 +7,8 @@ export const metadata: Metadata = {
   robots: "noindex, nofollow",
 };
 
-export default function CompraExitosaPage() {
+export default async function CompraExitosaPage({ searchParams }: { searchParams: Promise<{ session_id?: string }> }) {
+  const { session_id } = await searchParams;
   return (
     <div style={{ background: "#0A0A0A", minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center" }}>
       <div className="max-w-[600px] mx-auto px-4 sm:px-6 py-12 text-center">
@@ -40,14 +41,15 @@ export default function CompraExitosaPage() {
           </p>
 
           {/* Download Button */}
-          <a
-            href="/template-emigrar-suiza-v1.0.zip"
-            download="template-emigrar-suiza.zip"
-            className="inline-flex items-center justify-center gap-2 font-semibold px-8 py-4 rounded-full text-base transition-opacity hover:opacity-85 active:scale-[0.98] w-full mb-8"
-            style={{ background: "#C8102E", color: "#ffffff", fontFamily: "var(--font-dm-sans), system-ui, sans-serif" }}
-          >
-            ⬇️ Descargar Template Ahora (41 KB)
-          </a>
+          {session_id ? (
+            <a
+              href={`/api/descargas/template?session_id=${encodeURIComponent(session_id)}`}
+              className="inline-flex items-center justify-center gap-2 font-semibold px-8 py-4 rounded-full text-base transition-opacity hover:opacity-85 active:scale-[0.98] w-full mb-8"
+              style={{ background: "#C8102E", color: "#ffffff", fontFamily: "var(--font-dm-sans), system-ui, sans-serif" }}
+            >
+              ⬇️ Descargar Template Ahora (57 KB)
+            </a>
+          ) : null}
 
           {/* Email notice */}
           <div

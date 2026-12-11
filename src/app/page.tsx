@@ -38,27 +38,6 @@ const ALPS_IMG  = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?
 // Lucerna, Suiza - Lago de los Cuatro Cantones
 const LUCERNA_IMG = "https://images.unsplash.com/photo-1527004013197-933c4bb611b3?w=800&q=90&auto=format&fit=crop";
 
-const TESTIMONIOS = [
-  {
-    texto: "Llegué a Zúrich sin hablar alemán ni conocer a nadie. La guía del seguro médico me ahorró semanas de confusión y varios cientos de francos.",
-    nombre: "Carlos M.",
-    origen: "Madrid → Zúrich",
-    emoji: "🇪🇸",
-  },
-  {
-    texto: "Usé la calculadora de salario neto antes de negociar mi contrato. Llegué a la reunión con los números claros y conseguí 400 CHF más al mes.",
-    nombre: "Valeria R.",
-    origen: "Buenos Aires → Ginebra",
-    emoji: "🇦🇷",
-  },
-  {
-    texto: "Encontré piso en dos semanas siguiendo los pasos de la guía de vivienda. En Ginebra, que es prácticamente imposible sin saber cómo funciona.",
-    nombre: "Diego F.",
-    origen: "Bogotá → Ginebra",
-    emoji: "🇨🇴",
-  },
-];
-
 const BTN_RED: React.CSSProperties = { background: "#C8102E", color: "#ffffff", fontFamily: "var(--font-dm-sans), system-ui, sans-serif" };
 const BTN_OUTLINE: React.CSSProperties = { border: "1.5px solid rgba(255,255,255,0.25)", color: "#ffffff", fontFamily: "var(--font-dm-sans), system-ui, sans-serif" };
 
@@ -525,61 +504,6 @@ export default function Home() {
           {destacados.map((post) => (
             <ArticleCard key={post.slug} post={post} destacado />
           ))}
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          TESTIMONIOS
-      ══════════════════════════════════════════ */}
-      <section style={{ background: "#F8F6F3", borderTop: "1px solid #E8E5E0", borderBottom: "1px solid #E8E5E0" }}>
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-14">
-          <div className="text-center mb-6 sm:mb-10">
-            <h2
-              className="font-bold text-xl sm:text-2xl"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif", color: "#0A0A0A" }}
-            >
-              Lo que dice la comunidad
-            </h2>
-            <p className="text-xs sm:text-sm mt-1 sm:mt-2" style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif", color: "#6B7280" }}>
-              Experiencias reales de personas que usaron estas guías
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
-            {TESTIMONIOS.map((t) => (
-              <div
-                key={t.nombre}
-                className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col gap-3 sm:gap-4"
-                style={{ border: "1px solid #E8E5E0" }}
-              >
-                <div className="flex gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <svg key={i} className="w-4 h-4" fill="#C8102E" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
-                </div>
-                <p
-                  className="flex-1 leading-relaxed"
-                  style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif", color: "#374151", fontSize: "0.875rem" }}
-                >
-                  &ldquo;{t.texto}&rdquo;
-                </p>
-                <div className="flex items-center gap-3 pt-3" style={{ borderTop: "1px solid #F0EDEA" }}>
-                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-base" style={{ background: "#F8F6F3" }}>
-                    {t.emoji}
-                  </div>
-                  <div>
-                    <div style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif", color: "#0A0A0A", fontWeight: 600, fontSize: "0.875rem" }}>
-                      {t.nombre}
-                    </div>
-                    <div style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif", color: "#9CA3AF", fontSize: "0.72rem" }}>
-                      {t.origen}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

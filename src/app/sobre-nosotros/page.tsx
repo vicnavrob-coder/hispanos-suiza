@@ -64,7 +64,7 @@ export default function SobreNosotrosPage() {
         <h2>Contacto</h2>
         <p>
           ¿Quieres compartir tu historia, corregir un error o colaborar?
-          Escríbenos a <a href="mailto:hola@hispanosensuiza.com">hola@hispanosensuiza.com</a>
+          Escríbenos a <a href="mailto:hispanosensuiza@gmail.com">hispanosensuiza@gmail.com</a>
         </p>
       </div>
 

@@ -30,7 +30,7 @@ export default function AvisoLegalPage() {
         <p>
           <strong>HispanosEnSuiza</strong><br />
           Sitio web: www.hispanosensuiza.com<br />
-          Correo electrónico: hola@hispanosensuiza.com
+          Correo electrónico: hispanosensuiza@gmail.com
         </p>
 
         <h2>2. Objeto y ámbito de aplicación</h2>

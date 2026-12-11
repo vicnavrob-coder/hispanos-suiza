@@ -58,12 +58,11 @@ export default async function DescargarPage({ params }: { params: Promise<{ id: 
           </p>
 
           <a
-            href="/template-emigrar-suiza-v1.0.zip"
-            download="template-emigrar-suiza.zip"
+            href={`/api/descargas/template?id=${encodeURIComponent(id)}`}
             className="inline-flex items-center justify-center gap-2 font-semibold px-8 py-4 rounded-full text-base transition-opacity hover:opacity-85 active:scale-[0.98] w-full mb-4"
             style={BTN_RED}
           >
-            ⬇️ Descargar Template (41 KB)
+            ⬇️ Descargar Template (57 KB)
           </a>
 
           <p className="text-xs" style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif", color: "#6B7280" }}>
