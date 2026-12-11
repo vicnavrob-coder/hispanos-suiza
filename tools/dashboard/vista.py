@@ -279,7 +279,10 @@ def alertas(d):
     if yt.get("ok") and not yt.get("num_videos"):
         out.append(("aviso", "<b>YouTube @hispanosensuizach</b> está vacío: 0 vídeos%s. Los reels de Instagram se pueden subir como Shorts." % (" y sin descripción" if not yt.get("descripcion") else "")))
     elif yt.get("privados"):
-        out.append(("aviso", "<b>YouTube</b>: %s de %s vídeos están en <b>privado</b> y nadie los ve. Hay que hacerlos públicos en YouTube Studio (lista en «Publicar en redes»)." % (n(yt["privados"]), n(yt["num_videos"]))))
+        out.append(("aviso", "<b>YouTube</b>: %s de %s vídeos están en <b>privado</b> sin fecha de publicación y nadie los ve. Hay que hacerlos públicos en YouTube Studio (lista en «Publicar en redes»)." % (n(yt["privados"]), n(yt["num_videos"]))))
+    if yt.get("programados"):
+        prox_ = min((v["programado"] for v in yt.get("videos", []) if v.get("programado") and v.get("privacidad") != "public"), default=None)
+        out.append(("info", "<b>YouTube</b>: %s vídeos programados; el próximo sale el %s." % (n(yt["programados"]), fecha(prox_))))
     if yt.get("ok") and not yt.get("descripcion"):
         out.append(("info", "El canal de <b>YouTube</b> no tiene descripción: añadir una con el enlace a hispanosensuiza.ch."))
     ig_ = d.get("igualar") or {}
@@ -714,13 +717,13 @@ def sec_redes(d):
                '<div class="stat"><span>Visualizaciones totales</span><b>%s</b></div>'
                '<div class="stat"><span>Descripción</span><b>%s</b></div><p class="sub">%s</p>') % (
         e(yt.get("nombre") or "Hispanos en Suiza"), n(yt.get("suscriptores")) if yt.get("suscriptores") is not None else "oculto o 0",
-        ("%s (%s públicos · %s privados)" % (n(yt.get("num_videos")), n(yt.get("publicos")), n(yt.get("privados")))) if yt.get("via") == "api" else n(yt.get("num_videos")),
+        ("%s (%s públicos · %s programados · %s privados)" % (n(yt.get("num_videos")), n(yt.get("publicos")), n(yt.get("programados")), n(yt.get("privados")))) if yt.get("via") == "api" else n(yt.get("num_videos")),
         n(yt.get("vistas_totales")) if yt.get("vistas_totales") is not None else "—", e(yt.get("descripcion")) or "❌ vacía",
         "Datos de la API de YouTube (token de solo lectura de Nexus), incluidos los vídeos privados." if yt.get("via") == "api" else "Datos del canal público y de su feed (la API no respondió: %s)." % e(yt.get("error_api") or ""))
-    yt_html = _perfil_por_empezar("youtube", yt, [(bool(yt.get("descripcion")), "Descripción del canal con el enlace a la web"), (bool(yt.get("num_videos")), "Primer vídeo o Short publicado (los reels sirven como Shorts)"), ((yt.get("num_videos") or 0) >= 10, "10 vídeos publicados"), (yt.get("via") == "api", "API de YouTube conectada (estadísticas completas)"), (bool(yt.get("num_videos")) and not yt.get("privados"), "Todos los vídeos públicos")], yt_info)
+    yt_html = _perfil_por_empezar("youtube", yt, [(bool(yt.get("descripcion")), "Descripción del canal con el enlace a la web"), (bool(yt.get("num_videos")), "Primer vídeo o Short publicado (los reels sirven como Shorts)"), ((yt.get("num_videos") or 0) >= 10, "10 vídeos publicados"), (yt.get("via") == "api", "API de YouTube conectada (estadísticas completas)"), (bool(yt.get("num_videos")) and not yt.get("privados"), "Ningún vídeo olvidado en privado")], yt_info)
     if yt.get("videos"):
         yt_html += tarjeta("▶️ Vídeos del canal", tabla(["Fecha", "Vídeo", "Estado", "Visualizaciones", "Me gusta", "Comentarios"], [[fecha(v["fecha"]), '<a href="%s" target="_blank">%s</a>' % (e(v["url"]), e(v["texto"])),
-                                                                     {"public": "🌍 público", "private": "🔒 privado", "unlisted": "🔗 oculto"}.get(v.get("privacidad"), "🌍 público"), n(v.get("vistas")), n(v.get("likes")), n(v.get("comentarios")) if v.get("comentarios") is not None else "—"] for v in yt["videos"]], {3: "num", 4: "num", 5: "num"}))
+                                                                     (("🕒 sale el " + fecha(v["programado"])) if (v.get("programado") and v.get("privacidad") != "public") else {"public": "🌍 público", "private": "🔒 privado", "unlisted": "🔗 oculto"}.get(v.get("privacidad"), "🌍 público")), n(v.get("vistas")), n(v.get("likes")), n(v.get("comentarios")) if v.get("comentarios") is not None else "—"] for v in yt["videos"]], {3: "num", 4: "num", 5: "num"}))
     return ('<div class="kpis k4">%s</div>' % comparativa
             + '<div class="grid g2">%s%s</div>' % (tarjeta("👥 Reparto de seguidores", reparto), tarjeta("📌 Resumen por red", tabla(["Red", "Seguidores", "Publicaciones (30 d)", "Interacciones (30 d)", "Tasa"], [
                 ["📘\u00a0Facebook", n(fb.get("seguidores")), n(len([p for p in fb.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30)])), n(sum(_inter(p) for p in fb.get("posts", []) if dt(p["fecha"]) and dt(p["fecha"]) >= datetime.now() - timedelta(days=30))), _tasa(fb)],
@@ -745,14 +748,15 @@ def sec_publicar(d):
     hoy = datetime.now().date().isoformat()
     sub = g.get("subidos", [])
     filas_sub = [[fecha(x["fecha"]), iconos.get(x["red"], "") + " " + e(x["red"].capitalize()), ('<a href="%s" target="_blank">%s</a>' % (e(x["url"]), e(x["titulo"]))) if x.get("url") else e(x["titulo"])] for x in sub[:30]]
-    priv = [['<a href="https://studio.youtube.com/video/%s/edit" target="_blank">%s</a>' % (e(p["id"]), e(p["titulo"]))] for p in g.get("privados_youtube", [])]
+    priv = [['<a href="https://studio.youtube.com/video/%s/edit" target="_blank">%s</a>' % (e(p["id"]), e(p["titulo"])), ("🕒 " + fecha(p["programado"])) if p.get("programado") else "🔒 privado, sin fecha"]
+            for p in sorted(g.get("privados_youtube", []), key=lambda p: p.get("programado") or "9")]
     prox = [[e(x["titulo"]), " ".join(iconos[r] for r in x["faltan"])] for x in g.get("proximos", [])]
     excl = [[fecha(x["fecha"], False), e(x["motivo"]), e(x["texto"])] for x in g.get("excluidos", [])]
     return ('<div class="kpis k4">%s</div>' % kpis
             + '<p class="sub" style="margin:-6px 0 14px">%s vídeos distintos entre Instagram y Facebook (inventario del %s). Se publican tal cual, con su texto original; lo de Navidad primero. Subidos hoy: %s. Para subir la siguiente tanda: <code>python tools/rrss/igualar.py</code>.</p>'
                % (n(g["total"]), fecha(g.get("inventario")), n(sum(1 for x in sub if (x.get("fecha") or "").startswith(hoy))))
             + '<div class="grid g2">%s%s</div>' % (
-                tarjeta("🔒 En YouTube pero privados (hacer públicos en YouTube Studio)", tabla(["Vídeo"], priv) if priv else vacio("Ninguno: todo lo subido es público.")),
+                tarjeta("🕒 En YouTube, aún no públicos", tabla(["Vídeo", "Cuándo sale"], priv) + '<p class="sub">Los que tienen fecha salen solos. Los «privados, sin fecha» hay que hacerlos públicos en YouTube Studio.</p>' if priv else vacio("Ninguno: todo lo subido es público.")),
                 tarjeta("⏭️ Próximos en subirse", tabla(["Vídeo", "Le falta en"], prox) if prox else vacio("No falta nada: las redes están igualadas.")))
             + tarjeta("✅ Publicado para igualar redes", tabla(["Fecha", "Red", "Vídeo"], filas_sub) if filas_sub else vacio("Todavía no se ha subido nada."))
             + tarjeta("🚫 No se vuelven a publicar", tabla(["Publicado", "Motivo", "Vídeo"], excl) if excl else vacio("Ninguno.")))

@@ -326,7 +326,7 @@ def recoger_igualar():
             subidos.append({"red": red, "fecha": d.get("fecha"), "titulo": d.get("titulo"), "url": d.get("url")})
     inv_fecha = datetime.fromtimestamp(os.path.getmtime(igualar.INVENTARIO)).isoformat(timespec="minutes")
     return {"total": len(filas), "faltan": faltan, "por_tanda": igualar.POR_TANDA, "subidos": sorted(subidos, key=lambda x: x["fecha"] or "", reverse=True),
-            "privados_youtube": [{"titulo": t, "id": i} for t, i in privados],
+            "privados_youtube": [{"titulo": t, "id": i, "programado": pr} for t, i, pr in privados],
             "excluidos": [{"fecha": v["primera_fecha"], "motivo": m, "texto": (v["texto"] or "(sin texto)")[:80]} for v, m in excluidos],
             "proximos": [{"titulo": f["titulo"], "faltan": f["faltan"]} for f in filas if f["faltan"]][:8], "inventario": inv_fecha}
 

@@ -99,14 +99,18 @@ def en_youtube():
             creds.refresh(Request())
         yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
         up = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-        vistos, tok = {}, None
+        ids, tok = [], None
         while True:
-            r = yt.playlistItems().list(part="snippet,status", playlistId=up, maxResults=50, pageToken=tok).execute()
-            for it in r.get("items", []):
-                vistos[_norm_titulo(it["snippet"]["title"])] = {"id": it["snippet"]["resourceId"]["videoId"], "privacidad": it["status"]["privacyStatus"]}
+            r = yt.playlistItems().list(part="contentDetails", playlistId=up, maxResults=50, pageToken=tok).execute()
+            ids += [it["contentDetails"]["videoId"] for it in r.get("items", [])]
             tok = r.get("nextPageToken")
             if not tok:
-                return vistos
+                break
+        vistos = {}
+        for i in range(0, len(ids), 50):
+            for v in yt.videos().list(part="snippet,status", id=",".join(ids[i:i + 50])).execute().get("items", []):
+                vistos[_norm_titulo(v["snippet"]["title"])] = {"id": v["id"], "privacidad": v["status"]["privacyStatus"], "programado": v["status"].get("publishAt")}
+        return vistos
     except Exception as e:  # noqa: BLE001
         print("  (no se pudo leer el canal de YouTube:", str(e)[:120], ")")
         return {}
@@ -137,7 +141,7 @@ def plan():
                 if cand and ya:
                     faltan.remove("youtube")
                     if ya["privacidad"] != "public":
-                        privados.append((titulo, ya["id"]))
+                        privados.append((titulo, ya["id"], ya.get("programado")))
                     break
         filas.append({"v": v, "titulo": titulo, "faltan": faltan, "navidad": bool(NAVIDAD.search(titulo + " " + v["texto"]))})
     # Lo de Navidad primero (caduca el 24 de diciembre); después, del más antiguo al más nuevo.
@@ -254,9 +258,15 @@ def main():
     global YA_EN_YOUTUBE
     YA_EN_YOUTUBE = en_youtube()
     filas, excluidos, estado, privados = plan()
-    if privados:
-        print(f"Ya están en YouTube pero en PRIVADO ({len(privados)}): hay que hacerlos públicos desde YouTube Studio")
-        for t, vid in privados:
+    prog = [p for p in privados if p[2]]
+    sin = [p for p in privados if not p[2]]
+    if prog:
+        print(f"Ya están en YouTube PROGRAMADOS ({len(prog)}): salen solos")
+        for t, vid, cuando in sorted(prog, key=lambda x: x[2]):
+            print(f"  {cuando[:16]}  {t}")
+    if sin:
+        print(f"Ya están en YouTube en PRIVADO sin programar ({len(sin)}): hacerlos públicos desde YouTube Studio")
+        for t, vid, _ in sin:
             print(f"  https://studio.youtube.com/video/{vid}/edit  {t}")
 
     total = {r: sum(1 for f in filas if r in f["faltan"]) for r in REDES}

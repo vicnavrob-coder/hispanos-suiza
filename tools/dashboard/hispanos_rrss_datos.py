@@ -342,11 +342,12 @@ def _youtube_api():
             yt["videos"].append({"red": "youtube", "id": v["id"], "fecha": v["snippet"]["publishedAt"], "texto": _primera_linea(v["snippet"]["title"]),
                                  "url": "https://www.youtube.com/shorts/" + v["id"], "duracion": None,
                                  "likes": int(s2.get("likeCount", 0)), "comentarios": int(s2.get("commentCount", 0)), "vistas": int(s2.get("viewCount", 0)),
-                                 "privacidad": v["status"]["privacyStatus"], "short": True})
+                                 "privacidad": v["status"]["privacyStatus"], "programado": v["status"].get("publishAt"), "short": True})
     yt["videos"].sort(key=lambda v: v["fecha"], reverse=True)
     yt["num_videos"] = len(yt["videos"])
     yt["publicos"] = sum(1 for v in yt["videos"] if v["privacidad"] == "public")
-    yt["privados"] = yt["num_videos"] - yt["publicos"]
+    yt["programados"] = sum(1 for v in yt["videos"] if v["privacidad"] != "public" and v.get("programado"))
+    yt["privados"] = yt["num_videos"] - yt["publicos"] - yt["programados"]
     return yt
 
 
