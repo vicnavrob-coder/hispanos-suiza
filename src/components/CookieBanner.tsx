@@ -39,44 +39,34 @@ export default function CookieBanner() {
 
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-50 p-4 md:p-6"
+      className="fixed bottom-0 left-0 right-0 z-50 p-2 sm:p-4 md:p-6"
       style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif" }}
       role="dialog"
       aria-label="Aviso de cookies"
     >
       <div
-        className="max-w-3xl mx-auto rounded-2xl p-5 shadow-2xl"
+        className="max-w-3xl mx-auto rounded-xl sm:rounded-2xl p-3.5 sm:p-5 shadow-2xl"
         style={{ background: "#0A0A0A", border: "1px solid rgba(255,255,255,0.12)" }}
       >
-        <div className="flex flex-col md:flex-row md:items-center gap-4">
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="text-lg">🍪</span>
-              <span className="text-white font-semibold text-sm">Usamos cookies</span>
-            </div>
-            <p className="text-xs text-[#9CA3AF] leading-relaxed">
-              Usamos cookies esenciales para el funcionamiento del sitio y, con tu permiso, cookies de analítica (Google Analytics) para mejorar la experiencia.
-              Sin coste para ti.{" "}
-              <Link href="/cookies" className="text-[#C8102E] hover:underline">
-                Más información
-              </Link>
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-2 shrink-0">
+        <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-4">
+          <p className="flex-1 min-w-0 text-xs text-[#C7CBD1] leading-relaxed">
+            <span className="text-white font-semibold">Cookies:</span> usamos las esenciales para que la web funcione y, si aceptas, Google Analytics para saber qué páginas se leen.{" "}
+            <Link href="/cookies" className="underline text-[#C7CBD1] hover:text-white">Más información</Link>
+          </p>
+          <div className="grid grid-cols-2 gap-2 shrink-0">
             <button
               onClick={() => accept("essential")}
-              className="px-4 py-3 sm:py-2 rounded-xl text-sm sm:text-xs font-semibold text-[#9CA3AF] transition-all hover:text-white active:scale-[0.98]"
-              style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)", minHeight: "48px" }}
+              className="px-4 rounded-lg text-sm font-semibold text-white transition-all hover:bg-white/15 active:scale-[0.98]"
+              style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.2)", minHeight: "44px" }}
             >
               Solo esenciales
             </button>
             <button
               onClick={() => accept("all")}
-              className="px-4 py-3 sm:py-2 rounded-xl text-sm sm:text-xs font-semibold text-white transition-all hover:opacity-90 active:scale-[0.98]"
-              style={{ background: "#C8102E", minHeight: "48px" }}
+              className="px-4 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90 active:scale-[0.98]"
+              style={{ background: "#C8102E", minHeight: "44px" }}
             >
-              Aceptar todo
+              Aceptar
             </button>
           </div>
         </div>

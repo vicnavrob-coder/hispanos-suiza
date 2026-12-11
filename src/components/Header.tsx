@@ -4,39 +4,54 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import SearchBar from "./SearchBar";
+import BanderaSuiza from "./BanderaSuiza";
 
+// Escritorio: lo principal a la vista y el resto en «Más»
 const NAV_LINKS = [
   { href: "/trabajo",      label: "Trabajo" },
   { href: "/vivienda",     label: "Vivienda" },
   { href: "/ciudades",     label: "Ciudades" },
-  { href: "/eventos",      label: "Eventos" },
-  { href: "/comida-hispana", label: "Comer" },
-  { href: "/planes",       label: "Planes" },
   { href: "/herramientas", label: "Herramientas" },
-  { href: "/blog",         label: "Blog" },
-  { href: "/premium", label: "Premium", badge: "VIP" },
+  { href: "/blog",         label: "Guías" },
+];
+const MAS_LINKS = [
+  { href: "/seguros",          label: "Seguros" },
+  { href: "/latinoamericanos", label: "Desde Latinoamérica" },
+  { href: "/planes",           label: "Planes y escapadas" },
+  { href: "/eventos",          label: "Eventos" },
+  { href: "/comida-hispana",   label: "Comida hispana" },
+  { href: "/historias-reales", label: "Historias reales" },
+  { href: "/premium",          label: "Servicios y productos" },
 ];
 
-const MOBILE_LINKS = [
-  { href: "/premium", label: "⭐ Servicios Premium (VIP)" },
-  { href: "/trabajo",                label: "💼 Trabajo" },
-  { href: "/trabajo/unia",           label: "⚖️ UNIA — Derechos laborales" },
-  { href: "/trabajo/esqui-suiza",    label: "⛷️ Trabajo en estaciones de esquí" },
-  { href: "/latinoamericanos",       label: "🌎 Emigrar desde Latinoamérica" },
-  { href: "/vivienda",               label: "🏠 Vivienda" },
-  { href: "/ciudades",               label: "🏙️ Ciudades" },
-  { href: "/eventos",                label: "🎉 Eventos" },
-  { href: "/comida-hispana",         label: "🍽️ Comida Hispana" },
-  { href: "/planes",                 label: "🏔️ Planes" },
-  { href: "/seguros",                label: "🛡️ Seguros" },
-  { href: "/herramientas",           label: "🔧 Herramientas" },
-  { href: "/guias",                  label: "📋 Guías prácticas" },
-  { href: "/blog",                   label: "📝 Blog" },
-  { href: "/historias-reales",       label: "❤️ Historias reales" },
+// Móvil: por grupos
+const MOBILE_GRUPOS = [
+  { titulo: "Lo básico", links: [
+    { href: "/trabajo",          label: "Trabajo" },
+    { href: "/vivienda",         label: "Vivienda" },
+    { href: "/ciudades",         label: "Ciudades" },
+    { href: "/seguros",          label: "Seguros" },
+    { href: "/latinoamericanos", label: "Emigrar desde Latinoamérica" },
+  ] },
+  { titulo: "Herramientas y guías", links: [
+    { href: "/herramientas",                 label: "Herramientas gratis" },
+    { href: "/herramientas/revisor-nominas", label: "Revisor de nóminas" },
+    { href: "/blog",                         label: "Guías y artículos" },
+    { href: "/guias",                        label: "Guías prácticas" },
+    { href: "/trabajo/unia",                 label: "Derechos laborales (UNIA)" },
+  ] },
+  { titulo: "Vida en Suiza", links: [
+    { href: "/planes",           label: "Planes y escapadas" },
+    { href: "/eventos",          label: "Eventos" },
+    { href: "/comida-hispana",   label: "Comida hispana" },
+    { href: "/historias-reales", label: "Historias reales" },
+    { href: "/premium",          label: "Servicios y productos" },
+  ] },
 ];
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [masOpen, setMasOpen] = useState(false);
   const pathname = usePathname();
   const { user, logout, openModal } = useAuth();
 
@@ -61,7 +76,7 @@ export default function Header() {
           <div className="flex items-center justify-between h-14 sm:h-16" style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif" }}>
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 hover:opacity-80 transition-opacity">
-              <span className="text-xl">🇨🇭</span>
+              <BanderaSuiza size={26} />
               <div>
                 <div
                   className="font-bold text-base leading-tight text-[#0A0A0A]"
@@ -69,25 +84,24 @@ export default function Header() {
                 >
                   HispanosEnSuiza
                 </div>
-                <div className="text-[10px] text-[#6B7280] leading-tight hidden sm:block">
-                  La guía real para vivir en Suiza
+                <div className="text-[10px] text-[#6B7280] leading-tight hidden 2xl:block">
+                  Vivir y trabajar en Suiza, en español
                 </div>
               </div>
             </Link>
 
-            {/* Search bar desktop */}
-            <div className="hidden md:flex items-center flex-1 max-w-md mx-6">
+            {/* Buscador (escritorio ancho) */}
+            <div className="hidden xl:flex items-center flex-1 min-w-[200px] max-w-xs mx-6">
               <SearchBar />
             </div>
 
             {/* Nav desktop */}
             <nav
-              className="hidden md:flex items-center gap-1"
+              className="hidden lg:flex items-center gap-1"
               style={{ fontFamily: "var(--font-dm-sans), system-ui, sans-serif" }}
             >
               {NAV_LINKS.map((link) => {
                 const active = isActive(link.href);
-                const hasBadge = 'badge' in link && link.badge;
                 return (
                   <Link
                     key={link.href}
@@ -106,14 +120,42 @@ export default function Header() {
                     }}
                   >
                     {link.label}
-                    {hasBadge && (
-                      <span className="absolute -top-1 -right-1 text-[8px] font-bold px-1.5 py-0.5 rounded-full" style={{ background: "#C8102E", color: "#ffffff" }}>
-                        {link.badge}
-                      </span>
-                    )}
                   </Link>
                 );
               })}
+
+              {/* Más */}
+              <div className="relative" onMouseLeave={() => setMasOpen(false)}>
+                <button
+                  type="button"
+                  className="px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1"
+                  style={{ color: MAS_LINKS.some((l) => isActive(l.href)) ? "#C8102E" : "#374151" }}
+                  aria-expanded={masOpen}
+                  aria-haspopup="true"
+                  onClick={() => setMasOpen((v) => !v)}
+                  onMouseEnter={() => setMasOpen(true)}
+                >
+                  Más
+                  <svg className="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.06l3.71-3.83a.75.75 0 111.08 1.04l-4.25 4.39a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clipRule="evenodd" /></svg>
+                </button>
+                {masOpen && (
+                  <div className="absolute right-0 top-full pt-2 z-50">
+                    <div className="w-60 rounded-xl bg-white py-2 shadow-lg" style={{ border: "1px solid #E8E5E0" }}>
+                      {MAS_LINKS.map((l) => (
+                        <Link key={l.href} href={l.href} onClick={() => setMasOpen(false)} className="block px-4 py-2 text-sm hover:bg-[#F8F6F3]"
+                          style={{ color: isActive(l.href) ? "#C8102E" : "#374151" }}>
+                          {l.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Buscar (cuando no cabe el buscador) */}
+              <Link href="/buscar" aria-label="Buscar" className="xl:hidden px-2.5 py-2 rounded-lg" style={{ color: "#374151" }}>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" strokeWidth="2" /><path d="M20 20l-3.5-3.5" strokeWidth="2" strokeLinecap="round" /></svg>
+              </Link>
 
               <div className="ml-3 flex items-center gap-2">
                 {user ? (
@@ -149,7 +191,7 @@ export default function Header() {
 
             {/* Hamburger mobile - 44x44 touch target */}
             <button
-              className="md:hidden flex items-center justify-center w-11 h-11 -mr-2 text-[#0A0A0A] active:bg-gray-100 rounded-full transition-colors"
+              className="lg:hidden flex items-center justify-center w-11 h-11 -mr-2 text-[#0A0A0A] active:bg-gray-100 rounded-full transition-colors"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Menú"
               aria-expanded={menuOpen}
@@ -176,7 +218,7 @@ export default function Header() {
         >
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
             <div className="flex items-center gap-2 text-white">
-              <span className="text-xl">🇨🇭</span>
+              <BanderaSuiza size={24} />
               <span
                 className="font-bold text-lg"
                 style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
@@ -214,24 +256,29 @@ export default function Header() {
             <SearchBar />
           </div>
 
-          <nav id="mobile-nav" className="flex flex-col gap-0.5 px-4 mt-3 flex-1 overflow-y-auto">
-            {MOBILE_LINKS.map((link) => {
-              const active = isActive(link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="text-base font-medium py-3.5 px-4 rounded-xl transition-colors active:bg-white/10"
-                  style={{
-                    color: active ? "#ffffff" : "rgba(255,255,255,0.8)",
-                    background: active ? "rgba(200,16,46,0.25)" : "transparent",
-                  }}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
+          <nav id="mobile-nav" className="flex flex-col px-4 mt-2 flex-1 overflow-y-auto">
+            {MOBILE_GRUPOS.map((g) => (
+              <div key={g.titulo} className="mb-3">
+                <p className="px-4 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider" style={{ color: "rgba(255,255,255,0.45)" }}>{g.titulo}</p>
+                {g.links.map((link) => {
+                  const active = isActive(link.href);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="block text-base font-medium py-3 px-4 rounded-xl transition-colors active:bg-white/10"
+                      style={{
+                        color: active ? "#ffffff" : "rgba(255,255,255,0.85)",
+                        background: active ? "rgba(200,16,46,0.25)" : "transparent",
+                      }}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            ))}
           </nav>
 
           <div className="px-4 py-4 space-y-3 border-t border-white/10 safe-bottom">
