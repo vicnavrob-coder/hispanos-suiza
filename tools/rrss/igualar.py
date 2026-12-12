@@ -203,59 +203,64 @@ def _para_instagram(archivo):
     return salida
 
 
-def subir_meta(red, archivo, texto):
+def _req(metodo, url, intentos=5, **kw):
+    """Petición con reintentos si no se llega a conectar (la red del PC a Meta se corta a ratos).
+    Los POST solo se reintentan si la conexión ni se abrió, para no publicar dos veces."""
     import requests
+    for i in range(intentos):
+        try:
+            return requests.request(metodo, url, **kw)
+        except requests.exceptions.ConnectTimeout:
+            pass
+        except (requests.exceptions.ConnectionError, requests.exceptions.ReadTimeout):
+            if metodo.upper() != "GET":
+                raise
+        if i == intentos - 1:
+            raise RuntimeError(f"Sin conexión con {url.split('/')[2]} tras {intentos} intentos")
+        time.sleep(15 * (i + 1))
+
+
+def subir_meta(red, archivo, texto):
     token, page, ig = _meta()
     cab = {"Authorization": "Bearer " + token}
     if red == "facebook":
         with open(archivo, "rb") as f:
-            d = _ok(requests.post(f"{GV}/{page}/videos", headers=cab, data={"description": texto}, files={"source": f}, timeout=1800))
+            d = _ok(_req("post", f"{GV}/{page}/videos", headers=cab, data={"description": texto}, files={"source": f}, timeout=1800))
         return {"id": d["id"], "url": f"https://www.facebook.com/{d['id']}"}
-    # Instagram: el vídeo se sube oculto a la página de FB para tener una URL pública, se crea el Reel y se borra el temporal.
+    # Instagram: subida directa del archivo (resumable). Pasar un enlace de vídeo de Facebook daba siempre el error 2207076.
     preparado = _para_instagram(archivo)
-    with open(preparado, "rb") as f:
-        temporal = _ok(requests.post(f"{GV}/{page}/videos", headers=cab, data={"published": "false", "description": "temporal ig"},
-                                     files={"source": f}, timeout=1800))["id"]
     try:
-        src, t0 = None, time.time()
-        while not src and time.time() - t0 < 600:
-            try:
-                src = _ok(requests.get(f"{G}/{temporal}", headers=cab, params={"fields": "source"}, timeout=30)).get("source")
-            except RuntimeError:
-                src = None
-            if not src:
-                time.sleep(5)
-        if not src:
-            raise RuntimeError("Facebook no dio la URL del vídeo temporal")
+        datos = open(preparado, "rb").read()
         ultimo = None
         for intento in range(3):
-            cid = _ok(requests.post(f"{G}/{ig}/media", headers=cab, data={"media_type": "REELS", "video_url": src, "caption": texto,
-                                                                         "share_to_feed": "true"}, timeout=60))["id"]
+            cid = _ok(_req("post", f"{G}/{ig}/media", headers=cab, timeout=60,
+                           data={"media_type": "REELS", "upload_type": "resumable", "caption": texto, "share_to_feed": "true"}))["id"]
+            _ok(_req("post", f"https://rupload.facebook.com/ig-api-upload/v21.0/{cid}", timeout=1800, data=datos,
+                     headers={"Authorization": "OAuth " + token, "offset": "0", "file_size": str(len(datos))}))
             t0, estado = time.time(), None
-            while time.time() - t0 < 600:
-                estado = _ok(requests.get(f"{G}/{cid}", headers=cab, params={"fields": "status_code,status"}, timeout=30))
+            while time.time() - t0 < 900:
+                estado = _ok(_req("get", f"{G}/{cid}", headers=cab, params={"fields": "status_code,status"}, timeout=30))
                 if estado.get("status_code") in ("FINISHED", "ERROR", "EXPIRED"):
                     break
-                time.sleep(5)
+                time.sleep(8)
             if estado and estado.get("status_code") == "FINISHED":
-                mid = _ok(requests.post(f"{G}/{ig}/media_publish", headers=cab, data={"creation_id": cid}, timeout=60))["id"]
-                link = _ok(requests.get(f"{G}/{mid}", headers=cab, params={"fields": "permalink"}, timeout=30)).get("permalink")
+                mid = _ok(_req("post", f"{G}/{ig}/media_publish", headers=cab, data={"creation_id": cid}, timeout=120))["id"]
+                link = _ok(_req("get", f"{G}/{mid}", headers=cab, params={"fields": "permalink"}, timeout=30)).get("permalink")
                 return {"id": mid, "url": link}
             ultimo = estado
-            time.sleep(20)
+            time.sleep(30)
         raise RuntimeError(f"Instagram no pudo procesar el vídeo: {ultimo}")
     finally:
-        requests.delete(f"{G}/{temporal}", headers=cab, timeout=30)
         try:
             os.unlink(preparado)
         except OSError:
             pass
 
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", action="store_true", help="solo muestra lo que falta")
     ap.add_argument("--redes", default="facebook,instagram,youtube")
+    ap.add_argument("--max", type=int, help="como mucho N vídeos por red en esta tanda (para probar)")
     args = ap.parse_args()
     global YA_EN_YOUTUBE
     YA_EN_YOUTUBE = en_youtube()
@@ -283,6 +288,8 @@ def main():
         return
 
     redes = [r for r in args.redes.split(",") if r in POR_TANDA]
+    if args.max is not None:
+        POR_TANDA.update({r: min(POR_TANDA[r], args.max) for r in POR_TANDA})
     hechos = {r: 0 for r in redes}
     for f in filas:
         for red in list(redes):
