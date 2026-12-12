@@ -153,7 +153,8 @@ def main():
     salida = []
     for g in grupos:
         redes = sorted({x["red"] for x in g})
-        texto = next((x["texto"] for x in g if x["red"] == "instagram" and x["texto"]), "") or next((x["texto"] for x in g if x["texto"]), "")
+        # Facebook es la referencia: su texto manda; si no tiene, el de Instagram.
+        texto = next((x["texto"] for x in g if x["red"] == "facebook" and x["texto"]), "") or next((x["texto"] for x in g if x["texto"]), "")
         salida.append({"primera_fecha": g[0]["fecha"], "redes": redes, "texto": texto, "duracion": g[0]["duracion"],
                        "archivo": next((x["archivo"] for x in g if x["red"] == "instagram"), g[0]["archivo"]),
                        "publicaciones": [{k: x[k] for k in ("red", "id", "fecha", "url")} for x in g]})

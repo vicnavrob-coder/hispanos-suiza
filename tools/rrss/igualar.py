@@ -20,7 +20,8 @@ INVENTARIO = os.path.join(CACHE, "inventario.json")
 ESTADO = os.path.join(CACHE, "estado.json")
 CRED = r"D:\nexus_tools\credenciales\hispanos"
 
-POR_TANDA = {"youtube": 6, "instagram": 3, "facebook": 3}
+# Facebook es la red de referencia: se completa primero y entero; el resto se iguala a Facebook.
+POR_TANDA = {"facebook": 10, "instagram": 5, "youtube": 6}
 ETIQUETAS_YT = ["Suiza", "vivir en Suiza", "emigrar a Suiza", "trabajar en Suiza", "Hispanos en Suiza"]
 
 # Vídeos sin texto: título sacado del rótulo que aparece en el propio vídeo (fecha de su primera publicación).
@@ -36,6 +37,7 @@ TITULOS_SIN_TEXTO = {
     "2026-12-10T20:16": "Más de 100 planes en Suiza",
     "2026-12-10T20:17": "¿Te han pagado bien? Revisa tu nómina en Suiza",
     "2026-12-10T20:18": "4 cosas que mirar en tu nómina en Suiza",
+    "2026-12-11T12:0": "Qué hacer en Suiza en 2027",
 }
 # No se vuelven a publicar: plazos ya pasados o repetidos.
 EXCLUIR_FECHAS = {
@@ -253,7 +255,7 @@ def subir_meta(red, archivo, texto):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", action="store_true", help="solo muestra lo que falta")
-    ap.add_argument("--redes", default="youtube,instagram,facebook")
+    ap.add_argument("--redes", default="facebook,instagram,youtube")
     args = ap.parse_args()
     global YA_EN_YOUTUBE
     YA_EN_YOUTUBE = en_youtube()
