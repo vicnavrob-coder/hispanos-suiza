@@ -227,16 +227,16 @@ def subir_meta(red, archivo, texto):
         with open(archivo, "rb") as f:
             d = _ok(_req("post", f"{GV}/{page}/videos", headers=cab, data={"description": texto}, files={"source": f}, timeout=1800))
         return {"id": d["id"], "url": f"https://www.facebook.com/{d['id']}"}
-    # Instagram: subida directa del archivo (resumable). Pasar un enlace de vídeo de Facebook daba siempre el error 2207076.
+    # Instagram: el vídeo se deja 1 hora en un alojamiento temporal público (Litterbox, se borra solo) y se le pasa el enlace.
+    # Probado el 12-dic-2026: Instagram no descarga los enlaces de vídeo de Facebook (error 2207076) y la subida directa
+    # (rupload) devuelve «ProcessingFailedError» para esta cuenta; con un enlace público normal funciona.
     preparado = _para_instagram(archivo)
     try:
-        datos = open(preparado, "rb").read()
         ultimo = None
         for intento in range(3):
+            url = _enlace_temporal(preparado)
             cid = _ok(_req("post", f"{G}/{ig}/media", headers=cab, timeout=60,
-                           data={"media_type": "REELS", "upload_type": "resumable", "caption": texto, "share_to_feed": "true"}))["id"]
-            _ok(_req("post", f"https://rupload.facebook.com/ig-api-upload/v21.0/{cid}", timeout=1800, data=datos,
-                     headers={"Authorization": "OAuth " + token, "offset": "0", "file_size": str(len(datos))}))
+                           data={"media_type": "REELS", "video_url": url, "caption": texto, "share_to_feed": "true"}))["id"]
             t0, estado = time.time(), None
             while time.time() - t0 < 900:
                 estado = _ok(_req("get", f"{G}/{cid}", headers=cab, params={"fields": "status_code,status"}, timeout=30))
@@ -255,6 +255,22 @@ def subir_meta(red, archivo, texto):
             os.unlink(preparado)
         except OSError:
             pass
+
+
+def _enlace_temporal(ruta):
+    """Sube el archivo a Litterbox (catbox.moe), que lo borra a la hora, y devuelve el enlace directo."""
+    for i in range(3):
+        try:
+            with open(ruta, "rb") as f:
+                r = _req("post", "https://litterbox.catbox.moe/resources/internals/api.php", timeout=600,
+                         data={"reqtype": "fileupload", "time": "1h"}, files={"fileToUpload": (os.path.basename(ruta), f, "video/mp4")})
+            if r.status_code == 200 and r.text.startswith("https://"):
+                return r.text.strip()
+            err = f"HTTP {r.status_code}: {r.text[:200]}"
+        except Exception as e:  # noqa: BLE001
+            err = str(e)
+        time.sleep(20)
+    raise RuntimeError("No se pudo dejar el vídeo en el alojamiento temporal: " + err)
 
 def main():
     ap = argparse.ArgumentParser()
@@ -291,10 +307,14 @@ def main():
     if args.max is not None:
         POR_TANDA.update({r: min(POR_TANDA[r], args.max) for r in POR_TANDA})
     hechos = {r: 0 for r in redes}
+    intentos = {r: 0 for r in redes}
     for f in filas:
         for red in list(redes):
             if red not in redes or red not in f["faltan"] or hechos[red] >= POR_TANDA[red]:
                 continue
+            if args.max is not None and intentos[red] >= args.max:
+                continue
+            intentos[red] += 1
             v = f["v"]
             try:
                 if red == "youtube":
